@@ -1,0 +1,173 @@
+# Ekspor ONNX
+
+Mengubah checkpoint Laya menjadi format ONNX yang dibaca `laya-ts` di proyek
+TypeScript. Dijalankan **sekali per checkpoint**, di the export machine, bukan di laptop.
+
+Hasilnya empat berkas di `model-ml/`:
+
+| Berkas | Isi |
+|---|---|
+| `encoder.onnx` | Encoder, bagian terbesar |
+| `head.onnx` | Decision head |
+| `tokenizer.json` | Tokenizer mmBERT |
+| `rl_agent_config.json` | Konfigurasi head dan temperatur |
+
+Ukuran total sekitar 1,3 GB. Dua berkas ONNX terpisah, bukan satu blob.
+
+## Cara pakai
+
+Butuh Python 3.10 sampai 3.13 dan koneksi ke `huggingface.co`.
+
+```sh
+cd tools/export-onnx
+./run.sh
+```
+
+`run.sh` melakukan semuanya: memeriksa versi Python, membuat venv, memasang
+torch CPU, memasang `laya[onnx]`, menjalankan ekspor, memeriksa gerbang mutu,
+dan mengunci versi ke `requirements.lock.txt`.
+
+Untuk checkpoint lain, misalnya setelah fine-tune:
+
+```sh
+MODEL_SUBFOLDER=typed-decisions OUT_DIR=model-td ./run.sh
+```
+
+Untuk checkpoint lokal hasil fine-tune, pakai `export_onnx.py` langsung dengan
+`--model-dir <folder-checkpoint>` sebagai ganti `--repo` dan `--subfolder`.
+
+## Gerbang mutu
+
+Skrip ekspor membandingkan keluaran PyTorch dan ONNX dan **gagal** kalau
+selisihnya di atas `1e-4`. Verifikasi berjalan di dua panjang sekuens, termasuk
+melewati jendela `local_attention=128`, supaya lapisan sliding-window ikut teruji.
+
+`run.sh` menghentikan proses kalau keluaran `verify ok ... within 1e-4` tidak
+muncul. Jangan memakai hasil ekspor yang gagal.
+
+## Versi yang dipin
+
+| Paket | Versi | Alasan |
+|---|---|---|
+| `laya[onnx]` | `0.3.26` | Sama dengan tag submodule `vendor/laya` (`v0.3.26`), jadi sisi Python dan TypeScript satu versi |
+| `torch` | `2.14.0` | Mengikuti `TORCH_VERSION` di Dockerfile resmi `NandhaKishorM/laya`. Ini satu-satunya pin eksplisit di repo resmi |
+
+Dependensi lain (`transformers`, `safetensors`, `huggingface_hub`, `numpy`,
+`onnx`, `onnxruntime`, `onnxscript`) tidak dipin, mengikuti kebutuhan `laya`.
+Setelah ekspor berhasil, `requirements.lock.txt` mengunci versi persis yang
+terbukti jalan. Itu catatan reprodusibilitas untuk skripsi.
+
+## Kenapa Torch CPU, bukan CUDA
+
+Ini pertanyaan yang wajar, jadi alasannya lengkap.
+
+**1. Skrip ekspor tidak pernah menyentuh GPU.** Tidak ada `.cuda()`, tidak ada
+`.to("cuda")`, tidak ada pemilihan device sama sekali. Model ditelusuri di CPU,
+dan verifikasinya memaksa `CPUExecutionProvider`:
+
+```python
+enc  = ort.InferenceSession(enc_path,  providers=["CPUExecutionProvider"])
+head = ort.InferenceSession(head_path, providers=["CPUExecutionProvider"])
+```
+
+Kalau kode tidak memanggil GPU, punya GPU tidak mempercepat apa pun.
+
+**2. Graf yang diekspor dibuat di jalur CPU, sama dengan jalur pemakaian.**
+Sisi konsumsi (`onnxruntime-node` di laptop) berjalan di CPU. Kalau CUDA
+terpasang, PyTorch memuat kernel GPU yang berbeda, dan `torch.export` bisa
+menghasilkan graf berbeda. Kita mau graf dibuat di jalur yang sama dengan jalur
+eksekusinya.
+
+**3. Menghindari kernel flash-attention CUDA pada ModernBERT.** Perhatian
+ModernBERT di `torch.export` memakai `scaled_dot_product_attention`, yang di
+CUDA memakai kernel flash-attention. Pada beberapa kombinasi PyTorch dan cuDNN,
+kernel itu gagal ditelusuri. Dengan torch CPU, jalur itu tidak pernah ada,
+sehingga masalah ini mustahil muncul.
+
+**4. Ukuran dan kompleksitas.** Torch CPU sekitar 200 MB. Torch CUDA dari PyPI
+menarik paket `nvidia-*` sekitar 2 sampai 3 GB, plus harus cocok dengan driver
+GPU. Lebih banyak yang bisa salah, tanpa manfaat.
+
+### Pengaruh ke kecepatan
+
+| Pertanyaan | Jawaban |
+|---|---|
+| Komputasi | Tidak ada bedanya. Kode tidak memakai GPU. |
+| Lama training | Tidak relevan. Training di Kaggle 2x T4, mesin lain. Torch di the export machine tidak berhubungan. |
+| Lama ekspor | Sedikit lebih cepat di CPU. Waktu didominasi tracing dan penulisan berkas. CUDA hanya menambah inisialisasi beberapa detik dan overhead transfer CPU-GPU. |
+
+### Kenapa `--index-url`, bukan `--extra-index-url`
+
+Dengan `--extra-index-url`, pip membandingkan versi dari kedua index dan memilih
+yang tertinggi. Index CPU punya `2.14.0` dan `2.14.1`, sedangkan PyPI punya
+build CUDA `2.14.1`. Hasilnya pip mengambil CUDA. Karena itu `run.sh` memakai
+`--index-url` khusus untuk torch CPU, dan memasangnya **sebelum**
+`requirements.txt`. Saat `laya[onnx]` dipasang, syarat `torch>=2.0.0` sudah
+terpenuhi sehingga pip tidak mengunduh ulang.
+
+## Perkiraan sumber daya
+
+| Bagian | Ukuran |
+|---|---|
+| venv | sekitar 1,5 GB |
+| Cache Hugging Face | sekitar 700 MB |
+| Hasil `model-ml/` | sekitar 1,3 GB |
+| Total | sekitar 3,5 GB |
+
+Perkiraan waktu: 5 sampai 15 menit, tergantung kecepatan unduh dan CPU. Ekspor
+murni CPU dan tidak butuh GPU.
+
+## Setelah ekspor
+
+Kirim hasil ke laptop:
+
+```sh
+rsync -avP model-ml/ <user>@<laptop>:/path/to/runtime-model/
+```
+
+Status: **belum pernah dijalankan.** the export machine masih offline saat rencana ini
+ditulis, jadi langkah transfer belum dibuktikan.
+
+## Dependensi
+
+Ada dua distribusi berbeda dari proyek Laya, dan penting untuk tidak
+tertukar:
+
+| | `vendor/laya` (submodule git) | paket `laya` (PyPI) |
+|---|---|---|
+| Isi | Folder `laya-ts/`, kode TypeScript | Folder `laya/`, kode Python |
+| Dipakai oleh | `src/` di laptop | folder ini, di the export machine |
+| Cara ambil | `git submodule` | `pip install` |
+| Fungsi | Inference ONNX di API | Ekspor model ke ONNX |
+
+Repo `NandhaKishorM/laya` memuat keduanya sekaligus. `pip install laya`
+mengambil bagian Python-nya saja.
+
+Folder ini bergantung pada:
+
+| Sumber | Yang diambil |
+|---|---|
+| PyPI | `laya[onnx]==0.3.26`, memberi `laya.common.build_model` yang diimpor `export_onnx.py` |
+| PyPI | `torch==2.14.0` dari index CPU, plus `safetensors`, `huggingface_hub`, `numpy`, `onnxruntime`, `onnxscript` |
+| Hugging Face | checkpoint `convaiinnovations/laya`, subfolder `multilingual` |
+| Repo ini | hanya berkas skrip `export_onnx.py` |
+
+Yang **tidak** dipakai: folder `vendor/laya`. the export machine tidak perlu men-clone
+submodule itu untuk menjalankan ekspor. Cukup sparse-checkout folder ini, lalu
+`pip install`.
+
+Ini bukan berarti folder ini bebas dependensi. Maksudnya, dependensinya datang
+lewat `pip` dari PyPI, bukan lewat folder git. Karena itu `laya` di PyPI dipin
+di `0.3.26`, sama dengan tag submodule `v0.3.26`. Kalau versinya berbeda, graf
+ONNX atau `laya_config.json` yang dihasilkan bisa tidak dikenali runtime
+TypeScript.
+
+## Asal-usul skrip
+
+`export_onnx.py` disalin apa adanya dari
+`NandhaKishorM/laya` pada tag `v0.3.26`, berkas
+`laya-ts/scripts/export_onnx.py`. Disalin ke folder ini supaya the export machine bisa
+sparse-checkout hanya folder ini tanpa ikut menarik submodule `vendor/laya`.
+
+Kalau submodule diperbarui, bandingkan ulang dengan
+`vendor/laya/laya-ts/scripts/export_onnx.py` dan salin lagi kalau ada perubahan.

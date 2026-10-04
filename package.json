@@ -1,0 +1,26 @@
+{
+  "name": "hello-polinema",
+  "version": "0.1.0",
+  "description": "Chatbot informasi Politeknik Negeri Malang: routing topik Laya, kartu statis, lalu peringkas.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "setup:laya": "npm --prefix vendor/laya/laya-ts install --ignore-scripts && npm --prefix vendor/laya/laya-ts run build && git -C vendor/laya checkout laya-ts/package-lock.json"
+  },
+  "dependencies": {
+    "laya-ts": "file:vendor/laya/laya-ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Khip01/hello-polinema.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Khip01/hello-polinema/issues"
+  },
+  "homepage": "https://github.com/Khip01/hello-polinema#readme"
+}

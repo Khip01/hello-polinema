@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+vendor/laya/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+.venv/
+venv/
+
+# Model weights, keep off git and off the user home directory
+model/
+model-ml/
+*.onnx
+*.safetensors
+*.onnx.data
+tools/export-onnx/model-*/
+
+# Python
+__pycache__/
+*.py[cod]

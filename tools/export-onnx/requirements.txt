@@ -1,0 +1,12 @@
+# Ekspor ONNX sekali jalan untuk laya-ts.
+#
+# Torch TIDAK ada di sini. run.sh memasangnya lebih dulu dari index CPU:
+#   pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+# Kalau torch ditulis di sini, pip akan mengambil build CUDA dari PyPI
+# (2-3 GB paket nvidia-*) padahal ekspor tidak memakai GPU.
+#
+# Versi laya dipin sama dengan tag submodule vendor/laya (v0.3.26), supaya
+# sisi Python dan sisi TypeScript memakai versi yang sama.
+# Extra "onnx" menarik onnx, onnxruntime, dan onnxscript (wajib untuk
+# torch.onnx.export dengan dynamo=True).
+laya[onnx]==0.3.26
