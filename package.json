@@ -10,7 +10,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "setup:laya": "npm --prefix vendor/laya/laya-ts install --ignore-scripts && npm --prefix vendor/laya/laya-ts run build && git -C vendor/laya checkout laya-ts/package-lock.json"
+    "setup:laya": "npm --prefix vendor/laya/laya-ts install --ignore-scripts && npm --prefix vendor/laya/laya-ts run build && git -C vendor/laya checkout laya-ts/package-lock.json",
+    "verify": "node scripts/verify-model.ts"
   },
   "dependencies": {
     "laya-ts": "file:vendor/laya/laya-ts"
@@ -22,5 +23,9 @@
   "bugs": {
     "url": "https://github.com/Khip01/hello-polinema/issues"
   },
-  "homepage": "https://github.com/Khip01/hello-polinema#readme"
+  "homepage": "https://github.com/Khip01/hello-polinema#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2"
+  }
 }
