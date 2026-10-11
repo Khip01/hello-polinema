@@ -14,7 +14,7 @@ flowchart LR
     A["convaiinnovations/laya, subfolder multilingual"] --> B["laya-ts/scripts/export_onnx.py"]
     B --> C{"verify torch vs ONNX, selisih di bawah 1e-4?"}
     C -->|tidak| D["Ekspor gagal, jangan dilanjutkan"]
-    C -->|ya| E["encoder.onnx, head.onnx, tokenizer.json, rl_agent_config.json"]
+    C -->|ya| E["encoder.onnx + encoder.onnx.data<br/>head.onnx + head.onnx.data<br/>tokenizer.json, rl_agent_config.json"]
   end
   subgraph laptop["Laptop, permanen"]
     F["hello-polinema, Fastify"] --> G["laya-ts, Agent.load dengan localDir"]
@@ -26,7 +26,7 @@ flowchart LR
 Catatan:
 
 - Checkpoint multilingual lebih kecil dari yang Inggris, karena mmBERT-base 322 juta parameter, bukan ModernBERT-large 421 juta.
-- Hasil ekspor dua file terpisah, `encoder.onnx` dan `head.onnx`, bukan satu blob.
+- Hasil ekspor enam berkas: graf `encoder.onnx` (2,6 MB) dan `head.onnx` (233 KB), bobotnya di `encoder.onnx.data` (1,23 GB) dan `head.onnx.data` (60 MB), plus `tokenizer.json` (34 MB) dan `rl_agent_config.json`. Graf dipisah dari bobot oleh `torch.onnx.export`.
 - Setelah fine-tune, langkah ini diulang dengan folder checkpoint hasil fine-tune sebagai sumber.
 
 ## Tanpa training

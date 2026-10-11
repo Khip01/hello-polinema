@@ -3,16 +3,20 @@
 Mengubah checkpoint Laya menjadi format ONNX yang dibaca `laya-ts` di proyek
 TypeScript. Dijalankan **sekali per checkpoint**, di the export machine, bukan di laptop.
 
-Hasilnya empat berkas di `model-ml/`:
+Hasilnya enam berkas di `model-ml/`, hasil ekspor pertama yang terverifikasi:
 
-| Berkas | Isi |
-|---|---|
-| `encoder.onnx` | Encoder, bagian terbesar |
-| `head.onnx` | Decision head |
-| `tokenizer.json` | Tokenizer mmBERT |
-| `rl_agent_config.json` | Konfigurasi head dan temperatur |
+| Berkas | Ukuran | Isi |
+|---|---|---|
+| `encoder.onnx` | 2,6 MB | Graf encoder saja |
+| `encoder.onnx.data` | 1,23 GB | Bobot encoder, external data |
+| `head.onnx` | 233 KB | Graf decision head |
+| `head.onnx.data` | 60 MB | Bobot head |
+| `tokenizer.json` | 34 MB | Tokenizer mmBERT |
+| `rl_agent_config.json` | 472 B | Konfigurasi head dan temperatur |
 
-Ukuran total sekitar 1,3 GB. Dua berkas ONNX terpisah, bukan satu blob.
+`torch.onnx.export` memisahkan graf dan bobot: berkas `.onnx` hanya graf,
+bobot ikut berkas `.data` di sebelahnya. `laya-ts` memuat keduanya. Total
+sekitar 1,3 GB.
 
 ## Cara pakai
 
@@ -93,6 +97,19 @@ Dependensi lain (`transformers`, `safetensors`, `huggingface_hub`, `numpy`,
 Setelah ekspor berhasil, `requirements.lock.txt` mengunci versi persis yang
 terbukti jalan. Itu catatan reprodusibilitas untuk skripsi.
 
+Ekspor pertama yang lulus gerbang mutu sudah tercatat di
+`requirements.lock.the export machine.txt` (the export machine, 11 Oktober 2026):
+`transformers 5.19.0`, `onnxruntime 1.31.0`, `torch 2.14.0+cpu`,
+`laya 0.3.26`, dan seluruh dependensinya.
+
+### Versi onnxruntime ekspor vs konsumsi
+
+Sisi ekspor memakai `onnxruntime` 1.31.0 (Python), sisi konsumsi memakai
+`onnxruntime-node` 1.30.0 (TypeScript). Versinya berbeda dan itu aman:
+kompatibilitas ONNX dijaga di level opset, bukan versi runtime, dan graf
+dihasilkan dengan `opset 18` yang didukung keduanya. Yang penting versi
+`laya` Python dan `laya-ts` TypeScript tetap satu tag (`v0.3.26`).
+
 ## Kenapa Torch CPU, bukan CUDA
 
 Ini pertanyaan yang wajar, jadi alasannya lengkap.
@@ -166,8 +183,9 @@ Kirim hasil ke laptop:
 rsync -avP model-ml/ <user>@<laptop>:/path/to/runtime-model/
 ```
 
-Status: **belum pernah dijalankan.** the export machine masih offline saat rencana ini
-ditulis, jadi langkah transfer belum dibuktikan.
+Status: **ekspor pertama sudah selesai** di the export machine, 11 Oktober 2026, lulus
+gerbang mutu dengan selisih logits di bawah 1e-6. Transfer hasil ke laptop
+belum dikerjakan.
 
 ## Dependensi
 

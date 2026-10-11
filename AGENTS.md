@@ -56,7 +56,7 @@ Repo ini satu monorepo dengan dua bagian:
 `tools/export-onnx/` tidak bergantung pada submodule `vendor/laya`. Dependensinya datang lewat `pip` dari PyPI (paket `laya` versi Python, bukan kode TypeScript di submodule) dan checkpoint dari Hugging Face, supaya the export machine bisa sparse-checkout hanya folder itu. Rincian ekspor, alasan Torch CPU, dan langkah the export machine ada di `tools/export-onnx/README.md`.
 
 - `laya-ts` tidak ada di npm. Diambil sebagai git submodule di `vendor/laya`, sparse-checkout hanya `/laya-ts/`, lalu di-build dengan `npm run build` di `vendor/laya/laya-ts`. Import dari `dist`.
-- Laya dimuat dari ONNX: `encoder.onnx`, `head.onnx`, `tokenizer.json`, `rl_agent_config.json`.
+- Laya dimuat dari ONNX, enam berkas: graf `encoder.onnx` (2,6 MB) + bobot `encoder.onnx.data` (1,23 GB), graf `head.onnx` (233 KB) + bobot `head.onnx.data` (60 MB), plus `tokenizer.json` (34 MB) dan `rl_agent_config.json`. `torch.onnx.export` memisahkan graf dari bobot, dan `laya-ts` memuat keduanya.
 - PyTorch tidak ikut hidup di laptop. Python hanya untuk fine-tune di Kaggle dan ekspor ONNX sekali.
 - Bobot tidak di `the user home directory`, sisanya hanya 15 GB. Taruh di `/path/to/runtime-model/`.
 
@@ -79,7 +79,7 @@ the export machine: tailscale `<export-host>`, user `<export-user>`. Sering offl
 
 Python sistem the export machine adalah 3.14.4, di luar rentang 3.10-3.13 yang didukung: `safetensors` tidak menerbitkan wheel cp314, jadi instalasi 3.14 masuk jalur build dari sumber. Solusi: `./setup.sh` di `tools/export-onnx/` memasang uv, Python 3.12, dan venv sepenuhnya di dalam folder proyek (`.local/` + `.venv/`, termasuk semua cache pip dan Hugging Face). Tanpa sudo, tanpa menulis ke `~`, hapus folder = bersih semua. Rinciannya di `tools/export-onnx/README.md`.
 
-Hasil ekspor sekitar 1,3 GB, dikirim dari the export machine ke laptop lewat `rsync` atau `scp` ke `/path/to/runtime-model/`. **Status: belum pernah dijalankan**, the export machine masih offline saat rencana ini ditulis.
+Ekspor pertama sudah dikerjakan: the export machine, 11 Oktober 2026, lulus gerbang mutu (logits di bawah 1e-6). Hasil `model-ml/` sekitar 1,3 GB masih di the export machine, dikirim ke laptop lewat `rsync` atau `scp` ke `/path/to/runtime-model/`. **Status transfer: belum dikerjakan**, karena the export machine tidak terjangkau dari mesin kerja ini. Versi persis ekspor tercatat di `tools/export-onnx/requirements.lock.the export machine.txt`.
 
 ### Pemasangan dependensi
 

@@ -50,10 +50,14 @@ if [ ! -d .venv ]; then
   "$PY_BIN" -m venv .venv
 fi
 # shellcheck disable=SC1091
-. .venv/bin/activate
+# Jangan souring .venv/bin/activate: activate buatan uv membaca $OSTYPE,
+# variabel bash/zsh yang tidak ada di dash, dan set -u membuatnya fatal.
+# Cukup tunjuk python venv secara eksplisit.
+PY="$PWD/.venv/bin/python"
+export PATH="$PWD/.venv/bin:$PATH"
 
 echo "==> Memeriksa Python di dalam venv"
-PYVER="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+PYVER="$("$PY" -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
 case "$PYVER" in
   3.10|3.11|3.12|3.13) echo "    python $PYVER, ok" ;;
   *)
@@ -65,23 +69,23 @@ case "$PYVER" in
 esac
 
 # venv buatan uv tidak membawa pip (kebijakan default uv venv), jadi bootstrap.
-if ! python -m pip --version >/dev/null 2>&1; then
+if ! "$PY" -m pip --version >/dev/null 2>&1; then
   echo "==> Memasang pip di venv"
-  python -m ensurepip --upgrade >/dev/null
+  "$PY" -m ensurepip --upgrade >/dev/null
 fi
-python -m pip install --upgrade pip >/dev/null
+"$PY" -m pip install --upgrade pip >/dev/null
 
 echo "==> Memasang torch CPU $TORCH_VERSION"
 # --index-url, bukan --extra-index-url: dengan extra-index pip akan memilih
 # torch CUDA 2.14.1 dari PyPI karena versinya lebih tinggi.
-  python -m pip install "torch==${TORCH_VERSION}" --index-url "$TORCH_INDEX"
+"$PY" -m pip install "torch==${TORCH_VERSION}" --index-url "$TORCH_INDEX"
 
 echo "==> Memasang laya[onnx] dan dependensinya"
-  python -m pip install -r requirements.txt
+"$PY" -m pip install -r requirements.txt
 
 echo "==> Ekspor checkpoint '$MODEL_SUBFOLDER' ke $OUT_DIR"
 rm -rf "$OUT_DIR"
-python export_onnx.py \
+"$PY" export_onnx.py \
   --repo convaiinnovations/laya \
   --subfolder "$MODEL_SUBFOLDER" \
   --out-dir "$OUT_DIR" 2>&1 | tee export.log
@@ -99,7 +103,7 @@ fi
 echo "    verify ok, selisih di bawah 1e-4"
 
 echo "==> Mengunci versi"
-python -m pip freeze > requirements.lock.txt
+"$PY" -m pip freeze > requirements.lock.txt
 echo "    requirements.lock.txt ditulis"
 
 echo "==> Ukuran hasil"
