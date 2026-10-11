@@ -55,7 +55,31 @@ yang ditulis dan PATH tidak diubah. Tanpa pen-scope ini, pip menulis ke
 `~/.cache/pip` dan Hugging Face ke `~/.cache/huggingface`, residu yang tidak
 terhapus walau folder proyek dihapus.
 
-Membongkar manual tanpa menghapus folder: `rm -rf .local .venv`.
+### Membongkar: `clear.sh`
+
+```sh
+./clear.sh          # menu interaktif, atau langsung: ./clear.sh 1|2|3
+```
+
+Tiga level, dari ringan ke total, dengan konfirmasi `[y/N]` (Enter = batal)
+dan tabel efek sebelum setiap penghapusan:
+
+| Level | Menghapus | Ukuran | Setup ulang | Run ulang |
+|---|---|---|---|---|
+| 1 | `model-ml/`, `export.log` | ~1,3 GB | tidak | perlu, ~10 menit |
+| 2 | level 1 + semua cache (`.local/hf`, pip, uv) | ~2,5 GB | tidak | perlu, ~15-20 menit |
+| 3 | level 2 + `.venv`, uv, Python 3.12, `requirements.lock.txt` | ~5 GB | perlu, `./setup.sh` | perlu, ~20-30 menit |
+
+Proteksi bawaan:
+
+- Menolak jalan kalau ada proses ekspor yang sedang berjalan.
+- Level 3 butuh konfirmasi dua kali, yang kedua mengetik `HAPUS`.
+- Tidak pernah menyentuh file di luar folder ini.
+- `requirements.lock.the export machine.txt` (arsip ekspor pertama) tidak pernah disentuh,
+  karena sudah ter-commit di git. `requirements.lock.txt` yang dihapus di
+  level 3 hanya hasil freeze ekspor terakhir, dan `run.sh` menulisnya lagi.
+
+Tanpa `clear.sh`, membongkar manual: `rm -rf .local .venv`.
 
 ### Skenario lain
 
@@ -170,10 +194,11 @@ terpenuhi sehingga pip tidak mengunduh ulang.
 | Total di dalam folder | sekitar 5 GB |
 
 Semua angka di atas masuk ke dalam folder ini, bukan ke `~`. Setelah ekspor
-berhasil, cache bisa dibongkar untuk kembali ruang: `rm -rf .local/pip-cache
-.local/cache .local/hf .venv .local/python` (sisakan `.local/bin/uv` kalau mau
-ekspor ulang). Perkiraan waktu: 5 sampai 15 menit, tergantung kecepatan unduh
-dan CPU. Ekspor murni CPU dan tidak butuh GPU.
+berhasil, cache bisa dibongkar untuk kembali ruang: `./clear.sh 2` menghapus
+cache dan hasil ekspor tapi menyimpan venv. Bangun ulang dari nol:
+`./clear.sh 3` lalu `./setup.sh` lalu `./run.sh`. Perkiraan waktu: 5 sampai
+15 menit, tergantung kecepatan unduh dan CPU. Ekspor murni CPU dan tidak
+butuh GPU.
 
 ## Setelah ekspor
 
