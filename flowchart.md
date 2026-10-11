@@ -18,7 +18,7 @@ flowchart LR
   end
   subgraph laptop["Laptop, permanen"]
     F["hello-polinema, Fastify"] --> G["laya-ts, Agent.load dengan localDir"]
-    G --> H["/path/to/external-workspace/hello-polinema-model"]
+    G --> H["...projects/hello-polinema-model"]
   end
   E -->|"salin sekitar 1,3 GB"| H
 ```

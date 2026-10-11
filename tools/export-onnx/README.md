@@ -202,15 +202,21 @@ butuh GPU.
 
 ## Setelah ekspor
 
-Kirim hasil ke laptop:
+Setelah ekspor, kirim hasil ke laptop. Targetnya folder `model/` di dalam
+repo laptop (gitignored, track lewat `.gitkeep`):
 
 ```sh
-rsync -avP model-ml/ <user>@<laptop>:/path/to/runtime-model/
+# di laptop, dari root repo:
+mkdir -p model
+rsync -avP \
+  <export-user>@<export-host>:/path/to/export/model-ml/ \
+  model/
 ```
 
-Status: **ekspor pertama sudah selesai** di the export machine, 11 Oktober 2026, lulus
-gerbang mutu dengan selisih logits di bawah 1e-6. Transfer hasil ke laptop
-belum dikerjakan.
+Status: **ekspor pertama dan transfer selesai**, 11 Oktober 2026. Ekspor
+kedua dari lingkungan kosong menghasilkan graf byte-per-byte identik
+(ekspor #2, 18:29) dan lulus gerbang mutu dengan selisih logits di bawah
+1e-6. Transfer berjalan 23 menit untuk 1,3 GB lewat tailscale.
 
 ## Dependensi
 

@@ -58,7 +58,7 @@ Repo ini satu monorepo dengan dua bagian:
 - `laya-ts` tidak ada di npm. Diambil sebagai git submodule di `vendor/laya`, sparse-checkout hanya `/laya-ts/`, lalu di-build dengan `npm run build` di `vendor/laya/laya-ts`. Import dari `dist`.
 - Laya dimuat dari ONNX, enam berkas: graf `encoder.onnx` (2,6 MB) + bobot `encoder.onnx.data` (1,23 GB), graf `head.onnx` (233 KB) + bobot `head.onnx.data` (60 MB), plus `tokenizer.json` (34 MB) dan `rl_agent_config.json`. `torch.onnx.export` memisahkan graf dari bobot, dan `laya-ts` memuat keduanya.
 - PyTorch tidak ikut hidup di laptop. Python hanya untuk fine-tune di Kaggle dan ekspor ONNX sekali.
-- Bobot tidak di `the user home directory`, sisanya hanya 15 GB. Taruh di `/path/to/runtime-model/`.
+- Bobot tidak di `the user home directory`, sisanya hanya 15 GB. Taruh di `<repo>/model/`, folder gitignored yang ditrack lewat `.gitkeep`. Hasil transfer dari the export machine disalin ke situ. Lokasi staging di luar proyek (`/path/to/runtime-model/`) hanya perantara, tidak boleh muncul di kode.
 
 ### Ekspor ONNX
 
@@ -79,7 +79,7 @@ the export machine: tailscale `<export-host>`, user `<export-user>`. Sering offl
 
 Python sistem the export machine adalah 3.14.4, di luar rentang 3.10-3.13 yang didukung: `safetensors` tidak menerbitkan wheel cp314, jadi instalasi 3.14 masuk jalur build dari sumber. Solusi: `./setup.sh` di `tools/export-onnx/` memasang uv, Python 3.12, dan venv sepenuhnya di dalam folder proyek (`.local/` + `.venv/`, termasuk semua cache pip dan Hugging Face). Tanpa sudo, tanpa menulis ke `~`, hapus folder = bersih semua. Rinciannya di `tools/export-onnx/README.md`.
 
-Ekspor pertama sudah dikerjakan: the export machine, 11 Oktober 2026, lulus gerbang mutu (logits di bawah 1e-6). Hasil `model-ml/` sekitar 1,3 GB masih di the export machine, dikirim ke laptop lewat `rsync` atau `scp` ke `/path/to/runtime-model/`. **Status transfer: belum dikerjakan**, karena the export machine tidak terjangkau dari mesin kerja ini. Versi persis ekspor tercatat di `tools/export-onnx/requirements.lock.the export machine.txt`.
+Ekspor pertama sudah dikerjakan dan diulang dari lingkungan kosong: the export machine, 11 Oktober 2026, lulus gerbang mutu (logits di bawah 1e-6), hasil kedua ekspor byte-per-byte identik. Model sudah ditransfer ke laptop dan disalin ke `<repo>/model/` (1,3 GB, enam berkas). **Status transfer: selesai, 11 Oktober 2026.** Versi persis ekspor tercatat di `tools/export-onnx/requirements.lock.the export machine.txt`.
 
 ### Pemasangan dependensi
 
@@ -109,13 +109,11 @@ Aturan yang sama berlaku di root proyek: `npm install --ignore-scripts`.
 
 `/path/to/workspace` adalah symlink ke `/path/to/external-workspace`, sengaja dibuat agar `node_modules` dan `vendor/laya` yang besar tidak menggerus sisa 15 GB di `the user home directory`. Jadi ukuran sebenarnya masuk ke HDD SATA 500 GB, bukan SSD sistem.
 
-Sisi konsumsi membaca model dari lokal, sehingga laptop tidak pernah mengunduh dari Hugging Face:
+Sisi konsumsi membaca model dari lokal, sehingga laptop tidak pernah mengunduh dari Hugging Face. Bobot hidup di `<repo>/model/` (gitignored, track lewat `.gitkeep`), dan kode memakai path relatif proyek, bukan path pribadi. Perhatikan: bundle hasil ekspor itu flat, jadi `subfolder` TIDAK dipakai saat load lokal, kalau masih ada ia akan mencari `model/multilingual` yang tidak ada lalu jatuh ke jalur unduh:
 
 ```ts
-const agent = await Agent.load("convaiinnovations/laya", {
-  subfolder: "multilingual",
-  localDir: "/path/to/external-workspace/hello-polinema-model",
-});
+const MODEL_DIR = new URL("../model/", import.meta.url); // dari src/, atau "../model/" dari scripts/
+const agent = await Agent.load(fileURLToPath(MODEL_DIR));
 const out = await agent.predict(state, questions);
 ```
 

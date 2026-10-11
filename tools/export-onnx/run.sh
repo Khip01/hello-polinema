@@ -114,7 +114,7 @@ cat <<EOF
 
 SELESAI. Langkah berikutnya, kirim hasil ke laptop:
 
-  rsync -avP "$OUT_DIR/" <user>@<laptop>:/path/to/runtime-model/
+  rsync -avP "$OUT_DIR/" <user>@<laptop>:"/path/to/runtime-model/"
 
 Lihat README.md di folder ini untuk detail, termasuk alasan Torch CPU.
 EOF
