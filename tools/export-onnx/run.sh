@@ -26,6 +26,14 @@ TORCH_VERSION="${TORCH_VERSION:-2.14.0}"
 TORCH_INDEX="${TORCH_INDEX:-https://download.pytorch.org/whl/cpu}"
 PY_BIN="${PYTHON_BIN:-python3}"
 
+# Semua cache dipak ke dalam folder ini supaya hapus folder = bersih semua.
+# Tanpa ini, pip menulis ke ~/.cache/pip dan Hugging Face ke ~/.cache/huggingface.
+LOCAL="$PWD/.local"
+mkdir -p "$LOCAL/pip-cache" "$LOCAL/hf"
+export PIP_CACHE_DIR="$LOCAL/pip-cache"
+export HF_HOME="$LOCAL/hf"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$LOCAL/cache}"
+
 echo "==> Menyiapkan venv .venv"
 if [ -d .venv ] && [ ! -x .venv/bin/python ]; then
   echo "GAGAL: .venv ada tapi tidak berisi venv yang valid." >&2
@@ -56,15 +64,20 @@ case "$PYVER" in
     ;;
 esac
 
+# venv buatan uv tidak membawa pip (kebijakan default uv venv), jadi bootstrap.
+if ! python -m pip --version >/dev/null 2>&1; then
+  echo "==> Memasang pip di venv"
+  python -m ensurepip --upgrade >/dev/null
+fi
 python -m pip install --upgrade pip >/dev/null
 
 echo "==> Memasang torch CPU $TORCH_VERSION"
 # --index-url, bukan --extra-index-url: dengan extra-index pip akan memilih
 # torch CUDA 2.14.1 dari PyPI karena versinya lebih tinggi.
-pip install "torch==${TORCH_VERSION}" --index-url "$TORCH_INDEX"
+  python -m pip install "torch==${TORCH_VERSION}" --index-url "$TORCH_INDEX"
 
 echo "==> Memasang laya[onnx] dan dependensinya"
-pip install -r requirements.txt
+  python -m pip install -r requirements.txt
 
 echo "==> Ekspor checkpoint '$MODEL_SUBFOLDER' ke $OUT_DIR"
 rm -rf "$OUT_DIR"
@@ -86,7 +99,7 @@ fi
 echo "    verify ok, selisih di bawah 1e-4"
 
 echo "==> Mengunci versi"
-pip freeze > requirements.lock.txt
+python -m pip freeze > requirements.lock.txt
 echo "    requirements.lock.txt ditulis"
 
 echo "==> Ukuran hasil"

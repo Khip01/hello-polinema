@@ -77,7 +77,7 @@ Torch wajib versi CPU, bukan CUDA: ekspor tidak pernah menyentuh GPU dan verifik
 
 the export machine: tailscale `<export-host>`, user `<export-user>`. Sering offline, cek `tailscale status` dulu sebelum berasumsi bisa dihubungi.
 
-Python sistem the export machine adalah 3.14.4, di luar rentang 3.10-3.13 yang didukung: `safetensors` tidak menerbitkan wheel cp314, jadi instalasi 3.14 masuk jalur build dari sumber. Solusi: venv Python 3.12 lewat `uv` tanpa sudo (`uv python install 3.12`, `uv venv --python 3.12 .venv`), `run.sh` mendeteksi venv yang sudah ada. Rinciannya di `tools/export-onnx/README.md`.
+Python sistem the export machine adalah 3.14.4, di luar rentang 3.10-3.13 yang didukung: `safetensors` tidak menerbitkan wheel cp314, jadi instalasi 3.14 masuk jalur build dari sumber. Solusi: `./setup.sh` di `tools/export-onnx/` memasang uv, Python 3.12, dan venv sepenuhnya di dalam folder proyek (`.local/` + `.venv/`, termasuk semua cache pip dan Hugging Face). Tanpa sudo, tanpa menulis ke `~`, hapus folder = bersih semua. Rinciannya di `tools/export-onnx/README.md`.
 
 Hasil ekspor sekitar 1,3 GB, dikirim dari the export machine ke laptop lewat `rsync` atau `scp` ke `/path/to/runtime-model/`. **Status: belum pernah dijalankan**, the export machine masih offline saat rencana ini ditulis.
 

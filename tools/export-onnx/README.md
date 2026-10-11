@@ -21,28 +21,43 @@ Butuh Python 3.10 sampai 3.13 **di dalam venv**, dan koneksi ke
 
 ```sh
 cd tools/export-onnx
-./run.sh
+./setup.sh    # sekali: uv + Python 3.12 + venv, semua di dalam folder ini
+./run.sh      # tiap ekspor: torch, laya, ekspor, gerbang mutu, lock
 ```
 
-`run.sh` melakukan semuanya: menyiapkan venv, memeriksa versi Python di dalam
-venv, memasang torch CPU, memasang `laya[onnx]`, menjalankan ekspor,
-memeriksa gerbang mutu, dan mengunci versi ke `requirements.lock.txt`.
+`setup.sh` menyiapkan lingkungan tanpa sudo dan tanpa menyentuh `~`. Python
+sistem dibiarkan apa adanya, karena venv memakai Python 3.12 milik `uv`.
 
-### Kalau Python sistem di luar 3.10 sampai 3.13
+`run.sh` melanjutkan sisanya: memeriksa versi Python di dalam venv, memasang
+torch CPU, memasang `laya[onnx]`, menjalankan ekspor, memeriksa gerbang mutu,
+dan mengunci versi ke `requirements.lock.txt`.
 
-Kasus nyata: Python sistem the export machine adalah 3.14.4. `safetensors` tidak
-menerbitkan wheel cp314, jadi instalasi di 3.14 masuk jalur build dari sumber
-dan rapuh. Solusinya buat venv dengan Python 3.12 lewat `uv`, tanpa sudo:
+### Semua project-scoped
 
-```sh
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv python install 3.12
-uv venv --python 3.12 .venv
-./run.sh
-```
+Seluruh lingkungan hidup di dalam folder ini, supaya di server bersama tidak
+ada residu di home. Hapus folder ini = bersih semua.
+
+| Komponen | Lokasi | Diatur lewat |
+|---|---|---|
+| Binary `uv` | `.local/bin/uv` | `UV_INSTALL_DIR` |
+| Python 3.12 milik uv | `.local/python/` | `UV_PYTHON_INSTALL_DIR` |
+| Cache uv | `.local/cache/` | `UV_CACHE_DIR` |
+| Cache pip | `.local/pip-cache/` | `PIP_CACHE_DIR` di `run.sh` |
+| Cache Hugging Face | `.local/hf/` | `HF_HOME` di `run.sh` |
+| venv | `.venv/` | dibuat `setup.sh` |
+
+Installer `uv` dijalankan dengan `UV_NO_MODIFY_PATH=1`, jadi tidak ada shell rc
+yang ditulis dan PATH tidak diubah. Tanpa pen-scope ini, pip menulis ke
+`~/.cache/pip` dan Hugging Face ke `~/.cache/huggingface`, residu yang tidak
+terhapus walau folder proyek dihapus.
+
+Membongkar manual tanpa menghapus folder: `rm -rf .local .venv`.
+
+### Skenario lain
 
 `run.sh` mendeteksi venv yang sudah ada dan memakainya apa adanya. Variabel
-`PYTHON_BIN` hanya dipakai kalau `run.sh` yang membuat venv:
+`PYTHON_BIN` hanya dipakai kalau `run.sh` sendiri yang membuat venv, misalnya
+kalau sistem punya `python3.12` tanpa `uv`:
 
 ```sh
 PYTHON_BIN=python3.12 ./run.sh
@@ -130,13 +145,18 @@ terpenuhi sehingga pip tidak mengunduh ulang.
 
 | Bagian | Ukuran |
 |---|---|
-| venv | sekitar 1,5 GB |
-| Cache Hugging Face | sekitar 700 MB |
+| `.local/` (uv, Python 3.12, cache uv) | sekitar 150 MB |
+| venv + torch + dependensi | sekitar 2 GB |
+| Cache pip di dalam `.local/pip-cache/` | sementara sekitar 1 GB |
+| Cache Hugging Face di `.local/hf/` | sekitar 700 MB |
 | Hasil `model-ml/` | sekitar 1,3 GB |
-| Total | sekitar 3,5 GB |
+| Total di dalam folder | sekitar 5 GB |
 
-Perkiraan waktu: 5 sampai 15 menit, tergantung kecepatan unduh dan CPU. Ekspor
-murni CPU dan tidak butuh GPU.
+Semua angka di atas masuk ke dalam folder ini, bukan ke `~`. Setelah ekspor
+berhasil, cache bisa dibongkar untuk kembali ruang: `rm -rf .local/pip-cache
+.local/cache .local/hf .venv .local/python` (sisakan `.local/bin/uv` kalau mau
+ekspor ulang). Perkiraan waktu: 5 sampai 15 menit, tergantung kecepatan unduh
+dan CPU. Ekspor murni CPU dan tidak butuh GPU.
 
 ## Setelah ekspor
 
