@@ -16,16 +16,37 @@ Ukuran total sekitar 1,3 GB. Dua berkas ONNX terpisah, bukan satu blob.
 
 ## Cara pakai
 
-Butuh Python 3.10 sampai 3.13 dan koneksi ke `huggingface.co`.
+Butuh Python 3.10 sampai 3.13 **di dalam venv**, dan koneksi ke
+`huggingface.co`.
 
 ```sh
 cd tools/export-onnx
 ./run.sh
 ```
 
-`run.sh` melakukan semuanya: memeriksa versi Python, membuat venv, memasang
-torch CPU, memasang `laya[onnx]`, menjalankan ekspor, memeriksa gerbang mutu,
-dan mengunci versi ke `requirements.lock.txt`.
+`run.sh` melakukan semuanya: menyiapkan venv, memeriksa versi Python di dalam
+venv, memasang torch CPU, memasang `laya[onnx]`, menjalankan ekspor,
+memeriksa gerbang mutu, dan mengunci versi ke `requirements.lock.txt`.
+
+### Kalau Python sistem di luar 3.10 sampai 3.13
+
+Kasus nyata: Python sistem the export machine adalah 3.14.4. `safetensors` tidak
+menerbitkan wheel cp314, jadi instalasi di 3.14 masuk jalur build dari sumber
+dan rapuh. Solusinya buat venv dengan Python 3.12 lewat `uv`, tanpa sudo:
+
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv python install 3.12
+uv venv --python 3.12 .venv
+./run.sh
+```
+
+`run.sh` mendeteksi venv yang sudah ada dan memakainya apa adanya. Variabel
+`PYTHON_BIN` hanya dipakai kalau `run.sh` yang membuat venv:
+
+```sh
+PYTHON_BIN=python3.12 ./run.sh
+```
 
 Untuk checkpoint lain, misalnya setelah fine-tune:
 

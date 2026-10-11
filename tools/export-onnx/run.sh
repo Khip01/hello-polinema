@@ -4,7 +4,18 @@
 #   ./run.sh
 #
 # Hasil: model-ml/ berisi encoder.onnx, head.onnx, tokenizer.json, rl_agent_config.json
-# Butuh Python 3.10-3.13 dan koneksi ke huggingface.co (untuk mengunduh checkpoint).
+# Butuh Python 3.10-3.13 di dalam venv, dan koneksi ke huggingface.co
+# (untuk mengunduh checkpoint).
+#
+# Kalau Python sistem di luar rentang itu (misalnya 3.14), buat venv dengan
+# versi lain lewat uv dan run.sh akan memakainya:
+#
+#   uv python install 3.12
+#   uv venv --python 3.12 .venv
+#   ./run.sh
+#
+# PYTHON_BIN hanya dipakai untuk membuat venv baru. Kalau .venv sudah ada,
+# run.sh memakai venv itu apa adanya.
 set -eu
 
 cd "$(dirname "$0")"
@@ -13,29 +24,38 @@ MODEL_SUBFOLDER="${MODEL_SUBFOLDER:-multilingual}"
 OUT_DIR="${OUT_DIR:-model-ml}"
 TORCH_VERSION="${TORCH_VERSION:-2.14.0}"
 TORCH_INDEX="${TORCH_INDEX:-https://download.pytorch.org/whl/cpu}"
+PY_BIN="${PYTHON_BIN:-python3}"
 
-echo "==> Memeriksa Python"
-PY="$(command -v python3 || true)"
-if [ -z "$PY" ]; then
-  echo "GAGAL: python3 tidak ditemukan." >&2
+echo "==> Menyiapkan venv .venv"
+if [ -d .venv ] && [ ! -x .venv/bin/python ]; then
+  echo "GAGAL: .venv ada tapi tidak berisi venv yang valid." >&2
+  echo "       Hapus .venv, lalu jalankan ulang." >&2
   exit 1
 fi
-PYVER="$("$PY" -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+if [ ! -d .venv ]; then
+  if ! command -v "$PY_BIN" >/dev/null 2>&1; then
+    echo "GAGAL: '$PY_BIN' tidak ditemukan." >&2
+    echo "       Pasang, atau arahkan PYTHON_BIN ke Python 3.10-3.13." >&2
+    echo "       Skenario Python sistem 3.14: buat venv dengan uv, lihat README.md." >&2
+    exit 1
+  fi
+  "$PY_BIN" -m venv .venv
+fi
+# shellcheck disable=SC1091
+. .venv/bin/activate
+
+echo "==> Memeriksa Python di dalam venv"
+PYVER="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
 case "$PYVER" in
-  3.10|3.11|3.12|3.13) echo "    python3 $PYVER, ok" ;;
+  3.10|3.11|3.12|3.13) echo "    python $PYVER, ok" ;;
   *)
-    echo "GAGAL: butuh Python 3.10-3.13, yang ada $PYVER." >&2
-    echo "       laya mensyaratkan >=3.10, torch 2.14.0 menyediakan wheel sampai 3.13." >&2
+    echo "GAGAL: butuh Python 3.10-3.13, yang ada di venv $PYVER." >&2
+    echo "       Python sistem $("$PY_BIN" --version 2>/dev/null || echo '?') tidak dipakai; venv-lah yang dituruti." >&2
+    echo "       Buat ulang venv dengan uv: uv venv --python 3.12 .venv (lihat README.md)." >&2
     exit 1
     ;;
 esac
 
-echo "==> Menyiapkan venv .venv"
-if [ ! -d .venv ]; then
-  "$PY" -m venv .venv
-fi
-# shellcheck disable=SC1091
-. .venv/bin/activate
 python -m pip install --upgrade pip >/dev/null
 
 echo "==> Memasang torch CPU $TORCH_VERSION"
