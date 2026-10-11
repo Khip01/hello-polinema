@@ -85,6 +85,8 @@ Ekspor pertama sudah dikerjakan: the export machine, 11 Oktober 2026, lulus gerb
 
 Selalu pakai `--ignore-scripts` saat memasang. Script `postinstall` `onnxruntime-node` menggantung tanpa batas di mesin ini. Binari `napi-v6` tetap ikut terpasang, jadi tidak ada yang hilang.
 
+Aturan skrip shell baru: `core.filemode` di repo ini `false`, jadi `chmod +x` TIDAK tercatat git. Setiap `.sh` baru wajib masuk lewat `git update-index --chmod=+x <file>`, bukan cukup chmod. Sudah tiga kali lupa (run.sh, setup.sh, clear.sh) dan the export machine selalu menerima `Permission denied`.
+
 Dari root proyek, satu perintah sudah membungkus semuanya:
 
 ```bash
