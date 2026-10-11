@@ -193,8 +193,26 @@ Menambah data memperpanjang waktu training, sebanding dengan jumlah contoh x epo
 
 Jangan latih di laptop Ryzen 3 3250U dan jangan latih di the export machine RTX 3060 Ti 8 GB. Contoh terkecil yang dipublikasikan memakai GPU 16 GB. Ekspor ONNX boleh di the export machine, itu bukan training.
 
+## Status eksekusi
+
+Terakhir diperbarui: 12 Oktober 2026, sebelum compaction percakapan.
+
+| Fase | Status | Bukti |
+|---|---|---|
+| 0. Ekspor ONNX | SELESAI | Dua ekspor di the export machine, byte-per-byte identik, gerbang mutu di bawah 1e-6. Transfer ke `<repo>/model/` selesai 11 Okt 2026 |
+| 1. Verifikasi model | SELESAI | `scripts/verify-model.ts`: load 23 detik, RSS 876 MB, latensi 2,4-5,1 detik, tanpa truncation. Repo: `1210cd2` |
+| 2. Uji ambang zero-shot | BELUM | Temuan Fase 1: zero-shot `noul` salah arah di ketiga probe (pendaftaran 0,013 untuk pertanyaan pendaftaran; penyisipan 0,037 untuk resep rendang). Konsisten dengan peringatan resmi: checkpoint dasar dekat acak, dan `noul` bisa didominasi label opsinya |
+| 3. Peringkas Gemini | BELUM | Kandidat `gemini-2.5-flash-lite`, SDK `@google/genai`, kunci dari environment |
+| 4. Fastify API | BELUM | `POST /v1/ask` + Bearer + TypeBox + Scalar |
+
+Rencana Fase 2 yang sudah disepakati: siapkan 20-30 kalimat berlabel, bandingkan skema `noul` vs skema `choice` dua opsi (kunci netral, cadangan resmi) pada kalimat yang sama, ambang hanya dikunci pada skema yang menang. Kalau dua-duanya lemah, jalurnya fine-tune di Kaggle dengan 1.560 kalimat (tabel di atas), bukan menaikkan ambang dari data yang bocor.
+
+Alat ekspor di `tools/export-onnx/` sudah mandiri: `setup.sh` (sekali), `run.sh` (tiap ekspor), `clear.sh` (bersih 3 level dengan konfirmasi). Ekspor ulang hasilnya byte-per-byte identik, jadi pipeline deterministik.
+
+Aturan yang lahir dari kejadian di sesi ini: setiap `.sh` baru masuk git lewat `git update-index --chmod=+x`, karena `core.filemode=false` membuat `chmod` tidak tercatat (terlewat tiga kali). Bobot model tidak boleh di-commit; `model/` hanya `.gitkeep` yang ter-track. Path pribadi tidak boleh muncul di kode; pakai path relatif repo.
+
 ## Yang belum dikunci
 
 - Model peringkas: nama dan ukuran. Arahnya API remote OpenAI-compatible, kandidat Gemini `gemini-2.5-flash-lite` lewat SDK `@google/genai`. Kunci dari environment, belum diisi.
 - Angka ambang akhir, menunggu data validasi.
-- Tempat API dijalankan untuk demo. Arahnya laptop, dengan model di `/path/to/external-workspace`.
+- Tempat API dijalankan untuk demo. Arahnya laptop.
