@@ -31,3 +31,7 @@ tools/export-onnx/model-*/
 __pycache__/
 *.py[cod]
 tools/export-onnx/.local/
+
+# Evaluation outputs
+logs/
+data/results/

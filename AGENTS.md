@@ -216,3 +216,43 @@ Aturan yang lahir dari kejadian di sesi ini: setiap `.sh` baru masuk git lewat `
 - Model peringkas: nama dan ukuran. Arahnya API remote OpenAI-compatible, kandidat Gemini `gemini-2.5-flash-lite` lewat SDK `@google/genai`. Kunci dari environment, belum diisi.
 - Angka ambang akhir, menunggu data validasi.
 - Tempat API dijalankan untuk demo. Arahnya laptop.
+
+## Status Fase 2 (diperbarui 21 Oktober 2026)
+
+### Yang sudah dikerjakan
+
+- Dataset evaluasi 30 kalimat di `data/routing-evaluation.json` (6 per kategori: profil, jurusan, pendaftaran, kontak, luar-topik).
+- Evaluator `scripts/evaluate-routing.ts` dengan `predictBatch` (batchSize 4).
+- Confusion matrix output untuk kedua metode.
+- Command: `npm run typecheck && npm run evaluate:routing`.
+- Hasil: `noul` 15/30 (50%), `choice` 24/30 (80%).
+
+### Confusion matrix choice (metode unggulan)
+
+- profil: 1/6 benar (17%), sering salah ke jurusan/luar-topik.
+- jurusan: 6/6 benar (100%).
+- pendaftaran: 6/6 benar (100%).
+- kontak: 5/6 benar (83%), 1 salah ke profil.
+- luar-topik: 6/6 benar (100%).
+
+### Keputusan sementara
+
+`choice` lebih layak dilanjutkan daripada lima `noul` terpisah.
+Kategori profil masih lemah, perlu variasi kalimat tambahan.
+Threshold belum ditetapkan, menunggu data validasi.
+
+### Yang belum dikerjakan
+
+- Fase 2a: tambah variasi kalimat profil dan kontak, evaluasi ulang.
+- Fase 2b: tentukan threshold dari data validasi.
+- Fase 3: Fastify + TypeBox + Scalar.
+- Fase 4: kartu statis + Gemini summarizer.
+
+### Output visual Fase 2
+
+Dokumentasi lengkap di `documents/journey/sections/05-fase2-visual.typ`:
+- Confusion matrix berwarna (hijau/merah).
+- Bar chart perbandingan per kategori.
+- Tabel data 30 pertanyaan (No, Pertanyaan, Label, Prediksi, Hasil, Skor Tertinggi).
+- Card visual per pertanyaan dengan badge BENAR/SALAH dan probabilitas bar.
+- 4 screenshot CLI sebagai bukti.

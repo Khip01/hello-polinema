@@ -11,9 +11,15 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "setup:laya": "npm --prefix vendor/laya/laya-ts install --ignore-scripts && npm --prefix vendor/laya/laya-ts run build && git -C vendor/laya checkout laya-ts/package-lock.json",
-    "verify": "node scripts/verify-model.ts"
+    "verify": "node scripts/verify-model.ts",
+    "evaluate:routing": "node scripts/evaluate-routing.ts",
+    "start": "node src/server.ts"
   },
   "dependencies": {
+    "@fastify/swagger": "^9.9.2",
+    "@scalar/fastify-api-reference": "^1.75.1",
+    "@sinclair/typebox": "^0.34.52",
+    "fastify": "^5.12.7",
     "laya-ts": "file:vendor/laya/laya-ts"
   },
   "repository": {
@@ -25,6 +31,7 @@
   },
   "homepage": "https://github.com/Khip01/hello-polinema#readme",
   "devDependencies": {
+    "@types/har-format": "^1.2.16",
     "@types/node": "^26.6.5",
     "typescript": "^7.0.2"
   }
