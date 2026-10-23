@@ -202,7 +202,7 @@ Terakhir diperbarui: 12 Oktober 2026, sebelum compaction percakapan.
 | 0. Ekspor ONNX | SELESAI | Dua ekspor di the export machine, byte-per-byte identik, gerbang mutu di bawah 1e-6. Transfer ke `<repo>/model/` selesai 11 Okt 2026 |
 | 1. Verifikasi model | SELESAI | `scripts/verify-model.ts`: load 23 detik, RSS 876 MB, latensi 2,4-5,1 detik, tanpa truncation. Repo: `1210cd2` |
 | 2. Uji ambang zero-shot | BELUM | Temuan Fase 1: zero-shot `noul` salah arah di ketiga probe (pendaftaran 0,013 untuk pertanyaan pendaftaran; penyisipan 0,037 untuk resep rendang). Konsisten dengan peringatan resmi: checkpoint dasar dekat acak, dan `noul` bisa didominasi label opsinya |
-| 3. Peringkas Gemini | BELUM | Kandidat `gemini-2.5-flash-lite`, SDK `@google/genai`, kunci dari environment |
+| 3. Peringkas Gemini | SELESAI | `gemini-3.5-flash-lite`, SDK `@google/genai`, kunci dari environment |
 | 4. Fastify API | SELESAI | `POST /v1/ask` + Bearer + TypeBox + Scalar. Dokumentasi di `API.md` |
 
 Rencana Fase 2 yang sudah disepakati: siapkan 20-30 kalimat berlabel, bandingkan skema `noul` vs skema `choice` dua opsi (kunci netral, cadangan resmi) pada kalimat yang sama, ambang hanya dikunci pada skema yang menang. Kalau dua-duanya lemah, jalurnya fine-tune di Kaggle dengan 1.560 kalimat (tabel di atas), bukan menaikkan ambang dari data yang bocor.
@@ -228,7 +228,8 @@ Aturan yang lahir dari kejadian di sesi ini: setiap `.sh` baru masuk git lewat `
 - Hasil: `noul` 15/30 (50%), `choice` 24/30 (80%).
 - API Fastify `POST /v1/ask` dengan Bearer auth, Laya routing, kartu statis.
 - Dokumentasi API di `API.md`, Scalar docs di `/docs/`, OpenAPI di `/openapi.json`.
-- Struktur `src/`: `server.ts`, `types.ts`, `routes/ask.ts`, `lib/laya.ts`, `lib/cards.ts`.
+- Struktur `src/`: `server.ts`, `types.ts`, `routes/ask.ts`, `lib/laya.ts`, `lib/cards.ts`, `lib/summarizer.ts`.
+- Summarizer Gemini `gemini-3.5-flash-lite` dengan fallback ke isi kartu.
 
 ### Confusion matrix choice (metode unggulan)
 
@@ -248,7 +249,6 @@ Threshold belum ditetapkan, menunggu data validasi.
 
 - Fase 2a: tambah variasi kalimat profil dan kontak, evaluasi ulang.
 - Fase 2b: tentukan threshold dari data validasi.
-- Fase 4: kartu statis + Gemini summarizer.
 
 ### Output visual Fase 2
 

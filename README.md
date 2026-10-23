@@ -56,4 +56,4 @@ Detail endpoint dan contoh request/response di [`API.md`](API.md).
 | 1. Verifikasi model | Selesai | Load 23 detik, RSS 876 MB, latensi 2,4-5,1 detik |
 | 2. Evaluasi routing | Selesai | `choice` 80% vs `noul` 50% (30 kalimat) |
 | 3. API Fastify | Selesai | `POST /v1/ask` + Bearer + Scalar docs |
-| 4. Peringkas Gemini | Belum | Kandidat `gemini-2.5-flash-lite` |
+| 4. Peringkas Gemini | Selesai | `gemini-3.5-flash-lite` + fallback |

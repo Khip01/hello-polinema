@@ -8,6 +8,9 @@ Endpoint utama chatbot informasi Politeknik Negeri Malang.
 # Set token API (wajib)
 export API_TOKEN=rahasia-anda
 
+# Set Gemini API key untuk summarizer (opsional, fallback ke isi kartu)
+export GEMINI_API_KEY=your-gemini-api-key
+
 # Jalankan server (default port 3000)
 npm start
 
@@ -188,3 +191,19 @@ Routing menggunakan model keputusan `laya-multilingual` (ONNX, zero-shot) dengan
 | `profil` | 17% |
 
 Evaluasi lengkap di [`data/routing-evaluation.json`](data/routing-evaluation.json). Akurasi keseluruhan: **80%** (`choice`) vs **50%** (`noul`).
+
+## Summarizer Gemini
+
+Setelah routing, kartu topik diringkas oleh `gemini-3.5-flash-lite` menjadi 2-3 kalimat yang natural.
+
+Aturan penting:
+
+- Teks mentah pengguna **tidak pernah** dikirim ke Gemini. Yang dikirim hanya isi kartu.
+- Gemini tidak diminta melarang pengguna. Kalimat tolak untuk luar topik ditulis di kode.
+- Jika `GEMINI_API_KEY` tidak diset, API fallback ke isi kartu apa adanya.
+
+| Environment | Keterangan |
+|---|---|
+| `API_TOKEN` | Wajib. Token Bearer untuk autentikasi |
+| `GEMINI_API_KEY` | Opsional. API key Gemini dari [AI Studio](https://aistudio.google.com/apikey) |
+| `PORT` | Opsional. Default 3000 |

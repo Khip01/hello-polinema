@@ -2,8 +2,9 @@ import { Agent } from "laya-ts";
 import { fileURLToPath } from "node:url";
 import type { TopicLabel } from "./cards.ts";
 
-const MODEL_DIR =
-  process.env["MODEL_DIR"] ?? fileURLToPath(new URL("../../model/", import.meta.url));
+function getModelDir(): string {
+  return process.env["MODEL_DIR"] ?? fileURLToPath(new URL("../../model/", import.meta.url));
+}
 
 const CHOICE_QUESTION = {
   type: "choice" as const,
@@ -33,7 +34,7 @@ let agent: Agent | null = null;
 
 export async function getAgent(): Promise<Agent> {
   if (!agent) {
-    agent = await Agent.load(MODEL_DIR);
+    agent = await Agent.load(getModelDir());
   }
   return agent;
 }

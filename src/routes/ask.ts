@@ -1,12 +1,15 @@
 import type { FastifyInstance } from "fastify";
 import type { AskRequest, AskResponse, ErrorResponse } from "../types.ts";
 import { routeMessage } from "../lib/laya.ts";
+import { summarizeCard } from "../lib/summarizer.ts";
 import { getCard, MENU, TOPIC_LABELS, type TopicLabel } from "../lib/cards.ts";
-
-const AUTH_TOKEN = process.env["API_TOKEN"] ?? "";
 
 function isTopicLabel(v: string): v is TopicLabel {
   return (TOPIC_LABELS as readonly string[]).includes(v);
+}
+
+function getAuthToken(): string {
+  return process.env["API_TOKEN"] ?? "";
 }
 
 export async function askRoutes(app: FastifyInstance) {
@@ -78,7 +81,8 @@ export async function askRoutes(app: FastifyInstance) {
     },
     async (req, reply) => {
       const authHeader = req.headers.authorization;
-      if (!authHeader || authHeader !== `Bearer ${AUTH_TOKEN}`) {
+      const authToken = getAuthToken();
+      if (!authHeader || authHeader !== `Bearer ${authToken}`) {
         return reply.status(401).send({
           error: "unauthorized",
           message: "Token tidak valid atau tidak ada.",
@@ -103,8 +107,15 @@ export async function askRoutes(app: FastifyInstance) {
       const topic = routing.topic;
       const card = getCard(topic);
 
+      let summary: string;
+      try {
+        summary = await summarizeCard(card);
+      } catch {
+        summary = card.body;
+      }
+
       return reply.send({
-        reply: card.body,
+        reply: summary,
         cards: [card],
         topics: [topic],
         rejected: false,
