@@ -240,6 +240,7 @@ Aturan penting:
 - Knowledge base adalah satu-satunya sumber informasi.
 - Jika informasi tidak ada di knowledge, Gemini akan mengarahkan ke situs resmi.
 - Prompt injection mitigation: instruksi di pertanyaan user diabaikan.
+- Follow-up questions di-generate oleh Gemini berdasarkan konteks pertanyaan user.
 - Jika `GEMINI_API_KEY` tidak diset, API fallback ke gabungan isi knowledge.
 
 | Environment | Keterangan |

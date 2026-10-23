@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { AskRequest, AskResponse, ErrorResponse } from "../types.ts";
 import { routeMessage } from "../lib/laya.ts";
-import { answerWithKnowledge } from "../lib/summarizer.ts";
+import { answerWithKnowledge, generateFollowUps } from "../lib/summarizer.ts";
 import { getKnowledgeByTopic } from "../lib/knowledge.ts";
 import { MENU, TOPIC_LABELS, getFollowUps, type TopicLabel } from "../lib/cards.ts";
 
@@ -84,7 +84,7 @@ export async function askRoutes(app: FastifyInstance) {
 
       const topic = routing.topic;
       const knowledge = getKnowledgeByTopic(topic);
-      const followUp = getFollowUps(topic);
+      const staticFollowUps = getFollowUps(topic);
 
       if (knowledge.length === 0) {
         return reply.send({
@@ -92,7 +92,7 @@ export async function askRoutes(app: FastifyInstance) {
           topics: [topic],
           confidence: routing.confidence,
           rejected: false,
-          followUp,
+          followUp: staticFollowUps,
         });
       }
 
@@ -101,6 +101,16 @@ export async function askRoutes(app: FastifyInstance) {
         answer = await answerWithKnowledge(message, knowledge);
       } catch {
         answer = knowledge.map((k) => k.content).join("\n\n");
+      }
+
+      let followUp: string[];
+      try {
+        followUp = await generateFollowUps(message, topic, MENU);
+        if (followUp.length === 0) {
+          followUp = staticFollowUps;
+        }
+      } catch {
+        followUp = staticFollowUps;
       }
 
       return reply.send({

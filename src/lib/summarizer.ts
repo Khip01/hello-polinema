@@ -69,3 +69,68 @@ export async function answerWithKnowledge(
   }
   return text;
 }
+
+/**
+ * Generate follow-up questions yang natural berdasarkan pertanyaan user dan topik.
+ */
+export async function generateFollowUps(
+  userQuestion: string,
+  detectedTopic: string,
+  menuTopics: string[],
+): Promise<string[]> {
+  const ai = getClient();
+
+  const prompt = [
+    "Kamu adalah asisten informasi Politeknik Negeri Malang (Polinema).",
+    "",
+    "Tugasmu: buat 2 pertanyaan lanjutan (follow-up) yang natural dan relevan.",
+    "",
+    "ATURAN:",
+    "1. Pertanyaan harus relate dengan pertanyaan user sebelumnya.",
+    "2. Pertanyaan harus menggunakan bahasa yang natural, ramah, dan tidak kaku.",
+    "3. Setiap pertanyaan harus merujuk ke salah satu topik yang tersedia.",
+    "4. Format output: JSON array berisi 2 string pertanyaan.",
+    "",
+    `Pertanyaan user sebelumnya: "${userQuestion}"`,
+    `Topik terdeteksi: ${detectedTopic}`,
+    `Topik yang tersedia: ${menuTopics.join(", ")}`,
+    "",
+    'Contoh output yang benar: ["Bagaimana cara mendaftar kuliah di Polinema?", "Berapa biaya pendaftaran?"]',
+    "",
+    "Buat 2 pertanyaan follow-up sekarang. Output HANYA JSON array, tanpa penjelasan lain.",
+  ].join("\n");
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+    config: {
+      maxOutputTokens: 200,
+      temperature: 0.7,
+    },
+  });
+
+  const text = response.text?.trim();
+  if (!text) return [];
+
+  try {
+    const parsed = JSON.parse(text) as string[];
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed.slice(0, 2).map((s) => String(s));
+    }
+  } catch {
+    // Fallback: coba extract array dari text
+    const match = text.match(/\[[\s\S]*\]/);
+    if (match) {
+      try {
+        const parsed = JSON.parse(match[0]) as string[];
+        if (Array.isArray(parsed)) {
+          return parsed.slice(0, 2).map((s) => String(s));
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  return [];
+}
