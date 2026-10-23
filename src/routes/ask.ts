@@ -1,8 +1,9 @@
 import type { FastifyInstance } from "fastify";
 import type { AskRequest, AskResponse, ErrorResponse } from "../types.ts";
 import { routeMessage } from "../lib/laya.ts";
-import { summarizeCard } from "../lib/summarizer.ts";
-import { getCard, MENU, TOPIC_LABELS, type TopicLabel } from "../lib/cards.ts";
+import { answerWithKnowledge } from "../lib/summarizer.ts";
+import { getKnowledgeByTopic } from "../lib/knowledge.ts";
+import { MENU, TOPIC_LABELS, type TopicLabel } from "../lib/cards.ts";
 
 function isTopicLabel(v: string): v is TopicLabel {
   return (TOPIC_LABELS as readonly string[]).includes(v);
@@ -34,31 +35,6 @@ export async function askRoutes(app: FastifyInstance) {
             type: "object",
             properties: {
               reply: { type: "string" },
-              cards: {
-                type: "array",
-                items: {
-                  type: "object",
-                  properties: {
-                    id: { type: "string" },
-                    title: { type: "string" },
-                    body: { type: "string" },
-                    links: {
-                      type: "array",
-                      items: {
-                        type: "object",
-                        properties: {
-                          label: { type: "string" },
-                          url: { type: "string" },
-                        },
-                      },
-                    },
-                    followUp: {
-                      type: "array",
-                      items: { type: "string" },
-                    },
-                  },
-                },
-              },
               topics: { type: "array", items: { type: "string" } },
               rejected: { type: "boolean" },
               menu: { type: "array", items: { type: "string" } },
@@ -76,7 +52,7 @@ export async function askRoutes(app: FastifyInstance) {
         tags: ["ask"],
         summary: "Tanyakan informasi Polinema",
         description:
-          "Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu informasi.",
+          "Menerima pesan pengguna, memproses routing topik, dan menjawab berdasarkan knowledge base.",
       },
     },
     async (req, reply) => {
@@ -97,7 +73,6 @@ export async function askRoutes(app: FastifyInstance) {
           reply:
             "Maaf, saya hanya dapat menjawab pertanyaan seputar Politeknik Negeri Malang. " +
             "Silakan pilih topik di bawah ini.",
-          cards: [],
           topics: [],
           rejected: true,
           menu: MENU,
@@ -105,18 +80,25 @@ export async function askRoutes(app: FastifyInstance) {
       }
 
       const topic = routing.topic;
-      const card = getCard(topic);
+      const knowledge = getKnowledgeByTopic(topic);
 
-      let summary: string;
+      if (knowledge.length === 0) {
+        return reply.send({
+          reply: `Maaf, knowledge untuk topik "${topic}" belum tersedia.`,
+          topics: [topic],
+          rejected: false,
+        });
+      }
+
+      let answer: string;
       try {
-        summary = await summarizeCard(card);
+        answer = await answerWithKnowledge(message, knowledge);
       } catch {
-        summary = card.body;
+        answer = knowledge.map((k) => k.content).join("\n\n");
       }
 
       return reply.send({
-        reply: summary,
-        cards: [card],
+        reply: answer,
         topics: [topic],
         rejected: false,
       });

@@ -227,7 +227,7 @@ Aturan yang lahir dari kejadian di sesi ini: setiap `.sh` baru masuk git lewat `
 - Command: `npm run typecheck && npm run evaluate:routing`.
 - Hasil: `noul` 15/30 (50%), `choice` 24/30 (80%).
 - API Fastify `POST /v1/ask` dengan Bearer auth, Laya routing, kartu statis.
-- Dokumentasi API di `API.md`, Swagger UI dark mode di `/docs`, OpenAPI di `/openapi.json`.
+- Dokumentasi API di `API.md`, Scalar (dark mode) di `/docs/`, OpenAPI di `/openapi.json`.
 - Struktur `src/`: `server.ts`, `types.ts`, `routes/ask.ts`, `lib/laya.ts`, `lib/cards.ts`, `lib/summarizer.ts`.
 - Summarizer Gemini `gemini-3.5-flash-lite` dengan fallback ke isi kartu.
 

@@ -9,16 +9,14 @@ adalah **routing topik, kartu statis, lalu peringkas**, bukan RAG.
 Fakta kampus tidak disimpan di dalam model. Kartu ditulis manual dari situs
 resmi, dan Laya hanya menilai apakah pesan pengguna menanyakan topik tertentu.
 
-## Isi repo
-
-Repo ini satu monorepo dengan dua bagian.
+## Struktur repo
 
 | Folder | Isi | Dijalankan di |
 |---|---|---|
 | `src/` | API `POST /v1/ask`, TypeScript + Fastify | Laptop, permanen |
+| `knowledge/` | Knowledge base per topik (format JSON) | Laptop |
 | `tools/export-onnx/` | Ekspor checkpoint Laya ke ONNX, Python | the export machine, sekali per checkpoint |
 | `vendor/laya/` | Submodule `laya-ts` (v0.3.26), dipakai `src/` | Laptop |
-| `cards/` | Kartu statis per topik | Laptop |
 | `data/` | Kalimat berlabel untuk fine-tune | Kaggle |
 
 ## Dokumentasi
@@ -44,7 +42,7 @@ export API_TOKEN=rahasia-anda
 npm start
 ```
 
-Server berjalan di `http://localhost:3000`. Dokumentasi interaktif (Swagger UI dark mode) di `http://localhost:3000/docs`.
+Server berjalan di `http://localhost:3000`. Dokumentasi interaktif (Scalar, dark mode) di `http://localhost:3000/docs/`.
 
 Detail endpoint dan contoh request/response di [`API.md`](API.md).
 

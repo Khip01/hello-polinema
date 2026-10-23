@@ -23,7 +23,7 @@ Server berjalan di `http://localhost:3000`.
 | URL | Fungsi |
 |---|---|
 | `POST /v1/ask` | Endpoint utama chatbot |
-| `/docs` | Dokumentasi interaktif (Swagger UI dark mode) |
+| `/docs/` | Dokumentasi interaktif (Scalar, dark mode) |
 | `/openapi.json` | Spesifikasi OpenAPI 3.1 |
 
 ## Autentikasi
@@ -65,25 +65,8 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
 
 ```json
 {
-  "reply": "Polinema memiliki beberapa jurusan dan program studi diploma...",
-  "cards": [
-    {
-      "id": "jurusan",
-      "title": "Jurusan / Program Studi",
-      "body": "Polinema memiliki beberapa jurusan dan program studi diploma...",
-      "links": [
-        {
-          "label": "Daftar jurusan resmi",
-          "url": "https://www.polinema.ac.id/akademik/jurusan"
-        }
-      ],
-      "followUp": [
-        "Bagaimana cara mendaftar kuliah di Polinema?",
-        "Apa akreditasi Polinema?"
-      ]
-    }
-  ],
-  "topics": ["jurusan"],
+  "reply": "Biaya pendaftaran mahasiswa baru Polinema bervariasi tergantung jalur masuk...",
+  "topics": ["pendaftaran"],
   "rejected": false
 }
 ```
@@ -93,7 +76,6 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
 ```json
 {
   "reply": "Maaf, saya hanya dapat menjawab pertanyaan seputar Politeknik Negeri Malang...",
-  "cards": [],
   "topics": [],
   "rejected": true,
   "menu": [
@@ -118,21 +100,10 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
 
 | Field | Tipe | Keterangan |
 |---|---|---|
-| `reply` | string | Teks balasan untuk pengguna |
-| `cards` | array | Kartu topik yang dipilih (kosong jika luar topik) |
+| `reply` | string | Jawaban dari knowledge base |
 | `topics` | string[] | Label topik yang terdeteksi |
 | `rejected` | boolean | `true` jika pesan dianggap luar topik |
 | `menu` | string[]? | Daftar menu topik (hanya muncul jika luar topik) |
-
-### Struktur kartu
-
-| Field | Tipe | Keterangan |
-|---|---|---|
-| `id` | string | Kode topik (`profil`, `jurusan`, `pendaftaran`, `kontak`) |
-| `title` | string | Judul kartu |
-| `body` | string | Isi kartu |
-| `links` | array | Tautan terkait dari situs resmi |
-| `followUp` | string[] | Dua pertanyaan lanjutan |
 
 ---
 
@@ -178,6 +149,66 @@ Pesan yang tidak termasuk topik di atas akan mendapat respons `rejected: true` d
 
 ---
 
+## Knowledge Base
+
+Knowledge base berisi informasi faktual tentang Polinema dalam format JSON. Setiap file = satu knowledge item.
+
+### Struktur folder
+
+```
+knowledge/
+├── profil/
+│   ├── sejarah.json
+│   ├── akreditasi.json
+│   ├── lokasi.json
+│   └── visi-misi.json
+├── jurusan/
+│   ├── daftar.json
+│   ├── teknik-elektro.json
+│   └── ...
+├── pendaftaran/
+│   ├── jalur-masuk.json
+│   ├── biaya.json
+│   ├── syarat.json
+│   └── jadwal.json
+└── kontak/
+    ├── alamat.json
+    ├── telepon.json
+    └── ...
+```
+
+### Format file knowledge
+
+```json
+{
+  "id": "pendaftaran-biaya",
+  "title": "Biaya Pendaftaran",
+  "topic": "pendaftaran",
+  "tags": ["biaya", "uang", "tarif"],
+  "content": "Biaya pendaftaran mahasiswa baru Polinema...",
+  "source": "https://www.polinema.ac.id/pendaftaran"
+}
+```
+
+| Field | Keterangan |
+|---|---|
+| `id` | Identifier unik |
+| `title` | Judul knowledge |
+| `topic` | Topik (`profil`, `jurusan`, `pendaftaran`, `kontak`) |
+| `tags` | Kata kunci untuk pencarian |
+| `content` | Isi pengetahuan |
+| `source` | Sumber informasi (URL resmi) |
+
+### Cara kerja
+
+1. User mengirim pertanyaan.
+2. Laya routing ke topik.
+3. Knowledge file yang sesuai topik dimuat.
+4. Gemini menjawab pertanyaan user berdasarkan knowledge.
+5. Jawaban dikembalikan ke user.
+
+---
+
 ## Routing Laya
 
 Routing menggunakan model keputusan `laya-multilingual` (ONNX, zero-shot) dengan satu pertanyaan `choice` berisi 5 kategori:
@@ -192,18 +223,20 @@ Routing menggunakan model keputusan `laya-multilingual` (ONNX, zero-shot) dengan
 
 Evaluasi lengkap di [`data/routing-evaluation.json`](data/routing-evaluation.json). Akurasi keseluruhan: **80%** (`choice`) vs **50%** (`noul`).
 
-## Summarizer Gemini
+## Gemini Answer Generation
 
-Setelah routing, kartu topik diringkas oleh `gemini-3.5-flash-lite` menjadi 2-3 kalimat yang natural.
+Setelah routing, Gemini menjawab pertanyaan user berdasarkan knowledge base.
 
 Aturan penting:
 
-- Teks mentah pengguna **tidak pernah** dikirim ke Gemini. Yang dikirim hanya isi kartu.
-- Gemini tidak diminta melarang pengguna. Kalimat tolak untuk luar topik ditulis di kode.
-- Jika `GEMINI_API_KEY` tidak diset, API fallback ke isi kartu apa adanya.
+- Knowledge base adalah satu-satunya sumber informasi.
+- Jika informasi tidak ada di knowledge, Gemini akan mengarahkan ke situs resmi.
+- Prompt injection mitigation: instruksi di pertanyaan user diabaikan.
+- Jika `GEMINI_API_KEY` tidak diset, API fallback ke gabungan isi knowledge.
 
 | Environment | Keterangan |
 |---|---|
 | `API_TOKEN` | Wajib. Token Bearer untuk autentikasi |
 | `GEMINI_API_KEY` | Opsional. API key Gemini dari [AI Studio](https://aistudio.google.com/apikey) |
+| `KNOWLEDGE_DIR` | Opsional. Path ke folder knowledge (default: `./knowledge/`) |
 | `PORT` | Opsional. Default 3000 |
