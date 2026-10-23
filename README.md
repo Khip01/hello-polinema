@@ -44,7 +44,7 @@ export API_TOKEN=rahasia-anda
 npm start
 ```
 
-Server berjalan di `http://localhost:3000`. Dokumentasi interaktif di `http://localhost:3000/docs/`.
+Server berjalan di `http://localhost:3000`. Dokumentasi interaktif (Swagger UI dark mode) di `http://localhost:3000/docs`.
 
 Detail endpoint dan contoh request/response di [`API.md`](API.md).
 

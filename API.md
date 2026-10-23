@@ -23,7 +23,7 @@ Server berjalan di `http://localhost:3000`.
 | URL | Fungsi |
 |---|---|
 | `POST /v1/ask` | Endpoint utama chatbot |
-| `/docs/` | Dokumentasi interaktif (Scalar) |
+| `/docs` | Dokumentasi interaktif (Swagger UI dark mode) |
 | `/openapi.json` | Spesifikasi OpenAPI 3.1 |
 
 ## Autentikasi

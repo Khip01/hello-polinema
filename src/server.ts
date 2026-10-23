@@ -1,10 +1,14 @@
 import "dotenv/config";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import Fastify from "fastify";
 import swagger from "@fastify/swagger";
-import scalarApiReference from "@scalar/fastify-api-reference";
+import swaggerUi from "@fastify/swagger-ui";
 import { askRoutes } from "./routes/ask.ts";
 
 const PORT = parseInt(process.env["PORT"] ?? "3000", 10);
+const darkCssPath = fileURLToPath(new URL("./lib/swagger-dark.css", import.meta.url));
+const darkCss = readFileSync(darkCssPath, "utf-8");
 
 async function main() {
   const app = Fastify({
@@ -38,12 +42,23 @@ async function main() {
 
   app.get("/openapi.json", async () => app.swagger());
 
-  await app.register(scalarApiReference, {
+  await app.register(swaggerUi, {
     routePrefix: "/docs",
-    configuration: {
-      title: "Hello Polinema API",
-      hideClientButton: true,
+    uiConfig: {
+      docExpansion: "list",
+      deepLinking: true,
+      persistAuthorization: true,
     },
+    theme: {
+      title: "Hello Polinema API",
+      css: [
+        {
+          filename: "dark-theme.css",
+          content: darkCss,
+        },
+      ],
+    },
+    staticCSP: true,
   });
 
   await app.register(askRoutes);
