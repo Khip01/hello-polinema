@@ -26,21 +26,34 @@ Repo ini satu monorepo dengan dua bagian.
 | Berkas | Isi |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Keputusan yang sudah dikunci. Jangan diubah tanpa persetujuan |
+| [`API.md`](API.md) | Referensi endpoint `POST /v1/ask`, request/response, contoh |
 | [`flowchart.md`](flowchart.md) | Alur chatbot dalam diagram Mermaid |
 | [`tools/export-onnx/README.md`](tools/export-onnx/README.md) | Cara ekspor ONNX, alasan Torch CPU, langkah the export machine |
 
-## Menyiapkan lingkungan TypeScript
+## Menjalankan API
 
 ```sh
+# Install dependensi (wajib --ignore-scripts)
 npm install --ignore-scripts
+
+# Build laya-ts
 npm run setup:laya
+
+# Set token API dan jalankan
+export API_TOKEN=rahasia-anda
+npm start
 ```
 
-`--ignore-scripts` wajib: script `postinstall` `onnxruntime-node` menggantung di
-mesin pengembangan ini. Alasannya ada di `AGENTS.md`.
+Server berjalan di `http://localhost:3000`. Dokumentasi interaktif di `http://localhost:3000/docs/`.
+
+Detail endpoint dan contoh request/response di [`API.md`](API.md).
 
 ## Status
 
-Backend belum ada. Yang sudah selesai: keputusan arsitektur terkunci, submodule
-`laya-ts` terpasang dan ter-build, dan skrip ekspor ONNX siap. Ekspor sendiri
-belum dijalankan karena server the export machine masih offline.
+| Fase | Status | Keterangan |
+|---|---|---|
+| 0. Ekspor ONNX | Selesai | Model di `model/` (6 berkas, 1,3 GB) |
+| 1. Verifikasi model | Selesai | Load 23 detik, RSS 876 MB, latensi 2,4-5,1 detik |
+| 2. Evaluasi routing | Selesai | `choice` 80% vs `noul` 50% (30 kalimat) |
+| 3. API Fastify | Selesai | `POST /v1/ask` + Bearer + Scalar docs |
+| 4. Peringkas Gemini | Belum | Kandidat `gemini-2.5-flash-lite` |
