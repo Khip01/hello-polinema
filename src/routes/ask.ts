@@ -3,7 +3,7 @@ import type { AskRequest, AskResponse, ErrorResponse } from "../types.ts";
 import { routeMessage } from "../lib/laya.ts";
 import { answerWithKnowledge } from "../lib/summarizer.ts";
 import { getKnowledgeByTopic } from "../lib/knowledge.ts";
-import { MENU, TOPIC_LABELS, type TopicLabel } from "../lib/cards.ts";
+import { MENU, TOPIC_LABELS, getFollowUps, type TopicLabel } from "../lib/cards.ts";
 
 function isTopicLabel(v: string): v is TopicLabel {
   return (TOPIC_LABELS as readonly string[]).includes(v);
@@ -36,7 +36,9 @@ export async function askRoutes(app: FastifyInstance) {
             properties: {
               reply: { type: "string" },
               topics: { type: "array", items: { type: "string" } },
+              confidence: { type: "number" },
               rejected: { type: "boolean" },
+              followUp: { type: "array", items: { type: "string" } },
               menu: { type: "array", items: { type: "string" } },
             },
           },
@@ -74,6 +76,7 @@ export async function askRoutes(app: FastifyInstance) {
             "Maaf, saya hanya dapat menjawab pertanyaan seputar Politeknik Negeri Malang. " +
             "Silakan pilih topik di bawah ini.",
           topics: [],
+          confidence: routing.confidence,
           rejected: true,
           menu: MENU,
         });
@@ -81,12 +84,15 @@ export async function askRoutes(app: FastifyInstance) {
 
       const topic = routing.topic;
       const knowledge = getKnowledgeByTopic(topic);
+      const followUp = getFollowUps(topic);
 
       if (knowledge.length === 0) {
         return reply.send({
           reply: `Maaf, knowledge untuk topik "${topic}" belum tersedia.`,
           topics: [topic],
+          confidence: routing.confidence,
           rejected: false,
+          followUp,
         });
       }
 
@@ -100,7 +106,9 @@ export async function askRoutes(app: FastifyInstance) {
       return reply.send({
         reply: answer,
         topics: [topic],
+        confidence: routing.confidence,
         rejected: false,
+        followUp,
       });
     },
   );

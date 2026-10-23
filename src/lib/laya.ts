@@ -28,6 +28,7 @@ export interface RoutingResult {
   topic: TopicLabel | null;
   isOffTopic: boolean;
   probabilities: Record<string, number>;
+  confidence: number;
 }
 
 let agent: Agent | null = null;
@@ -44,16 +45,18 @@ export async function routeMessage(message: string): Promise<RoutingResult> {
   const result = await a.predict(message, { topic: CHOICE_QUESTION });
   const answer = result.answers["topic"];
   if (!answer || answer.type !== "choice") {
-    return { topic: null, isOffTopic: true, probabilities: {} };
+    return { topic: null, isOffTopic: true, probabilities: {}, confidence: 0 };
   }
 
   const probabilities = answer.probabilities as Record<string, number>;
   const predicted = answer.choice as string;
   const isOffTopic = predicted === "luar-topik";
+  const confidence = answer.confidence ?? 0;
 
   return {
     topic: isOffTopic ? null : (predicted as TopicLabel),
     isOffTopic,
     probabilities,
+    confidence,
   };
 }

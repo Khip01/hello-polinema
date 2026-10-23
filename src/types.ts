@@ -16,9 +16,15 @@ export const AskResponse = Type.Object({
   topics: Type.Array(Type.String(), {
     description: "Label topik yang terdeteksi.",
   }),
+  confidence: Type.Number({
+    description: "Skor keyakinan routing (0-1).",
+  }),
   rejected: Type.Boolean({
     description: "True jika pesan dianggap luar topik.",
   }),
+  followUp: Type.Optional(Type.Array(Type.String(), {
+    description: "Pertanyaan lanjutan yang disarankan.",
+  })),
   menu: Type.Optional(Type.Array(Type.String(), {
     description: "Daftar menu topik. Hanya muncul jika luar topik.",
   })),

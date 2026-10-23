@@ -65,9 +65,14 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
 
 ```json
 {
-  "reply": "Biaya pendaftaran mahasiswa baru Polinema bervariasi tergantung jalur masuk...",
+  "reply": "Biaya pendaftaran mahasiswa baru Polinema bervariasi...",
   "topics": ["pendaftaran"],
-  "rejected": false
+  "confidence": 0.998,
+  "rejected": false,
+  "followUp": [
+    "Jalur masuk Polinema ada apa saja?",
+    "Berapa biaya pendaftaran kuliah di Polinema?"
+  ]
 }
 ```
 
@@ -77,6 +82,7 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
 {
   "reply": "Maaf, saya hanya dapat menjawab pertanyaan seputar Politeknik Negeri Malang...",
   "topics": [],
+  "confidence": 0.717,
   "rejected": true,
   "menu": [
     "Profil Polinema",
@@ -102,8 +108,10 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
 |---|---|---|
 | `reply` | string | Jawaban dari knowledge base |
 | `topics` | string[] | Label topik yang terdeteksi |
+| `confidence` | number | Skor keyakinan routing (0-1) |
 | `rejected` | boolean | `true` jika pesan dianggap luar topik |
-| `menu` | string[]? | Daftar menu topik (hanya muncul jika luar topik) |
+| `followUp` | string[]? | Pertanyaan lanjutan (hanya jika topik terdeteksi) |
+| `menu` | string[]? | Daftar menu topik (hanya jika luar topik) |
 
 ---
 

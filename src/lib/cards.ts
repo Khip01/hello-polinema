@@ -7,3 +7,26 @@ export const MENU: string[] = [
   "Pendaftaran",
   "Kontak",
 ];
+
+export const FOLLOW_UPS: Record<TopicLabel, string[]> = {
+  profil: [
+    "Apa saja jurusan yang ada di Polinema?",
+    "Di mana lokasi kampus Polinema?",
+  ],
+  jurusan: [
+    "Bagaimana cara mendaftar kuliah di Polinema?",
+    "Apa akreditasi Polinema?",
+  ],
+  pendaftaran: [
+    "Jalur masuk Polinema ada apa saja?",
+    "Berapa biaya pendaftaran kuliah di Polinema?",
+  ],
+  kontak: [
+    "Di mana lokasi kampus Polinema?",
+    "Bagaimana cara mendaftar kuliah di Polinema?",
+  ],
+};
+
+export function getFollowUps(topic: TopicLabel): string[] {
+  return FOLLOW_UPS[topic] ?? [];
+}
