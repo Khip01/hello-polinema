@@ -10,7 +10,6 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "setup:laya": "npm --prefix vendor/laya/laya-ts install --ignore-scripts && npm --prefix vendor/laya/laya-ts run build && git -C vendor/laya checkout laya-ts/package-lock.json",
     "verify": "node scripts/verify-model.ts",
     "evaluate:routing": "node scripts/evaluate-routing.ts",
     "start": "node src/server.ts"
@@ -21,8 +20,7 @@
     "@scalar/fastify-api-reference": "^1.75.1",
     "@sinclair/typebox": "^0.34.52",
     "dotenv": "^18.0.9",
-    "fastify": "^5.12.7",
-    "laya-ts": "file:vendor/laya/laya-ts"
+    "fastify": "^5.12.7"
   },
   "repository": {
     "type": "git",

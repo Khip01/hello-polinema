@@ -34,7 +34,8 @@ Semua request ke `/v1/ask` wajib menyertakan header:
 Authorization: Bearer <API_TOKEN>
 ```
 
-Token yang salah atau hilang akan ditolak dengan `401` sebelum model Laya dipanggil.
+Token yang salah atau hilang akan ditolak dengan `401` sebelum routing Laya dipanggil.
+Jika runlaya tidak berjalan, endpoint mengembalikan `503 routing_unavailable`.
 
 ---
 
@@ -219,7 +220,10 @@ knowledge/
 
 ## Routing Laya
 
-Routing menggunakan model keputusan `laya-multilingual` (ONNX, zero-shot) dengan satu pertanyaan `choice` berisi 5 kategori:
+Routing dilakukan oleh inference API **runlaya** (`POST /v1/predict`),
+menggunakan model keputusan `laya-multilingual` (ONNX, zero-shot) dengan satu
+pertanyaan `choice` berisi 5 kategori. Model bisa diganti lewat konfigurasi
+`RUNLAYA_MODEL` tanpa mengubah kode chatbot.
 
 | Kategori | Akurasi evaluasi (30 kalimat) |
 |---|---|

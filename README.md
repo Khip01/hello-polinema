@@ -9,6 +9,18 @@ adalah **routing topik, kartu statis, lalu peringkas**, bukan RAG.
 Fakta kampus tidak disimpan di dalam model. Kartu ditulis manual dari situs
 resmi, dan Laya hanya menilai apakah pesan pengguna menanyakan topik tertentu.
 
+## Arsitektur
+
+hello-polinema TIDAK menjalankan Laya sendiri. Routing topik dilayani oleh
+inference API **runlaya** yang berjalan terpisah, sehingga model Laya bisa
+diganti (fine-tuned atau tidak) tanpa mengubah kode chatbot.
+
+```
+User -> hello-polinema (POST /v1/ask)
+          -> runlaya (POST /v1/predict)  <- routing topik Laya
+          -> knowledge base + Gemini     <- jawaban natural
+```
+
 ## Struktur repo
 
 | Folder | Isi | Dijalankan di |
@@ -16,8 +28,9 @@ resmi, dan Laya hanya menilai apakah pesan pengguna menanyakan topik tertentu.
 | `src/` | API `POST /v1/ask`, TypeScript + Fastify | Laptop, permanen |
 | `knowledge/` | Knowledge base per topik (format JSON) | Laptop |
 | `tools/export-onnx/` | Ekspor checkpoint Laya ke ONNX, Python | the export machine, sekali per checkpoint |
-| `vendor/laya/` | Submodule `laya-ts` (v0.3.26), dipakai `src/` | Laptop |
 | `data/` | Kalimat berlabel untuk fine-tune | Kaggle |
+
+Model ONNX dan inference engine ada di repo `runlaya` terpisah.
 
 ## Dokumentasi
 
@@ -30,19 +43,27 @@ resmi, dan Laya hanya menilai apakah pesan pengguna menanyakan topik tertentu.
 
 ## Menjalankan API
 
+Prasyarat: **runlaya** berjalan dengan model terdaftar (lihat repo runlaya,
+cukup `./run` di sana).
+
 ```sh
 # Install dependensi (wajib --ignore-scripts)
 npm install --ignore-scripts
 
-# Build laya-ts
-npm run setup:laya
+# Set konfigurasi (lihat .env.example)
+#   API_TOKEN, GEMINI_API_KEY, PORT,
+#   RUNLAYA_URL, RUNLAYA_TOKEN, RUNLAYA_MODEL
+cp .env.example .env
 
-# Set token API dan jalankan
-export API_TOKEN=rahasia-anda
 npm start
 ```
 
-Server berjalan di `http://localhost:3000`. Dokumentasi interaktif (Scalar, dark mode) di `http://localhost:3000/docs/`.
+Server berjalan di `http://localhost:3001` (sesuai `PORT`).
+Dokumentasi interaktif (Scalar, dark mode) di `http://localhost:PORT/docs/`.
+
+Jika runlaya tidak berjalan, `POST /v1/ask` mengembalikan
+`503 routing_unavailable`. Tidak ada fallback Laya lokal, sesuai desain:
+inference sepenuhnya di runlaya.
 
 Detail endpoint dan contoh request/response di [`API.md`](API.md).
 
@@ -50,8 +71,9 @@ Detail endpoint dan contoh request/response di [`API.md`](API.md).
 
 | Fase | Status | Keterangan |
 |---|---|---|
-| 0. Ekspor ONNX | Selesai | Model di `model/` (6 berkas, 1,3 GB) |
-| 1. Verifikasi model | Selesai | Load 23 detik, RSS 876 MB, latensi 2,4-5,1 detik |
+| 0. Ekspor ONNX | Selesai | Model ONNX, dikelola di repo runlaya |
+| 1. Verifikasi model | Selesai | Lewat `npm run verify` (API runlaya) |
 | 2. Evaluasi routing | Selesai | `choice` 80% vs `noul` 50% (30 kalimat) |
 | 3. API Fastify | Selesai | `POST /v1/ask` + Bearer + Scalar docs |
 | 4. Peringkas Gemini | Selesai | `gemini-3.5-flash-lite` + fallback |
+| 5. Integrasi runlaya | Selesai | Routing via API runlaya, tanpa Laya lokal |

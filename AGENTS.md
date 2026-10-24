@@ -44,7 +44,15 @@ Jangan memakai Laya untuk menjawab fakta, misalnya "apakah Polinema di Malang?".
 
 ## Runtime
 
-API chatbot dikunci ke TypeScript, `strict`, ESM, satu proses, paket `laya-ts`. Framework HTTP: Fastify. Skema request dan balasan: TypeBox.
+API chatbot dikunci ke TypeScript, `strict`, ESM, satu proses. Framework HTTP: Fastify. Skema request dan balasan: TypeBox.
+
+Inference Laya TIDAK berjalan di repo ini. Routing topik dilayani oleh inference API **runlaya** (repo terpisah), yang dipanggil lewat `POST /v1/predict`. Konsekuensinya:
+
+- Model ONNX tidak lagi disimpan di repo ini; kelola di `runlaya/models/<model-id>/`.
+- Konfigurasi: `RUNLAYA_URL`, `RUNLAYA_TOKEN` (sama dengan `API_TOKEN` runlaya), `RUNLAYA_MODEL`.
+- Client HTTP-nya di `src/lib/runlaya.ts`.
+- Jika runlaya tidak berjalan, `POST /v1/ask` mengembalikan `503 routing_unavailable`. Tidak ada fallback Laya lokal, ini keputusan yang sudah dikunci.
+- Untuk menjalankan chatbot: start runlaya dulu (`./run` di repo runlaya), lalu `npm start` di sini.
 
 Repo ini satu monorepo dengan dua bagian:
 
@@ -55,10 +63,10 @@ Repo ini satu monorepo dengan dua bagian:
 
 `tools/export-onnx/` tidak bergantung pada submodule `vendor/laya`. Dependensinya datang lewat `pip` dari PyPI (paket `laya` versi Python, bukan kode TypeScript di submodule) dan checkpoint dari Hugging Face, supaya the export machine bisa sparse-checkout hanya folder itu. Rincian ekspor, alasan Torch CPU, dan langkah the export machine ada di `tools/export-onnx/README.md`.
 
-- `laya-ts` tidak ada di npm. Diambil sebagai git submodule di `vendor/laya`, sparse-checkout hanya `/laya-ts/`, lalu di-build dengan `npm run build` di `vendor/laya/laya-ts`. Import dari `dist`.
-- Laya dimuat dari ONNX, enam berkas: graf `encoder.onnx` (2,6 MB) + bobot `encoder.onnx.data` (1,23 GB), graf `head.onnx` (233 KB) + bobot `head.onnx.data` (60 MB), plus `tokenizer.json` (34 MB) dan `rl_agent_config.json`. `torch.onnx.export` memisahkan graf dari bobot, dan `laya-ts` memuat keduanya.
+- `laya-ts` dipakai oleh runlaya, bukan oleh repo ini. Repo ini hanya memanggil HTTP API runlaya.
+- Laya dimuat dari ONNX, enam berkas: graf `encoder.onnx` (2,6 MB) + bobot `encoder.onnx.data` (1,23 GB), graf `head.onnx` (233 KB) + bobot `head.onnx.data` (60 MB), plus `tokenizer.json` (34 MB) dan `rl_agent_config.json`. `torch.onnx.export` memisahkan graf dari bobot, dan `laya-ts` memuat keduanya. Berkas-berkas itu sekarang dikelola di `runlaya/models/`.
 - PyTorch tidak ikut hidup di laptop. Python hanya untuk fine-tune di Kaggle dan ekspor ONNX sekali.
-- Bobot tidak di `the user home directory`, sisanya hanya 15 GB. Taruh di `<repo>/model/`, folder gitignored yang ditrack lewat `.gitkeep`. Hasil transfer dari the export machine disalin ke situ. Lokasi staging di luar proyek (`/path/to/runtime-model/`) hanya perantara, tidak boleh muncul di kode.
+- Bobot tidak di `the user home directory`, sisanya hanya 15 GB. Lokasi staging di luar proyek (`/path/to/runtime-model/`) hanya perantara transfer dari the export machine ke `runlaya/models/`, tidak boleh muncul di kode.
 
 ### Ekspor ONNX
 
@@ -87,37 +95,20 @@ Selalu pakai `--ignore-scripts` saat memasang. Script `postinstall` `onnxruntime
 
 Aturan skrip shell baru: `core.filemode` di repo ini `false`, jadi `chmod +x` TIDAK tercatat git. Setiap `.sh` baru wajib masuk lewat `git update-index --chmod=+x <file>`, bukan cukup chmod. Sudah tiga kali lupa (run.sh, setup.sh, clear.sh) dan the export machine selalu menerima `Permission denied`.
 
-Dari root proyek, satu perintah sudah membungkus semuanya:
-
-```bash
-npm run setup:laya
-```
-
-Isinya sama dengan langkah manual ini:
-
-```bash
-npm --prefix vendor/laya/laya-ts install --ignore-scripts
-npm --prefix vendor/laya/laya-ts run build
-git -C vendor/laya checkout laya-ts/package-lock.json
-```
-
-Aturan yang sama berlaku di root proyek: `npm install --ignore-scripts`.
-
-`npm install` juga menulis ulang `vendor/laya/laya-ts/package-lock.json`. Langkah ketiga mengembalikannya supaya submodule tetap bersih dan commit-nya tidak melenceng dari upstream.
+Aturan yang sama berlaku di root proyek: `npm install --ignore-scripts`. Tidak ada lagi langkah build `laya-ts`, karena inference dijalankan oleh runlaya.
 
 ### Lokasi folder
 
-`/path/to/workspace` adalah symlink ke `/path/to/external-workspace`, sengaja dibuat agar `node_modules` dan `vendor/laya` yang besar tidak menggerus sisa 15 GB di `the user home directory`. Jadi ukuran sebenarnya masuk ke HDD SATA 500 GB, bukan SSD sistem.
+`/path/to/workspace` adalah symlink ke `/path/to/external-workspace`, sengaja dibuat agar `node_modules` yang besar tidak menggerus sisa 15 GB di `the user home directory`. Jadi ukuran sebenarnya masuk ke HDD SATA 500 GB, bukan SSD sistem.
 
-Sisi konsumsi membaca model dari lokal, sehingga laptop tidak pernah mengunduh dari Hugging Face. Bobot hidup di `<repo>/model/` (gitignored, track lewat `.gitkeep`), dan kode memakai path relatif proyek, bukan path pribadi. Perhatikan: bundle hasil ekspor itu flat, jadi `subfolder` TIDAK dipakai saat load lokal, kalau masih ada ia akan mencari `model/multilingual` yang tidak ada lalu jatuh ke jalur unduh:
+Sisi konsumsi memanggil runlaya lewat HTTP, sehingga laptop tidak pernah mengunduh dari Hugging Face. Bobot model hidup di `runlaya/models/<model-id>/` (repo runlaya, gitignored). Kode cukup memakai client di `src/lib/runlaya.ts`:
 
 ```ts
-const MODEL_DIR = new URL("../model/", import.meta.url); // dari src/, atau "../model/" dari scripts/
-const agent = await Agent.load(fileURLToPath(MODEL_DIR));
-const out = await agent.predict(state, questions);
+import { predict } from "./runlaya.ts";
+const out = await predict(text, questions);
 ```
 
-`Agent.predict` menjawab semua pertanyaan dalam satu forward pass, jadi lima `noul` bukan lima panggilan.
+`predict` menjawab semua pertanyaan dalam satu forward pass, jadi lima `noul` bukan lima panggilan.
 
 Hasil fine-tune bukan satu file `.safetensors`. Itu folder checkpoint: `model.safetensors`, `rl_agent_config.json`, dan tokenizer. Ekspor diulang dengan `--model-dir` menunjuk folder itu, bukan `--repo`.
 

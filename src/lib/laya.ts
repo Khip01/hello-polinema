@@ -1,13 +1,13 @@
-import { Agent } from "laya-ts";
-import { fileURLToPath } from "node:url";
+/**
+ * Routing topik untuk chatbot Polinema.
+ * Prediksi Laya dijalankan lewat API runlaya (lihat src/lib/runlaya.ts),
+ * sehingga model dan criteria bisa diganti tanpa mengubah kode chatbot.
+ */
 import type { TopicLabel } from "./cards.ts";
+import { predict, type RunlayaQuestion } from "./runlaya.ts";
 
-function getModelDir(): string {
-  return process.env["MODEL_DIR"] ?? fileURLToPath(new URL("../../model/", import.meta.url));
-}
-
-const CHOICE_QUESTION = {
-  type: "choice" as const,
+const CHOICE_QUESTION: RunlayaQuestion = {
+  type: "choice",
   instructions:
     "Pesan pengguna termasuk kategori topik yang mana dalam konteks informasi Politeknik Negeri Malang (Polinema)?",
   criteria: {
@@ -31,24 +31,14 @@ export interface RoutingResult {
   confidence: number;
 }
 
-let agent: Agent | null = null;
-
-export async function getAgent(): Promise<Agent> {
-  if (!agent) {
-    agent = await Agent.load(getModelDir());
-  }
-  return agent;
-}
-
 export async function routeMessage(message: string): Promise<RoutingResult> {
-  const a = await getAgent();
-  const result = await a.predict(message, { topic: CHOICE_QUESTION });
+  const result = await predict(message, { topic: CHOICE_QUESTION });
   const answer = result.answers["topic"];
   if (!answer || answer.type !== "choice") {
     return { topic: null, isOffTopic: true, probabilities: {}, confidence: 0 };
   }
 
-  const probabilities = answer.probabilities as Record<string, number>;
+  const probabilities = (answer.probabilities ?? {}) as Record<string, number>;
   const predicted = answer.choice as string;
   const isOffTopic = predicted === "luar-topik";
   const confidence = answer.confidence ?? 0;

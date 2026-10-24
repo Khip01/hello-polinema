@@ -1,21 +1,18 @@
 /**
- * Verifikasi Fase 1: muat ONNX hasil ekspor, kirim kalimat uji,
- * cetak lima noul dengan skornya, ukur RAM dan latensi.
+ * Verifikasi model lewat API runlaya: cek model terdaftar, kirim kalimat uji,
+ * cetak lima noul dengan skornya, ukur latensi.
+ *
+ * Prasyarat: runlaya berjalan (./run di repo runlaya) dengan model terdaftar.
  *
  * Jalankan: node scripts/verify-model.ts
  * Typecheck: npm run typecheck
  *
- * Bobot model dibaca dari <repo>/model/ (gitignored, isinya disalin manual).
- * Bisa ditimpa lewat environment: MODEL_DIR=/path/other node scripts/verify-model.ts
+ * Env: RUNLAYA_URL, RUNLAYA_TOKEN, RUNLAYA_MODEL (lihat src/lib/runlaya.ts).
  */
-import { fileURLToPath } from "node:url";
-import { Agent } from "laya-ts";
+import "dotenv/config";
+import { listModels, predict, runlayaModel, type RunlayaQuestion } from "../src/lib/runlaya.ts";
 
-const MODEL_DIR =
-  process.env["MODEL_DIR"] ??
-  fileURLToPath(new URL("../model/", import.meta.url));
-
-const QUESTIONS: Record<string, Question> = {
+const QUESTIONS: Record<string, RunlayaQuestion> = {
   profil: noul(
     "Apakah pesan pengguna menanyakan profil Polinema?",
     "identitas, sejarah, akreditasi, lokasi kampus",
@@ -43,13 +40,7 @@ const QUESTIONS: Record<string, Question> = {
   ),
 };
 
-type Question = {
-  type: "noul";
-  instructions: string;
-  criteria: { true: string; false: string };
-};
-
-function noul(instructions: string, yes: string, no: string): Question {
+function noul(instructions: string, yes: string, no: string): RunlayaQuestion {
   return { type: "noul", instructions, criteria: { true: yes, false: no } };
 }
 
@@ -72,26 +63,31 @@ const CASES: { label: string; text: string; expect: string }[] = [
 ];
 
 async function main(): Promise<void> {
-  console.log(`Model: ${MODEL_DIR}`);
-  const t0 = performance.now();
-  const agent = await Agent.load(MODEL_DIR);
-  const loadMs = Math.round(performance.now() - t0);
-  const mem = process.memoryUsage();
-  console.log(
-    `Load: ${loadMs} ms | RSS ${(mem.rss / 1024 / 1024).toFixed(0)} MB | ` +
-      `heap ${(mem.heapUsed / 1024 / 1024).toFixed(0)} MB`,
-  );
+  const model = runlayaModel();
+  console.log(`Model: ${model}`);
+
+  const models = await listModels();
+  const info = models.find((m) => m.id === model);
+  if (!info) {
+    throw new Error(
+      `Model "${model}" tidak terdaftar di runlaya. Terdaftar: ${models.map((m) => m.id).join(", ") || "(tidak ada)"}`,
+    );
+  }
+  console.log(`Status: ready=${info.ready} loaded=${info.loaded}`);
+  if (!info.ready) {
+    throw new Error(`Model belum siap. File hilang: ${info.missingFiles.join(", ")}`);
+  }
 
   for (const c of CASES) {
     const t1 = performance.now();
-    const out = await agent.predict(c.text, QUESTIONS);
+    const out = await predict(c.text, QUESTIONS, model);
     const ms = Math.round(performance.now() - t1);
     console.log(`\n[${c.label}] "${c.text}"`);
     console.log(`  Harapan: ${c.expect}`);
     for (const [qid, ans] of Object.entries(out.answers)) {
       if (ans.type !== "noul") continue;
       console.log(
-        `  ${qid.padEnd(12)} noul=${ans.noul.toFixed(3)}  conf=${ans.confidence.toFixed(3)}`,
+        `  ${qid.padEnd(12)} noul=${(ans.noul ?? 0).toFixed(3)}  conf=${(ans.confidence ?? 0).toFixed(3)}`,
       );
     }
     const u = out.usage;
@@ -101,7 +97,7 @@ async function main(): Promise<void> {
     );
   }
 
-  console.log("\nFase 1 verifikasi selesai. Kriteria lulus Fase 1 ada di output di atas.");
+  console.log("\nVerifikasi selesai. Kriteria lulus ada di output di atas.");
 }
 
 main().catch((err: unknown) => {

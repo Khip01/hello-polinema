@@ -49,6 +49,13 @@ export async function askRoutes(app: FastifyInstance) {
               message: { type: "string" },
             },
           },
+          503: {
+            type: "object",
+            properties: {
+              error: { type: "string" },
+              message: { type: "string" },
+            },
+          },
         },
         security: [{ bearerAuth: [] }],
         tags: ["ask"],
@@ -68,7 +75,18 @@ export async function askRoutes(app: FastifyInstance) {
       }
 
       const { message } = req.body;
-      const routing = await routeMessage(message);
+      let routing;
+      try {
+        routing = await routeMessage(message);
+      } catch (err) {
+        req.log.error(err);
+        return reply.status(503).send({
+          error: "routing_unavailable",
+          message:
+            "Layanan klasifikasi sedang tidak tersedia. " +
+            "Pastikan runlaya berjalan, lalu coba lagi.",
+        });
+      }
 
       if (routing.isOffTopic || !routing.topic) {
         return reply.send({

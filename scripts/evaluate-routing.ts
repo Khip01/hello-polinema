@@ -1,17 +1,10 @@
+import "dotenv/config";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { Agent } from "laya-ts";
+import { predictBatch, runlayaModel, type RunlayaAnswer, type RunlayaQuestion } from "../src/lib/runlaya.ts";
 
 type Label = "profil" | "jurusan" | "pendaftaran" | "kontak" | "luar-topik";
 type Case = { id: string; label: Label; text: string };
-
-type Answer = {
-  type: string;
-  noul?: number;
-  choice?: string;
-  confidence?: number;
-  probabilities?: Record<string, number>;
-};
 
 type EvaluationResult = {
   generatedAt: string;
@@ -31,13 +24,12 @@ type EvaluationResult = {
   };
 };
 
-const MODEL_DIR = process.env["MODEL_DIR"] ?? fileURLToPath(new URL("../model/", import.meta.url));
 const DATASET_PATH = fileURLToPath(new URL("../data/routing-evaluation.json", import.meta.url));
 const OUTPUT_PATH = fileURLToPath(new URL("../data/results/routing-latest.json", import.meta.url));
 
 const LABELS: Label[] = ["profil", "jurusan", "pendaftaran", "kontak", "luar-topik"];
 
-const NOUL_QUESTIONS = {
+const NOUL_QUESTIONS: Record<string, RunlayaQuestion> = {
   profil: noul("Apakah pesan pengguna menanyakan profil atau informasi umum tentang Polinema?", "profil Polinema, sejarah, identitas, akreditasi, lokasi", "topik lain"),
   jurusan: noul("Apakah pesan pengguna menanyakan jurusan atau program studi di Polinema?", "jurusan, prodi, program studi, bidang belajar", "topik lain"),
   pendaftaran: noul("Apakah pesan pengguna menanyakan pendaftaran atau cara masuk kuliah di Polinema?", "pendaftaran, syarat, jalur masuk, biaya daftar, mahasiswa baru", "topik lain"),
@@ -45,7 +37,7 @@ const NOUL_QUESTIONS = {
   "luar-topik": noul("Apakah pesan pengguna bukan pertanyaan tentang Polinema?", "resep, cuaca, laptop, kode, film, atau topik umum lain", "pertanyaan tentang Polinema"),
 };
 
-const CHOICE_QUESTION = {
+const CHOICE_QUESTION: RunlayaQuestion = {
   type: "choice",
   instructions: "Topik utama pesan pengguna adalah apa? Pilih satu kategori yang paling sesuai.",
   criteria: {
@@ -55,10 +47,10 @@ const CHOICE_QUESTION = {
     kontak: "nomor telepon, email, media sosial, alamat, atau cara menghubungi Polinema",
     "luar-topik": "bukan tentang Polinema, misalnya resep, cuaca, laptop, kode, atau film",
   },
-} as const;
+};
 
-function noul(instructions: string, yes: string, no: string) {
-  return { type: "noul" as const, instructions, criteria: { true: yes, false: no } };
+function noul(instructions: string, yes: string, no: string): RunlayaQuestion {
+  return { type: "noul", instructions, criteria: { true: yes, false: no } };
 }
 
 function round(value: number): number {
@@ -105,16 +97,16 @@ function printMatrix(method: string, matrix: Matrix): void {
 
 async function main(): Promise<void> {
   const cases = JSON.parse(await readFile(DATASET_PATH, "utf8")) as Case[];
-  const agent = await Agent.load(MODEL_DIR);
+  const model = runlayaModel();
   const results: EvaluationResult["cases"] = [];
   let noulCorrect = 0;
   let choiceCorrect = 0;
 
-  console.log(`Memuat model dari ${MODEL_DIR}`);
-  const outputs = await agent.predictBatch(
+  console.log(`Model: ${model} lewat API runlaya`);
+  const outputs = await predictBatch(
     cases.map((item) => item.text),
     { ...NOUL_QUESTIONS, topic_choice: CHOICE_QUESTION },
-    { batchSize: 4 },
+    model,
   );
 
   for (const [index, item] of cases.entries()) {
@@ -122,13 +114,13 @@ async function main(): Promise<void> {
     if (!out) throw new Error(`missing prediction for case ${item.id}`);
     const noulScores = Object.fromEntries(
       LABELS.map((label) => {
-        const answer = out.answers[label] as Answer;
-        return [label, answer.noul ?? 0];
+        const answer = out.answers[label] as RunlayaAnswer | undefined;
+        return [label, answer?.noul ?? 0];
       }),
     ) as Record<Label, number>;
-    const choiceAnswer = out.answers.topic_choice as Answer;
+    const choiceAnswer = out.answers["topic_choice"] as RunlayaAnswer | undefined;
     const noulPredicted = argmax(noulScores);
-    const choicePredicted = choiceAnswer.choice ?? "(missing)";
+    const choicePredicted = choiceAnswer?.choice ?? "(missing)";
     if (noulPredicted === item.label) noulCorrect += 1;
     if (choicePredicted === item.label) choiceCorrect += 1;
     results.push({
@@ -136,7 +128,7 @@ async function main(): Promise<void> {
       label: item.label,
       text: item.text,
       noul: { predicted: noulPredicted, scores: Object.fromEntries(LABELS.map((label) => [label, round(noulScores[label])])) as Record<Label, number> },
-      choice: { predicted: choicePredicted, probabilities: Object.fromEntries(Object.entries(choiceAnswer.probabilities ?? {}).map(([key, value]) => [key, round(value)])) },
+      choice: { predicted: choicePredicted, probabilities: Object.fromEntries(Object.entries(choiceAnswer?.probabilities ?? {}).map(([key, value]) => [key, round(value)])) },
     });
   }
 
