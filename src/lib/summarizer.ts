@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import type { KnowledgeItem } from "./knowledge.ts";
-import { formatKnowledgeForPrompt } from "./knowledge.ts";
+import { formatKnowledgeForPrompt, formatKnowledgeCatalog } from "./knowledge.ts";
 import type { FollowUp } from "./cards.ts";
 
 const MODEL = "gemini-3.5-flash-lite";
@@ -72,15 +72,18 @@ export async function answerWithKnowledge(
 }
 
 /**
- * Generate follow-up questions yang natural berdasarkan pertanyaan user dan topik.
+ * Generate follow-up questions yang natural berdasarkan pertanyaan user, topik,
+ * dan katalog knowledge (judul + summary) sebagai pijakan anti halusinasi.
  * Setiap follow-up membawa label topik (untuk routing) dan teks pertanyaannya.
  */
 export async function generateFollowUps(
   userQuestion: string,
   detectedTopic: string,
   menuTopics: string[],
+  knowledge: KnowledgeItem[],
 ): Promise<FollowUp[]> {
   const ai = getClient();
+  const catalog = formatKnowledgeCatalog(knowledge);
 
   const prompt = [
     "Kamu adalah asisten informasi Politeknik Negeri Malang (Polinema).",
@@ -94,12 +97,18 @@ export async function generateFollowUps(
     "4. Format output: JSON array berisi 2 objek dengan field `topic` dan `text`.",
     "5. `topic` harus salah satu dari daftar topik yang tersedia (persis ejaannya).",
     "6. `text` adalah isi pertanyaan follow-up-nya.",
+    "7. Setiap pertanyaan HARUS bisa dijawab dari daftar knowledge di bawah. " +
+      "JANGAN mengusulkan pertanyaan yang di luar cakupan daftar itu.",
+    "8. JANGAN mengulang pertanyaan user sebelumnya.",
     "",
     `Pertanyaan user sebelumnya: "${userQuestion}"`,
     `Topik terdeteksi: ${detectedTopic}`,
     `Topik yang tersedia (nilai field topic yang boleh dipakai): ${menuTopics.join(", ")}`,
     "",
-    'Contoh output yang benar: [{"topic": "pendaftaran", "text": "Bagaimana cara mendaftar kuliah di Polinema?"}, {"topic": "profil", "text": "Apa akreditasi Polinema?"}]',
+    "=== DAFTAR KNOWLEDGE YANG TERSEDIA (acuan isi pertanyaan) ===",
+    catalog,
+    "",
+    'Contoh output yang benar: [{"topic": "pendaftaran", "text": "Apa saja jalur masuk Polinema?"}, {"topic": "jurusan", "text": "Jurusan apa saja yang ada di Polinema?"}]',
     "",
     "Buat 2 pertanyaan follow-up sekarang. Output HANYA JSON array, tanpa penjelasan lain.",
   ].join("\n");

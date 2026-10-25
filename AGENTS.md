@@ -156,6 +156,38 @@ Aturan yang tidak boleh dilanggar:
 
 Demo pertama boleh berhenti di kartu utuh, tanpa model peringkas, sampai pilihan topiknya terbukti.
 
+## Knowledge base
+
+Isi pengetahuan faktual ada di `knowledge/<topik>/*.json`, satu file = satu
+knowledge item. Lihat format lengkapnya di [API.md](API.md).
+
+Field `summary` (opsional, tapi sangat direkomendasikan):
+
+- Berisi inti knowledge dalam 1-2 kalimat.
+- Sebutkan batasan cakupan bila relevan, misal "tidak mencakup UKT".
+  Kalimat batasan ini yang mencegah generator follow-up mengusulkan
+  pertanyaan yang tidak ada jawabannya.
+- Jangan mengulang judul di awal summary. Format tampilannya
+  `- <judul>: <summary>`, pengulangan menjadi janggal.
+
+Alur anti halusinasi follow-up:
+
+1. Generator follow-up HANYA melihat katalog `title` + `summary` (bukan
+   isi `content`), disusun oleh `formatKnowledgeCatalog()` di
+   `src/lib/knowledge.ts`.
+2. Prompt mewajibkan setiap follow-up bisa dijawab dari katalog itu.
+3. Knowledge tanpa `summary` tetap tampil di katalog (judul saja) dan
+   memicu warning saat load, tidak menggagalkan server.
+
+Setelah menambah atau mengubah knowledge, jalankan:
+
+```sh
+npm run verify:knowledge
+```
+
+Script itu melaporkan field wajib yang kosong (error) dan file yang belum
+punya `summary` (peringatan advisory).
+
 ## Data latih
 
 Fine-tune mengajar Laya mengenali topik kalimat pengguna. Bukan menghafal profil kampus.

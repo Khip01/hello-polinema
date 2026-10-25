@@ -2,7 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { AskRequest, AskResponse, ErrorResponse } from "../types.ts";
 import { routeMessage } from "../lib/laya.ts";
 import { answerWithKnowledge, generateFollowUps } from "../lib/summarizer.ts";
-import { getKnowledgeByTopic } from "../lib/knowledge.ts";
+import { getAllKnowledge, getKnowledgeByTopic } from "../lib/knowledge.ts";
 import { MENU, TOPIC_LABELS, getFollowUps, type TopicLabel, type FollowUp } from "../lib/cards.ts";
 
 function isTopicLabel(v: string): v is TopicLabel {
@@ -132,7 +132,7 @@ export async function askRoutes(app: FastifyInstance) {
 
       let followUp: FollowUp[];
       try {
-        followUp = await generateFollowUps(message, topic, [...TOPIC_LABELS]);
+        followUp = await generateFollowUps(message, topic, [...TOPIC_LABELS], getAllKnowledge());
         if (followUp.length === 0) {
           followUp = staticFollowUps;
         }

@@ -125,7 +125,10 @@ sebelum user menanyakannya.
 Cara kerjanya:
 
 1. **Generate (dinamis)**: Gemini membuat 2 follow-up natural berdasarkan
-   pertanyaan user dan topik terdeteksi. Setiap hasil melewati validasi:
+   pertanyaan user, topik terdeteksi, dan katalog knowledge (judul +
+   `summary` semua item, dikelompokkan per topik). Aturan prompt mewajibkan
+   setiap follow-up bisa dijawab dari katalog itu, sehingga saran di luar
+   cakupan knowledge tidak muncul. Setiap hasil melewati validasi:
    field `topic` harus salah satu label topik yang sah (`profil`, `jurusan`,
    `pendaftaran`, `kontak`), jika tidak, item dibuang.
 2. **Fallback (statis)**: jika Gemini gagal (error, output tidak valid,
@@ -135,12 +138,13 @@ Cara kerjanya:
 Implementasi: `generateFollowUps()` di [`src/lib/summarizer.ts`](src/lib/summarizer.ts),
 fallback statis di [`src/lib/cards.ts`](src/lib/cards.ts).
 
-Contoh:
+Contoh output nyata untuk pertanyaan "Berapa biaya UKT semester 3?"
+(pertanyaan di luar cakupan knowledge, follow-up tetap di dalam cakupan):
 
 ```json
 "followUp": [
-  { "topic": "kontak", "text": "Apakah Anda ingin tahu nomor kontak bagian keuangan?" },
-  { "topic": "profil", "text": "Atau mungkin ada hal seputar profil Polinema?" }
+  { "topic": "pendaftaran", "text": "Apa saja jalur masuk yang tersedia di Polinema?" },
+  { "topic": "kontak", "text": "Bagaimana cara menghubungi atau melihat nomor telepon dan email resmi Polinema?" }
 ]
 ```
 
@@ -223,6 +227,7 @@ knowledge/
   "id": "pendaftaran-biaya",
   "title": "Biaya Pendaftaran",
   "topic": "pendaftaran",
+  "summary": "Kebijakan biaya pendaftaran per jalur: SNBP gratis, SNBT dan Mandiri mengikuti ketentuan. Tidak mencakup UKT, biaya kuliah per semester, atau nominal rinci.",
   "tags": ["biaya", "uang", "tarif"],
   "content": "Biaya pendaftaran mahasiswa baru Polinema...",
   "source": "https://www.polinema.ac.id/pendaftaran"
@@ -234,9 +239,13 @@ knowledge/
 | `id` | Identifier unik |
 | `title` | Judul knowledge |
 | `topic` | Topik (`profil`, `jurusan`, `pendaftaran`, `kontak`) |
+| `summary` | Opsional, sangat direkomendasikan. Inti knowledge dalam 1-2 kalimat, termasuk batasan cakupan. Dipakai sebagai pijakan generator follow-up |
 | `tags` | Kata kunci untuk pencarian |
 | `content` | Isi pengetahuan |
 | `source` | Sumber informasi (URL resmi) |
+
+Jalankan `npm run verify:knowledge` setelah menambah atau mengubah file
+knowledge untuk memeriksa kelengkapan field.
 
 ### Cara kerja
 
