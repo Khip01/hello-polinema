@@ -22,8 +22,15 @@ export const AskResponse = Type.Object({
   rejected: Type.Boolean({
     description: "True jika pesan dianggap luar topik.",
   }),
-  followUp: Type.Optional(Type.Array(Type.String(), {
-    description: "Pertanyaan lanjutan yang disarankan.",
+  followUp: Type.Optional(Type.Array(Type.Object({
+    topic: Type.String({
+      description: "Label topik dari pertanyaan lanjutan ini.",
+    }),
+    text: Type.String({
+      description: "Isi pertanyaan lanjutannya.",
+    }),
+  }), {
+    description: "Pertanyaan lanjutan yang disarankan, lengkap dengan label topiknya.",
   })),
   menu: Type.Optional(Type.Array(Type.String(), {
     description: "Daftar menu topik. Hanya muncul jika luar topik.",

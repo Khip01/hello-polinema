@@ -8,25 +8,30 @@ export const MENU: string[] = [
   "Kontak",
 ];
 
-export const FOLLOW_UPS: Record<TopicLabel, string[]> = {
+export interface FollowUp {
+  topic: TopicLabel;
+  text: string;
+}
+
+export const FOLLOW_UPS: Record<TopicLabel, FollowUp[]> = {
   profil: [
-    "Apa saja jurusan yang ada di Polinema?",
-    "Di mana lokasi kampus Polinema?",
+    { topic: "jurusan", text: "Apa saja jurusan yang ada di Polinema?" },
+    { topic: "profil", text: "Di mana lokasi kampus Polinema?" },
   ],
   jurusan: [
-    "Bagaimana cara mendaftar kuliah di Polinema?",
-    "Apa akreditasi Polinema?",
+    { topic: "pendaftaran", text: "Bagaimana cara mendaftar kuliah di Polinema?" },
+    { topic: "profil", text: "Apa akreditasi Polinema?" },
   ],
   pendaftaran: [
-    "Jalur masuk Polinema ada apa saja?",
-    "Berapa biaya pendaftaran kuliah di Polinema?",
+    { topic: "pendaftaran", text: "Jalur masuk Polinema ada apa saja?" },
+    { topic: "pendaftaran", text: "Berapa biaya pendaftaran kuliah di Polinema?" },
   ],
   kontak: [
-    "Di mana lokasi kampus Polinema?",
-    "Bagaimana cara mendaftar kuliah di Polinema?",
+    { topic: "profil", text: "Di mana lokasi kampus Polinema?" },
+    { topic: "pendaftaran", text: "Bagaimana cara mendaftar kuliah di Polinema?" },
   ],
 };
 
-export function getFollowUps(topic: TopicLabel): string[] {
+export function getFollowUps(topic: TopicLabel): FollowUp[] {
   return FOLLOW_UPS[topic] ?? [];
 }

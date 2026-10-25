@@ -71,8 +71,8 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
   "confidence": 0.998,
   "rejected": false,
   "followUp": [
-    "Jalur masuk Polinema ada apa saja?",
-    "Berapa biaya pendaftaran kuliah di Polinema?"
+    { "topic": "pendaftaran", "text": "Jalur masuk Polinema ada apa saja?" },
+    { "topic": "pendaftaran", "text": "Berapa biaya pendaftaran kuliah di Polinema?" }
   ]
 }
 ```
@@ -111,8 +111,38 @@ Menerima pesan pengguna, memproses routing topik, dan mengembalikan kartu inform
 | `topics` | string[] | Label topik yang terdeteksi |
 | `confidence` | number | Skor keyakinan routing (0-1) |
 | `rejected` | boolean | `true` jika pesan dianggap luar topik |
-| `followUp` | string[]? | Pertanyaan lanjutan (hanya jika topik terdeteksi) |
+| `followUp` | object[]? | Pertanyaan lanjutan, hanya jika topik terdeteksi. Setiap objek berisi `topic` (label topiknya, untuk routing) dan `text` (isi pertanyaannya) |
 | `menu` | string[]? | Daftar menu topik (hanya jika luar topik) |
+
+---
+
+## Follow-up questions
+
+Follow-up adalah saran pertanyaan lanjutan untuk user. Formatnya objek
+`{ topic, text }`, sehingga konsumen API tahu topik mana yang akan dirujuk
+sebelum user menanyakannya.
+
+Cara kerjanya:
+
+1. **Generate (dinamis)**: Gemini membuat 2 follow-up natural berdasarkan
+   pertanyaan user dan topik terdeteksi. Setiap hasil melewati validasi:
+   field `topic` harus salah satu label topik yang sah (`profil`, `jurusan`,
+   `pendaftaran`, `kontak`), jika tidak, item dibuang.
+2. **Fallback (statis)**: jika Gemini gagal (error, output tidak valid,
+   atau semua hasil gugur validasi), dipakai daftar statis dari
+   `src/lib/cards.ts` (`FOLLOW_UPS`).
+
+Implementasi: `generateFollowUps()` di [`src/lib/summarizer.ts`](src/lib/summarizer.ts),
+fallback statis di [`src/lib/cards.ts`](src/lib/cards.ts).
+
+Contoh:
+
+```json
+"followUp": [
+  { "topic": "kontak", "text": "Apakah Anda ingin tahu nomor kontak bagian keuangan?" },
+  { "topic": "profil", "text": "Atau mungkin ada hal seputar profil Polinema?" }
+]
+```
 
 ---
 
@@ -244,7 +274,7 @@ Aturan penting:
 - Knowledge base adalah satu-satunya sumber informasi.
 - Jika informasi tidak ada di knowledge, Gemini akan mengarahkan ke situs resmi.
 - Prompt injection mitigation: instruksi di pertanyaan user diabaikan.
-- Follow-up questions di-generate oleh Gemini berdasarkan konteks pertanyaan user.
+- Follow-up questions di-generate oleh Gemini dengan label topik, lihat bagian "Follow-up questions" di atas.
 - Jika `GEMINI_API_KEY` tidak diset, API fallback ke gabungan isi knowledge.
 
 | Environment | Keterangan |

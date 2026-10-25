@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import type { KnowledgeItem } from "./knowledge.ts";
 import { formatKnowledgeForPrompt } from "./knowledge.ts";
+import type { FollowUp } from "./cards.ts";
 
 const MODEL = "gemini-3.5-flash-lite";
 
@@ -72,12 +73,13 @@ export async function answerWithKnowledge(
 
 /**
  * Generate follow-up questions yang natural berdasarkan pertanyaan user dan topik.
+ * Setiap follow-up membawa label topik (untuk routing) dan teks pertanyaannya.
  */
 export async function generateFollowUps(
   userQuestion: string,
   detectedTopic: string,
   menuTopics: string[],
-): Promise<string[]> {
+): Promise<FollowUp[]> {
   const ai = getClient();
 
   const prompt = [
@@ -89,13 +91,15 @@ export async function generateFollowUps(
     "1. Pertanyaan harus relate dengan pertanyaan user sebelumnya.",
     "2. Pertanyaan harus menggunakan bahasa yang natural, ramah, dan tidak kaku.",
     "3. Setiap pertanyaan harus merujuk ke salah satu topik yang tersedia.",
-    "4. Format output: JSON array berisi 2 string pertanyaan.",
+    "4. Format output: JSON array berisi 2 objek dengan field `topic` dan `text`.",
+    "5. `topic` harus salah satu dari daftar topik yang tersedia (persis ejaannya).",
+    "6. `text` adalah isi pertanyaan follow-up-nya.",
     "",
     `Pertanyaan user sebelumnya: "${userQuestion}"`,
     `Topik terdeteksi: ${detectedTopic}`,
-    `Topik yang tersedia: ${menuTopics.join(", ")}`,
+    `Topik yang tersedia (nilai field topic yang boleh dipakai): ${menuTopics.join(", ")}`,
     "",
-    'Contoh output yang benar: ["Bagaimana cara mendaftar kuliah di Polinema?", "Berapa biaya pendaftaran?"]',
+    'Contoh output yang benar: [{"topic": "pendaftaran", "text": "Bagaimana cara mendaftar kuliah di Polinema?"}, {"topic": "profil", "text": "Apa akreditasi Polinema?"}]',
     "",
     "Buat 2 pertanyaan follow-up sekarang. Output HANYA JSON array, tanpa penjelasan lain.",
   ].join("\n");
@@ -104,7 +108,7 @@ export async function generateFollowUps(
     model: MODEL,
     contents: prompt,
     config: {
-      maxOutputTokens: 200,
+      maxOutputTokens: 300,
       temperature: 0.7,
     },
   });
@@ -112,24 +116,34 @@ export async function generateFollowUps(
   const text = response.text?.trim();
   if (!text) return [];
 
-  try {
-    const parsed = JSON.parse(text) as string[];
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed.slice(0, 2).map((s) => String(s));
-    }
-  } catch {
-    // Fallback: coba extract array dari text
-    const match = text.match(/\[[\s\S]*\]/);
-    if (match) {
-      try {
-        const parsed = JSON.parse(match[0]) as string[];
-        if (Array.isArray(parsed)) {
-          return parsed.slice(0, 2).map((s) => String(s));
-        }
-      } catch {
-        // ignore
+  const parse = (raw: string): FollowUp[] | null => {
+    try {
+      const parsed = JSON.parse(raw) as unknown;
+      if (!Array.isArray(parsed)) return null;
+      const items: FollowUp[] = [];
+      for (const item of parsed) {
+        if (typeof item !== "object" || item === null) continue;
+        const record = item as Record<string, unknown>;
+        const topic = record["topic"];
+        const body = record["text"];
+        if (typeof topic !== "string" || typeof body !== "string") continue;
+        if (!menuTopics.includes(topic)) continue;
+        items.push({ topic: topic as FollowUp["topic"], text: body });
       }
+      return items.length > 0 ? items : null;
+    } catch {
+      return null;
     }
+  };
+
+  const direct = parse(text);
+  if (direct) return direct.slice(0, 2);
+
+  // Fallback: coba extract array dari text
+  const match = text.match(/\[[\s\S]*\]/);
+  if (match) {
+    const extracted = parse(match[0]);
+    if (extracted) return extracted.slice(0, 2);
   }
 
   return [];

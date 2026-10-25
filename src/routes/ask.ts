@@ -3,7 +3,7 @@ import type { AskRequest, AskResponse, ErrorResponse } from "../types.ts";
 import { routeMessage } from "../lib/laya.ts";
 import { answerWithKnowledge, generateFollowUps } from "../lib/summarizer.ts";
 import { getKnowledgeByTopic } from "../lib/knowledge.ts";
-import { MENU, TOPIC_LABELS, getFollowUps, type TopicLabel } from "../lib/cards.ts";
+import { MENU, TOPIC_LABELS, getFollowUps, type TopicLabel, type FollowUp } from "../lib/cards.ts";
 
 function isTopicLabel(v: string): v is TopicLabel {
   return (TOPIC_LABELS as readonly string[]).includes(v);
@@ -38,7 +38,16 @@ export async function askRoutes(app: FastifyInstance) {
               topics: { type: "array", items: { type: "string" } },
               confidence: { type: "number" },
               rejected: { type: "boolean" },
-              followUp: { type: "array", items: { type: "string" } },
+              followUp: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    topic: { type: "string" },
+                    text: { type: "string" },
+                  },
+                },
+              },
               menu: { type: "array", items: { type: "string" } },
             },
           },
@@ -121,9 +130,9 @@ export async function askRoutes(app: FastifyInstance) {
         answer = knowledge.map((k) => k.content).join("\n\n");
       }
 
-      let followUp: string[];
+      let followUp: FollowUp[];
       try {
-        followUp = await generateFollowUps(message, topic, MENU);
+        followUp = await generateFollowUps(message, topic, [...TOPIC_LABELS]);
         if (followUp.length === 0) {
           followUp = staticFollowUps;
         }
