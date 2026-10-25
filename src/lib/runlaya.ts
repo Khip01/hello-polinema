@@ -10,6 +10,8 @@
  *   RUNLAYA_MODEL  model_id yang dipakai (default laya-base)
  */
 
+import { logUpstream, logError } from "./tui-log.ts";
+
 export interface RunlayaQuestion {
   type: "choice" | "score" | "noul";
   instructions?: string;
@@ -59,6 +61,7 @@ export function runlayaModel(): string {
 
 async function post<T>(path: string, body: unknown, timeoutMs = 120_000): Promise<T> {
   let res: Response;
+  const t0 = Date.now();
   try {
     res = await fetch(`${baseUrl()}${path}`, {
       method: "POST",
@@ -70,6 +73,7 @@ async function post<T>(path: string, body: unknown, timeoutMs = 120_000): Promis
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (err) {
+    logError(`RUNLAYA ${path}`, err);
     throw new Error(
       `Layanan runlaya tidak terjangkau di ${baseUrl()}. ` +
         `Pastikan runlaya sudah berjalan (./run). ` +
@@ -79,9 +83,12 @@ async function post<T>(path: string, body: unknown, timeoutMs = 120_000): Promis
 
   const text = await res.text();
   if (!res.ok) {
+    logError(`RUNLAYA ${path}`, `status ${res.status}: ${text}`);
     throw new Error(`runlaya ${path} mengembalikan ${res.status}: ${text}`);
   }
-  return JSON.parse(text) as T;
+  const parsed = JSON.parse(text) as T;
+  logUpstream(`RUNLAYA ${path}`, `model ${String((body as Record<string, unknown>)["model"] ?? "?")}`, Date.now() - t0, parsed);
+  return parsed;
 }
 
 /** Prediksi satu teks dengan konfigurasi pertanyaan apa pun. */
