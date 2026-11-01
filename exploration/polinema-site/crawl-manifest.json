@@ -1,0 +1,203 @@
+{
+  "explorationId": "polinema-site-2026-11-01-initial",
+  "baseUrl": "https://www.polinema.ac.id/",
+  "retrievedAt": "2026-11-01",
+  "timezone": "Asia/Jakarta",
+  "method": "read-only targeted HTTP requests and public WordPress REST API",
+  "robots": {
+    "url": "https://www.polinema.ac.id/robots.txt",
+    "observed": "User-agent: * Disallow: /",
+    "policy": "No unrestricted crawler. Use conservative targeted retrieval only."
+  },
+  "api": {
+    "root": "https://www.polinema.ac.id/wp-json/",
+    "namespaces": [
+      "oembed/1.0",
+      "akismet/v1",
+      "tribe/event-aggregator/v1",
+      "tribe/events/v1",
+      "wp/v2"
+    ],
+    "postTypes": [
+      "post",
+      "page",
+      "attachment",
+      "wp_block"
+    ],
+    "observedTotals": {
+      "pages": 113,
+      "posts": 1646,
+      "categories": 12,
+      "media": 8343
+    },
+    "observedTotalsNote": "Counts came from response headers on 2026-11-01 and may change."
+  },
+  "retrievals": [
+    {
+      "id": "home",
+      "url": "https://www.polinema.ac.id/",
+      "status": 200,
+      "contentType": "html",
+      "language": "id",
+      "statusInExploration": "analyzed",
+      "snapshotFile": "snapshots/2026-11-01/extracted-pagesthe user home directory.md"
+    },
+    {
+      "id": "profile-index",
+      "url": "https://www.polinema.ac.id/profil/",
+      "status": 200,
+      "contentType": "html",
+      "language": "id",
+      "statusInExploration": "analyzed",
+      "snapshotFile": "snapshots/2026-11-01/extracted-pages/profil-index.md"
+    },
+    {
+      "id": "departments-index",
+      "url": "https://www.polinema.ac.id/jurusan/",
+      "status": 200,
+      "contentType": "html",
+      "language": "id",
+      "statusInExploration": "analyzed",
+      "snapshotFile": "snapshots/2026-11-01/extracted-pages/jurusan-index.md"
+    },
+    {
+      "id": "academics-index",
+      "url": "https://www.polinema.ac.id/akademik/",
+      "status": 200,
+      "contentType": "html",
+      "language": "id",
+      "statusInExploration": "analyzed",
+      "snapshotFile": "snapshots/2026-11-01/extracted-pages/akademik-index.md"
+    },
+    {
+      "id": "services-index",
+      "url": "https://www.polinema.ac.id/layanan/",
+      "status": 200,
+      "contentType": "html",
+      "language": "id",
+      "statusInExploration": "analyzed",
+      "snapshotFile": "snapshots/2026-11-01/extracted-pages/layanan-index.md"
+    },
+    {
+      "id": "english-home",
+      "url": "https://www.polinema.ac.id/en/",
+      "status": 200,
+      "contentType": "html",
+      "language": "en/id-mixed",
+      "statusInExploration": "mapped",
+      "snapshotNote": "Navigation observed during initial read-only pass; no raw HTML snapshot stored."
+    },
+    {
+      "id": "wordpress-api-root",
+      "url": "https://www.polinema.ac.id/wp-json/",
+      "status": 200,
+      "contentType": "json",
+      "statusInExploration": "mapped"
+    },
+    {
+      "id": "wordpress-pages-first-page",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100",
+      "status": 200,
+      "contentType": "json",
+      "statusInExploration": "mapped",
+      "totalPages": 113,
+      "responsePages": 2,
+      "snapshotFiles": [
+        "snapshots/2026-11-01/wordpress-pages-1.json",
+        "snapshots/2026-11-01/wordpress-pages-2.json",
+        "snapshots/2026-11-01/wordpress-pages-index.json"
+      ]
+    },
+    {
+      "id": "wordpress-posts-first-page",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/posts?per_page=100",
+      "status": 200,
+      "contentType": "json",
+      "statusInExploration": "mapped",
+      "totalPosts": 1646,
+      "responsePages": 17,
+      "retrievedPages": 1,
+      "snapshotFiles": [
+        "snapshots/2026-11-01/wordpress-posts-1.json",
+        "snapshots/2026-11-01/wordpress-posts-index.json"
+      ]
+    },
+    {
+      "id": "robots",
+      "url": "https://www.polinema.ac.id/robots.txt",
+      "status": 200,
+      "contentType": "text",
+      "statusInExploration": "analyzed"
+    },
+    {
+      "id": "selected-high-value-pages",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?include=<53 ids>&per_page=100",
+      "status": 200,
+      "contentType": "json",
+      "statusInExploration": "mapped",
+      "selectedPageCount": 53,
+      "snapshotFiles": [
+        "snapshots/2026-11-01/wordpress-selected-pages.json",
+        "snapshots/2026-11-01/wordpress-selected-pages-index.json",
+        "snapshots/2026-11-01/selected-pages/"
+      ],
+      "documentSnapshots": [
+        {
+          "id": "academic-calendar",
+          "url": "https://www.polinema.ac.id/wp-content/uploads/2026/10/REV-Kalender-Akademik-26-27.pdf",
+          "status": 200,
+          "pages": 1,
+          "file": "snapshots/2026-11-01/documents/academic-calendar.pdf",
+          "textExtraction": "empty-scan",
+          "visualReview": "completed"
+        },
+        {
+          "id": "academic-regulation-2026",
+          "url": "https://www.polinema.ac.id/wp-content/uploads/2026/10/PERATURAN-DIREKTUR-NEGERI-MALANG-NOMOR-6-TAHUN-2026-TENTANG-PERATURAN-AKADEMIK.pdf",
+          "status": 200,
+          "pages": 86,
+          "file": "snapshots/2026-11-01/documents/academic-regulation-2026.pdf",
+          "textExtraction": "empty-scan",
+          "visualReview": "not completed"
+        },
+        {
+          "id": "public-service-guideline",
+          "url": "https://www.polinema.ac.id/wp-content/uploads/2026/02/1a.-PEDOMAN-STANDART-PELAYANAN-PUBLIK.pdf",
+          "status": 200,
+          "pages": 8,
+          "file": "snapshots/2026-11-01/documents/public-service-guideline.pdf",
+          "textExtraction": "empty-scan",
+          "visualReview": "not completed"
+        }
+      ]
+    },
+    {
+      "id": "external-spmb",
+      "url": "https://spmb.polinema.ac.id/",
+      "status": 200,
+      "contentType": "html",
+      "statusInExploration": "analyzed",
+      "snapshotFile": "snapshots/2026-11-01/external-systems/spmb.md"
+    },
+    {
+      "id": "external-scholarship",
+      "url": "http://beasiswa.polinema.ac.id",
+      "status": 200,
+      "contentType": "html",
+      "statusInExploration": "analyzed",
+      "snapshotFile": "snapshots/2026-11-01/external-systems/scholarship.md"
+    }
+  ],
+  "notRetrieved": [
+    {
+      "url": "https://www.polinema.ac.id/wp-sitemap.xml",
+      "status": 404,
+      "reason": "Not available at retrieval time"
+    },
+    {
+      "url": "https://www.polinema.ac.id/sitemap_index.xml",
+      "status": 404,
+      "reason": "Not available at retrieval time"
+    }
+  ]
+}

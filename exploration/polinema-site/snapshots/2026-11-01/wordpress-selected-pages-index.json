@@ -1,0 +1,426 @@
+[
+  {
+    "id": 19325,
+    "slug": "perlindungan-data",
+    "title": "PERLINDUNGAN DATA, KEAMANAN INFORMASI, BACKUP, DAN RESTORE Politeknik Negeri Malang",
+    "url": "https://www.polinema.ac.id/perlindungan-data/",
+    "modified": "2026-07-03T14:44:00",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/perlindungan-data.md"
+  },
+  {
+    "id": 15152,
+    "slug": "ppks-polinema",
+    "title": "SATGAS PENCEGAHAN DAN PENANGANAN KEKERASAN DI LINGKUNGAN PERGURUAN TINGGI (PPKPT) POLINEMA",
+    "url": "https://www.polinema.ac.id/layanan/ppks-polinema/",
+    "modified": "2025-09-29T10:23:23",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/ppks-polinema.md"
+  },
+  {
+    "id": 14764,
+    "slug": "akuntabilitas",
+    "title": "Akuntabilitas",
+    "url": "https://www.polinema.ac.id/akuntabilitas/",
+    "modified": "2023-10-31T10:27:06",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/akuntabilitas.md"
+  },
+  {
+    "id": 12419,
+    "slug": "pedoman-mbkm",
+    "title": "Pedoman MBKM",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-mbkm/",
+    "modified": "2022-12-06T09:55:42",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/pedoman-mbkm.md"
+  },
+  {
+    "id": 11054,
+    "slug": "pedoman-akademik",
+    "title": "Pedoman Akademik",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+    "modified": "2026-10-20T05:07:38",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/pedoman-akademik.md"
+  },
+  {
+    "id": 10614,
+    "slug": "magister-terapan",
+    "title": "Magister Terapan",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/magister-terapan/",
+    "modified": "2022-03-18T15:35:15",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/magister-terapan.md"
+  },
+  {
+    "id": 10543,
+    "slug": "program-double-degree",
+    "title": "Program Double Degree",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/program-double-degree/",
+    "modified": "2022-03-21T09:51:39",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/program-double-degree.md"
+  },
+  {
+    "id": 10214,
+    "slug": "psdku",
+    "title": "Program Studi Diluar Kampus Utama (PSDKU)",
+    "url": "https://www.polinema.ac.id/jurusan/psdku/",
+    "modified": "2023-03-14T08:57:59",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/psdku.md"
+  },
+  {
+    "id": 8579,
+    "slug": "reformasi-birokrasi",
+    "title": "Reformasi Birokrasi",
+    "url": "https://www.polinema.ac.id/profil/reformasi-birokrasi/",
+    "modified": "2026-03-02T13:45:58",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/reformasi-birokrasi.md"
+  },
+  {
+    "id": 8576,
+    "slug": "pelayanan-publik",
+    "title": "Pelayanan Publik",
+    "url": "https://www.polinema.ac.id/profil/pelayanan-publik/",
+    "modified": "2026-02-27T13:25:21",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/pelayanan-publik.md"
+  },
+  {
+    "id": 8216,
+    "slug": "pengelola-usaha",
+    "title": "Pengelola Usaha",
+    "url": "https://www.polinema.ac.id/layanan/pengelola-usaha/",
+    "modified": "2025-11-14T07:24:15",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/pengelola-usaha.md"
+  },
+  {
+    "id": 3825,
+    "slug": "teknologi-informasi",
+    "title": "Teknologi Informasi",
+    "url": "https://www.polinema.ac.id/jurusan/teknologi-informasi/",
+    "modified": "2026-05-25T07:57:05",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/teknologi-informasi.md"
+  },
+  {
+    "id": 1846,
+    "slug": "senat",
+    "title": "Senat",
+    "url": "https://www.polinema.ac.id/profil/senat/",
+    "modified": "2026-05-18T09:22:46",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/senat.md"
+  },
+  {
+    "id": 1830,
+    "slug": "organisasi",
+    "title": "Organisasi",
+    "url": "https://www.polinema.ac.id/profil/organisasi/",
+    "modified": "2026-09-14T14:41:53",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/organisasi.md"
+  },
+  {
+    "id": 1792,
+    "slug": "jadwal-perkuliahan",
+    "title": "Jadwal Perkuliahan",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/jadwal-perkuliahan/",
+    "modified": "2013-11-11T16:02:15",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/jadwal-perkuliahan.md"
+  },
+  {
+    "id": 1598,
+    "slug": "dokumen-resmi",
+    "title": "Dokumen Resmi",
+    "url": "https://www.polinema.ac.id/profil/dokumen-resmi/",
+    "modified": "2024-02-22T08:01:37",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/dokumen-resmi.md"
+  },
+  {
+    "id": 1587,
+    "slug": "beasiswa",
+    "title": "Beasiswa",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/beasiswa/",
+    "modified": "2022-03-17T12:17:12",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/beasiswa.md"
+  },
+  {
+    "id": 855,
+    "slug": "publikasi",
+    "title": "Publikasi",
+    "url": "https://www.polinema.ac.id/penelitian/publikasi/",
+    "modified": "2021-01-25T15:30:39",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/publikasi.md"
+  },
+  {
+    "id": 800,
+    "slug": "pengabdian-masyarakat",
+    "title": "Pengabdian Masyarakat",
+    "url": "https://www.polinema.ac.id/penelitian/pengabdian-masyarakat/",
+    "modified": "2013-11-11T16:41:42",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/pengabdian-masyarakat.md"
+  },
+  {
+    "id": 785,
+    "slug": "penelitian-sub",
+    "title": "Penelitian",
+    "url": "https://www.polinema.ac.id/penelitian/penelitian-sub/",
+    "modified": "2014-01-30T08:18:02",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/penelitian-sub.md"
+  },
+  {
+    "id": 782,
+    "slug": "jpc",
+    "title": "JPC",
+    "url": "https://www.polinema.ac.id/kerjasama/jpc/",
+    "modified": "2025-08-21T08:30:10",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/jpc.md"
+  },
+  {
+    "id": 695,
+    "slug": "unit-pelaksana-teknis",
+    "title": "Unit Pelaksana Teknis",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/",
+    "modified": "2021-02-19T16:53:06",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/unit-pelaksana-teknis.md"
+  },
+  {
+    "id": 692,
+    "slug": "spi",
+    "title": "SPI",
+    "url": "https://www.polinema.ac.id/layanan/spi/",
+    "modified": "2014-06-09T16:15:18",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/spi.md"
+  },
+  {
+    "id": 686,
+    "slug": "bak",
+    "title": "BAK",
+    "url": "https://www.polinema.ac.id/layanan/bak/",
+    "modified": "2024-03-25T10:43:18",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/bak.md"
+  },
+  {
+    "id": 674,
+    "slug": "bauk",
+    "title": "BAUK",
+    "url": "https://www.polinema.ac.id/layanan/bauk/",
+    "modified": "2024-07-10T11:31:56",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/bauk.md"
+  },
+  {
+    "id": 671,
+    "slug": "puskom",
+    "title": "PUSKOM",
+    "url": "https://www.polinema.ac.id/layanan/puskom/",
+    "modified": "2014-01-30T13:43:53",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/puskom.md"
+  },
+  {
+    "id": 668,
+    "slug": "p3ai",
+    "title": "P3AI",
+    "url": "https://www.polinema.ac.id/layanan/p3ai/",
+    "modified": "2015-01-09T10:49:13",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/p3ai.md"
+  },
+  {
+    "id": 664,
+    "slug": "etu",
+    "title": "ETU",
+    "url": "https://www.polinema.ac.id/layanan/etu/",
+    "modified": "2021-08-19T14:14:16",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/etu.md"
+  },
+  {
+    "id": 661,
+    "slug": "kantor-jaminan-mutu",
+    "title": "Pusat Penjamin Mutu dan Pengembangan Pembelajaran (P2MPP)",
+    "url": "https://www.polinema.ac.id/layanan/kantor-jaminan-mutu/",
+    "modified": "2026-07-03T15:33:38",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/kantor-jaminan-mutu.md"
+  },
+  {
+    "id": 656,
+    "slug": "kantor-urusan-internasional",
+    "title": "Kantor Urusan Internasional",
+    "url": "https://www.polinema.ac.id/kerjasama/kantor-urusan-internasional/",
+    "modified": "2019-02-18T10:58:13",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/kantor-urusan-internasional.md"
+  },
+  {
+    "id": 621,
+    "slug": "unit-kegiatan-mahasiswa",
+    "title": "Unit Kegiatan Mahasiswa",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/",
+    "modified": "2022-03-21T15:53:54",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/unit-kegiatan-mahasiswa.md"
+  },
+  {
+    "id": 618,
+    "slug": "fasilitas",
+    "title": "Fasilitas",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
+    "modified": "2022-03-21T13:56:09",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/fasilitas.md"
+  },
+  {
+    "id": 614,
+    "slug": "kehidupan-mahasiswa",
+    "title": "Kehidupan Mahasiswa",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/kehidupan-mahasiswa/",
+    "modified": "2022-03-21T14:05:18",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/kehidupan-mahasiswa.md"
+  },
+  {
+    "id": 611,
+    "slug": "penerimaan-mahasiswa-internasional",
+    "title": "Program Kelas Internasional",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-internasional/",
+    "modified": "2022-03-21T09:52:58",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/penerimaan-mahasiswa-internasional.md"
+  },
+  {
+    "id": 606,
+    "slug": "penerimaan-mahasiswa-baru",
+    "title": "Penerimaan Mahasiswa Baru",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+    "modified": "2023-05-03T09:51:02",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/penerimaan-mahasiswa-baru.md"
+  },
+  {
+    "id": 549,
+    "slug": "mahasiswa",
+    "title": "Mahasiswa",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/",
+    "modified": "2014-01-28T15:42:04",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/mahasiswa.md"
+  },
+  {
+    "id": 435,
+    "slug": "kalender-akademik",
+    "title": "Kalender Akademik",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/kalender-akademik/",
+    "modified": "2026-10-07T12:35:10",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/kalender-akademik.md"
+  },
+  {
+    "id": 428,
+    "slug": "kelas-kerjasama",
+    "title": "Kelas Kerjasama",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/",
+    "modified": "2022-03-18T14:44:14",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/kelas-kerjasama.md"
+  },
+  {
+    "id": 425,
+    "slug": "program-diploma",
+    "title": "Program Diploma",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/program-diploma/",
+    "modified": "2022-03-18T15:24:17",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/program-diploma.md"
+  },
+  {
+    "id": 422,
+    "slug": "program-sarjana",
+    "title": "Program Sarjana Terapan",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/program-sarjana/",
+    "modified": "2022-03-21T09:47:24",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/program-sarjana.md"
+  },
+  {
+    "id": 376,
+    "slug": "administrasi-niaga",
+    "title": "Administrasi Niaga",
+    "url": "https://www.polinema.ac.id/jurusan/administrasi-niaga/",
+    "modified": "2023-03-15T15:10:03",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/administrasi-niaga.md"
+  },
+  {
+    "id": 373,
+    "slug": "teknik-sipil",
+    "title": "Teknik Sipil",
+    "url": "https://www.polinema.ac.id/jurusan/teknik-sipil/",
+    "modified": "2026-04-23T07:54:15",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/teknik-sipil.md"
+  },
+  {
+    "id": 371,
+    "slug": "akuntansi",
+    "title": "Akuntansi",
+    "url": "https://www.polinema.ac.id/jurusan/akuntansi/",
+    "modified": "2024-01-03T14:39:08",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/akuntansi.md"
+  },
+  {
+    "id": 355,
+    "slug": "sistem-pendidikan",
+    "title": "Sistem Pendidikan",
+    "url": "https://www.polinema.ac.id/profil/sistem-pendidikan/",
+    "modified": "2018-12-06T14:48:50",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/sistem-pendidikan.md"
+  },
+  {
+    "id": 288,
+    "slug": "jurusan-teknik-kimia",
+    "title": "Teknik Kimia",
+    "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-kimia/",
+    "modified": "2025-11-27T08:32:44",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/jurusan-teknik-kimia.md"
+  },
+  {
+    "id": 287,
+    "slug": "jurusan-teknik-mesin",
+    "title": "Teknik Mesin",
+    "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-mesin/",
+    "modified": "2026-07-16T10:58:49",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/jurusan-teknik-mesin.md"
+  },
+  {
+    "id": 285,
+    "slug": "jurusan-teknik-elektro",
+    "title": "Teknik Elektro",
+    "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-elektro/",
+    "modified": "2026-07-07T07:39:27",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/jurusan-teknik-elektro.md"
+  },
+  {
+    "id": 272,
+    "slug": "kerjasama",
+    "title": "Kerjasama",
+    "url": "https://www.polinema.ac.id/kerjasama/",
+    "modified": "2014-01-30T12:08:00",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/kerjasama.md"
+  },
+  {
+    "id": 271,
+    "slug": "kehidupan-kampus",
+    "title": "Kehidupan Kampus",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/",
+    "modified": "2022-03-21T14:02:34",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/kehidupan-kampus.md"
+  },
+  {
+    "id": 159,
+    "slug": "sambutan-direktur",
+    "title": "Sambutan Direktur",
+    "url": "https://www.polinema.ac.id/profil/sambutan-direktur/",
+    "modified": "2024-09-20T09:08:35",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/sambutan-direktur.md"
+  },
+  {
+    "id": 156,
+    "slug": "visi-misi",
+    "title": "Visi & Misi",
+    "url": "https://www.polinema.ac.id/profil/visi-misi/",
+    "modified": "2025-05-15T10:41:30",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/visi-misi.md"
+  },
+  {
+    "id": 148,
+    "slug": "sejarah-singkat",
+    "title": "Sejarah Singkat",
+    "url": "https://www.polinema.ac.id/profil/sejarah-singkat/",
+    "modified": "2022-03-18T08:27:48",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/sejarah-singkat.md"
+  },
+  {
+    "id": 11,
+    "slug": "penelitian",
+    "title": "Penelitian",
+    "url": "https://www.polinema.ac.id/penelitian/",
+    "modified": "2017-10-03T16:32:13",
+    "snapshotFile": "snapshots/2026-11-01/selected-pages/penelitian.md"
+  }
+]
