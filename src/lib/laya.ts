@@ -1,24 +1,30 @@
 /**
- * Routing topik untuk chatbot Polinema.
+ * Broad-area routing untuk chatbot Polinema.
  * Prediksi Laya dijalankan lewat API runlaya (lihat src/lib/runlaya.ts),
  * sehingga model dan criteria bisa diganti tanpa mengubah kode chatbot.
  */
-import type { TopicLabel } from "./cards.ts";
+import { TOPIC_LABELS, type TopicLabel } from "./cards.ts";
 import { predict, type RunlayaQuestion } from "./runlaya.ts";
 
-const CHOICE_QUESTION: RunlayaQuestion = {
+export const CHOICE_QUESTION: RunlayaQuestion = {
   type: "choice",
   instructions:
-    "Pesan pengguna termasuk kategori topik yang mana dalam konteks informasi Politeknik Negeri Malang (Polinema)?",
+    "Pesan pengguna termasuk area informasi utama yang mana dalam konteks Politeknik Negeri Malang (Polinema)? Pilih satu area utama, meskipun pertanyaan menyebut beberapa hal.",
   criteria: {
-    profil:
-      "Pertanyaan tentang profil atau informasi umum Polinema: sejarah, identitas, akreditasi, lokasi kampus.",
-    jurusan:
-      "Pertanyaan tentang jurusan atau program studi di Polinema: daftar prodi, bidang belajar, fakultas.",
-    pendaftaran:
-      "Pertanyaan tentang pendaftaran atau cara masuk kuliah di Polinema: syarat, jalur masuk, biaya daftar, mahasiswa baru.",
-    kontak:
-      "Pertanyaan tentang cara menghubungi Polinema: nomor telepon, email, media sosial, alamat kantor.",
+    "profil-institusi":
+      "Pertanyaan tentang identitas, sejarah, visi, misi, organisasi, senat, akreditasi, lokasi, atau gambaran umum Polinema.",
+    "program-studi":
+      "Pertanyaan tentang jurusan, program studi, jenjang pendidikan, bidang belajar, prospek program, atau PSDKU Polinema.",
+    "calon-mahasiswa":
+      "Pertanyaan dari calon mahasiswa tentang pendaftaran, jalur masuk, SPMB, beasiswa, kelas internasional, double degree, atau cara mendaftar.",
+    akademik:
+      "Pertanyaan tentang kalender akademik, pedoman akademik, MBKM, jadwal kuliah, program pendidikan, atau urusan akademik mahasiswa.",
+    "layanan-kampus":
+      "Pertanyaan tentang BAK, BAUK, PUSKOM, kontak unit, sistem eksternal, layanan administrasi, bantuan teknis, atau tujuan layanan resmi.",
+    "kehidupan-kampus":
+      "Pertanyaan tentang fasilitas, UKM, organisasi mahasiswa, olahraga, kesehatan, keamanan, atau kehidupan mahasiswa di kampus.",
+    "informasi-institusi":
+      "Pertanyaan tentang penelitian, pengabdian masyarakat, publikasi, kerja sama, akuntabilitas, dokumen resmi, atau informasi kelembagaan lain.",
     "luar-topik":
       "Bukan pertanyaan tentang Polinema: resep, cuaca, laptop, kode, film, atau topik umum lain.",
   },
@@ -41,11 +47,12 @@ export async function routeMessage(message: string): Promise<RoutingResult> {
   const probabilities = (answer.probabilities ?? {}) as Record<string, number>;
   const predicted = answer.choice as string;
   const isOffTopic = predicted === "luar-topik";
+  const isKnownTopic = (TOPIC_LABELS as readonly string[]).includes(predicted);
   const confidence = answer.confidence ?? 0;
 
   return {
-    topic: isOffTopic ? null : (predicted as TopicLabel),
-    isOffTopic,
+    topic: isOffTopic || !isKnownTopic ? null : (predicted as TopicLabel),
+    isOffTopic: isOffTopic || !isKnownTopic,
     probabilities,
     confidence,
   };

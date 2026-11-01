@@ -3,7 +3,21 @@
   "title": "Jurusan Teknologi Informasi",
   "topic": "jurusan",
   "summary": "Bidang informatika, sistem informasi, dan multimedia serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": ["teknologi informasi", "informatika", "komputer", "programming", "software"],
+  "tags": [
+    "teknologi informasi",
+    "informatika",
+    "komputer",
+    "programming",
+    "software"
+  ],
   "content": "Jurusan Teknologi Informasi Polinema menawarkan program studi di bidang teknik informatika, sistem informasi, dan multimedia. Lulusan jurusan ini siap bekerja di industri teknologi informasi, software house, dan startup.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan"
+  "source": "https://www.polinema.ac.id/akademik/jurusan",
+  "routingTopics": [
+    "program-studi"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

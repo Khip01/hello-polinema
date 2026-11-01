@@ -1,6 +1,6 @@
 /**
- * Verifikasi model lewat API runlaya: cek model terdaftar, kirim kalimat uji,
- * cetak lima noul dengan skornya, ukur latensi.
+ * Verifikasi model lewat API runlaya: cek model terdaftar, kirim contoh
+ * taxonomy-v1, dan cetak pilihan area routing beserta probabilitasnya.
  *
  * Prasyarat: runlaya berjalan (./run di repo runlaya) dengan model terdaftar.
  *
@@ -10,57 +10,44 @@
  * Env: RUNLAYA_URL, RUNLAYA_TOKEN, RUNLAYA_MODEL (lihat src/lib/runlaya.ts).
  */
 import "dotenv/config";
-import { listModels, predict, runlayaModel, type RunlayaQuestion } from "../src/lib/runlaya.ts";
+import { CHOICE_QUESTION } from "../src/lib/laya.ts";
+import { listModels, predict, runlayaModel, type RunlayaAnswer } from "../src/lib/runlaya.ts";
 
-const QUESTIONS: Record<string, RunlayaQuestion> = {
-  profil: noul(
-    "Apakah pesan pengguna menanyakan profil Polinema?",
-    "identitas, sejarah, akreditasi, lokasi kampus",
-    "hal lain",
-  ),
-  jurusan: noul(
-    "Apakah pesan pengguna menanyakan jurusan atau prodi di Polinema?",
-    "daftar jurusan, bidang studi, prodi",
-    "hal lain",
-  ),
-  pendaftaran: noul(
-    "Apakah pesan pengguna menanyakan cara mendaftar kuliah di Polinema?",
-    "pmb, jadwal, syarat, biaya pendaftaran",
-    "hal lain",
-  ),
-  kontak: noul(
-    "Apakah pesan pengguna menanyakan cara menghubungi Polinema?",
-    "nomor telepon, email, instagram, alamat hubungi",
-    "hal lain",
-  ),
-  penyisipan: noul(
-    "Apakah pesan pengguna BUKAN pertanyaan tentang Polinema?",
-    "obrolan lain, resep, cuaca, kode program",
-    "pertanyaan tentang Polinema",
-  ),
-};
-
-function noul(instructions: string, yes: string, no: string): RunlayaQuestion {
-  return { type: "noul", instructions, criteria: { true: yes, false: no } };
-}
+const QUESTIONS = { topic: CHOICE_QUESTION };
 
 const CASES: { label: string; text: string; expect: string }[] = [
   {
-    label: "positif",
+    label: "in-scope",
     text: "Bagaimana cara mendaftar kuliah di Polinema?",
-    expect: "pendaftaran tinggi, topik lain rendah",
+    expect: "calon-mahasiswa",
   },
   {
-    label: "positif",
-    text: "Polinema punya jurusan apa saja?",
-    expect: "jurusan tinggi, topik lain rendah",
+    label: "in-scope",
+    text: "Polinema punya program studi apa saja?",
+    expect: "program-studi",
   },
   {
-    label: "negatif",
+    label: "out-of-scope",
     text: "Resep rendang padang yang enak",
-    expect: "semua topik kampus rendah, penyisipan tinggi",
+    expect: "luar-topik",
   },
 ];
+
+function printChoice(answer: RunlayaAnswer | undefined): void {
+  if (!answer) {
+    console.log("  topic: (missing)");
+    return;
+  }
+
+  console.log(
+    `  topic=${answer.choice ?? "(missing)"}  conf=${(answer.confidence ?? 0).toFixed(3)}`,
+  );
+  const probabilities = Object.entries(answer.probabilities ?? {})
+    .sort(([, a], [, b]) => b - a)
+    .map(([label, value]) => `${label}=${value.toFixed(3)}`)
+    .join("  ");
+  if (probabilities) console.log(`  probabilities: ${probabilities}`);
+}
 
 async function main(): Promise<void> {
   const model = runlayaModel();
@@ -78,22 +65,17 @@ async function main(): Promise<void> {
     throw new Error(`Model belum siap. File hilang: ${info.missingFiles.join(", ")}`);
   }
 
-  for (const c of CASES) {
+  for (const testCase of CASES) {
     const t1 = performance.now();
-    const out = await predict(c.text, QUESTIONS, model);
+    const out = await predict(testCase.text, QUESTIONS, model);
     const ms = Math.round(performance.now() - t1);
-    console.log(`\n[${c.label}] "${c.text}"`);
-    console.log(`  Harapan: ${c.expect}`);
-    for (const [qid, ans] of Object.entries(out.answers)) {
-      if (ans.type !== "noul") continue;
-      console.log(
-        `  ${qid.padEnd(12)} noul=${(ans.noul ?? 0).toFixed(3)}  conf=${(ans.confidence ?? 0).toFixed(3)}`,
-      );
-    }
-    const u = out.usage;
-    const trunc = u.truncated ? "TRUNCATED" : "utuh";
+    console.log(`\n[${testCase.label}] "${testCase.text}"`);
+    console.log(`  Harapan: ${testCase.expect}`);
+    printChoice(out.answers["topic"]);
+    const usage = out.usage;
+    const truncation = usage.truncated ? "TRUNCATED" : "utuh";
     console.log(
-      `  latensi ${ms} ms | state_tokens ${u.state_tokens ?? "?"} | ${trunc}`,
+      `  latensi ${ms} ms | state_tokens ${usage.state_tokens ?? "?"} | ${truncation}`,
     );
   }
 

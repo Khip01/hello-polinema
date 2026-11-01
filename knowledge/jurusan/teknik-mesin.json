@@ -3,7 +3,20 @@
   "title": "Jurusan Teknik Mesin",
   "topic": "jurusan",
   "summary": "Bidang teknik mesin dan manufaktur serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": ["teknik mesin", "mesin", "manufaktur", "otomotif"],
+  "tags": [
+    "teknik mesin",
+    "mesin",
+    "manufaktur",
+    "otomotif"
+  ],
   "content": "Jurusan Teknik Mesin Polinema menawarkan program studi di bidang teknik mesin dan teknik manufaktur. Lulusan jurusan ini siap bekerja di industri manufaktur, otomotif, dan permesinan.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan"
+  "source": "https://www.polinema.ac.id/akademik/jurusan",
+  "routingTopics": [
+    "program-studi"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

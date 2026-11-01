@@ -63,3 +63,7 @@ explicit date qualification.
   "currentInfoWarning": true
 }
 ```
+
+The runtime schema now accepts these optional fields. The first expanded batch
+should use them for admission, scholarships, academic documents, contacts, and
+other information that can change.

@@ -3,7 +3,20 @@
   "title": "Email Polinema",
   "topic": "kontak",
   "summary": "Arahan ke halaman kontak resmi untuk informasi email Polinema. Tidak memuat alamat email spesifik.",
-  "tags": ["email", "surel", "mail", "surat"],
+  "tags": [
+    "email",
+    "surel",
+    "mail",
+    "surat"
+  ],
   "content": "Informasi email resmi Politeknik Negeri Malang tersedia di halaman kontak situs resmi. Untuk pertanyaan lebih lanjut, silakan kunjungi https://www.polinema.ac.id/kontak.",
-  "source": "https://www.polinema.ac.id/kontak"
+  "source": "https://www.polinema.ac.id/kontak",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

@@ -97,3 +97,21 @@ The documents are image/scanned PDFs with little or no extractable text. The
 calendar was visually inspected and is clearly date-scoped to academic year
 2026/2027. The other documents remain source snapshots pending visual/OCR
 review. Do not feed their unverified content into runtime knowledge.
+
+### Routing taxonomy approval
+
+On 2026-11-01, the broad routing strategy was approved as `taxonomy-v1`:
+
+- `profil-institusi`
+- `program-studi`
+- `calon-mahasiswa`
+- `akademik`
+- `layanan-kampus`
+- `kehidupan-kampus`
+- `informasi-institusi`
+- `luar-topik`
+
+The website retains more detailed knowledge topics. Runtime items will map
+those detail topics to one or more `routingTopics`. The current 19 runtime
+items were mapped provisionally to preserve compatibility while the expanded
+knowledge batch remains pending approval.

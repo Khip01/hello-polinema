@@ -2,7 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { AskRequest, AskResponse, ErrorResponse } from "../types.ts";
 import { routeMessage } from "../lib/laya.ts";
 import { answerWithKnowledge, generateFollowUps } from "../lib/summarizer.ts";
-import { getAllKnowledge, getKnowledgeByTopic } from "../lib/knowledge.ts";
+import { getAllKnowledge, getKnowledgeByRoutingTopic } from "../lib/knowledge.ts";
 import { MENU, TOPIC_LABELS, getFollowUps, type TopicLabel, type FollowUp } from "../lib/cards.ts";
 
 function isTopicLabel(v: string): v is TopicLabel {
@@ -70,7 +70,7 @@ export async function askRoutes(app: FastifyInstance) {
         tags: ["ask"],
         summary: "Tanyakan informasi Polinema",
         description:
-          "Menerima pesan pengguna, memproses routing topik, dan menjawab berdasarkan knowledge base.",
+          "Menerima pesan pengguna, memilih area routing utama, dan menjawab berdasarkan knowledge base.",
       },
     },
     async (req, reply) => {
@@ -110,7 +110,7 @@ export async function askRoutes(app: FastifyInstance) {
       }
 
       const topic = routing.topic;
-      const knowledge = getKnowledgeByTopic(topic);
+      const knowledge = getKnowledgeByRoutingTopic(topic);
       const staticFollowUps = getFollowUps(topic);
 
       if (knowledge.length === 0) {

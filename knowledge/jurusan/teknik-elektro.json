@@ -3,7 +3,21 @@
   "title": "Jurusan Teknik Elektro",
   "topic": "jurusan",
   "summary": "Bidang elektro, elektronika, dan otomasi serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": ["teknik elektro", "elektro", "teknik", "listrik", "otomasi"],
+  "tags": [
+    "teknik elektro",
+    "elektro",
+    "teknik",
+    "listrik",
+    "otomasi"
+  ],
   "content": "Jurusan Teknik Elektro Polinema menawarkan program studi di bidang teknik elektro, teknik elektronika, dan teknik otomasi. Lulusan jurusan ini siap bekerja di industri manufaktur, energi, dan otomasi.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan"
+  "source": "https://www.polinema.ac.id/akademik/jurusan",
+  "routingTopics": [
+    "program-studi"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

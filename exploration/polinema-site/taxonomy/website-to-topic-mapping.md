@@ -1,19 +1,20 @@
 # Website Section to Candidate Topic Map
 
-This map separates website navigation from chatbot knowledge design.
+This map separates website navigation, detailed knowledge topics, and the
+approved broad routing labels in `taxonomy-v1`.
 
 | Website section | Candidate knowledge topics | Default freshness | Initial handling |
 |---|---|---|---|
-| Profil | institutional profile, contacts | static | analyze and candidate for knowledge |
-| Jurusan | departments, study programs, PSDKU | semi-static | analyze carefully, track counts and links |
-| Akademik/Mahasiswa | academic calendar, handbook, MBKM, schedules, programs | semi-static/dynamic | link-first with review metadata |
-| Akademik/Calon Mahasiswa | admission, international, double degree, scholarships | semi-static | high priority, source and date required |
-| Pengumuman SPMB | current admission announcements | dynamic | link and freshness warning |
-| Sistem Informasi | external systems and destinations | external | guidance, do not claim live data |
-| Layanan | administrative, technical, student, quality services | static/semi-static | candidate knowledge or directory |
-| Penelitian | research, community service, publications | mixed | likely link-first for first release |
-| Campus Life | events, student life, activities, facilities | mixed/dynamic | scope decision required |
-| Akuntabilitas | plans, reports, official accountability documents | mixed | document directory or link-first |
+| Profil | institutional profile, contacts | static | `profil-institusi`, `layanan-kampus` |
+| Jurusan | departments, study programs, PSDKU | semi-static | `program-studi` |
+| Akademik/Mahasiswa | academic calendar, handbook, MBKM, schedules, programs | semi-static/dynamic | `akademik` |
+| Akademik/Calon Mahasiswa | admission, international, double degree, scholarships | semi-static | `calon-mahasiswa` |
+| Pengumuman SPMB | current admission announcements | dynamic | `calon-mahasiswa`, link-first |
+| Sistem Informasi | external systems and destinations | external | `layanan-kampus`, guidance only |
+| Layanan | administrative, technical, student, quality services | static/semi-static | `layanan-kampus` |
+| Penelitian | research, community service, publications | mixed | `informasi-institusi`, likely link-first |
+| Campus Life | events, student life, activities, facilities | mixed/dynamic | `kehidupan-kampus` |
+| Akuntabilitas | plans, reports, official accountability documents | mixed | `informasi-institusi`, document-first |
 | Berita/Opini | news and opinions | dynamic | excluded from timeless knowledge by default |
 
 ## Known naming differences

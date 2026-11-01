@@ -14,7 +14,7 @@ export const AskResponse = Type.Object({
     description: "Jawaban berdasarkan knowledge base.",
   }),
   topics: Type.Array(Type.String(), {
-    description: "Label topik yang terdeteksi.",
+    description: "Satu area routing utama yang terdeteksi.",
   }),
   confidence: Type.Number({
     description: "Skor keyakinan routing (0-1).",
@@ -24,16 +24,16 @@ export const AskResponse = Type.Object({
   }),
   followUp: Type.Optional(Type.Array(Type.Object({
     topic: Type.String({
-      description: "Label topik dari pertanyaan lanjutan ini.",
+      description: "Area routing broad dari pertanyaan lanjutan ini.",
     }),
     text: Type.String({
       description: "Isi pertanyaan lanjutannya.",
     }),
   }), {
-    description: "Pertanyaan lanjutan yang disarankan, lengkap dengan label topiknya.",
+    description: "Pertanyaan lanjutan yang disarankan, lengkap dengan area routingnya.",
   })),
   menu: Type.Optional(Type.Array(Type.String(), {
-    description: "Daftar menu topik. Hanya muncul jika luar topik.",
+    description: "Daftar area routing. Hanya muncul jika luar topik.",
   })),
 });
 export type AskResponse = Static<typeof AskResponse>;

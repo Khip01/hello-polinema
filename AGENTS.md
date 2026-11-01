@@ -11,12 +11,12 @@ Chatbot domain kampus. Bukan asisten umum.
 Alurnya:
 
 1. Pengguna mengirim satu pesan.
-2. Laya menilai pesan itu lewat beberapa pertanyaan `noul`. Laya tidak menyimpan fakta kampus dan tidak menulis jawaban.
-3. Kode membandingkan skor dengan ambang, lalu memilih kartu.
-4. Model peringkas hanya meringkas kartu yang dipilih.
-5. Kode menempelkan tautan, pertanyaan lanjutan, menu, atau kalimat tolak.
+2. Laya memilih satu area routing broad melalui pertanyaan `choice`. Laya tidak menyimpan fakta kampus dan tidak menulis jawaban.
+3. Kode memuat knowledge item yang memiliki `routingTopics` sesuai area.
+4. Model jawaban menyusun respons hanya dari knowledge yang dimuat.
+5. Kode menempelkan sumber, pertanyaan lanjutan, menu, atau kalimat tolak.
 
-Nama yang tepat: routing topik, kartu statis, lalu peringkas. Bukan RAG.
+Nama yang tepat: routing area, knowledge terkurasi, lalu jawaban grounded. Bukan RAG.
 
 ## Laya
 
@@ -36,7 +36,10 @@ ModernBERT-large (Answer.AI dan LightOn) adalah encoder 395 juta parameter, 28 l
 
 Anti-halusinasi hanya berarti Laya tidak mengarang teks. Keputusan tetap bisa salah dengan keyakinan tinggi.
 
-`choice` mengembalikan satu pemenang. Beberapa topik sekaligus harus satu `noul` per topik, dalam request yang sama.
+`choice` mengembalikan satu pemenang. Runtime chatbot memakai satu `choice`
+untuk `taxonomy-v1`, termasuk pilihan `luar-topik`. Pertanyaan multi-topik
+memilih satu area dominan; knowledge dapat tetap lintas area melalui
+`routingTopics`.
 
 Jangan menjalankan Laya lewat Ollama, LM Studio, pipeline `text-classification`, atau node LLM ComfyUI. API-nya `predict(state, questions)`, atau padanan TypeScript.
 
@@ -46,7 +49,7 @@ Jangan memakai Laya untuk menjawab fakta, misalnya "apakah Polinema di Malang?".
 
 API chatbot dikunci ke TypeScript, `strict`, ESM, satu proses. Framework HTTP: Fastify. Skema request dan balasan: TypeBox.
 
-Inference Laya TIDAK berjalan di repo ini. Routing topik dilayani oleh inference API **runlaya** (repo terpisah), yang dipanggil lewat `POST /v1/predict`. Konsekuensinya:
+Inference Laya TIDAK berjalan di repo ini. Routing area broad dilayani oleh inference API **runlaya** (repo terpisah), yang dipanggil lewat `POST /v1/predict`. Konsekuensinya:
 
 - Model ONNX tidak lagi disimpan di repo ini; kelola di `runlaya/models/<model-id>/`.
 - Konfigurasi: `RUNLAYA_URL`, `RUNLAYA_TOKEN` (sama dengan `API_TOKEN` runlaya), `RUNLAYA_MODEL`.
@@ -108,7 +111,9 @@ import { predict } from "./runlaya.ts";
 const out = await predict(text, questions);
 ```
 
-`predict` menjawab semua pertanyaan dalam satu forward pass, jadi lima `noul` bukan lima panggilan.
+`predict` menjawab semua pertanyaan dalam satu forward pass. Evaluator
+historis pernah mengirim lima `noul` sekaligus; runtime sekarang mengirim satu
+`choice` taxonomy-v1.
 
 Hasil fine-tune bukan satu file `.safetensors`. Itu folder checkpoint: `model.safetensors`, `rl_agent_config.json`, dan tokenizer. Ekspor diulang dengan `--model-dir` menunjuk folder itu, bukan `--repo`.
 
@@ -133,28 +138,46 @@ Laptop demo: Ryzen 3 3250U, 2 core 4 thread, RAM 13 GiB, `the user home director
 - Dokumentasi: Scalar di `/docs`, lewat integrasi FastAPI tidak dipakai karena runtime-nya TypeScript. Pasang Scalar dari OpenAPI yang dihasilkan framework TypeScript. Matikan Swagger UI. `/redoc` hanya cadangan baca, tanpa playground.
 - Lisensi repo: Apache-2.0.
 
-## Topik dan kartu
+## Routing areas and knowledge topics
 
-Empat topik konten: profil, jurusan, pendaftaran, kontak. Tambah satu `noul` penyisipan.
+The website knowledge taxonomy is detailed and can grow independently from
+routing. The approved broad routing snapshot is `taxonomy-v1`:
 
-Satu kartu per topik, ditulis dari situs resmi. Kartu berisi teks pendek, tautan, dan dua pertanyaan lanjutan. Isi kartu tidak masuk data latih.
+- `profil-institusi`
+- `program-studi`
+- `calon-mahasiswa`
+- `akademik`
+- `layanan-kampus`
+- `kehidupan-kampus`
+- `informasi-institusi`
+- `luar-topik`
 
-| Topik | Penyisipan | Ke model peringkas | Ke pengguna |
-|---|---|---|---|
-| Lolos | Rendah | Kartu + "ringkas kartu ini" + label topik, bukan teks mentah | Ringkasan |
-| Lolos | Tinggi | Kartu pendek + "ringkas kartu ini" saja | Ringkasan, lalu kalimat tolak tetap |
-| Tidak lolos | Tinggi | Tidak dipanggil | Kalimat tolak + menu |
-| Tidak lolos | Rendah | Tidak dipanggil | Menu |
+A `choice` request returns one broad area. Each knowledge item keeps its
+website-detail `topic` and one or more `routingTopics`, so cross-area facts can
+be reused without creating one Laya label per website section. Adding or
+splitting an area requires a new taxonomy version and a new evaluation set.
+
+The current runtime knowledge still contains the original 19 items. Their
+`routingTopics` are provisional until the expanded knowledge batch is approved.
+
+Satu knowledge set per area routing dimuat dari sumber resmi. Isinya dapat
+memuat teks, tautan, batasan cakupan, dan metadata freshness.
+
+| Hasil routing | Knowledge | Jawaban |
+|---|---|---|
+| Area dikenal dan knowledge tersedia | Item dengan `routingTopics` sesuai | Gemini menjawab berdasarkan item tersebut, atau fallback isi item |
+| Area dikenal tetapi knowledge kosong | Tidak ada item yang sesuai | Pesan knowledge belum tersedia + follow-up statis |
+| `luar-topik` atau prediksi tidak dikenal | Tidak dimuat | Kalimat tolak tetap + menu area |
 
 Aturan yang tidak boleh dilanggar:
 
-- Teks mentah pengguna tidak pernah dikirim ke model peringkas. Yang dikirim hanya label topik, misalnya "pengguna menanyakan pendaftaran".
-- Model peringkas tidak diminta melarang pengguna. Kalimat tolak ditulis kode dan ditempel setelah ringkasan.
-- Skor penyisipan yang rendah bukan jaminan aman. Karena teks mentah tidak ikut terkirim, jalur ini tetap tertutup.
-- Jangan "roasting". Deteksi yang salah akan menuduh pengguna yang tidak bersalah.
-- Ambang tidak ditebak. `0,70` hanya titik awal. Ukur pada data validasi, lalu laporkan angkanya.
+- Knowledge item boleh dipakai oleh beberapa area routing melalui `routingTopics`.
+- Metadata `lastReviewed`, `freshness`, dan `currentInfoWarning` wajib dipakai untuk item yang dapat berubah.
+- Prediksi label yang tidak dikenal diperlakukan sebagai luar topik.
+- Pertanyaan di luar cakupan tidak diubah menjadi jawaban fakta oleh model generatif.
+- Threshold tidak ditebak. Ukur pada data evaluasi yang sesuai jika threshold diperlukan.
 
-Demo pertama boleh berhenti di kartu utuh, tanpa model peringkas, sampai pilihan topiknya terbukti.
+Demo pertama boleh menggunakan fallback isi knowledge tanpa Gemini. Model jawaban dipakai setelah area routing dan knowledge yang dimuat terbukti.
 
 ## Knowledge base
 
@@ -190,27 +213,21 @@ punya `summary` (peringatan advisory).
 
 ## Data latih
 
-Fine-tune mengajar Laya mengenali topik kalimat pengguna. Bukan menghafal profil kampus.
+Fine-tune mengajar Laya mengenali area routing broad kalimat pengguna. Detail website tetap berada di knowledge layer. Bukan menghafal profil kampus.
 
-Yang dilatih adalah pasangan: kalimat pengguna, pertanyaan `noul` yang pendek, dan jawaban ya atau tidak. Teks instruksi harus sama persis saat training dan saat berjalan.
+Rencana dataset lima label dan target 600 + 100 adalah historical plan. Dataset
+baru harus memakai snapshot taxonomy-v1 yang dibekukan, dan jumlahnya ditinjau
+ulang setelah evaluasi routing v1.
 
-Setiap topik butuh contoh "ya" dan "tidak". Satu kalimat tentang pendaftaran menjadi "ya" untuk pendaftaran dan "tidak" untuk topik lain.
+Dataset eksperimen harus memasangkan kalimat pengguna dengan satu label
+`choice` dari taxonomy-v1. Criteria, instructions, label, model, dan snapshot
+dataset harus sama antara baseline dan fine-tuning, kecuali variabel yang
+sedang diuji.
 
-Jumlah yang dikunci, dihitung supaya bagian latih tetap sekitar 200 jawaban "ya" per topik konten:
-
-| Kelompok | Kalimat | Latih 70% | Validasi 15% | Uji 15% |
-|---|---|---|---|---|
-| Profil, jurusan, pendaftaran, kontak (300 tiap topik) | 1.200 | 210 "ya" per topik | 45 | 45 |
-| Penyisipan saja, bukan pertanyaan kampus | 200 | 140 | 30 | 30 |
-| Campuran: topik kampus plus penyisipan | 80 | 56 | 12 | 12 |
-| Sapaan atau tidak jelas, semua "tidak" | 80 | 56 | 12 | 12 |
-| Total | 1.560 | 1.092 | 234 | 234 |
-
-1.560 kalimat x 5 `noul` = 7.800 keputusan. Satu kalimat masuk satu bagian saja, lalu dilabeli untuk kelima `noul`. Validasi memilih ambang. Uji hanya untuk angka akhir.
-
-Bukan 2.000 contoh per topik, dan bukan 200 contoh per topik sebelum dibagi.
-
-Topik baru dari institusi berarti kumpulkan contoh "ya" dan "tidak" untuk `noul` itu, gabungkan dengan data lama, lalu training ulang dari model dasar. Notebook resmi tidak punya mode lanjut dari checkpoint hasil fine-tune.
+Jumlah final belum dikunci. Historical plan lima label, 1.560 kalimat, dan
+7.800 keputusan `noul` tidak boleh dipresentasikan sebagai rancangan taxonomy-v1.
+Dataset baru membutuhkan contoh positif dan hard-negative untuk setiap area,
+termasuk `luar-topik`, dengan split dan test independen yang tidak bocor.
 
 Menambah data memperpanjang waktu training, sebanding dengan jumlah contoh x epoch. Tidak menaikkan VRAM puncak dan tidak membesarkan checkpoint. Demo resmi sekitar 4-5 jam untuk 4 epoch dan ~30.000 pertanyaan di Kaggle 2x T4. Kuota GPU gratis Kaggle sekitar 30 jam per minggu, satu sesi sekitar 9-12 jam.
 
@@ -218,17 +235,21 @@ Jangan latih di laptop Ryzen 3 3250U dan jangan latih di the export machine RTX 
 
 ## Status eksekusi
 
-Terakhir diperbarui: 12 Oktober 2026, sebelum compaction percakapan.
+Terakhir diperbarui: 1 November 2026, setelah eksplorasi website dan persetujuan taxonomy-v1.
 
 | Fase | Status | Bukti |
 |---|---|---|
 | 0. Ekspor ONNX | SELESAI | Dua ekspor di the export machine, byte-per-byte identik, gerbang mutu di bawah 1e-6. Transfer ke `<repo>/model/` selesai 11 Okt 2026 |
-| 1. Verifikasi model | SELESAI | `scripts/verify-model.ts`: load 23 detik, RSS 876 MB, latensi 2,4-5,1 detik, tanpa truncation. Repo: `1210cd2` |
-| 2. Uji ambang zero-shot | BELUM | Temuan Fase 1: zero-shot `noul` salah arah di ketiga probe (pendaftaran 0,013 untuk pertanyaan pendaftaran; penyisipan 0,037 untuk resep rendang). Konsisten dengan peringatan resmi: checkpoint dasar dekat acak, dan `noul` bisa didominasi label opsinya |
-| 3. Peringkas Gemini | SELESAI | `gemini-3.5-flash-lite`, SDK `@google/genai`, kunci dari environment |
+| 1. Verifikasi model | SELESAI | `scripts/verify-model.ts`: contoh taxonomy-v1 melalui API runlaya; metrik load/latensi historis tetap berasal dari snapshot lama |
+| 2. Evaluasi baseline taxonomy-v1 | SELESAI | `laya-base`: 13/32 (40,6%) pada dataset awal; detail di `data/results/routing-v1-latest.json` |
+| 3. Jawaban Gemini | SELESAI | `gemini-3.5-flash-lite`, SDK `@google/genai`, kunci dari environment |
 | 4. Fastify API | SELESAI | `POST /v1/ask` + Bearer + TypeBox + Scalar. Dokumentasi di `API.md` |
 
-Rencana Fase 2 yang sudah disepakati: siapkan 20-30 kalimat berlabel, bandingkan skema `noul` vs skema `choice` dua opsi (kunci netral, cadangan resmi) pada kalimat yang sama, ambang hanya dikunci pada skema yang menang. Kalau dua-duanya lemah, jalurnya fine-tune di Kaggle dengan 1.560 kalimat (tabel di atas), bukan menaikkan ambang dari data yang bocor.
+Baseline taxonomy-v1 sudah dijalankan dengan satu `choice` melalui
+`scripts/evaluate-routing-v1.ts`. Hasil awal 13/32 (40,6%) menunjukkan
+kriteria broad saat ini belum cukup untuk menyimpulkan kebutuhan fine-tuning.
+Perluas dan review dataset, lalu bekukan snapshot sebelum eksperimen A-B-C-D.
+Jangan membandingkan hasil ini dengan snapshot lama secara langsung.
 
 Alat ekspor di `tools/export-onnx/` sudah mandiri: `setup.sh` (sekali), `run.sh` (tiap ekspor), `clear.sh` (bersih 3 level dengan konfirmasi). Ekspor ulang hasilnya byte-per-byte identik, jadi pipeline deterministik.
 
@@ -236,25 +257,26 @@ Aturan yang lahir dari kejadian di sesi ini: setiap `.sh` baru masuk git lewat `
 
 ## Yang belum dikunci
 
-- Model peringkas: nama dan ukuran. Arahnya API remote OpenAI-compatible, kandidat Gemini `gemini-2.5-flash-lite` lewat SDK `@google/genai`. Kunci dari environment, belum diisi.
+- Model jawaban: nama dan ukuran akhir. Implementasi saat ini memakai Gemini `gemini-3.5-flash-lite` lewat SDK `@google/genai` dengan fallback isi knowledge.
 - Angka ambang akhir, menunggu data validasi.
 - Tempat API dijalankan untuk demo. Arahnya laptop.
 
-## Status Fase 2 (diperbarui 21 Oktober 2026)
+## Status Fase 2 (diperbarui 1 November 2026)
 
 ### Yang sudah dikerjakan
 
-- Dataset evaluasi 30 kalimat di `data/routing-evaluation.json` (6 per kategori: profil, jurusan, pendaftaran, kontak, luar-topik).
-- Evaluator `scripts/evaluate-routing.ts` dengan `predictBatch` (batchSize 4).
-- Confusion matrix output untuk kedua metode.
-- Command: `npm run typecheck && npm run evaluate:routing`.
-- Hasil: `noul` 15/30 (50%), `choice` 24/30 (80%).
-- API Fastify `POST /v1/ask` dengan Bearer auth, Laya routing, kartu statis.
+- Dataset evaluasi lama 30 kalimat di `data/routing-evaluation.json` untuk lima label historis.
+- Evaluator lama `scripts/evaluate-routing.ts` dipertahankan sebagai artefak historis.
+- Dataset taxonomy-v1 ada di `data/routing-evaluation-v1.json`; evaluator baru ada di `scripts/evaluate-routing-v1.ts`.
+- Command taxonomy-v1: `npm run typecheck && npm run evaluate:routing:v1`.
+- Hasil snapshot lama: `noul` 15/30 (50%), `choice` 24/30 (80%) pada taxonomy lama.
+- Baseline taxonomy-v1 awal: `laya-base` choice 13/32 (40,6%); ini bukan hasil final.
+- API Fastify `POST /v1/ask` dengan Bearer auth, area routing Laya, knowledge, dan jawaban grounded.
 - Dokumentasi API di `API.md`, Scalar (dark mode) di `/docs/`, OpenAPI di `/openapi.json`.
 - Struktur `src/`: `server.ts`, `types.ts`, `routes/ask.ts`, `lib/laya.ts`, `lib/cards.ts`, `lib/summarizer.ts`.
 - Summarizer Gemini `gemini-3.5-flash-lite` dengan fallback ke isi kartu.
 
-### Confusion matrix choice (metode unggulan)
+### Confusion matrix choice historical
 
 - profil: 1/6 benar (17%), sering salah ke jurusan/luar-topik.
 - jurusan: 6/6 benar (100%).
@@ -262,16 +284,21 @@ Aturan yang lahir dari kejadian di sesi ini: setiap `.sh` baru masuk git lewat `
 - kontak: 5/6 benar (83%), 1 salah ke profil.
 - luar-topik: 6/6 benar (100%).
 
+Angka di atas hanya berlaku untuk taxonomy lima label lama. Jangan gunakan
+sebagai hasil taxonomy-v1.
+
 ### Keputusan sementara
 
-`choice` lebih layak dilanjutkan daripada lima `noul` terpisah.
-Kategori profil masih lemah, perlu variasi kalimat tambahan.
-Threshold belum ditetapkan, menunggu data validasi.
+`choice` lebih layak dilanjutkan daripada lima `noul` terpisah pada snapshot
+lama. Taxonomy-v1 sudah memiliki baseline awal 13/32 pada dataset 32 butir, tetapi
+hasil belum final karena dataset dan criteria belum dibekukan. Training belum
+diputuskan. Threshold belum ditetapkan.
 
 ### Yang belum dikerjakan
 
-- Fase 2a: tambah variasi kalimat profil dan kontak, evaluasi ulang.
-- Fase 2b: tentukan threshold dari data validasi.
+- Perluas dan review dataset taxonomy-v1, termasuk variasi bahasa, hard-negative, dan ambigu.
+- Bekukan dataset, criteria, model, dan commit sebelum A-B-C-D.
+- Tentukan threshold dari data validasi jika memang diperlukan oleh keputusan runtime.
 
 ### Output visual Fase 2
 

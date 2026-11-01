@@ -1,8 +1,8 @@
 /**
  * Pemeriksaan knowledge base (advisory).
  *
- * - Error: field wajib kosong (id, title, topic, tags, content, source)
- *   atau nilai topic tidak dikenal. Exit code 1.
+ * - Error: field wajib kosong (id, title, topic, routingTopics, tags, content,
+ *   source) atau nilai routingTopics tidak dikenal. Exit code 1.
  * - Peringatan: summary kosong. Summary bersifat opsional, tapi sangat
  *   direkomendasikan untuk mengurangi halusinasi follow-up. Exit code 0.
  *
@@ -15,9 +15,25 @@ import { join } from "node:path";
 const KNOWLEDGE_DIR =
   process.env["KNOWLEDGE_DIR"] ?? fileURLToPath(new URL("../knowledge/", import.meta.url));
 
-const TOPIC_LABELS = ["profil", "jurusan", "pendaftaran", "kontak"];
+const TOPIC_LABELS = [
+  "profil-institusi",
+  "program-studi",
+  "calon-mahasiswa",
+  "akademik",
+  "layanan-kampus",
+  "kehidupan-kampus",
+  "informasi-institusi",
+];
 
-const REQUIRED = ["id", "title", "topic", "tags", "content", "source"] as const;
+const REQUIRED = [
+  "id",
+  "title",
+  "topic",
+  "routingTopics",
+  "tags",
+  "content",
+  "source",
+] as const;
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -60,13 +76,31 @@ for (const topic of topics) {
     }
 
     const topicValue = item["topic"];
-    if (typeof topicValue === "string" && !TOPIC_LABELS.includes(topicValue)) {
-      errors.push(`${rel}: topik "${topicValue}" tidak dikenal`);
+    if (typeof topicValue !== "string" || topicValue.trim() === "") {
+      errors.push(`${rel}: topic detail harus berupa string`);
+    }
+
+    const routingTopics = item["routingTopics"];
+    if (
+      !Array.isArray(routingTopics) ||
+      routingTopics.length === 0 ||
+      routingTopics.some((route) => typeof route !== "string" || !TOPIC_LABELS.includes(route))
+    ) {
+      errors.push(`${rel}: routingTopics harus berisi label yang dikenal`);
     }
 
     const summary = item["summary"];
     if (typeof summary !== "string" || summary.trim() === "") {
       warnings.push(`${rel}: belum ada "summary", generator follow-up memakai judul saja`);
+    }
+
+    if (item["currentInfoWarning"] === true) {
+      for (const key of ["retrievedAt", "lastReviewed", "reviewInterval", "freshness"]) {
+        const value = item[key];
+        if (typeof value !== "string" || value.trim() === "") {
+          errors.push(`${rel}: ${key} wajib diisi saat currentInfoWarning=true`);
+        }
+      }
     }
   }
 }

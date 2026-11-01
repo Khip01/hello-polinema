@@ -57,7 +57,7 @@ async function main() {
         title: "Hello Polinema API",
         description:
           "Chatbot informasi Politeknik Negeri Malang. " +
-          "Routing topik Laya, kartu statis, lalu peringkas.",
+          "Routing area broad Laya, knowledge terkurasi, lalu jawaban grounded.",
         version: "0.1.0",
         license: { name: "Apache-2.0" },
       },

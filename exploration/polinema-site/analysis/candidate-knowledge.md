@@ -15,9 +15,10 @@ These areas are closest to the current chatbot purpose and likely user needs:
 - scholarship overview and scholarship-system destination
 - contact and service destinations
 
-The current source review already shows that the old 19-item runtime base is
+The current source review already shows that the 19-item runtime base is
 missing Teknik Kimia, PSDKU, many study programs, scholarships, and current
-academic guidance.
+academic guidance. The existing items have provisional broad mappings only;
+they are not approval of the expanded runtime batch.
 
 ## Priority 2: current students and academic guidance
 

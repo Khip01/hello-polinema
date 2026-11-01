@@ -3,7 +3,20 @@
   "title": "Akreditasi Polinema",
   "topic": "profil",
   "summary": "Peringkat akreditasi institusi Baik Sekali dari BAN-PT, dan program studi memiliki akreditasi tersendiri. Tidak memuat peringkat per program studi.",
-  "tags": ["akreditasi", "peringkat", "b", "ban-pt"],
+  "tags": [
+    "akreditasi",
+    "peringkat",
+    "b",
+    "ban-pt"
+  ],
   "content": "Politeknik Negeri Malang telah terakreditasi dengan peringkat Baik Sekali dari Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT). Beberapa program studi juga memiliki akreditasi tersendiri dari lembaga akreditasi terkait.",
-  "source": "https://www.polinema.ac.id"
+  "source": "https://www.polinema.ac.id",
+  "routingTopics": [
+    "profil-institusi"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

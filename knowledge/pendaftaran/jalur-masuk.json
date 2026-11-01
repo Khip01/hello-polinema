@@ -3,7 +3,22 @@
   "title": "Jalur Masuk Polinema",
   "topic": "pendaftaran",
   "summary": "Tiga jalur masuk Polinema: SNBP, SNBT, dan Mandiri, dengan jadwal dan persyaratan yang berbeda. Tidak memuat kuota atau passing grade.",
-  "tags": ["jalur", "masuk", "snbp", "snbt", "mandiri", "daftar"],
+  "tags": [
+    "jalur",
+    "masuk",
+    "snbp",
+    "snbt",
+    "mandiri",
+    "daftar"
+  ],
   "content": "Pendaftaran mahasiswa baru Politeknik Negeri Malang melalui beberapa jalur masuk: SNBP (Seleksi Nasional Berdasarkan Prestasi), SNBT (Seleksi Nasional Berdasarkan Tes), dan Jalur Mandiri. Setiap jalur memiliki jadwal dan persyaratan yang berbeda.",
-  "source": "https://www.polinema.ac.id/pendaftaran"
+  "source": "https://www.polinema.ac.id/pendaftaran",
+  "routingTopics": [
+    "calon-mahasiswa"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "per-cycle",
+  "freshness": "dynamic",
+  "currentInfoWarning": true
 }

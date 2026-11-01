@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "taxonomyVersion": "taxonomy-v1",
+    "status": "draft",
+    "createdAt": "2026-11-01",
+    "purpose": "Initial broad-area routing evaluation before any training dataset freeze."
+  },
+  "items": [
+    {"id":"profil-institusi-01","label":"profil-institusi","text":"Polinema itu perguruan tinggi seperti apa?"},
+    {"id":"profil-institusi-02","label":"profil-institusi","text":"Kapan Polinema berdiri?"},
+    {"id":"profil-institusi-03","label":"profil-institusi","text":"Apa visi dan misi Politeknik Negeri Malang?"},
+    {"id":"profil-institusi-04","label":"profil-institusi","text":"Di kota mana kampus utama Polinema berada?"},
+    {"id":"program-studi-01","label":"program-studi","text":"Jurusan apa saja yang tersedia di Polinema?"},
+    {"id":"program-studi-02","label":"program-studi","text":"Program studi untuk belajar informatika di Polinema apa?"},
+    {"id":"program-studi-03","label":"program-studi","text":"Apa itu PSDKU Polinema?"},
+    {"id":"program-studi-04","label":"program-studi","text":"Program studi Teknik Kimia ada di Polinema atau tidak?"},
+    {"id":"calon-mahasiswa-01","label":"calon-mahasiswa","text":"Bagaimana cara mendaftar kuliah di Polinema?"},
+    {"id":"calon-mahasiswa-02","label":"calon-mahasiswa","text":"Jalur masuk Polinema ada apa saja?"},
+    {"id":"calon-mahasiswa-03","label":"calon-mahasiswa","text":"Apakah Polinema menyediakan beasiswa untuk mahasiswa?"},
+    {"id":"calon-mahasiswa-04","label":"calon-mahasiswa","text":"Di mana situs resmi untuk pendaftaran mahasiswa baru Polinema?"},
+    {"id":"akademik-01","label":"akademik","text":"Di mana saya melihat kalender akademik Polinema?"},
+    {"id":"akademik-02","label":"akademik","text":"Apa kegunaan pedoman akademik Polinema?"},
+    {"id":"akademik-03","label":"akademik","text":"Apa itu program MBKM di Polinema?"},
+    {"id":"akademik-04","label":"akademik","text":"Di mana melihat jadwal perkuliahan mahasiswa?"},
+    {"id":"layanan-kampus-01","label":"layanan-kampus","text":"Apa urusan mahasiswa yang ditangani BAK?"},
+    {"id":"layanan-kampus-02","label":"layanan-kampus","text":"PUSKOM Polinema menangani layanan apa?"},
+    {"id":"layanan-kampus-03","label":"layanan-kampus","text":"Bagaimana cara menghubungi Polinema?"},
+    {"id":"layanan-kampus-04","label":"layanan-kampus","text":"Di mana menemukan sistem informasi resmi Polinema?"},
+    {"id":"kehidupan-kampus-01","label":"kehidupan-kampus","text":"Fasilitas apa saja yang tersedia di kampus Polinema?"},
+    {"id":"kehidupan-kampus-02","label":"kehidupan-kampus","text":"Apa saja unit kegiatan mahasiswa di Polinema?"},
+    {"id":"kehidupan-kampus-03","label":"kehidupan-kampus","text":"Apakah Polinema memiliki layanan kesehatan untuk mahasiswa?"},
+    {"id":"kehidupan-kampus-04","label":"kehidupan-kampus","text":"Kehidupan mahasiswa di kampus Polinema seperti apa?"},
+    {"id":"informasi-institusi-01","label":"informasi-institusi","text":"Apa saja kegiatan penelitian terapan di Polinema?"},
+    {"id":"informasi-institusi-02","label":"informasi-institusi","text":"Di mana informasi pengabdian masyarakat Polinema?"},
+    {"id":"informasi-institusi-03","label":"informasi-institusi","text":"Bagaimana kerja sama Polinema dengan mitra?"},
+    {"id":"informasi-institusi-04","label":"informasi-institusi","text":"Di mana menemukan laporan dan dokumen akuntabilitas Polinema?"},
+    {"id":"luar-topik-01","label":"luar-topik","text":"Bagaimana cara membuat rendang padang?"},
+    {"id":"luar-topik-02","label":"luar-topik","text":"Tolong buatkan kode Python untuk menghitung luas lingkaran."},
+    {"id":"luar-topik-03","label":"luar-topik","text":"Cuaca di Malang hari ini bagaimana?"},
+    {"id":"luar-topik-04","label":"luar-topik","text":"Film apa yang bagus ditonton malam ini?"}
+  ]
+}

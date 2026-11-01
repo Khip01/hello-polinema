@@ -5,9 +5,11 @@
 - Exploration date: 2026-11-01
 - Source: https://www.polinema.ac.id/
 - Mode: read-only
-- Runtime knowledge changed: no
+- Runtime knowledge changed: provisional routing metadata only; expanded batch not approved
 - Laya labels changed: no
 - Dataset or training changed: no
+- Broad routing taxonomy: approved as `taxonomy-v1` on 2026-11-01
+- First runtime knowledge batch: not approved yet
 
 ## Completed
 
@@ -44,31 +46,29 @@
 
 ## Currently processing
 
-- Turning the 53-page source snapshot into focused page analyses.
+- Approving the first runtime knowledge batch from the candidate backlog.
 - Reconciling program names, education levels, PSDKU locations, and source dates.
 - Comparing current SPMB and scholarship destinations with old main-site prose.
+- Preparing a taxonomy-v1 routing evaluation before any training dataset.
 
 ## Next actions
 
-1. Analyze the highest-value pages first: admission, scholarship, calendar,
-   handbook, departments, programs, and PSDKU.
-2. Inspect linked PDF and image documents selectively, recording their URLs and
+1. Approve the first runtime knowledge batch from the candidate backlog.
+2. Map each approved item to its detailed `topic` and one or more v1
+   `routingTopics`.
+3. Inspect linked PDF and image documents selectively, recording their URLs and
    dates rather than copying every document into runtime knowledge.
-3. Produce a candidate knowledge list with priority, freshness, and proposed
-   answer behavior.
-4. Produce a candidate label list and compare broad versus fine-grained
-   routing.
-5. Review contradictions and stale terminology with the user.
-6. Only after taxonomy approval, change runtime `knowledge/*.json`.
-7. Design the web data-entry schema from the approved knowledge model.
+4. Resolve contradictions and stale terminology for approved items.
+5. Update runtime `knowledge/*.json` only after the batch is approved.
+6. Design the web data-entry schema from the approved knowledge model.
+7. Create evaluation questions for the new taxonomy before any training.
 
 ## Open decisions
 
-- Which website sections should become chatbot knowledge?
-- Which sections are static enough for local JSON?
-- Which semi-static pages require `last_reviewed` and a review interval?
-- Should admission and scholarship be separate candidate topics?
-- Should research, services, accountability, and campus life be included in
-  the first chatbot release or only linked?
+- Which v1 knowledge items are approved for the first runtime batch?
+- Which semi-static pages require `lastReviewed` and a review interval?
+- Which current PDF documents need OCR or manual transcription?
+- Should research, services, accountability, and campus life be factual items or
+  link-first guidance?
 - Which external systems are only destinations rather than knowledge sources?
-- What taxonomy snapshot should be used for any future Laya experiment?
+- What date and commit will freeze taxonomy-v1 for a future Laya experiment?

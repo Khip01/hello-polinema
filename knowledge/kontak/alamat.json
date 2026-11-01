@@ -3,7 +3,21 @@
   "title": "Alamat Polinema",
   "topic": "kontak",
   "summary": "Jl. Soekarno Hatta No. 9, Malang, Jawa Timur. Hanya alamat, tidak memuat nomor telepon atau email.",
-  "tags": ["alamat", "lokasi", "kampus", "jalan", "posisi"],
+  "tags": [
+    "alamat",
+    "lokasi",
+    "kampus",
+    "jalan",
+    "posisi"
+  ],
   "content": "Politeknik Negeri Malang beralamat di Jl. Soekarno Hatta No. 9, Malang, Jawa Timur. Kampus ini berlokasi strategis di pusat Kota Malang.",
-  "source": "https://www.polinema.ac.id/kontak"
+  "source": "https://www.polinema.ac.id/kontak",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

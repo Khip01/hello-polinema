@@ -3,7 +3,21 @@
   "title": "Nomor Telepon Polinema",
   "topic": "kontak",
   "summary": "Arahan ke halaman kontak resmi untuk nomor telepon Polinema. Tidak memuat nomor telepon spesifik.",
-  "tags": ["telepon", "nomor", "hp", "hubungi", "call"],
+  "tags": [
+    "telepon",
+    "nomor",
+    "hp",
+    "hubungi",
+    "call"
+  ],
   "content": "Informasi nomor telepon Politeknik Negeri Malang tersedia di halaman kontak situs resmi. Untuk pertanyaan lebih lanjut, silakan kunjungi https://www.polinema.ac.id/kontak.",
-  "source": "https://www.polinema.ac.id/kontak"
+  "source": "https://www.polinema.ac.id/kontak",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

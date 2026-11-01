@@ -72,9 +72,9 @@ export async function answerWithKnowledge(
 }
 
 /**
- * Generate follow-up questions yang natural berdasarkan pertanyaan user, topik,
- * dan katalog knowledge (judul + summary) sebagai pijakan anti halusinasi.
- * Setiap follow-up membawa label topik (untuk routing) dan teks pertanyaannya.
+ * Generate follow-up questions yang natural berdasarkan pertanyaan user, area
+ * routing, dan katalog knowledge (judul + summary) sebagai pijakan anti halusinasi.
+ * Setiap follow-up membawa area routing broad (untuk routing) dan teks pertanyaannya.
  */
 export async function generateFollowUps(
   userQuestion: string,
@@ -93,22 +93,22 @@ export async function generateFollowUps(
     "ATURAN:",
     "1. Pertanyaan harus relate dengan pertanyaan user sebelumnya.",
     "2. Pertanyaan harus menggunakan bahasa yang natural, ramah, dan tidak kaku.",
-    "3. Setiap pertanyaan harus merujuk ke salah satu topik yang tersedia.",
+    "3. Setiap pertanyaan harus merujuk ke salah satu area routing yang tersedia.",
     "4. Format output: JSON array berisi 2 objek dengan field `topic` dan `text`.",
-    "5. `topic` harus salah satu dari daftar topik yang tersedia (persis ejaannya).",
+    "5. `topic` harus salah satu dari daftar area routing yang tersedia (persis ejaannya).",
     "6. `text` adalah isi pertanyaan follow-up-nya.",
     "7. Setiap pertanyaan HARUS bisa dijawab dari daftar knowledge di bawah. " +
       "JANGAN mengusulkan pertanyaan yang di luar cakupan daftar itu.",
     "8. JANGAN mengulang pertanyaan user sebelumnya.",
     "",
     `Pertanyaan user sebelumnya: "${userQuestion}"`,
-    `Topik terdeteksi: ${detectedTopic}`,
-    `Topik yang tersedia (nilai field topic yang boleh dipakai): ${menuTopics.join(", ")}`,
+    `Area routing terdeteksi: ${detectedTopic}`,
+    `Area routing yang tersedia (nilai field topic yang boleh dipakai): ${menuTopics.join(", ")}`,
     "",
     "=== DAFTAR KNOWLEDGE YANG TERSEDIA (acuan isi pertanyaan) ===",
     catalog,
     "",
-    'Contoh output yang benar: [{"topic": "pendaftaran", "text": "Apa saja jalur masuk Polinema?"}, {"topic": "jurusan", "text": "Jurusan apa saja yang ada di Polinema?"}]',
+    'Contoh output yang benar: [{"topic": "calon-mahasiswa", "text": "Jalur masuk Polinema apa saja?"}, {"topic": "program-studi", "text": "Program studi apa saja yang ada di Polinema?"}]',
     "",
     "Buat 2 pertanyaan follow-up sekarang. Output HANYA JSON array, tanpa penjelasan lain.",
   ].join("\n");

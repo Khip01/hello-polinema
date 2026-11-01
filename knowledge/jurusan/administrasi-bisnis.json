@@ -3,7 +3,20 @@
   "title": "Jurusan Administrasi Bisnis",
   "topic": "jurusan",
   "summary": "Bidang administrasi bisnis dan manajemen serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": ["administrasi bisnis", "bisnis", "manajemen", "niaga"],
+  "tags": [
+    "administrasi bisnis",
+    "bisnis",
+    "manajemen",
+    "niaga"
+  ],
   "content": "Jurusan Administrasi Bisnis Polinema menawarkan program studi di bidang administrasi bisnis dan manajemen. Lulusan jurusan ini siap bekerja di perusahaan swasta, instansi pemerintah, dan organisasi.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan"
+  "source": "https://www.polinema.ac.id/akademik/jurusan",
+  "routingTopics": [
+    "program-studi"
+  ],
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-01",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
 }

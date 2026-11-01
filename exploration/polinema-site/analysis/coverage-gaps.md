@@ -1,7 +1,8 @@
 # Coverage Gaps
 
-The current runtime knowledge has 19 small JSON items across four folders:
-`profil`, `jurusan`, `pendaftaran`, and `kontak`.
+The current runtime knowledge has 19 small JSON items across four detailed
+folders: `profil`, `jurusan`, `pendaftaran`, and `kontak`. They are now mapped
+to broad `taxonomy-v1` routing areas through `routingTopics`.
 
 ## Missing or underrepresented areas
 

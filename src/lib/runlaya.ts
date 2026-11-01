@@ -1,6 +1,6 @@
 /**
  * Client untuk inference API runlaya (lihat repo runlaya).
- * hello-polinema tidak lagi menjalankan Laya sendiri; routing topik
+ * hello-polinema tidak lagi menjalankan Laya sendiri; routing area broad
  * dilakukan lewat POST /v1/predict, sehingga model bisa diganti tanpa
  * mengubah kode chatbot.
  *

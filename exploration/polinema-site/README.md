@@ -7,7 +7,10 @@ website before expanding the chatbot knowledge base.
 
 The exploration layer keeps source observations, page analysis, taxonomy
 candidates, and unresolved issues separate from the approved runtime
-knowledge in `../../knowledge/`.
+knowledge in `../../knowledge/`. The broad routing design is now approved as
+`taxonomy-v1`, but the first runtime knowledge batch is not yet approved. The
+runtime also has a separate taxonomy-v1 evaluator; its output must not be
+mixed with the historical five-label result.
 
 Do not copy every page into runtime knowledge automatically. A page becomes
 runtime knowledge only after its scope, freshness, usefulness, source, and
