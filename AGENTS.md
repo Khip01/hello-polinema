@@ -235,7 +235,7 @@ Jangan latih di laptop Ryzen 3 3250U dan jangan latih di the export machine RTX 
 
 ## Status eksekusi
 
-Terakhir diperbarui: 1 November 2026, setelah eksplorasi website dan persetujuan taxonomy-v1.
+Terakhir diperbarui: 15 November 2026, setelah review manusia dan evaluasi ulang pilot batch kedua.
 
 | Fase | Status | Bukti |
 |---|---|---|
@@ -296,8 +296,8 @@ diputuskan. Threshold belum ditetapkan.
 
 ### Yang belum dikerjakan
 
-- Pilot batch pertama taxonomy-v1 sudah dibuat dan diuji secara eksploratori: 8/16 (50%). Dua batas label layanan-kampus sudah disahkan peneliti; batch kedua menunjukkan hard-negative 2/8 dan ambiguous candidate hit 5/8.
-- Perluas dan review dataset taxonomy-v1, termasuk variasi bahasa, hard-negative, dan ambigu.
+- Pilot batch pertama taxonomy-v1 sudah dibuat dan diuji secara eksploratori: 8/16 (50%). Dua batas label layanan-kampus sudah disahkan peneliti. Batch kedua menghasilkan hard-negative 2/8 dan ambiguous candidate hit 5/8; review manusia menetapkan 8 hard-negative dipertahankan, 7 ambiguous memerlukan klarifikasi, dan 1 ambiguous sebagai profil-institusi.
+- Analisis error hard-negative dan rumuskan kebijakan klarifikasi sebelum memperluas serta membekukan dataset taxonomy-v1.
 - Bekukan dataset, criteria, model, dan commit sebelum A-B-C-D.
 - Tentukan threshold dari data validasi jika memang diperlukan oleh keputusan runtime.
 

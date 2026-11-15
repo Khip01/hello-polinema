@@ -1,19 +1,68 @@
 {
   "dataset_version": "pilot-v1-batch-2",
-  "status": "structural_validation_passed_semantic_review_pending_human",
+  "status": "structural_and_human_review_completed",
   "total_items": 16,
   "hard_negative_items": 8,
   "ambiguous_items": 8,
   "exact_duplicate_ids": 0,
   "exact_duplicate_texts": 0,
   "semantic_review": "first_pass_same_session",
-  "human_review": "pending",
-  "laya_routing": "not_started",
+  "human_review": {
+    "status": "completed",
+    "reviewer": "researcher",
+    "reviewed_at": "2026-11-15",
+    "hard_negative_retained": 8,
+    "ambiguous_clarification_required": 7,
+    "ambiguous_label_assigned": 1
+  },
+  "laya_routing": {
+    "status": "completed_exploratory_human_aligned",
+    "model": "laya-base",
+    "hard_negative": {
+      "correct": 2,
+      "total": 8,
+      "accuracy": 0.25
+    },
+    "ambiguous": {
+      "total": 8,
+      "predicted_in_candidate_set": 5,
+      "candidate_hit_rate": 0.625,
+      "accuracy": null,
+      "human_resolution": {
+        "clarification_required": 7,
+        "label_assigned": {
+          "correct": 0,
+          "total": 1,
+          "accuracy": 0
+        },
+        "clarification_behavior": {
+          "expected_clarification": 7,
+          "model_clarification_outputs": null,
+          "status": "not_evaluable_from_choice_output"
+        }
+      },
+      "note": "Tujuh item memerlukan klarifikasi dan tidak dihitung sebagai akurasi klasifikasi. Endpoint choice selalu mengembalikan satu label; perilaku klarifikasi belum memiliki output atau threshold yang dievaluasi."
+    },
+    "human_resolution": {
+      "clarification_required": 7,
+      "label_assigned": {
+        "correct": 0,
+        "total": 1,
+        "accuracy": 0
+      },
+      "clarification_behavior": {
+        "expected_clarification": 7,
+        "model_clarification_outputs": null,
+        "status": "not_evaluable_from_choice_output"
+      }
+    },
+    "accuracy_scope": "hard-negative only"
+  },
   "ambiguous_scoring": "excluded_until_clarification_policy",
   "limitations": [
-    "Label hard-negative masih provisional dan belum disahkan manusia.",
+    "Label hard-negative telah disahkan manusia berdasarkan REVIEW-BATCH2.md.",
     "Item ambiguous tidak memiliki gold label tunggal.",
-    "Review semantik belum independen dan belum disahkan manusia."
+    "Review semantik first-pass tetap bukan validasi independen lintas model."
   ],
   "cross_batch_duplicate_ids": 0,
   "cross_batch_duplicate_texts": 0

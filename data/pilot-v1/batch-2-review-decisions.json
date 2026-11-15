@@ -1,9 +1,11 @@
 {
   "dataset_version": "pilot-v1-batch-2",
-  "status": "first_pass_review_pending_human",
+  "status": "first_pass_review_completed_human_review_recorded",
   "reviewer": "xkiro/openai/gpt-6-luna",
   "independent_from_generator": false,
-  "human_confirmed": false,
+  "human_confirmed": true,
+  "human_review_file": "batch-2-human-review.json",
+  "human_reviewed_at": "2026-11-15",
   "decisions": [
     {"item_id":"hard-negative-pilot-001","decision":"accept","reviewed_label":"akademik","reason":"Kata Teknik Informatika menjadi pengalih, tetapi permintaan utamanya adalah jadwal kuliah.","confidence":"high"},
     {"item_id":"hard-negative-pilot-002","decision":"accept","reviewed_label":"calon-mahasiswa","reason":"Kata jadwal tidak mengubah maksud utama, yaitu waktu pembukaan pendaftaran mahasiswa baru.","confidence":"high"},
@@ -26,6 +28,6 @@
     "Hard-negative memiliki satu label rujukan provisional karena maksud utama masih dapat ditentukan.",
     "Ambiguous tidak dipaksa memiliki satu label rujukan; itemnya menguji kebutuhan klarifikasi.",
     "Review ini adalah first-pass pada sesi yang sama, bukan review LLM independen.",
-    "Pengesahan manusia untuk batch kedua belum dilakukan."
+    "Pengesahan manusia batch kedua dicatat terpisah dalam batch-2-human-review.json."
   ]
 }

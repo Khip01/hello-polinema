@@ -1,9 +1,27 @@
 {
   "dataset_version": "pilot-v1-batch-2",
-  "status": "pending",
+  "status": "completed",
   "reviewer": "researcher",
-  "reviewed_at": null,
-  "decisions": [],
-  "scope": "All eight hard-negative labels, all eight clarification expectations, and any disagreement with first-pass semantic review.",
-  "note": "Tidak ada item batch kedua yang ditandai tervalidasi manusia sebelum keputusan dicatat di sini."
+  "reviewed_at": "2026-11-15",
+  "all_items_reviewed": true,
+  "decisions": [
+    {"item_id":"hard-negative-pilot-001","group":"hard-negative","decision":"retain","final_label":"akademik","reason":"Pertanyaan memuat jadwal kuliah, sehingga masuk akademik."},
+    {"item_id":"hard-negative-pilot-002","group":"hard-negative","decision":"retain","final_label":"calon-mahasiswa","reason":"Pertanyaan menanyakan waktu pembukaan pendaftaran mahasiswa baru."},
+    {"item_id":"hard-negative-pilot-003","group":"hard-negative","decision":"retain","final_label":"kehidupan-kampus","reason":"Pertanyaan menanyakan cara mendaftar UKM, sehingga masuk kehidupan-kampus."},
+    {"item_id":"hard-negative-pilot-004","group":"hard-negative","decision":"retain","final_label":"layanan-kampus","reason":"Pertanyaan menanyakan bagian yang mengurus perubahan data mahasiswa."},
+    {"item_id":"hard-negative-pilot-005","group":"hard-negative","decision":"retain","final_label":"informasi-institusi","reason":"Pertanyaan menanyakan kerja sama Polinema dengan perusahaan untuk magang."},
+    {"item_id":"hard-negative-pilot-006","group":"hard-negative","decision":"retain","final_label":"layanan-kampus","reason":"Pertanyaan menanyakan tempat mengurus kartu mahasiswa yang hilang."},
+    {"item_id":"hard-negative-pilot-007","group":"hard-negative","decision":"retain","final_label":"luar-topik","reason":"Pertanyaan menanyakan perbaikan laptop, bukan informasi Polinema."},
+    {"item_id":"hard-negative-pilot-008","group":"hard-negative","decision":"retain","final_label":"informasi-institusi","reason":"Pertanyaan menanyakan tempat membaca berita kegiatan Polinema."},
+    {"item_id":"ambiguous-pilot-001","group":"ambiguous","decision":"clarification_required","final_label":null,"clarification":"Syarat untuk keperluan apa, pendaftaran mahasiswa baru atau urusan akademik?","reason":"Objek syarat belum disebutkan."},
+    {"item_id":"ambiguous-pilot-002","group":"ambiguous","decision":"clarification_required","final_label":null,"clarification":"Jadwal kegiatan apa yang ingin diketahui?","reason":"Kegiatan atau jadwal belum disebutkan."},
+    {"item_id":"ambiguous-pilot-003","group":"ambiguous","decision":"clarification_required","final_label":null,"clarification":"Urusan atau dokumen apa yang ingin diurus?","reason":"Urusan atau dokumen belum disebutkan."},
+    {"item_id":"ambiguous-pilot-004","group":"ambiguous","decision":"clarification_required","final_label":null,"clarification":"Program atau layanan apa untuk mahasiswa baru yang ingin diketahui?","reason":"Program atau layanan belum disebutkan."},
+    {"item_id":"ambiguous-pilot-005","group":"ambiguous","decision":"clarification_required","final_label":null,"clarification":"Kegiatan atau program apa yang ingin diikuti?","reason":"Kegiatan atau program belum disebutkan."},
+    {"item_id":"ambiguous-pilot-006","group":"ambiguous","decision":"clarification_required","final_label":null,"clarification":"Kerja sama yang dimaksud dalam bidang apa?","reason":"Jenis kerja sama dan konteksnya belum disebutkan."},
+    {"item_id":"ambiguous-pilot-007","group":"ambiguous","decision":"clarification_required","final_label":null,"clarification":"Program studi atau program akademik apa yang dimaksud?","reason":"Program yang dimaksud belum disebutkan."},
+    {"item_id":"ambiguous-pilot-008","group":"ambiguous","decision":"label_assigned","final_label":"profil-institusi","clarification":null,"reason":"Pertanyaan menanyakan lokasi kampus Polinema, yang termasuk identitas dan informasi umum institusi."}
+  ],
+  "scope": "All eight hard-negative labels and all eight ambiguous resolutions were reviewed by the researcher.",
+  "source": "REVIEW-BATCH2.md"
 }

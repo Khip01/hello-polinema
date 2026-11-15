@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-15T04:03:32.389Z",
+  "generated_at": "2026-11-15T16:47:42.195Z",
   "dataset_version": "pilot-v1-batch-2",
   "dataset_status": "draft",
   "taxonomy_version": "taxonomy-v1",
@@ -15,7 +15,25 @@
     "predicted_in_candidate_set": 5,
     "candidate_hit_rate": 0.625,
     "accuracy": null,
-    "note": "Laya choice selalu memilih satu label; pilot belum memiliki mekanisme klarifikasi yang dievaluasi."
+    "human_resolution": {
+      "clarification_required": 7,
+      "label_assigned": {
+        "correct": 0,
+        "total": 1,
+        "accuracy": 0
+      },
+      "clarification_behavior": {
+        "expected_clarification": 7,
+        "model_clarification_outputs": null,
+        "status": "not_evaluable_from_choice_output"
+      }
+    },
+    "note": "Tujuh item memerlukan klarifikasi dan tidak dihitung sebagai akurasi klasifikasi. Endpoint choice selalu mengembalikan satu label; perilaku klarifikasi belum memiliki output atau threshold yang dievaluasi."
+  },
+  "human_review": {
+    "status": "completed",
+    "reviewer": "researcher",
+    "reviewed_at": "2026-11-15"
   },
   "cases": [
     {
@@ -37,6 +55,10 @@
           "luar-topik": 0.0165
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "akademik",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": false,
       "predicted_in_candidate_set": null
     },
@@ -59,6 +81,10 @@
           "luar-topik": 0.0002
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "calon-mahasiswa",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": true,
       "predicted_in_candidate_set": null
     },
@@ -81,6 +107,10 @@
           "luar-topik": 0.0008
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "kehidupan-kampus",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": false,
       "predicted_in_candidate_set": null
     },
@@ -103,6 +133,10 @@
           "luar-topik": 0.0266
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "layanan-kampus",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": false,
       "predicted_in_candidate_set": null
     },
@@ -125,6 +159,10 @@
           "luar-topik": 0.1017
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "informasi-institusi",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": true,
       "predicted_in_candidate_set": null
     },
@@ -147,6 +185,10 @@
           "luar-topik": 0.0867
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "layanan-kampus",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": false,
       "predicted_in_candidate_set": null
     },
@@ -169,6 +211,10 @@
           "luar-topik": 0.1207
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "luar-topik",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": false,
       "predicted_in_candidate_set": null
     },
@@ -191,6 +237,10 @@
           "luar-topik": 0.023
         }
       },
+      "human_decision": "retain",
+      "human_final_label": "informasi-institusi",
+      "human_label_correct": null,
+      "clarification_required": false,
       "correct": false,
       "predicted_in_candidate_set": null
     },
@@ -213,6 +263,10 @@
           "luar-topik": 0.3879
         }
       },
+      "human_decision": "clarification_required",
+      "human_final_label": null,
+      "human_label_correct": null,
+      "clarification_required": true,
       "correct": null,
       "predicted_in_candidate_set": false,
       "candidate_labels": [
@@ -239,6 +293,10 @@
           "luar-topik": 0.052
         }
       },
+      "human_decision": "clarification_required",
+      "human_final_label": null,
+      "human_label_correct": null,
+      "clarification_required": true,
       "correct": null,
       "predicted_in_candidate_set": true,
       "candidate_labels": [
@@ -265,6 +323,10 @@
           "luar-topik": 0.0296
         }
       },
+      "human_decision": "clarification_required",
+      "human_final_label": null,
+      "human_label_correct": null,
+      "clarification_required": true,
       "correct": null,
       "predicted_in_candidate_set": true,
       "candidate_labels": [
@@ -291,6 +353,10 @@
           "luar-topik": 0.0039
         }
       },
+      "human_decision": "clarification_required",
+      "human_final_label": null,
+      "human_label_correct": null,
+      "clarification_required": true,
       "correct": null,
       "predicted_in_candidate_set": true,
       "candidate_labels": [
@@ -317,6 +383,10 @@
           "luar-topik": 0.0043
         }
       },
+      "human_decision": "clarification_required",
+      "human_final_label": null,
+      "human_label_correct": null,
+      "clarification_required": true,
       "correct": null,
       "predicted_in_candidate_set": false,
       "candidate_labels": [
@@ -343,6 +413,10 @@
           "luar-topik": 0.0516
         }
       },
+      "human_decision": "clarification_required",
+      "human_final_label": null,
+      "human_label_correct": null,
+      "clarification_required": true,
       "correct": null,
       "predicted_in_candidate_set": false,
       "candidate_labels": [
@@ -369,6 +443,10 @@
           "luar-topik": 0.1467
         }
       },
+      "human_decision": "clarification_required",
+      "human_final_label": null,
+      "human_label_correct": null,
+      "clarification_required": true,
       "correct": null,
       "predicted_in_candidate_set": true,
       "candidate_labels": [
@@ -395,6 +473,10 @@
           "luar-topik": 0.0081
         }
       },
+      "human_decision": "label_assigned",
+      "human_final_label": "profil-institusi",
+      "human_label_correct": false,
+      "clarification_required": false,
       "correct": null,
       "predicted_in_candidate_set": true,
       "candidate_labels": [
@@ -404,8 +486,10 @@
     }
   ],
   "limitations": [
-    "Label hard-negative masih provisional dan belum disahkan manusia.",
+    "Akurasi hard-negative memakai label final dari batch-2-human-review.json.",
     "Ambiguous tidak memiliki gold label tunggal; candidate_hit bukan akurasi.",
+    "Tujuh ambiguous dinilai sebagai kebutuhan klarifikasi, bukan akurasi label.",
+    "Satu ambiguous yang diberi label final dinilai terpisah melalui human_label_correct.",
     "Review semantik batch kedua belum independen dari generator.",
     "Hasil eksploratori ini bukan evaluasi final atau keputusan fine-tuning."
   ]

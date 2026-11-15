@@ -77,7 +77,7 @@ Detail endpoint dan contoh request/response di [`API.md`](API.md).
 | 0. Ekspor ONNX | Selesai | Model ONNX, dikelola di repo runlaya |
 | 1. Verifikasi model | Selesai | Lewat `npm run verify` dengan contoh taxonomy-v1 (API runlaya) |
 | 2. Evaluasi routing lama | Selesai | `choice` 80% vs `noul` 50% pada taxonomy lima label, 30 kalimat |
-| 2b. Pilot dataset taxonomy-v1 | Berjalan | Batch pertama 16 item: 8/16; batch kedua: hard-negative 2/8, ambiguous candidate hit 5/8; review manusia batch kedua masih menunggu |
+| 2b. Pilot dataset taxonomy-v1 | Berjalan | Batch pertama 16 item: 8/16; batch kedua: hard-negative 2/8, ambiguous candidate hit 5/8; review manusia selesai, 7 ambiguous memerlukan klarifikasi |
 | 2a. Evaluasi taxonomy-v1 | Selesai | Baseline `laya-base`: 13/32 (40,6%) pada dataset awal, hasil tersimpan di `data/results/routing-v1-latest.json` |
 | 3. API Fastify | Selesai | `POST /v1/ask` + Bearer + Scalar docs |
 | 4. Jawaban Gemini | Selesai | `gemini-3.5-flash-lite` + fallback |

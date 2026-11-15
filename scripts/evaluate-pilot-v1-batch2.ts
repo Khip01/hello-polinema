@@ -29,6 +29,23 @@ type Batch2Dataset = {
   items: Batch2Item[];
 };
 
+type HumanReviewDecision = {
+  item_id: string;
+  group: "hard-negative" | "ambiguous";
+  decision: "retain" | "clarification_required" | "label_assigned";
+  final_label: PilotLabel | null;
+  reason: string;
+};
+
+type HumanReview = {
+  dataset_version: string;
+  status: string;
+  reviewer: string;
+  reviewed_at: string;
+  all_items_reviewed: boolean;
+  decisions: HumanReviewDecision[];
+};
+
 type Batch2Result = {
   generated_at: string;
   dataset_version: string;
@@ -46,7 +63,25 @@ type Batch2Result = {
     predicted_in_candidate_set: number;
     candidate_hit_rate: number;
     accuracy: null;
+    human_resolution: {
+      clarification_required: number;
+      label_assigned: {
+        correct: number;
+        total: number;
+        accuracy: number;
+      };
+      clarification_behavior: {
+        expected_clarification: number;
+        model_clarification_outputs: null;
+        status: string;
+      };
+    };
     note: string;
+  };
+  human_review: {
+    status: string;
+    reviewer: string;
+    reviewed_at: string;
   };
   cases: Array<{
     id: string;
@@ -59,6 +94,10 @@ type Batch2Result = {
       confidence: number;
       probabilities: Record<string, number>;
     };
+    human_decision: HumanReviewDecision["decision"];
+    human_final_label: PilotLabel | null;
+    human_label_correct: boolean | null;
+    clarification_required: boolean;
     correct: boolean | null;
     predicted_in_candidate_set: boolean | null;
   }>;
@@ -68,6 +107,7 @@ type Batch2Result = {
 const DATASET_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-draft.json", import.meta.url));
 const REPORT_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-validation-report.json", import.meta.url));
 const OUTPUT_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-laya-results.json", import.meta.url));
+const HUMAN_REVIEW_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-human-review.json", import.meta.url));
 
 function round(value: number): number {
   return Number(value.toFixed(6));
@@ -108,8 +148,43 @@ function loadDataset(raw: string): Batch2Dataset {
   return dataset as Batch2Dataset;
 }
 
+function loadHumanReview(raw: string, itemIds: Set<string>): Map<string, HumanReviewDecision> {
+  const review = JSON.parse(raw) as HumanReview;
+  if (
+    review.dataset_version !== "pilot-v1-batch-2" ||
+    review.status !== "completed" ||
+    !review.all_items_reviewed ||
+    !Array.isArray(review.decisions) ||
+    review.decisions.length !== itemIds.size
+  ) {
+    throw new Error("Keputusan manusia batch kedua belum lengkap atau belum berstatus completed.");
+  }
+  const decisions = new Map(review.decisions.map((decision) => [decision.item_id, decision]));
+  if (decisions.size !== itemIds.size || [...itemIds].some((itemId) => !decisions.has(itemId))) {
+    throw new Error("Keputusan manusia batch kedua tidak mencakup semua item dataset.");
+  }
+  for (const decision of decisions.values()) {
+    if (decision.group === "hard-negative" && (decision.decision !== "retain" || !isLabel(decision.final_label))) {
+      throw new Error(`Keputusan manusia ${decision.item_id} tidak memiliki label hard-negative yang sah.`);
+    }
+    if (decision.group === "ambiguous") {
+      const validClarification = decision.decision === "clarification_required" && decision.final_label === null;
+      const validAssignedLabel = decision.decision === "label_assigned" && isLabel(decision.final_label);
+      if (!validClarification && !validAssignedLabel) {
+        throw new Error(`Keputusan manusia ambiguous ${decision.item_id} tidak valid.`);
+      }
+    }
+  }
+  return decisions;
+}
+
 async function main(): Promise<void> {
   const dataset = loadDataset(await readFile(DATASET_PATH, "utf8"));
+  const humanReviewData = JSON.parse(await readFile(HUMAN_REVIEW_PATH, "utf8")) as HumanReview;
+  const humanReview = loadHumanReview(
+    JSON.stringify(humanReviewData),
+    new Set(dataset.items.map((item) => item.id)),
+  );
   const model = runlayaModel();
   const outputs = await predictBatch(dataset.items.map((item) => item.text), { topic: CHOICE_QUESTION }, model);
   const cases: Batch2Result["cases"] = [];
@@ -117,11 +192,14 @@ async function main(): Promise<void> {
   let hardNegativeTotal = 0;
   let ambiguousCandidateHit = 0;
   let ambiguousTotal = 0;
+  let ambiguousClarificationRequired = 0;
+  let ambiguousLabelAssignedCorrect = 0;
+  let ambiguousLabelAssignedTotal = 0;
 
   console.log(`Model: ${model} lewat API runlaya`);
   console.log(`Taxonomy: ${dataset.meta.taxonomy_version}`);
   console.log(`Dataset: ${dataset.items.length} kalimat`);
-  console.log("Ambiguous tidak dimasukkan ke akurasi karena tidak memiliki gold label tunggal.");
+  console.log("Tujuh ambiguous dievaluasi sebagai kebutuhan klarifikasi, bukan akurasi label.");
 
   for (const [index, item] of dataset.items.entries()) {
     const output = outputs[index];
@@ -131,8 +209,10 @@ async function main(): Promise<void> {
     const probabilities = Object.fromEntries(
       Object.entries(answer?.probabilities ?? {}).map(([label, probability]) => [label, round(probability)]),
     );
+    const humanDecision = humanReview.get(item.id);
+    if (!humanDecision) throw new Error(`Keputusan manusia hilang untuk ${item.id}`);
     const isHardNegative = item.group === "hard-negative";
-    const correct = isHardNegative ? predicted === item.label : null;
+    const correct = isHardNegative ? predicted === humanDecision.final_label : null;
     const candidateHit = item.group === "ambiguous" ? item.candidate_labels?.includes(predicted as PilotLabel) ?? false : null;
     if (isHardNegative) {
       hardNegativeTotal += 1;
@@ -140,6 +220,11 @@ async function main(): Promise<void> {
     } else {
       ambiguousTotal += 1;
       if (candidateHit) ambiguousCandidateHit += 1;
+      if (humanDecision.decision === "clarification_required") ambiguousClarificationRequired += 1;
+      if (humanDecision.decision === "label_assigned") {
+        ambiguousLabelAssignedTotal += 1;
+        if (predicted === humanDecision.final_label) ambiguousLabelAssignedCorrect += 1;
+      }
     }
     const resultCase: Batch2Result["cases"][number] = {
       id: item.id,
@@ -147,6 +232,10 @@ async function main(): Promise<void> {
       group: item.group,
       label: item.label,
       choice: { predicted, confidence: round(answer?.confidence ?? 0), probabilities },
+      human_decision: humanDecision.decision,
+      human_final_label: humanDecision.final_label,
+      human_label_correct: humanDecision.decision === "label_assigned" ? predicted === humanDecision.final_label : null,
+      clarification_required: humanDecision.decision === "clarification_required",
       correct,
       predicted_in_candidate_set: candidateHit,
     };
@@ -171,12 +260,32 @@ async function main(): Promise<void> {
       predicted_in_candidate_set: ambiguousCandidateHit,
       candidate_hit_rate: round(ambiguousCandidateHit / ambiguousTotal),
       accuracy: null,
-      note: "Laya choice selalu memilih satu label; pilot belum memiliki mekanisme klarifikasi yang dievaluasi.",
+      human_resolution: {
+        clarification_required: ambiguousClarificationRequired,
+        label_assigned: {
+          correct: ambiguousLabelAssignedCorrect,
+          total: ambiguousLabelAssignedTotal,
+          accuracy: round(ambiguousLabelAssignedCorrect / ambiguousLabelAssignedTotal),
+        },
+        clarification_behavior: {
+          expected_clarification: ambiguousClarificationRequired,
+          model_clarification_outputs: null,
+          status: "not_evaluable_from_choice_output",
+        },
+      },
+      note: "Tujuh item memerlukan klarifikasi dan tidak dihitung sebagai akurasi klasifikasi. Endpoint choice selalu mengembalikan satu label; perilaku klarifikasi belum memiliki output atau threshold yang dievaluasi.",
+    },
+    human_review: {
+      status: humanReviewData.status,
+      reviewer: humanReviewData.reviewer,
+      reviewed_at: humanReviewData.reviewed_at,
     },
     cases,
     limitations: [
-      "Label hard-negative masih provisional dan belum disahkan manusia.",
+      "Akurasi hard-negative memakai label final dari batch-2-human-review.json.",
       "Ambiguous tidak memiliki gold label tunggal; candidate_hit bukan akurasi.",
+      "Tujuh ambiguous dinilai sebagai kebutuhan klarifikasi, bukan akurasi label.",
+      "Satu ambiguous yang diberi label final dinilai terpisah melalui human_label_correct.",
       "Review semantik batch kedua belum independen dari generator.",
       "Hasil eksploratori ini bukan evaluasi final atau keputusan fine-tuning.",
     ],
@@ -186,16 +295,19 @@ async function main(): Promise<void> {
   await writeFile(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
   const validation = JSON.parse(await readFile(REPORT_PATH, "utf8")) as Record<string, unknown>;
   validation.laya_routing = {
-    status: "completed_exploratory",
+    status: "completed_exploratory_human_aligned",
     model,
     hard_negative: report.hard_negative,
     ambiguous: report.ambiguous,
+    human_resolution: report.ambiguous.human_resolution,
     accuracy_scope: "hard-negative only",
   };
   await writeFile(REPORT_PATH, `${JSON.stringify(validation, null, 2)}\n`);
 
   console.log(`\nHard-negative: ${hardNegativeCorrect}/${hardNegativeTotal} (${(report.hard_negative.accuracy * 100).toFixed(1)}%)`);
   console.log(`Ambiguous candidate hit: ${ambiguousCandidateHit}/${ambiguousTotal} (${(report.ambiguous.candidate_hit_rate * 100).toFixed(1)}%, bukan akurasi)`);
+  console.log(`Ambiguous clarification required: ${ambiguousClarificationRequired}/${ambiguousTotal} (perilaku klarifikasi, bukan akurasi)`);
+  console.log(`Ambiguous assigned-label match: ${ambiguousLabelAssignedCorrect}/${ambiguousLabelAssignedTotal}`);
   console.log(`Detail: ${OUTPUT_PATH}`);
 }
 

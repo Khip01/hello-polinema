@@ -37,9 +37,26 @@ type FirstBatchDataset = {
   items: Array<{ id: string; text: string }>;
 };
 
+type HumanReviewDecision = {
+  item_id: string;
+  group: "hard-negative" | "ambiguous";
+  decision: "retain" | "clarification_required" | "label_assigned";
+  final_label: PilotLabel | null;
+};
+
+type HumanReview = {
+  dataset_version: string;
+  status: string;
+  reviewer: string;
+  reviewed_at: string;
+  all_items_reviewed: boolean;
+  decisions: HumanReviewDecision[];
+};
+
 const BATCH2_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-draft.json", import.meta.url));
 const FIRST_BATCH_PATH = fileURLToPath(new URL("../data/pilot-v1/dataset-reviewed.json", import.meta.url));
 const REPORT_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-validation-report.json", import.meta.url));
+const HUMAN_REVIEW_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-human-review.json", import.meta.url));
 const LABELS: PilotLabel[] = [
   "profil-institusi",
   "program-studi",
@@ -63,9 +80,45 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+async function loadHumanReview(): Promise<HumanReview | null> {
+  try {
+    return JSON.parse(await readFile(HUMAN_REVIEW_PATH, "utf8")) as HumanReview;
+  } catch {
+    return null;
+  }
+}
+
+function summarizeHumanReview(review: HumanReview | null, itemIds: Set<string>): Record<string, unknown> | "pending" {
+  if (!review || review.status !== "completed" || review.dataset_version !== "pilot-v1-batch-2" || !review.all_items_reviewed) {
+    return "pending";
+  }
+  if (!Array.isArray(review.decisions) || review.decisions.length !== itemIds.size) return "pending";
+  const decisions = new Map(review.decisions.map((decision) => [decision.item_id, decision]));
+  if (decisions.size !== itemIds.size || [...itemIds].some((itemId) => !decisions.has(itemId))) return "pending";
+  const hardNegativeRetained = review.decisions.filter(
+    (decision) => decision.group === "hard-negative" && decision.decision === "retain" && isLabel(decision.final_label),
+  ).length;
+  const ambiguousClarificationRequired = review.decisions.filter(
+    (decision) => decision.group === "ambiguous" && decision.decision === "clarification_required" && decision.final_label === null,
+  ).length;
+  const ambiguousLabelAssigned = review.decisions.filter(
+    (decision) => decision.group === "ambiguous" && decision.decision === "label_assigned" && isLabel(decision.final_label),
+  ).length;
+  if (hardNegativeRetained !== 8 || ambiguousClarificationRequired !== 7 || ambiguousLabelAssigned !== 1) return "pending";
+  return {
+    status: "completed",
+    reviewer: review.reviewer,
+    reviewed_at: review.reviewed_at,
+    hard_negative_retained: hardNegativeRetained,
+    ambiguous_clarification_required: ambiguousClarificationRequired,
+    ambiguous_label_assigned: ambiguousLabelAssigned,
+  };
+}
+
 async function main(): Promise<void> {
   const dataset = JSON.parse(await readFile(BATCH2_PATH, "utf8")) as Partial<Batch2Dataset>;
   const firstBatch = JSON.parse(await readFile(FIRST_BATCH_PATH, "utf8")) as FirstBatchDataset;
+  const humanReview = await loadHumanReview();
   if (!dataset.meta || dataset.meta.taxonomy_version !== "taxonomy-v1") {
     fail("Batch kedua harus memiliki meta.taxonomy_version = taxonomy-v1.");
   }
@@ -142,7 +195,10 @@ async function main(): Promise<void> {
   }
 
   const report = JSON.parse(await readFile(REPORT_PATH, "utf8")) as Record<string, unknown>;
-  report.status = "structural_validation_passed_semantic_review_pending_human";
+  const humanReviewSummary = summarizeHumanReview(humanReview, ids);
+  report.status = humanReviewSummary === "pending"
+    ? "structural_validation_passed_semantic_review_pending_human"
+    : "structural_and_human_review_completed";
   report.total_items = dataset.items.length;
   report.hard_negative_items = hardNegativeCount;
   report.ambiguous_items = ambiguousCount;
@@ -151,8 +207,8 @@ async function main(): Promise<void> {
   report.cross_batch_duplicate_ids = 0;
   report.cross_batch_duplicate_texts = 0;
   report.semantic_review = "first_pass_same_session";
-  report.human_review = "pending";
-  report.laya_routing = "not_started";
+  report.human_review = humanReviewSummary;
+  if (!report.laya_routing || typeof report.laya_routing !== "object") report.laya_routing = "not_started";
   report.ambiguous_scoring = "excluded_until_clarification_policy";
   await writeFile(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 
@@ -164,7 +220,7 @@ async function main(): Promise<void> {
   console.log("within-batch exact duplicate texts: 0");
   console.log("cross-batch exact duplicate IDs: 0");
   console.log("cross-batch exact duplicate texts: 0");
-  console.log("semantic review: recorded, human confirmation pending");
+  console.log(`human review: ${humanReviewSummary === "pending" ? "pending" : "completed"}`);
 }
 
 main().catch((error: unknown) => {
