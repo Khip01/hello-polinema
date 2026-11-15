@@ -12,6 +12,8 @@
     "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify-model.ts",
     "verify:knowledge": "node scripts/verify-knowledge.ts",
+    "validate:pilot": "node scripts/validate-pilot-v1.ts",
+    "evaluate:pilot": "node scripts/evaluate-pilot-v1.ts",
     "evaluate:routing": "node scripts/evaluate-routing.ts",
     "evaluate:routing:v1": "node scripts/evaluate-routing-v1.ts",
     "start": "node src/server.ts"

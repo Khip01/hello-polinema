@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "status": "semantically-reviewed-pending-human",
+    "taxonomy_version": "taxonomy-v1",
+    "generated_by": "xkiro/openai/gpt-6-luna",
+    "reviewed_by": ["xkiro/openai/gpt-6-luna"],
+    "review_independence": "same-session first pass; not an independent review",
+    "validated_by_human": false,
+    "human_review_sample_count": 0,
+    "human_review_selection": "belum dilakukan",
+    "date": "2026-11-14",
+    "prompt_version": "pilot-v1-draft",
+    "source_version": "taxonomy-v1-baseline-2026-11-01",
+    "split_version": "pilot-v1-draft",
+    "purpose": "Uji awal taxonomy, schema, proses review, dan routing Laya; bukan dataset final.",
+    "review_scope": "First-pass semantic review of item labels and within-label distinctness; human confirmation and independent cross-model review are pending."
+  },
+  "items": [
+    {"id":"profil-institusi-pilot-001","text":"Polinema itu perguruan tinggi seperti apa?","label":"profil-institusi","group":"in-scope","style":"formal","source":"synthetic-pilot-v1"},
+    {"id":"profil-institusi-pilot-002","text":"Polinema berdiri pada tahun berapa?","label":"profil-institusi","group":"in-scope","style":"telegraphic","source":"synthetic-pilot-v1"},
+    {"id":"program-studi-pilot-001","text":"Program studi apa saja yang tersedia di Polinema?","label":"program-studi","group":"in-scope","style":"formal","source":"synthetic-pilot-v1"},
+    {"id":"program-studi-pilot-002","text":"Ada prodi Teknik Informatika di Polinema tidak?","label":"program-studi","group":"in-scope","style":"sehari-hari","source":"synthetic-pilot-v1"},
+    {"id":"calon-mahasiswa-pilot-001","text":"Gimana cara daftar kuliah di Polinema?","label":"calon-mahasiswa","group":"in-scope","style":"sehari-hari","source":"synthetic-pilot-v1"},
+    {"id":"calon-mahasiswa-pilot-002","text":"Syarat masuk Polinema apa saja?","label":"calon-mahasiswa","group":"in-scope","style":"telegraphic","source":"synthetic-pilot-v1"},
+    {"id":"akademik-pilot-001","text":"Di mana saya bisa melihat kalender akademik Polinema?","label":"akademik","group":"in-scope","style":"formal","source":"synthetic-pilot-v1"},
+    {"id":"akademik-pilot-002","text":"Jadwal kuliah mahasiswa dilihat lewat sistem apa?","label":"akademik","group":"in-scope","style":"semi-formal","source":"synthetic-pilot-v1"},
+    {"id":"layanan-kampus-pilot-001","text":"Bagaimana cara menghubungi Polinema?","label":"layanan-kampus","group":"in-scope","style":"formal","source":"synthetic-pilot-v1"},
+    {"id":"layanan-kampus-pilot-002","text":"Urusan mahasiswa apa yang ditangani bagian layanan akademik?","label":"layanan-kampus","group":"in-scope","style":"semi-formal","source":"synthetic-pilot-v1"},
+    {"id":"kehidupan-kampus-pilot-001","text":"Fasilitas apa saja yang tersedia di kampus Polinema?","label":"kehidupan-kampus","group":"in-scope","style":"formal","source":"synthetic-pilot-v1"},
+    {"id":"kehidupan-kampus-pilot-002","text":"UKM apa saja yang bisa diikuti mahasiswa Polinema?","label":"kehidupan-kampus","group":"in-scope","style":"sehari-hari","source":"synthetic-pilot-v1"},
+    {"id":"informasi-institusi-pilot-001","text":"Apa saja kegiatan penelitian terapan di Polinema?","label":"informasi-institusi","group":"in-scope","style":"formal","source":"synthetic-pilot-v1"},
+    {"id":"informasi-institusi-pilot-002","text":"Polinema punya kerja sama dengan mitra apa saja?","label":"informasi-institusi","group":"in-scope","style":"sehari-hari","source":"synthetic-pilot-v1"},
+    {"id":"luar-topik-pilot-001","text":"Tolong buatkan kode Python untuk menghitung luas lingkaran.","label":"luar-topik","group":"out-of-scope","style":"formal","source":"synthetic-pilot-v1"},
+    {"id":"luar-topik-pilot-002","text":"Bagaimana cara memasak rendang yang enak?","label":"luar-topik","group":"out-of-scope","style":"sehari-hari","source":"synthetic-pilot-v1"}
+  ]
+}

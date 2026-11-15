@@ -1,0 +1,26 @@
+{
+  "dataset_version": "pilot-v1-draft",
+  "status": "structural_validation_passed_semantic_review_pending_human",
+  "valid_json": true,
+  "total_items": 16,
+  "duplicate_ids": 0,
+  "exact_duplicate_texts": 0,
+  "invalid_labels": 0,
+  "empty_texts": 0,
+  "items_per_label": 2,
+  "within_label_near_duplicate_pairs": 0,
+  "semantic_review": "first_pass_same_session",
+  "human_review": "pending_for_two_boundary_items",
+  "laya_routing": {
+    "status": "completed_exploratory",
+    "model": "laya-base",
+    "correct": 8,
+    "total": 16,
+    "accuracy": 0.5
+  },
+  "limitations": [
+    "Label rujukan belum disahkan manusia.",
+    "Review semantik belum independen dari generator.",
+    "Batch ini belum mencakup hard-negative dan ambiguous."
+  ]
+}

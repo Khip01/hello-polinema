@@ -296,6 +296,7 @@ diputuskan. Threshold belum ditetapkan.
 
 ### Yang belum dikerjakan
 
+- Pilot batch pertama taxonomy-v1 sudah dibuat dan diuji secara eksploratori: 8/16 (50%). Dua batas label layanan-kampus menunggu pengesahan manusia.
 - Perluas dan review dataset taxonomy-v1, termasuk variasi bahasa, hard-negative, dan ambigu.
 - Bekukan dataset, criteria, model, dan commit sebelum A-B-C-D.
 - Tentukan threshold dari data validasi jika memang diperlukan oleh keputusan runtime.
