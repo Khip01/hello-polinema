@@ -14,6 +14,8 @@
     "verify:knowledge": "node scripts/verify-knowledge.ts",
     "validate:pilot": "node scripts/validate-pilot-v1.ts",
     "evaluate:pilot": "node scripts/evaluate-pilot-v1.ts",
+    "validate:pilot:batch2": "node scripts/validate-pilot-v1-batch2.ts",
+    "evaluate:pilot:batch2": "node scripts/evaluate-pilot-v1-batch2.ts",
     "evaluate:routing": "node scripts/evaluate-routing.ts",
     "evaluate:routing:v1": "node scripts/evaluate-routing-v1.ts",
     "start": "node src/server.ts"

@@ -1,9 +1,16 @@
 {
   "dataset_version": "pilot-v1-draft",
-  "status": "semantically_reviewed_pending_human",
+  "status": "semantically_reviewed_partially_human_confirmed",
   "reviewer": "xkiro/openai/gpt-6-luna",
   "independent_from_generator": false,
   "human_confirmed": false,
+  "human_confirmation": {
+    "confirmed_by": "researcher",
+    "confirmed_at": "2026-11-15",
+    "scope": "two boundary items",
+    "decision": "both remain layanan-kampus",
+    "full_dataset_confirmed": false
+  },
   "decisions": [
     {"item_id":"profil-institusi-pilot-001","decision":"accept","reason":"Pertanyaan meminta gambaran umum identitas institusi.","confidence":"high"},
     {"item_id":"profil-institusi-pilot-002","decision":"accept","reason":"Pertanyaan meminta sejarah pendirian institusi.","confidence":"high"},
@@ -13,8 +20,8 @@
     {"item_id":"calon-mahasiswa-pilot-002","decision":"accept","reason":"Pertanyaan meminta persyaratan masuk sebagai calon mahasiswa.","confidence":"high"},
     {"item_id":"akademik-pilot-001","decision":"accept","reason":"Pertanyaan meminta lokasi informasi kalender akademik.","confidence":"high"},
     {"item_id":"akademik-pilot-002","decision":"accept","reason":"Pertanyaan meminta kanal informasi jadwal perkuliahan.","confidence":"high"},
-    {"item_id":"layanan-kampus-pilot-001","decision":"needs_human_review","reason":"Kontak umum Polinema dapat masuk layanan-kampus, tetapi batasnya dengan profil-institusi perlu disahkan manusia.","confidence":"medium"},
-    {"item_id":"layanan-kampus-pilot-002","decision":"needs_human_review","reason":"Frasa layanan akademik dapat dibaca sebagai layanan-kampus atau akademik; label perlu disahkan manusia.","confidence":"low"},
+    {"item_id":"layanan-kampus-pilot-001","decision":"accept","reason":"Kontak umum Polinema diperlakukan sebagai layanan-kampus sesuai keputusan peneliti.","confidence":"medium","human_confirmed":true,"human_confirmed_at":"2026-11-15"},
+    {"item_id":"layanan-kampus-pilot-002","decision":"accept","reason":"Cakupan layanan akademik diperlakukan sebagai layanan-kampus sesuai keputusan peneliti.","confidence":"medium","human_confirmed":true,"human_confirmed_at":"2026-11-15"},
     {"item_id":"kehidupan-kampus-pilot-001","decision":"accept","reason":"Pertanyaan meminta informasi fasilitas kampus.","confidence":"high"},
     {"item_id":"kehidupan-kampus-pilot-002","decision":"accept","reason":"Pertanyaan meminta informasi kegiatan mahasiswa melalui UKM.","confidence":"high"},
     {"item_id":"informasi-institusi-pilot-001","decision":"accept","reason":"Pertanyaan meminta informasi penelitian terapan sebagai kegiatan kelembagaan.","confidence":"high"},
@@ -35,8 +42,8 @@
   "notes": [
     "Review ini adalah first-pass pada sesi yang sama dengan pembuatan draft, bukan review LLM independen.",
     "Tidak ada near-duplicate yang terlihat pada delapan pasangan dalam label yang sama.",
-    "Dua item layanan-kampus memiliki batas label yang perlu disahkan manusia.",
-    "Review lintas semua pasangan label dan pengesahan manusia belum dilakukan.",
+    "Dua item layanan-kampus telah disahkan peneliti sebagai layanan-kampus pada 2026-11-15.",
+    "Pengesahan manusia masih parsial; review lintas semua pasangan label belum dilakukan.",
     "Batch ini belum mencakup hard-negative atau ambiguous; hasil tidak boleh digeneralisasikan ke dua kelompok tersebut.",
     "Laya boleh diuji sebagai routing terhadap label provisional, tetapi hasilnya belum menjadi evaluasi final."
   ]

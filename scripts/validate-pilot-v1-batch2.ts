@@ -1,0 +1,173 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
+type PilotLabel =
+  | "profil-institusi"
+  | "program-studi"
+  | "calon-mahasiswa"
+  | "akademik"
+  | "layanan-kampus"
+  | "kehidupan-kampus"
+  | "informasi-institusi"
+  | "luar-topik";
+
+type Batch2Item = {
+  id: string;
+  text: string;
+  label: PilotLabel | null;
+  group: "hard-negative" | "ambiguous";
+  style: string;
+  source: string;
+  confusable_with?: PilotLabel;
+  candidate_labels?: PilotLabel[];
+  ambiguity_reason?: string;
+  expected_resolution?: "clarification_required";
+};
+
+type Batch2Dataset = {
+  meta: {
+    taxonomy_version: string;
+    batch: string;
+    [key: string]: unknown;
+  };
+  items: Batch2Item[];
+};
+
+type FirstBatchDataset = {
+  items: Array<{ id: string; text: string }>;
+};
+
+const BATCH2_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-draft.json", import.meta.url));
+const FIRST_BATCH_PATH = fileURLToPath(new URL("../data/pilot-v1/dataset-reviewed.json", import.meta.url));
+const REPORT_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-validation-report.json", import.meta.url));
+const LABELS: PilotLabel[] = [
+  "profil-institusi",
+  "program-studi",
+  "calon-mahasiswa",
+  "akademik",
+  "layanan-kampus",
+  "kehidupan-kampus",
+  "informasi-institusi",
+  "luar-topik",
+];
+
+function isLabel(value: unknown): value is PilotLabel {
+  return typeof value === "string" && LABELS.includes(value as PilotLabel);
+}
+
+function isBatch2Item(value: unknown): value is Batch2Item {
+  return typeof value === "object" && value !== null;
+}
+
+function fail(message: string): never {
+  throw new Error(message);
+}
+
+async function main(): Promise<void> {
+  const dataset = JSON.parse(await readFile(BATCH2_PATH, "utf8")) as Partial<Batch2Dataset>;
+  const firstBatch = JSON.parse(await readFile(FIRST_BATCH_PATH, "utf8")) as FirstBatchDataset;
+  if (!dataset.meta || dataset.meta.taxonomy_version !== "taxonomy-v1") {
+    fail("Batch kedua harus memiliki meta.taxonomy_version = taxonomy-v1.");
+  }
+  if (dataset.meta.batch !== "pilot-v1-batch-2") {
+    fail("Batch kedua harus memiliki meta.batch = pilot-v1-batch-2.");
+  }
+  if (!Array.isArray(dataset.items) || dataset.items.length !== 16) {
+    fail("Batch kedua harus memiliki tepat 16 item.");
+  }
+
+  const ids = new Set<string>();
+  const texts = new Set<string>();
+  const firstIds = new Set(firstBatch.items.map((item) => item.id));
+  const firstTexts = new Set(firstBatch.items.map((item) => item.text));
+  const errors: string[] = [];
+  let hardNegativeCount = 0;
+  let ambiguousCount = 0;
+
+  for (const [index, item] of dataset.items.entries()) {
+    const name = isBatch2Item(item) && typeof item.id === "string" ? item.id : `item-${index + 1}`;
+    if (!isBatch2Item(item)) {
+      errors.push(`${name}: bukan objek`);
+      continue;
+    }
+    if (typeof item.id !== "string" || item.id.length === 0 || ids.has(item.id)) {
+      errors.push(`${name}: ID kosong atau duplikat pada batch kedua`);
+    }
+    if (typeof item.text !== "string" || item.text.length === 0 || texts.has(item.text)) {
+      errors.push(`${name}: teks kosong atau duplikat pada batch kedua`);
+    }
+    if (typeof item.id === "string" && firstIds.has(item.id)) {
+      errors.push(`${name}: ID sudah ada pada batch pertama`);
+    }
+    if (typeof item.text === "string" && firstTexts.has(item.text)) {
+      errors.push(`${name}: teks sudah ada pada batch pertama`);
+    }
+    if (!item.style || !item.source) errors.push(`${name}: metadata item tidak lengkap`);
+
+    if (item.group === "hard-negative") {
+      hardNegativeCount += 1;
+      if (!isLabel(item.label)) errors.push(`${name}: hard-negative harus memiliki label rujukan`);
+      if (!isLabel(item.confusable_with) || item.confusable_with === item.label) {
+        errors.push(`${name}: confusable_with harus berupa label lain yang sah`);
+      }
+    } else if (item.group === "ambiguous") {
+      ambiguousCount += 1;
+      if (item.label !== null) errors.push(`${name}: ambiguous harus memiliki label null`);
+      if (
+        !Array.isArray(item.candidate_labels) ||
+        item.candidate_labels.length < 2 ||
+        new Set(item.candidate_labels).size !== item.candidate_labels.length ||
+        item.candidate_labels.some((label) => !isLabel(label))
+      ) {
+        errors.push(`${name}: candidate_labels ambiguous tidak valid`);
+      }
+      if (!item.ambiguity_reason || item.expected_resolution !== "clarification_required") {
+        errors.push(`${name}: alasan atau resolusi ambiguous tidak lengkap`);
+      }
+    } else {
+      errors.push(`${name}: group harus hard-negative atau ambiguous`);
+    }
+    if (typeof item.id === "string") ids.add(item.id);
+    if (typeof item.text === "string") texts.add(item.text);
+  }
+
+  if (hardNegativeCount !== 8) errors.push(`Jumlah hard-negative harus 8, ditemukan ${hardNegativeCount}`);
+  if (ambiguousCount !== 8) errors.push(`Jumlah ambiguous harus 8, ditemukan ${ambiguousCount}`);
+
+  if (errors.length > 0) {
+    console.error("pilot-v1 batch-2 validation: FAIL");
+    for (const error of errors) console.error(`- ${error}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const report = JSON.parse(await readFile(REPORT_PATH, "utf8")) as Record<string, unknown>;
+  report.status = "structural_validation_passed_semantic_review_pending_human";
+  report.total_items = dataset.items.length;
+  report.hard_negative_items = hardNegativeCount;
+  report.ambiguous_items = ambiguousCount;
+  report.exact_duplicate_ids = 0;
+  report.exact_duplicate_texts = 0;
+  report.cross_batch_duplicate_ids = 0;
+  report.cross_batch_duplicate_texts = 0;
+  report.semantic_review = "first_pass_same_session";
+  report.human_review = "pending";
+  report.laya_routing = "not_started";
+  report.ambiguous_scoring = "excluded_until_clarification_policy";
+  await writeFile(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+
+  console.log("pilot-v1 batch-2 validation: PASS");
+  console.log(`items: ${dataset.items.length}`);
+  console.log(`hard-negative: ${hardNegativeCount}`);
+  console.log(`ambiguous: ${ambiguousCount}`);
+  console.log("within-batch exact duplicate IDs: 0");
+  console.log("within-batch exact duplicate texts: 0");
+  console.log("cross-batch exact duplicate IDs: 0");
+  console.log("cross-batch exact duplicate texts: 0");
+  console.log("semantic review: recorded, human confirmation pending");
+}
+
+main().catch((error: unknown) => {
+  console.error(`pilot-v1 batch-2 validation: ${error instanceof Error ? error.message : String(error)}`);
+  process.exitCode = 1;
+});

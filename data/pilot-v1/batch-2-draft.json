@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "status": "draft",
+    "batch": "pilot-v1-batch-2",
+    "taxonomy_version": "taxonomy-v1",
+    "generated_by": "xkiro/openai/gpt-6-luna",
+    "reviewed_by": [],
+    "review_independence": "same-session first pass pending human confirmation",
+    "validated_by_human": false,
+    "human_review_sample_count": 0,
+    "human_review_selection": "belum dilakukan",
+    "date": "2026-11-15",
+    "prompt_version": "pilot-v1-batch-2-draft",
+    "source_version": "taxonomy-v1-baseline-2026-11-01",
+    "split_version": "pilot-v1-batch-2",
+    "purpose": "Menguji hard-negative dan kebutuhan klarifikasi pada item ambiguous.",
+    "note": "Item ambiguous tidak memiliki satu label rujukan yang sah sebelum kebijakan klarifikasi ditetapkan."
+  },
+  "items": [
+    {
+      "id": "hard-negative-pilot-001",
+      "text": "Saya mahasiswa Teknik Informatika di Polinema. Jadwal kuliah semester saya dilihat di mana?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "style": "semi-formal",
+      "confusable_with": "program-studi",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "hard-negative-pilot-002",
+      "text": "Kapan pendaftaran mahasiswa baru Polinema dibuka?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "style": "formal",
+      "confusable_with": "akademik",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "hard-negative-pilot-003",
+      "text": "Saya mau ikut UKM, bagaimana cara mendaftarnya?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "confusable_with": "calon-mahasiswa",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "hard-negative-pilot-004",
+      "text": "Saya perlu mengubah data mahasiswa. Mengurusnya melalui bagian mana?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "style": "formal",
+      "confusable_with": "akademik",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "hard-negative-pilot-005",
+      "text": "Polinema bekerja sama dengan perusahaan mana untuk kegiatan magang?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "style": "formal",
+      "confusable_with": "kehidupan-kampus",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "hard-negative-pilot-006",
+      "text": "Di mana saya mengurus kartu mahasiswa yang hilang?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "style": "telegraphic",
+      "confusable_with": "kehidupan-kampus",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "hard-negative-pilot-007",
+      "text": "Saya kuliah di Polinema dan laptop saya rusak. Apakah jurusan informatika bisa memperbaikinya?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "confusable_with": "program-studi",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "hard-negative-pilot-008",
+      "text": "Di mana saya membaca berita terbaru tentang kegiatan Polinema?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "style": "semi-formal",
+      "confusable_with": "kehidupan-kampus",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-001",
+      "text": "Syaratnya apa saja?",
+      "label": null,
+      "candidate_labels": ["calon-mahasiswa", "akademik"],
+      "group": "ambiguous",
+      "style": "telegraphic",
+      "ambiguity_reason": "Objek syarat tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-002",
+      "text": "Jadwalnya kapan?",
+      "label": null,
+      "candidate_labels": ["akademik", "calon-mahasiswa"],
+      "group": "ambiguous",
+      "style": "telegraphic",
+      "ambiguity_reason": "Kegiatan atau jadwal yang dimaksud tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-003",
+      "text": "Bisa mengurusnya di mana?",
+      "label": null,
+      "candidate_labels": ["layanan-kampus", "akademik"],
+      "group": "ambiguous",
+      "style": "sehari-hari",
+      "ambiguity_reason": "Urusan yang hendak diurus tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-004",
+      "text": "Yang untuk mahasiswa baru itu bagaimana?",
+      "label": null,
+      "candidate_labels": ["calon-mahasiswa", "kehidupan-kampus"],
+      "group": "ambiguous",
+      "style": "sehari-hari",
+      "ambiguity_reason": "Program atau layanan untuk mahasiswa baru tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-005",
+      "text": "Ada yang bisa diikuti mahasiswa?",
+      "label": null,
+      "candidate_labels": ["kehidupan-kampus", "program-studi"],
+      "group": "ambiguous",
+      "style": "sehari-hari",
+      "ambiguity_reason": "Kegiatan atau program yang dimaksud tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-006",
+      "text": "Kerja samanya dengan siapa?",
+      "label": null,
+      "candidate_labels": ["informasi-institusi", "program-studi"],
+      "group": "ambiguous",
+      "style": "telegraphic",
+      "ambiguity_reason": "Jenis kerja sama atau konteksnya tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-007",
+      "text": "Programnya ada yang malam?",
+      "label": null,
+      "candidate_labels": ["program-studi", "akademik"],
+      "group": "ambiguous",
+      "style": "sehari-hari",
+      "ambiguity_reason": "Program studi atau program akademik yang dimaksud tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    },
+    {
+      "id": "ambiguous-pilot-008",
+      "text": "Kampusnya di mana?",
+      "label": null,
+      "candidate_labels": ["profil-institusi", "kehidupan-kampus"],
+      "group": "ambiguous",
+      "style": "telegraphic",
+      "ambiguity_reason": "Kampus atau lokasi fasilitas yang dimaksud tidak disebutkan.",
+      "expected_resolution": "clarification_required",
+      "source": "synthetic-pilot-v1-batch-2"
+    }
+  ]
+}

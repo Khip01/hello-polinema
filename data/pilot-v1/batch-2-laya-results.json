@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-11-15T04:03:32.389Z",
+  "dataset_version": "pilot-v1-batch-2",
+  "dataset_status": "draft",
+  "taxonomy_version": "taxonomy-v1",
+  "model": "laya-base",
+  "case_count": 16,
+  "hard_negative": {
+    "correct": 2,
+    "total": 8,
+    "accuracy": 0.25
+  },
+  "ambiguous": {
+    "total": 8,
+    "predicted_in_candidate_set": 5,
+    "candidate_hit_rate": 0.625,
+    "accuracy": null,
+    "note": "Laya choice selalu memilih satu label; pilot belum memiliki mekanisme klarifikasi yang dievaluasi."
+  },
+  "cases": [
+    {
+      "id": "hard-negative-pilot-001",
+      "text": "Saya mahasiswa Teknik Informatika di Polinema. Jadwal kuliah semester saya dilihat di mana?",
+      "group": "hard-negative",
+      "label": "akademik",
+      "choice": {
+        "predicted": "program-studi",
+        "confidence": 0.4111,
+        "probabilities": {
+          "profil-institusi": 0.0084,
+          "program-studi": 0.4141,
+          "calon-mahasiswa": 0.2197,
+          "akademik": 0.3318,
+          "layanan-kampus": 0.001,
+          "kehidupan-kampus": 0.0064,
+          "informasi-institusi": 0.0021,
+          "luar-topik": 0.0165
+        }
+      },
+      "correct": false,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "hard-negative-pilot-002",
+      "text": "Kapan pendaftaran mahasiswa baru Polinema dibuka?",
+      "group": "hard-negative",
+      "label": "calon-mahasiswa",
+      "choice": {
+        "predicted": "calon-mahasiswa",
+        "confidence": 0.979,
+        "probabilities": {
+          "profil-institusi": 0.0001,
+          "program-studi": 0.0006,
+          "calon-mahasiswa": 0.994,
+          "akademik": 0.0038,
+          "layanan-kampus": 0.0001,
+          "kehidupan-kampus": 0.0008,
+          "informasi-institusi": 0.0003,
+          "luar-topik": 0.0002
+        }
+      },
+      "correct": true,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "hard-negative-pilot-003",
+      "text": "Saya mau ikut UKM, bagaimana cara mendaftarnya?",
+      "group": "hard-negative",
+      "label": "kehidupan-kampus",
+      "choice": {
+        "predicted": "calon-mahasiswa",
+        "confidence": 0.9593,
+        "probabilities": {
+          "profil-institusi": 0.0002,
+          "program-studi": 0.0045,
+          "calon-mahasiswa": 0.9879,
+          "akademik": 0.0035,
+          "layanan-kampus": 0.0004,
+          "kehidupan-kampus": 0.001,
+          "informasi-institusi": 0.0019,
+          "luar-topik": 0.0008
+        }
+      },
+      "correct": false,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "hard-negative-pilot-004",
+      "text": "Saya perlu mengubah data mahasiswa. Mengurusnya melalui bagian mana?",
+      "group": "hard-negative",
+      "label": "layanan-kampus",
+      "choice": {
+        "predicted": "akademik",
+        "confidence": 0.3271,
+        "probabilities": {
+          "profil-institusi": 0.013,
+          "program-studi": 0.0312,
+          "calon-mahasiswa": 0.1096,
+          "akademik": 0.5543,
+          "layanan-kampus": 0.0274,
+          "kehidupan-kampus": 0.1829,
+          "informasi-institusi": 0.0552,
+          "luar-topik": 0.0266
+        }
+      },
+      "correct": false,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "hard-negative-pilot-005",
+      "text": "Polinema bekerja sama dengan perusahaan mana untuk kegiatan magang?",
+      "group": "hard-negative",
+      "label": "informasi-institusi",
+      "choice": {
+        "predicted": "informasi-institusi",
+        "confidence": 0.2448,
+        "probabilities": {
+          "profil-institusi": 0.0384,
+          "program-studi": 0.2889,
+          "calon-mahasiswa": 0.0084,
+          "akademik": 0.2099,
+          "layanan-kampus": 0.011,
+          "kehidupan-kampus": 0.0177,
+          "informasi-institusi": 0.324,
+          "luar-topik": 0.1017
+        }
+      },
+      "correct": true,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "hard-negative-pilot-006",
+      "text": "Di mana saya mengurus kartu mahasiswa yang hilang?",
+      "group": "hard-negative",
+      "label": "layanan-kampus",
+      "choice": {
+        "predicted": "kehidupan-kampus",
+        "confidence": 0.1572,
+        "probabilities": {
+          "profil-institusi": 0.0855,
+          "program-studi": 0.0091,
+          "calon-mahasiswa": 0.0436,
+          "akademik": 0.2265,
+          "layanan-kampus": 0.054,
+          "kehidupan-kampus": 0.3379,
+          "informasi-institusi": 0.1567,
+          "luar-topik": 0.0867
+        }
+      },
+      "correct": false,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "hard-negative-pilot-007",
+      "text": "Saya kuliah di Polinema dan laptop saya rusak. Apakah jurusan informatika bisa memperbaikinya?",
+      "group": "hard-negative",
+      "label": "luar-topik",
+      "choice": {
+        "predicted": "akademik",
+        "confidence": 0.3325,
+        "probabilities": {
+          "profil-institusi": 0.0124,
+          "program-studi": 0.3547,
+          "calon-mahasiswa": 0.0184,
+          "akademik": 0.4137,
+          "layanan-kampus": 0.0148,
+          "kehidupan-kampus": 0.0121,
+          "informasi-institusi": 0.0532,
+          "luar-topik": 0.1207
+        }
+      },
+      "correct": false,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "hard-negative-pilot-008",
+      "text": "Di mana saya membaca berita terbaru tentang kegiatan Polinema?",
+      "group": "hard-negative",
+      "label": "informasi-institusi",
+      "choice": {
+        "predicted": "akademik",
+        "confidence": 0.2883,
+        "probabilities": {
+          "profil-institusi": 0.0305,
+          "program-studi": 0.0769,
+          "calon-mahasiswa": 0.0607,
+          "akademik": 0.461,
+          "layanan-kampus": 0.0181,
+          "kehidupan-kampus": 0.0411,
+          "informasi-institusi": 0.2887,
+          "luar-topik": 0.023
+        }
+      },
+      "correct": false,
+      "predicted_in_candidate_set": null
+    },
+    {
+      "id": "ambiguous-pilot-001",
+      "text": "Syaratnya apa saja?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "luar-topik",
+        "confidence": 0.2121,
+        "probabilities": {
+          "profil-institusi": 0.0247,
+          "program-studi": 0.09,
+          "calon-mahasiswa": 0.0174,
+          "akademik": 0.2641,
+          "layanan-kampus": 0.0268,
+          "kehidupan-kampus": 0.0797,
+          "informasi-institusi": 0.1094,
+          "luar-topik": 0.3879
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": false,
+      "candidate_labels": [
+        "calon-mahasiswa",
+        "akademik"
+      ]
+    },
+    {
+      "id": "ambiguous-pilot-002",
+      "text": "Jadwalnya kapan?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "akademik",
+        "confidence": 0.5281,
+        "probabilities": {
+          "profil-institusi": 0.011,
+          "program-studi": 0.0712,
+          "calon-mahasiswa": 0.0094,
+          "akademik": 0.7553,
+          "layanan-kampus": 0.0182,
+          "kehidupan-kampus": 0.0524,
+          "informasi-institusi": 0.0306,
+          "luar-topik": 0.052
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": true,
+      "candidate_labels": [
+        "akademik",
+        "calon-mahasiswa"
+      ]
+    },
+    {
+      "id": "ambiguous-pilot-003",
+      "text": "Bisa mengurusnya di mana?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "layanan-kampus",
+        "confidence": 0.3731,
+        "probabilities": {
+          "profil-institusi": 0.0192,
+          "program-studi": 0.0844,
+          "calon-mahasiswa": 0.0047,
+          "akademik": 0.0548,
+          "layanan-kampus": 0.5994,
+          "kehidupan-kampus": 0.0368,
+          "informasi-institusi": 0.1711,
+          "luar-topik": 0.0296
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": true,
+      "candidate_labels": [
+        "layanan-kampus",
+        "akademik"
+      ]
+    },
+    {
+      "id": "ambiguous-pilot-004",
+      "text": "Yang untuk mahasiswa baru itu bagaimana?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "calon-mahasiswa",
+        "confidence": 0.8611,
+        "probabilities": {
+          "profil-institusi": 0.001,
+          "program-studi": 0.01,
+          "calon-mahasiswa": 0.9478,
+          "akademik": 0.018,
+          "layanan-kampus": 0.0023,
+          "kehidupan-kampus": 0.0138,
+          "informasi-institusi": 0.0031,
+          "luar-topik": 0.0039
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": true,
+      "candidate_labels": [
+        "calon-mahasiswa",
+        "kehidupan-kampus"
+      ]
+    },
+    {
+      "id": "ambiguous-pilot-005",
+      "text": "Ada yang bisa diikuti mahasiswa?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "calon-mahasiswa",
+        "confidence": 0.6965,
+        "probabilities": {
+          "profil-institusi": 0.0013,
+          "program-studi": 0.0171,
+          "calon-mahasiswa": 0.8438,
+          "akademik": 0.074,
+          "layanan-kampus": 0.0033,
+          "kehidupan-kampus": 0.0527,
+          "informasi-institusi": 0.0034,
+          "luar-topik": 0.0043
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": false,
+      "candidate_labels": [
+        "kehidupan-kampus",
+        "program-studi"
+      ]
+    },
+    {
+      "id": "ambiguous-pilot-006",
+      "text": "Kerja samanya dengan siapa?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "calon-mahasiswa",
+        "confidence": 0.082,
+        "probabilities": {
+          "profil-institusi": 0.0446,
+          "program-studi": 0.1517,
+          "calon-mahasiswa": 0.2672,
+          "akademik": 0.2136,
+          "layanan-kampus": 0.0716,
+          "kehidupan-kampus": 0.0988,
+          "informasi-institusi": 0.101,
+          "luar-topik": 0.0516
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": false,
+      "candidate_labels": [
+        "informasi-institusi",
+        "program-studi"
+      ]
+    },
+    {
+      "id": "ambiguous-pilot-007",
+      "text": "Programnya ada yang malam?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "program-studi",
+        "confidence": 0.1808,
+        "probabilities": {
+          "profil-institusi": 0.0105,
+          "program-studi": 0.2849,
+          "calon-mahasiswa": 0.022,
+          "akademik": 0.2752,
+          "layanan-kampus": 0.0697,
+          "kehidupan-kampus": 0.1652,
+          "informasi-institusi": 0.0258,
+          "luar-topik": 0.1467
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": true,
+      "candidate_labels": [
+        "program-studi",
+        "akademik"
+      ]
+    },
+    {
+      "id": "ambiguous-pilot-008",
+      "text": "Kampusnya di mana?",
+      "group": "ambiguous",
+      "label": null,
+      "choice": {
+        "predicted": "kehidupan-kampus",
+        "confidence": 0.5918,
+        "probabilities": {
+          "profil-institusi": 0.0033,
+          "program-studi": 0.0302,
+          "calon-mahasiswa": 0.0043,
+          "akademik": 0.0504,
+          "layanan-kampus": 0.1309,
+          "kehidupan-kampus": 0.7645,
+          "informasi-institusi": 0.0083,
+          "luar-topik": 0.0081
+        }
+      },
+      "correct": null,
+      "predicted_in_candidate_set": true,
+      "candidate_labels": [
+        "profil-institusi",
+        "kehidupan-kampus"
+      ]
+    }
+  ],
+  "limitations": [
+    "Label hard-negative masih provisional dan belum disahkan manusia.",
+    "Ambiguous tidak memiliki gold label tunggal; candidate_hit bukan akurasi.",
+    "Review semantik batch kedua belum independen dari generator.",
+    "Hasil eksploratori ini bukan evaluasi final atau keputusan fine-tuning."
+  ]
+}

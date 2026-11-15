@@ -1,19 +1,21 @@
 {
   "meta": {
-    "status": "semantically-reviewed-pending-human",
+    "status": "semantically-reviewed-partially-human-confirmed",
     "taxonomy_version": "taxonomy-v1",
     "generated_by": "xkiro/openai/gpt-6-luna",
     "reviewed_by": ["xkiro/openai/gpt-6-luna"],
     "review_independence": "same-session first pass; not an independent review",
     "validated_by_human": false,
-    "human_review_sample_count": 0,
-    "human_review_selection": "belum dilakukan",
+    "human_review_sample_count": 2,
+    "human_review_selection": "Dua item yang ditandai needs_human_review pada first-pass, disahkan pengguna pada 2026-11-15 sebagai layanan-kampus.",
+    "human_review_status": "partial",
+    "human_review_date": "2026-11-15",
     "date": "2026-11-14",
     "prompt_version": "pilot-v1-draft",
     "source_version": "taxonomy-v1-baseline-2026-11-01",
     "split_version": "pilot-v1-draft",
     "purpose": "Uji awal taxonomy, schema, proses review, dan routing Laya; bukan dataset final.",
-    "review_scope": "First-pass semantic review of item labels and within-label distinctness; human confirmation and independent cross-model review are pending."
+    "review_scope": "First-pass semantic review of item labels and within-label distinctness; two boundary labels were confirmed by the researcher, while full human validation and independent cross-model review remain pending."
   },
   "items": [
     {"id":"profil-institusi-pilot-001","text":"Polinema itu perguruan tinggi seperti apa?","label":"profil-institusi","group":"in-scope","style":"formal","source":"synthetic-pilot-v1"},

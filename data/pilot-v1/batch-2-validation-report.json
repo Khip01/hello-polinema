@@ -1,0 +1,20 @@
+{
+  "dataset_version": "pilot-v1-batch-2",
+  "status": "structural_validation_passed_semantic_review_pending_human",
+  "total_items": 16,
+  "hard_negative_items": 8,
+  "ambiguous_items": 8,
+  "exact_duplicate_ids": 0,
+  "exact_duplicate_texts": 0,
+  "semantic_review": "first_pass_same_session",
+  "human_review": "pending",
+  "laya_routing": "not_started",
+  "ambiguous_scoring": "excluded_until_clarification_policy",
+  "limitations": [
+    "Label hard-negative masih provisional dan belum disahkan manusia.",
+    "Item ambiguous tidak memiliki gold label tunggal.",
+    "Review semantik belum independen dan belum disahkan manusia."
+  ],
+  "cross_batch_duplicate_ids": 0,
+  "cross_batch_duplicate_texts": 0
+}

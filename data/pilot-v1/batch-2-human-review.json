@@ -1,0 +1,9 @@
+{
+  "dataset_version": "pilot-v1-batch-2",
+  "status": "pending",
+  "reviewer": "researcher",
+  "reviewed_at": null,
+  "decisions": [],
+  "scope": "All eight hard-negative labels, all eight clarification expectations, and any disagreement with first-pass semantic review.",
+  "note": "Tidak ada item batch kedua yang ditandai tervalidasi manusia sebelum keputusan dicatat di sini."
+}

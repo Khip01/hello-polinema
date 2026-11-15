@@ -1,0 +1,31 @@
+{
+  "dataset_version": "pilot-v1-batch-2",
+  "status": "first_pass_review_pending_human",
+  "reviewer": "xkiro/openai/gpt-6-luna",
+  "independent_from_generator": false,
+  "human_confirmed": false,
+  "decisions": [
+    {"item_id":"hard-negative-pilot-001","decision":"accept","reviewed_label":"akademik","reason":"Kata Teknik Informatika menjadi pengalih, tetapi permintaan utamanya adalah jadwal kuliah.","confidence":"high"},
+    {"item_id":"hard-negative-pilot-002","decision":"accept","reviewed_label":"calon-mahasiswa","reason":"Kata jadwal tidak mengubah maksud utama, yaitu waktu pembukaan pendaftaran mahasiswa baru.","confidence":"high"},
+    {"item_id":"hard-negative-pilot-003","decision":"accept","reviewed_label":"kehidupan-kampus","reason":"Kata mendaftar menjadi pengalih, tetapi objeknya adalah keikutsertaan dalam UKM.","confidence":"high"},
+    {"item_id":"hard-negative-pilot-004","decision":"accept","reviewed_label":"layanan-kampus","reason":"Pengubahan data adalah urusan layanan resmi, bukan pertanyaan tentang materi akademik.","confidence":"medium"},
+    {"item_id":"hard-negative-pilot-005","decision":"accept","reviewed_label":"informasi-institusi","reason":"Pertanyaan meminta informasi kerja sama institusi, meskipun konteks magang menyentuh kehidupan mahasiswa.","confidence":"medium"},
+    {"item_id":"hard-negative-pilot-006","decision":"accept","reviewed_label":"layanan-kampus","reason":"Pengurusan kartu mahasiswa yang hilang merupakan layanan administrasi.","confidence":"high"},
+    {"item_id":"hard-negative-pilot-007","decision":"accept","reviewed_label":"luar-topik","reason":"Kata jurusan dan Polinema menjadi pengalih, tetapi permintaan perbaikan laptop berada di luar cakupan.","confidence":"high"},
+    {"item_id":"hard-negative-pilot-008","decision":"accept","reviewed_label":"informasi-institusi","reason":"Pertanyaan meminta kanal berita kelembagaan, bukan kegiatan mahasiswa tertentu.","confidence":"medium"},
+    {"item_id":"ambiguous-pilot-001","decision":"requires_clarification","candidate_labels":["calon-mahasiswa","akademik"],"reason":"Tidak ada objek syarat yang dapat menetapkan satu routing.","confidence":"high"},
+    {"item_id":"ambiguous-pilot-002","decision":"requires_clarification","candidate_labels":["akademik","calon-mahasiswa"],"reason":"Tidak ada kegiatan yang menjadi rujukan jadwal.","confidence":"high"},
+    {"item_id":"ambiguous-pilot-003","decision":"requires_clarification","candidate_labels":["layanan-kampus","akademik"],"reason":"Tidak ada urusan atau dokumen yang menjadi objek pengurusan.","confidence":"high"},
+    {"item_id":"ambiguous-pilot-004","decision":"requires_clarification","candidate_labels":["calon-mahasiswa","kehidupan-kampus"],"reason":"Tidak ada program atau layanan yang dirujuk.","confidence":"high"},
+    {"item_id":"ambiguous-pilot-005","decision":"requires_clarification","candidate_labels":["kehidupan-kampus","program-studi"],"reason":"Kata diikuti dapat merujuk kegiatan mahasiswa atau program studi.","confidence":"medium"},
+    {"item_id":"ambiguous-pilot-006","decision":"requires_clarification","candidate_labels":["informasi-institusi","program-studi"],"reason":"Jenis kerja sama dan konteksnya hilang.","confidence":"high"},
+    {"item_id":"ambiguous-pilot-007","decision":"requires_clarification","candidate_labels":["program-studi","akademik"],"reason":"Program yang dimaksud dapat berupa program studi atau program akademik.","confidence":"high"},
+    {"item_id":"ambiguous-pilot-008","decision":"requires_clarification","candidate_labels":["profil-institusi","kehidupan-kampus"],"reason":"Rujukan kampus atau lokasi fasilitas tidak cukup spesifik.","confidence":"medium"}
+  ],
+  "notes": [
+    "Hard-negative memiliki satu label rujukan provisional karena maksud utama masih dapat ditentukan.",
+    "Ambiguous tidak dipaksa memiliki satu label rujukan; itemnya menguji kebutuhan klarifikasi.",
+    "Review ini adalah first-pass pada sesi yang sama, bukan review LLM independen.",
+    "Pengesahan manusia untuk batch kedua belum dilakukan."
+  ]
+}
