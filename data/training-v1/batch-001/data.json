@@ -1,0 +1,683 @@
+{
+  "meta": {
+    "dataset_version": "training-v1-candidate-batch-001",
+    "status": "candidate_quality_reviewed_pending_freeze",
+    "taxonomy_version": "taxonomy-v1",
+    "generated_by": "xkiro/openai/gpt-6-luna",
+    "reviewed_by": [
+      "xkiro/openai/gpt-6.1-sol",
+      "researcher"
+    ],
+    "review_independence": "cross-variant LLM review plus researcher approval; not independent cross-family validation",
+    "validated_by_human": true,
+    "human_review_status": "completed",
+    "human_review_sample_count": 80,
+    "date": "2026-11-16",
+    "prompt_version": "training-v1-candidate-batch-001",
+    "source_version": "taxonomy-v1-baseline-2026-11-01",
+    "split_version": "training-v1-candidate-batch-001",
+    "purpose": "Kandidat awal pool data training routing taxonomy-v1; belum boleh dipakai training sebelum quality review.",
+    "not_for_training_until": "split train/validation/test dibekukan",
+    "distribution_note": "Batch awal diseimbangkan per label, bukan keputusan ukuran dataset final.",
+    "human_review_date": "2026-11-18",
+    "human_review_selection": "Seluruh 80 item ditinjau; peneliti menyetujui 9 rekomendasi Sol dan rebalance group hard-negative."
+  },
+  "items": [
+    {
+      "id": "training-v1-candidate-001",
+      "text": "Polinema dikenal sebagai perguruan tinggi dengan karakter pendidikan seperti apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-002",
+      "text": "Kapan Polinema mulai berdiri sebagai perguruan tinggi vokasi?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-003",
+      "text": "Visi Polinema mengarah pada keunggulan di bidang apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-004",
+      "text": "Bagaimana status akreditasi institusi Polinema?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-005",
+      "text": "Alamat kampus utama Polinema berada di daerah mana?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "style": "semi-formal",
+      "confusable_with": "kehidupan-kampus",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-006",
+      "text": "Apa misi Polinema dalam pendidikan dan pengabdian?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-007",
+      "text": "Struktur organisasi Polinema?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "style": "telegraphic",
+      "confusable_with": "informasi-institusi",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-008",
+      "text": "Polinema itu kampus negeri atau swasta?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-009",
+      "text": "Mitra industri apa saja yang bekerja sama dengan Polinema untuk magang?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "style": "formal",
+      "confusable_with": "kehidupan-kampus",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-010",
+      "text": "Sistem akademik di Polinema dipakai untuk mengatur apa saja?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "style": "semi-formal",
+      "confusable_with": "layanan-kampus",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-011",
+      "text": "Sebutkan pilihan jurusan yang ada di Polinema.",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-012",
+      "text": "Saya ingin belajar bidang komputer, prodi Polinema yang cocok apa?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-013",
+      "text": "Jenjang diploma yang bisa dipilih di Polinema apa saja?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-014",
+      "text": "Program studi apa yang tersedia di PSDKU Polinema?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "style": "semi-formal",
+      "confusable_with": "profil-institusi",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-015",
+      "text": "Lulusan program studi bisnis Polinema biasanya bekerja di bidang apa?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-016",
+      "text": "Ada prodi elektro di Polinema gak?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-017",
+      "text": "Apa perbedaan jurusan yang tersedia di Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-018",
+      "text": "Prodi teknologi informasi di Polinema mempelajari bidang apa?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001",
+      "confusable_with": "akademik"
+    },
+    {
+      "id": "training-v1-candidate-019",
+      "text": "Saya mahasiswa Teknik Mesin, jadwal ujian dilihat di mana?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-020",
+      "text": "Apakah jurusan informatika Polinema bisa memperbaiki laptop saya?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "confusable_with": "program-studi",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-021",
+      "text": "Bagaimana tahapan mendaftar sebagai mahasiswa baru Polinema?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-022",
+      "text": "Jalur penerimaan mahasiswa baru Polinema apa saja?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-023",
+      "text": "Dokumen apa yang perlu disiapkan untuk pendaftaran?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-024",
+      "text": "Kapan periode pendaftaran jalur mandiri Polinema dibuka?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-025",
+      "text": "Biaya daftar Polinema berapa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-026",
+      "text": "Apakah calon mahasiswa bisa mengajukan beasiswa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-027",
+      "text": "Situs resmi untuk daftar Polinema yang mana?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001",
+      "confusable_with": "layanan-kampus"
+    },
+    {
+      "id": "training-v1-candidate-028",
+      "text": "Saya baru lulus SMA, bagaimana cara memilih jalur masuk Polinema?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-029",
+      "text": "Saya ingin mendaftar UKM di Polinema, prosedurnya bagaimana?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "confusable_with": "calon-mahasiswa",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-030",
+      "text": "Kapan mahasiswa Polinema mulai mengikuti perkuliahan semester baru?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-031",
+      "text": "Kalender akademik Polinema memuat informasi apa saja?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-032",
+      "text": "Pedoman akademik mahasiswa bisa dibaca di mana?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-033",
+      "text": "Program MBKM di Polinema dijalankan seperti apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-034",
+      "text": "Jadwal kuliah semester ini diakses melalui sistem apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-035",
+      "text": "Cara isi KRS gimana ya?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-038",
+      "text": "Apakah kegiatan magang dapat diakui dalam urusan akademik?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001",
+      "confusable_with": "informasi-institusi"
+    },
+    {
+      "id": "training-v1-candidate-039",
+      "text": "Kapan pendaftaran mahasiswa baru Polinema dimulai?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "style": "formal",
+      "confusable_with": "akademik",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-040",
+      "text": "Bagian mana yang membantu perubahan data mahasiswa?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "style": "formal",
+      "confusable_with": "akademik",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-041",
+      "text": "BAK menangani kebutuhan administrasi mahasiswa yang mana?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-042",
+      "text": "Layanan PUSKOM Polinema dapat membantu masalah apa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-043",
+      "text": "Bagaimana cara menghubungi unit resmi Polinema?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-044",
+      "text": "Kartu mahasiswa hilang, urus ke mana?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "style": "telegraphic",
+      "confusable_with": "kehidupan-kampus",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-045",
+      "text": "Bagaimana cara memperbarui data pribadi mahasiswa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-046",
+      "text": "Akun sistem kampus saya bermasalah, harus menghubungi siapa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-047",
+      "text": "Portal layanan resmi mahasiswa Polinema diakses melalui mana?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-048",
+      "text": "Bagian BAUK melayani urusan mahasiswa yang seperti apa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-049",
+      "text": "Di mana melihat KHS semester saya?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-050",
+      "text": "Apakah Polinema memiliki lapangan olahraga untuk mahasiswa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-051",
+      "text": "Fasilitas belajar apa yang tersedia bagi mahasiswa Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-052",
+      "text": "UKM apa aja yang bisa diikuti mahasiswa baru?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-053",
+      "text": "Bagaimana kegiatan organisasi mahasiswa di Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-054",
+      "text": "Apakah Polinema menyediakan layanan kesehatan di kampus?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "style": "formal",
+      "confusable_with": "layanan-kampus",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-055",
+      "text": "Tempat olahraga mahasiswa Polinema ada di mana?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-056",
+      "text": "Bagaimana informasi keamanan dan bantuan darurat di kampus?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-057",
+      "text": "Kehidupan mahasiswa di lingkungan Polinema seperti apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-059",
+      "text": "Lulusan SMK bisa memilih jalur masuk Polinema yang mana?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-060",
+      "text": "Bagaimana prosedur meminta surat keterangan mahasiswa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-061",
+      "text": "Penelitian terapan apa yang dikembangkan Polinema?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-062",
+      "text": "Informasi pengabdian kepada masyarakat Polinema ditemukan di mana?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-063",
+      "text": "Polinema memiliki kerja sama dengan lembaga atau perusahaan apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-064",
+      "text": "Publikasi resmi hasil penelitian Polinema dibaca melalui kanal apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-065",
+      "text": "Di mana publikasi laporan tahunan Polinema dapat diakses?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-066",
+      "text": "Berita kegiatan Polinema ada di mana?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "confusable_with": "kehidupan-kampus",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-067",
+      "text": "Program inovasi kelembagaan Polinema membahas bidang apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-068",
+      "text": "Dokumen resmi kerja sama Polinema tersedia di situs mana?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-069",
+      "text": "Selain UKM, organisasi mahasiswa apa yang tersedia di Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-070",
+      "text": "Apa perbedaan jurusan dan program studi di Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-071",
+      "text": "Bagaimana resep soto ayam yang sederhana?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-072",
+      "text": "Buatkan program Python untuk menghitung rata-rata nilai.",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-073",
+      "text": "Cuaca Malang besok?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-074",
+      "text": "Film keluarga apa yang bagus untuk akhir pekan?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-075",
+      "text": "Laptop saya lambat, cara memperbaikinya bagaimana?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-076",
+      "text": "Rute dari Malang ke Surabaya yang nyaman bagaimana?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-077",
+      "text": "Apa obat yang tepat untuk sakit kepala?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-078",
+      "text": "Tolong jelaskan cara menghitung luas segitiga.",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-079",
+      "text": "Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "confusable_with": "program-studi",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-081",
+      "text": "Polinema memiliki senat atau badan akademik seperti apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-082",
+      "text": "Polinema termasuk perguruan tinggi vokasi di bawah kementerian apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-083",
+      "text": "Ada jurusan yang fokus pada teknik sipil di Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-001"
+    },
+    {
+      "id": "training-v1-candidate-084",
+      "text": "Kerja sama riset Polinema dengan lembaga lain dibahas di mana?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-001"
+    }
+  ]
+}

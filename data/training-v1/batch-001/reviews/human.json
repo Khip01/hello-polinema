@@ -1,0 +1,138 @@
+{
+  "dataset_version": "training-v1-candidate-batch-001",
+  "status": "completed",
+  "reviewer": "researcher",
+  "reviewed_at": "2026-11-18",
+  "all_items_reviewed": true,
+  "llm_review_source": "batch-001/reviews/llm-sol.json",
+  "llm_reviewer": "xkiro/openai/gpt-6.1-sol",
+  "llm_review_accepted": true,
+  "accepted_llm_decisions": 9,
+  "decisions": [
+    {
+      "item_id": "training-v1-candidate-014",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Program studi apa yang tersedia di PSDKU Polinema?",
+      "final_label": "program-studi",
+      "final_group": "hard-negative",
+      "final_confusable_with": "profil-institusi",
+      "reason": "Pertanyaan menggabungkan lokasi PSDKU dan bidang studi. Ini menjadi dua maksud, bukan hard-negative yang bersih."
+    },
+    {
+      "item_id": "training-v1-candidate-017",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Apa perbedaan jurusan yang tersedia di Polinema?",
+      "final_label": "program-studi",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "Susunan kalimat tidak natural dan objek perbandingan belum jelas."
+    },
+    {
+      "item_id": "training-v1-candidate-035",
+      "sol_decision": "change_group",
+      "human_decision": "approved",
+      "final_text": "Cara isi KRS gimana ya?",
+      "final_label": "akademik",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "KRS adalah maksud akademik langsung. Tidak ada pengalih layanan yang cukup kuat untuk group hard-negative."
+    },
+    {
+      "item_id": "training-v1-candidate-049",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Di mana melihat KHS semester saya?",
+      "final_label": "akademik",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "Hampir duplikat dengan candidate-034 karena sama-sama menanyakan akses jadwal kuliah melalui sistem."
+    },
+    {
+      "item_id": "training-v1-candidate-059",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Lulusan SMK bisa memilih jalur masuk Polinema yang mana?",
+      "final_label": "calon-mahasiswa",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "Hampir duplikat dengan candidate-021 dan tidak memiliki pengalih kehidupan-kampus yang jelas."
+    },
+    {
+      "item_id": "training-v1-candidate-060",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Bagaimana prosedur meminta surat keterangan mahasiswa?",
+      "final_label": "layanan-kampus",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "Bertumpang tindih dengan candidate-040 dan candidate-045 tentang perubahan data mahasiswa."
+    },
+    {
+      "item_id": "training-v1-candidate-069",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Selain UKM, organisasi mahasiswa apa yang tersedia di Polinema?",
+      "final_label": "kehidupan-kampus",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "Terlalu dekat dengan candidate-052 dan candidate-029 yang sama-sama berfokus pada UKM."
+    },
+    {
+      "item_id": "training-v1-candidate-070",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Apa perbedaan jurusan dan program studi di Polinema?",
+      "final_label": "program-studi",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "Hampir duplikat dengan candidate-011 dan tidak memiliki pengalih informasi-institusi yang jelas."
+    },
+    {
+      "item_id": "training-v1-candidate-079",
+      "sol_decision": "rewrite",
+      "human_decision": "approved",
+      "final_text": "Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya?",
+      "final_label": "luar-topik",
+      "final_group": "hard-negative",
+      "final_confusable_with": "program-studi",
+      "reason": "Hampir duplikat dengan candidate-020 karena memakai pola laptop dan jurusan informatika."
+    }
+  ],
+  "rebalance_decisions": [
+    {
+      "item_id": "training-v1-candidate-018",
+      "action": "promote_to_hard_negative",
+      "final_label": "program-studi",
+      "final_group": "hard-negative",
+      "final_confusable_with": "akademik",
+      "reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative."
+    },
+    {
+      "item_id": "training-v1-candidate-027",
+      "action": "promote_to_hard_negative",
+      "final_label": "calon-mahasiswa",
+      "final_group": "hard-negative",
+      "final_confusable_with": "layanan-kampus",
+      "reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative."
+    },
+    {
+      "item_id": "training-v1-candidate-038",
+      "action": "promote_to_hard_negative",
+      "final_label": "akademik",
+      "final_group": "hard-negative",
+      "final_confusable_with": "informasi-institusi",
+      "reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative."
+    }
+  ],
+  "scope": "Peneliti menyetujui seluruh rekomendasi Sol pada 80 item dan menyetujui rebalance group hard-negative.",
+  "notes": [
+    "Tidak ada perubahan label pada review Sol maupun keputusan manusia.",
+    "Delapan item ditulis ulang sesuai saran Sol.",
+    "Tiga item dipindahkan dari hard-negative ke in-scope karena tidak memiliki pengalih yang sah.",
+    "Tiga item in-scope dipromosikan menjadi hard-negative untuk menjaga keseimbangan dua per label.",
+    "Kandidat belum boleh dipakai training sampai split train/validation/test dibekukan."
+  ],
+  "candidate_source": "batch-001/data.json"
+}
