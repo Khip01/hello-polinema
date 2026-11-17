@@ -1,0 +1,27 @@
+{
+  "id": "program-studi-diploma-tiga",
+  "title": "Program Diploma III",
+  "topic": "program-studi",
+  "routingTopics": [
+    "program-studi",
+    "akademik"
+  ],
+  "summary": "Program Diploma III ditempuh 3 tahun atau 6 semester dengan 4.332 jam setara 120 SKS dan gelar A.Md. Tersedia alih jenjang ke Diploma IV atau Sarjana selama 3 semester dengan 30 SKS. Mencakup program studi D-III di bidang rekayasa dan tata niaga, termasuk PSDKU.",
+  "tags": [
+    "D3",
+    "diploma tiga",
+    "masa studi",
+    "SKS",
+    "A.Md",
+    "alih jenjang",
+    "program studi",
+    "PSDKU"
+  ],
+  "content": "Program Diploma III di Politeknik Negeri Malang ditempuh selama 3 tahun atau 6 semester. Total jam perkuliahan 4.332 jam yang setara dengan 120 SKS. Gelar A.Md (Ahli Madya) diperoleh setelah menyelesaikan semua mata kuliah, termasuk Praktek Kerja Lapangan dan tugas akhir berupa Laporan Akhir pada semester 6. Polinema memberi fasilitas alih jenjang bagi lulusan Diploma III yang melanjutkan ke Diploma IV atau Sarjana, berjalan selama 3 semester dengan beban 2.166 jam atau setara 30 SKS. Program studi Diploma III di bidang rekayasa meliputi Teknik Elektro, Teknik Elektronika, Teknik Listrik, Teknik Telekomunikasi, Teknik Mesin, Teknologi Pemeliharaan Pesawat Udara, Teknik Sipil, Teknologi Konstruksi Jalan Jembatan dan Bangunan Air, Teknik Pertambangan, Teknik Kimia, Teknologi Informasi, dan Manajemen Informatika, dengan penyelenggaraan PSDKU di Kediri, Lumajang, dan Pamekasan. Di bidang tata niaga meliputi Akuntansi, Administrasi Niaga, Administrasi Bisnis, dan Bahasa Inggris, juga dengan PSDKU di beberapa lokasi.",
+  "source": "https://www.polinema.ac.id/akademik/program-diploma/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

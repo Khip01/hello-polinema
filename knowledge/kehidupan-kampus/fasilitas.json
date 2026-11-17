@@ -1,0 +1,24 @@
+{
+  "id": "kehidupan-fasilitas",
+  "title": "Fasilitas Kampus Polinema",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus"
+  ],
+  "summary": "Fasilitas pembelajaran Polinema mencakup akses internet, jaringan WiFi, ruang kelas, laboratorium di setiap jurusan, LCD, dan Active Board di beberapa lab. Di area depan kampus tersedia ATM Center berbagai bank nasional. Tidak memuat harga, jam operasional, atau prosedur peminjaman.",
+  "tags": [
+    "fasilitas",
+    "wifi",
+    "laboratorium",
+    "ruang kelas",
+    "ATM",
+    "gedung"
+  ],
+  "content": "Polinema memiliki fasilitas untuk menunjang pembelajaran maupun kegiatan di luar pembelajaran. Fasilitas pembelajaran antara lain akses internet, jaringan WiFi, ruang kelas yang memadai, laboratorium lengkap di setiap jurusan atau program studi, LCD di setiap ruang kelas dan laboratorium yang relevan, serta Active Board di beberapa laboratorium. Gedung kuliah memiliki ruang teori dan ruang praktik yang memadai. Lokasi kampus berada di tengah area pendidikan Kota Malang sehingga mudah diakses dengan transportasi umum. Di area depan kampus terdapat ATM Center yang memuat ATM dari berbagai bank nasional. Polinema juga menyediakan sarana dan prasarana pendukung lain untuk kegiatan civitas akademika di luar proses pembelajaran.",
+  "source": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

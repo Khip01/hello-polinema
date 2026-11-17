@@ -1,0 +1,26 @@
+{
+  "id": "institusi-kui",
+  "title": "Kantor Urusan Internasional",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi",
+    "akademik"
+  ],
+  "summary": "Kantor Urusan Internasional Polinema dibentuk melalui Surat Keputusan Direktur 142 Tahun 2012 untuk melayani dan meningkatkan kerja sama internasional. Tugasnya mencakup pertukaran mahasiswa dan staf, pengembangan double degree, penelitian bersama, dan pengurusan beasiswa ke luar negeri.",
+  "tags": [
+    "KUI",
+    "internasional",
+    "pertukaran mahasiswa",
+    "double degree",
+    "joint degree",
+    "mobilitas",
+    "kerja sama luar negeri"
+  ],
+  "content": "Kantor Urusan Internasional (KUI) Polinema dibentuk berdasarkan Surat Keputusan Direktur 142 Tahun 2012, mengacu pada Peraturan Menteri Pendidikan Nasional Nomor 26 Tahun 2007 tentang kerja sama perguruan tinggi dengan perguruan tinggi atau lembaga lain di luar negeri. KUI melayani dan meningkatkan kerja sama internasional bidang akademik maupun non-akademik, serta memberi bantuan administratif atas program mobilitas keluar dan masuk bagi dosen, tenaga kependidikan, dan mahasiswa. Tugas pokoknya meliputi membantu pengurusan program pertukaran mahasiswa, staf, dan dosen; membantu pengembangan program twinning, joint degree atau double degree, dan kolaborasi penelitian; membantu pengurusan studi lanjut dosen; membantu pelaksanaan workshop, seminar, dan kuliah tamu bertaraf internasional; memberi dukungan perizinan dinas luar negeri; mengelola administrasi informasi beasiswa dan pelatihan ke luar negeri; menginisiasi perjanjian kerja sama dengan perguruan tinggi dan lembaga luar negeri; serta menerima kunjungan tamu asing. KUI mendorong internasionalisasi melalui kelas internasional bilingual dan program double degree.",
+  "source": "https://www.polinema.ac.id/kerjasama/kantor-urusan-internasional/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

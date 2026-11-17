@@ -1,0 +1,25 @@
+{
+  "id": "profil-gambaran-umum",
+  "title": "Gambaran Umum Polinema",
+  "topic": "profil",
+  "routingTopics": [
+    "profil-institusi"
+  ],
+  "summary": "Polinema memiliki 7 jurusan dengan 46 program studi pada jenjang Diploma II, Diploma III, Diploma IV, dan Magister Terapan, di kampus utama serta tiga PSDKU di Kediri, Lumajang, dan Pamekasan. Terdapat 8 program studi kelas internasional dan 10 program studi double degree.",
+  "tags": [
+    "gambaran umum",
+    "jumlah jurusan",
+    "jumlah prodi",
+    "PSDKU",
+    "kelas internasional",
+    "double degree",
+    "green campus"
+  ],
+  "content": "Politeknik Negeri Malang memiliki 7 jurusan dengan 46 program studi pada jenjang Diploma II, Diploma III, Diploma IV, dan Magister Terapan, tersebar di kampus utama dan tiga kampus PSDKU di Kota Kediri, Kabupaten Lumajang, dan Kabupaten Pamekasan. Polinema memiliki 8 program studi kelas internasional dan 10 program studi double degree yang bekerja sama dengan Management and Science University Malaysia, Shenyang Jianzu University China, Shandong University of Science and Technology China, dan Shenyang Aerospace University China. Pendekatan pendidikannya memakai hard skill dan soft skill, link and match, project-based learning, dan case method. Polinema juga dikenal sebagai kampus hijau dalam UI GreenMetric World University Ranking dan memiliki jaringan kerja sama dengan institusi pendidikan, lembaga pemerintah, industri, dan organisasi non pemerintah.",
+  "source": "https://www.polinema.ac.id/profil/sambutan-direktur/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

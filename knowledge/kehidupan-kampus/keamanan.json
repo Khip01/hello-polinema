@@ -1,0 +1,23 @@
+{
+  "id": "kehidupan-keamanan",
+  "title": "Keamanan dan Penjagaan Kampus",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus"
+  ],
+  "summary": "Polinema memiliki tenaga keamanan (Stapam) yang berjaga 24 jam di lingkungan kampus, dan setiap area parkir dijaga petugas parkir. Tidak memuat nomor darurat atau prosedur pelaporan insiden.",
+  "tags": [
+    "keamanan",
+    "stapam",
+    "satpam",
+    "parkir",
+    "penjagaan"
+  ],
+  "content": "Aspek keamanan menjadi prioritas layanan Polinema bagi mahasiswa. Polinema memiliki sumber daya manusia keamanan (Stapam) yang senantiasa siaga 24 jam menjaga lingkungan kampus. Setiap area parkir di lingkungan Polinema juga dijaga petugas parkir untuk kenyamanan dan keamanan kendaraan mahasiswa.",
+  "source": "https://www.polinema.ac.id/kehidupan-kampus/kehidupan-mahasiswa/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

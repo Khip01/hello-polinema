@@ -1,0 +1,23 @@
+{
+  "id": "kehidupan-ukm",
+  "title": "Unit Kegiatan Mahasiswa",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus"
+  ],
+  "summary": "Polinema memiliki Unit Kegiatan Mahasiswa untuk pecinta alam, radio kampus, pers mahasiswa, usaha mahasiswa, seni, resimen mahasiswa, olahraga, pendidikan penalaran, bhakti karya, kerohanian Islam, Katolik, dan Kristen, serta pasukan anti narkotika. Tidak memuat jadwal rekrutmen atau biaya pendaftaran.",
+  "tags": [
+    "UKM",
+    "unit kegiatan mahasiswa",
+    "organisasi",
+    "ekstrakurikuler",
+    "komunitas"
+  ],
+  "content": "Polinema membuka berbagai Unit Kegiatan Mahasiswa sebagai wadah kreativitas, dengan pembinaan dan pengawasan formal dari kampus. UKM yang tercatat adalah Unit Kegiatan Mahasiswa Pecinta Alam Ganendra Giri, Radio Kampus PLFM, Lembaga Pers Mahasiswa KOMPEN, Usaha Mahasiswa USMA, Seni THEATRISIC, Resimen Mahasiswa MENWA, Olahraga OR, Pendidikan Penalaran PP, Bhakti Karya Mahasiswa BKM, Kerohanian Islam RISPOL, Kerohanian Katolik KMK, Kerohanian Kristen TALITAKUM, dan Pasukan Anti Narkotika PASTI. Kegiatan kemahasiswaan dikelompokkan dalam bidang pendidikan dan penalaran yang mencakup penelitian institusional, seminar akademik, lomba karya tulis ilmiah, lomba karya alternatif mahasiswa, lomba robotika, dan Latihan Keterampilan Manajemen Mahasiswa; bidang minat dan bakat yang mencakup olahraga, seni dan budaya, pelestarian lingkungan hidup, radio kampus, dan pers kampus; bidang kesejahteraan mahasiswa yang mencakup usaha mahasiswa, kerohanian, dan beasiswa; serta bidang pengembangan mahasiswa dan alumni yang mencakup pengabdian masyarakat, pelatihan, penyuluhan, dan temu alumni.",
+  "source": "https://www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

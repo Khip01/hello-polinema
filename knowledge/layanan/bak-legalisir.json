@@ -1,0 +1,23 @@
+{
+  "id": "layanan-bak-legalisir",
+  "title": "Legalisir Ijazah dan Transkrip",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "Legalisir ijazah dilayani secara luring di Unit Layanan Akademik, Gedung AW lantai 1 dan 2. Legalisir transkrip dilakukan di jurusan masing-masing, bukan di unit layanan akademik. Tidak memuat biaya atau lama proses.",
+  "tags": [
+    "legalisir",
+    "ijazah",
+    "transkrip",
+    "legalisasi",
+    "gedung AW"
+  ],
+  "content": "Pelayanan legalisir ijazah dilakukan secara luring di Unit Layanan Akademik yang terpusat di Gedung AW lantai 1 dan 2. Legalisir transkrip tidak dilayani di unit tersebut, melainkan dilakukan di jurusan masing-masing. Biaya dan lama proses tidak dimuat pada halaman sumber.",
+  "source": "https://www.polinema.ac.id/layanan/bak/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "kehidupan-kesehatan",
+  "title": "Layanan Kesehatan dan Poliklinik",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus",
+    "layanan-kampus"
+  ],
+  "summary": "Setiap mahasiswa Polinema berhak mengakses Poliklinik Polinema untuk konsultasi kesehatan. Poliklinik juga melayani staf dan dosen, dan setiap jurusan atau program studi wajib menyediakan kotak P3K. Tidak memuat jam layanan, biaya, atau daftar obat.",
+  "tags": [
+    "kesehatan",
+    "poliklinik",
+    "P3K",
+    "dokter",
+    "konsultasi"
+  ],
+  "content": "Setiap mahasiswa Polinema memiliki hak akses ke Poliklinik Polinema sebagai fasilitas konsultasi kesehatan. Poliklinik dilengkapi sarana memadai dan tenaga kesehatan yang mumpuni, dan juga menyediakan layanan kesehatan bagi staf serta dosen Polinema. Selain itu, setiap jurusan maupun program studi diwajibkan menyediakan kotak P3K untuk pertolongan pertama bila ada keluhan mendadak.",
+  "source": "https://www.polinema.ac.id/kehidupan-kampus/kehidupan-mahasiswa/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

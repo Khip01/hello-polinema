@@ -1,0 +1,30 @@
+{
+  "id": "layanan-bak-akademik",
+  "title": "Layanan Akademik BAK melalui SIAKAD",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus",
+    "akademik"
+  ],
+  "summary": "Layanan akademik daring Polinema diakses melalui siakad.polinema.ac.id, meliputi Surat Keterangan Kuliah, Surat Model C, Kartu Hasil Studi, Perubahan Data Mahasiswa, keringanan UKT mahasiswa lama, verifikasi data dan foto ijazah, KTM digital, serta pengisian data SKPI. Tidak memuat tenggat atau syarat per layanan.",
+  "tags": [
+    "BAK",
+    "BAAK",
+    "siakad",
+    "SKK",
+    "surat keterangan kuliah",
+    "KHS",
+    "KTM",
+    "SKPI",
+    "UKT",
+    "perubahan data",
+    "layanan akademik"
+  ],
+  "content": "Layanan Akademik dan Kemahasiswaan Polinema melayani kebutuhan mahasiswa dan alumni secara daring, luring, maupun melalui media sosial WhatsApp. Pelayanan luring terpusat pada Unit Layanan Akademik di Gedung AW lantai 1 dan 2. Pelayanan daring melalui https://siakad.polinema.ac.id/ mencakup permintaan Surat Keterangan Kuliah, permintaan Surat Model C, penerbitan Kartu Hasil Studi (KHS), Perubahan Data Mahasiswa (PDM), pengajuan keringanan UKT untuk mahasiswa lama, verifikasi data dan foto ijazah, KTM digital, serta pengisian data dan dokumen SKPI. Sub Bagian Administrasi Akademik dan Kemahasiswaan menangani urusan akademik, heregistrasi mahasiswa, dan urusan kemahasiswaan, dengan dukungan Kepala Urusan Akademik, Kepala Urusan Heregistrasi, dan Kepala Urusan Kemahasiswaan.",
+  "source": "https://www.polinema.ac.id/layanan/bak/",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

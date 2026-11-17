@@ -1,0 +1,24 @@
+{
+  "id": "profil-pimpinan",
+  "title": "Pimpinan dan Senat Polinema",
+  "topic": "profil",
+  "routingTopics": [
+    "profil-institusi"
+  ],
+  "summary": "Direktur Polinema adalah Ir. Supriatna Adhisuwignjo, ST., MT. Struktur pimpinan mencakup Direktur, jajaran Wakil Direktur, Ketua Senat, dan Ketua Jurusan. Senat bertugas mengawasi norma akademik, kode etik, kurikulum, dan penjaminan mutu. Tidak memuat daftar nama seluruh pejabat.",
+  "tags": [
+    "pimpinan",
+    "direktur",
+    "wakil direktur",
+    "senat",
+    "struktur organisasi",
+    "rektorat"
+  ],
+  "content": "Direktur Politeknik Negeri Malang adalah Ir. Supriatna Adhisuwignjo, ST., MT., dengan NIP 19710108 199903 1 001, sebagaimana tercantum pada sambutan direktur di situs resmi. Struktur pimpinan mencakup Direktur, jajaran Wakil Direktur, Ketua Senat, dan Ketua Jurusan. Pembantu Direktur I membidangi akademik, dan Pembantu Direktur II membidangi administrasi umum dan keuangan. Senat Polinema bertugas memberikan pertimbangan dalam penetapan norma akademik dan kode etik sivitas akademika, mengawasi penerapan keduanya, memberikan pertimbangan atas ketentuan akademik seperti kurikulum program studi dan persyaratan pemberian gelar, mengawasi kebijakan akademik direktur, mengawasi penjaminan mutu, mengawasi kebebasan akademik dan otonomi keilmuan, memberi persetujuan pemberian atau pencabutan gelar, serta merekomendasikan sanksi atas pelanggaran norma akademik. Daftar nama seluruh pejabat tidak dimuat pada halaman sumber.",
+  "source": "https://www.polinema.ac.id/profil/sambutan-direktur/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

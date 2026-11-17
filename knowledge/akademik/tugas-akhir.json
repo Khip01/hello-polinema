@@ -1,0 +1,26 @@
+{
+  "id": "akademik-tugas-akhir",
+  "title": "Tugas Akhir dan Ujian Tugas Akhir",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Beban mata kuliah tugas akhir adalah 4 sampai 8 sks untuk Diploma Dua dan Diploma Tiga, serta 6 sampai 10 sks untuk Sarjana Terapan. Ujian tugas akhir dilaksanakan dalam Tahap 1 sampai 3 atau Tahap Khusus dengan batas kelulusan minimal C, dan revisi diselesaikan paling lambat 1 hari sebelum Yudisium Akhir Studi.",
+  "tags": [
+    "tugas akhir",
+    "TA",
+    "skripsi",
+    "ujian TA",
+    "sidang",
+    "dosen penguji",
+    "revisi",
+    "kelulusan"
+  ],
+  "content": "Program Diploma Dua dan Diploma Tiga memiliki beban studi untuk mata kuliah tugas akhir paling sedikit 4 sks dan paling banyak 8 sks. Program Sarjana Terapan memiliki beban 6 sampai 10 sks, Magister Terapan 8 sampai 10 sks, dan Doktor Terapan 20 sampai 30 sks. Penilaian tugas akhir dilakukan oleh Dewan Penguji dengan bobot Ketua Penguji lebih besar daripada anggota. Ujian tugas akhir program Diploma Dua, Diploma Tiga, dan Sarjana Terapan dapat dilaksanakan dalam Tahap 1, Tahap 2, Tahap 3, dan Tahap Khusus sesuai batas akhir Yudisium Akhir Studi mengikuti kalender akademik. Kriteria penilaian diatur jurusan atau program studi dengan batas kelulusan minimal C untuk Diploma Dua, Diploma Tiga, dan Sarjana Terapan, serta minimal B untuk Magister Terapan dan Doktor Terapan. Rekomendasi kelulusan disampaikan melalui Berita Acara Pelaksanaan Ujian Tugas Akhir. Mahasiswa yang tidak lulus dapat mengulang ujian pada semester berjalan atau berikutnya sampai batas akhir masa studi. Revisi tugas akhir diselesaikan paling lambat 1 hari sebelum Yudisium Akhir Studi setiap tahap; bila tidak dipenuhi, mahasiswa berstatus Mengulang Tugas Akhir dan wajib mengulang ujian.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "layanan-puskom",
+  "title": "Pusat Komputer dan Layanan TI",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "Puskom mengelola jaringan komputer, pusat data, internet dan wifi kampus, mengembangkan sistem informasi, serta memberi dukungan teknis kepada civitas akademika. Kontaknya di Gedung AF Lantai 3, telepon 0341-404 424 pesawat 1201, email puskom@polinema.ac.id.",
+  "tags": [
+    "puskom",
+    "TI",
+    "wifi",
+    "jaringan",
+    "sistem informasi",
+    "bantuan teknis",
+    "password",
+    "kontak"
+  ],
+  "content": "Pusat Komputer (Puskom) Polinema bertugas mengimplementasikan dan mengembangkan teknologi informasi beserta infrastruktur pendukungnya. Fungsi pokoknya meliputi mengelola infrastruktur jaringan komputer dan pusat data termasuk server, jaringan backbone, internet, dan wifi hotspot; mengembangkan sistem informasi sesuai kebutuhan unit kerja; memberikan layanan dukungan operasional sistem informasi dan konsultasi kepada unit kerja; memberikan layanan sistem dan teknologi informasi kepada pengguna akhir; serta mengolah data dan informasi untuk mendukung pengambilan keputusan pimpinan. Seluruh komputer di lingkungan kampus terhubung dalam jaringan dengan akses internet 24 jam. Puskom bertanggung jawab langsung kepada Direktur melalui Pembantu Direktur I Bidang Akademik. Kantornya di Gedung AF Lantai 3, Jl. Soekarno Hatta No. 9 Malang, telepon 0341-404 424 pesawat 1201, email puskom@polinema.ac.id.",
+  "source": "https://www.polinema.ac.id/layanan/puskom/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

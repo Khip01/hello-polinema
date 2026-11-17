@@ -1,0 +1,25 @@
+{
+  "id": "akademik-krs",
+  "title": "Kartu Rencana Studi",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "KRS adalah daftar mata kuliah yang diprogramkan mahasiswa pada satu semester, diisi sekali di awal semester melalui Siakad sesuai jadwal Kalender Akademik dan harus disetujui DPA. Mahasiswa yang tidak mengisi KRS tidak dapat mengikuti perkuliahan atau konsultasi tugas akhir. Tanggal batas pengisian tidak dimuat di sini.",
+  "tags": [
+    "KRS",
+    "kartu rencana studi",
+    "siakad",
+    "DPA",
+    "pengisian KRS",
+    "daftar ulang",
+    "kalender akademik"
+  ],
+  "content": "Kartu Rencana Studi (KRS) adalah daftar mata kuliah yang diprogramkan oleh mahasiswa pada suatu semester. Program studi wajib menetapkan paket mata kuliah yang akan ditawarkan pada semester berjalan sebelum periode daftar ulang dibuka. KRS berisi daftar mata kuliah yang akan ditempuh berdasarkan paket pilihan yang tersedia di Siakad. Pengisian KRS dilakukan sekali pada awal semester, termasuk bagi mahasiswa RPL, sesuai jadwal di Kalender Akademik dan memperoleh persetujuan Dosen Pembimbing Akademik. Mahasiswa yang tidak melakukan pengisian KRS tidak dapat mengikuti perkuliahan atau tidak dapat melakukan konsultasi untuk penulisan dan ujian tugas akhir. Mahasiswa dinyatakan aktif apabila sudah melakukan daftar ulang dan memiliki KRS yang disetujui DPA serta dikumpulkan di program studi sesuai kalender akademik. Tanggal batas pengisian KRS tidak dimuat pada dokumen sumber, sehingga harus dilihat pada Kalender Akademik tahun berjalan.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

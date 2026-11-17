@@ -1,0 +1,26 @@
+{
+  "id": "kehidupan-jpc",
+  "title": "Job Placement Center",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus",
+    "layanan-kampus"
+  ],
+  "summary": "Job Placement Center Polinema menjembatani mahasiswa dan alumni dengan dunia usaha dan industri melalui bursa kerja, rekrutmen, pelatihan persiapan kerja, dan program magang maksimal satu tahun. Tidak memuat daftar lowongan aktif atau jadwal rekrutmen.",
+  "tags": [
+    "JPC",
+    "job placement",
+    "karier",
+    "lowongan",
+    "magang",
+    "alumni",
+    "rekrutmen"
+  ],
+  "content": "Job Placement Center Polinema (JPC) bertujuan menjembatani mahasiswa dan alumni Polinema dengan Dunia Usaha dan Dunia Industri sesuai kebutuhan pasar kerja. JPC dibentuk berdasarkan Keputusan Direktur Politeknik Negeri Malang Nomor 6 Tahun 2013 dan Nomor 106 Tahun 2013. Aktivitas utamanya meliputi pelatihan mahasiswa untuk persiapan memasuki dunia kerja, pelatihan alumni untuk peningkatan karier, program magang mahasiswa jangka pendek dan jangka panjang maksimal satu tahun, proses penerimaan tenaga kerja bagi dunia usaha dan industri, pelatihan singkat bersertifikat bagi karyawan industri maksimal satu tahun, serta penyediaan basis data calon tenaga kerja potensial. Tujuannya antara lain menyediakan informasi lowongan kerja, mengadakan rekrutmen, membantu mahasiswa mendapat pekerjaan sebelum lulus, dan memperpendek waktu tunggu lulusan memperoleh pekerjaan pertama.",
+  "source": "https://www.polinema.ac.id/kerjasama/jpc/",
+  "reviewInterval": "semesterly",
+  "freshness": "dynamic",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

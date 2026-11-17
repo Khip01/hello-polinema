@@ -1,0 +1,25 @@
+{
+  "id": "institusi-pengabdian-masyarakat",
+  "title": "Pengabdian kepada Masyarakat",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi"
+  ],
+  "summary": "Pengabdian kepada masyarakat di Polinema terbagi menjadi PKM Swadana yang didanai DIPA dan diadakan rutin setiap tahun melalui seleksi usulan, serta PKM Hibah yang didanai pihak luar. PKM Hibah memiliki tujuh skema, termasuk IbM, IbK, IbPE, IbIKK, IbW, IbWPT, dan Hi-Link.",
+  "tags": [
+    "pengabdian masyarakat",
+    "PKM",
+    "DIPA",
+    "hibah",
+    "IbM",
+    "desa",
+    "masyarakat"
+  ],
+  "content": "Pengabdian kepada masyarakat (PKM) di Polinema adalah penerapan ilmu pengetahuan dan teknologi dengan metode ilmiah yang dilakukan secara melembaga kepada masyarakat yang membutuhkan. PKM bertujuan mempercepat peningkatan kemampuan sumber daya manusia dan masyarakat, memberikan masukan bagi kurikulum Polinema, serta menciptakan sinergi antara masyarakat dan Polinema. PKM DIPA reguler didanai dana DIPA dan diadakan rutin setiap tahun melalui proses seleksi dan evaluasi usulan staf pengajar, dengan jumlah paket disesuaikan dana tersedia. Kategori kegiatannya meliputi pendidikan kepada masyarakat seperti kursus, penataran, lokakarya, latihan kerja, dan penyuluhan; pelayanan kepada masyarakat seperti penyusunan perencanaan, studi kelayakan, evaluasi proyek, dan jasa konsultasi keahlian; serta pengembangan dan penerapan hasil penelitian menjadi produk, prosedur, atau perangkat baru. PKM Hibah didanai pihak luar atau sponsor non-DIPA, misalnya dari Direktorat Jenderal Pendidikan Tinggi, industri, atau LIPI, dengan tujuh skema yaitu Ipteks bagi Masyarakat (IbM), Ipteks bagi Kewirausahaan (IbK), Ipteks bagi Produk Ekspor (IbPE), Ipteks bagi Inovasi Kreativitas Kampus (IbIKK), Ipteks bagi Wilayah (IbW), Ipteks bagi Wilayah antara PT-CSR atau PT-Pemda-CSR (IbWPT), dan Hibah Hi-Link.",
+  "source": "https://www.polinema.ac.id/penelitian/pengabdian-masyarakat/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

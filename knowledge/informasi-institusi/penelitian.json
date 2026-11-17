@@ -1,0 +1,24 @@
+{
+  "id": "institusi-penelitian",
+  "title": "Penelitian di Polinema",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi"
+  ],
+  "summary": "Penelitian dan pengabdian kepada masyarakat di Polinema dikelola Unit Pelaksana Teknis Penelitian dan Pengabdian kepada Masyarakat (UPT-P2M). Penelitian dibagi menjadi penelitian swadana dari DIPA dan penelitian hibah. Tidak memuat daftar judul penelitian atau nama peneliti.",
+  "tags": [
+    "penelitian",
+    "P2M",
+    "UPT-P2M",
+    "hibah",
+    "DIPA",
+    "tridharma"
+  ],
+  "content": "Penelitian dan pengabdian kepada masyarakat di Politeknik Negeri Malang dikelola oleh Unit Pelaksana Teknis bidang Penelitian dan Pengabdian kepada Masyarakat (UPT-P2M). P2M mengemban tugas menggerakkan dwidharma dari tridharma perguruan tinggi, yaitu menyelenggarakan penelitian terapan yang bermutu dan bermanfaat untuk meningkatkan produktivitas serta mengarah pada perolehan Hak Kekayaan Intelektual, dan menyelenggarakan pengabdian kepada masyarakat yang bermanfaat langsung serta meningkatkan kesejahteraan masyarakat. Secara global penelitian yang dilaksanakan terdiri dari dua kategori, yaitu Penelitian Swadana yang didanai DIPA dan Penelitian Hibah. Strategi pengembangan mencakup penelitian berorientasi teknologi tepat guna, teknologi terapan, dan karya desain; penyebarluasan hasil penelitian yang mencerminkan masalah industri; serta peningkatan kerja sama penelitian dengan industri, instansi lain, dan lembaga penelitian.",
+  "source": "https://www.polinema.ac.id/penelitian/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

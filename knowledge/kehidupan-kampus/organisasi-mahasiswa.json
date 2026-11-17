@@ -1,0 +1,25 @@
+{
+  "id": "kehidupan-organisasi-mahasiswa",
+  "title": "Organisasi Kemahasiswaan",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus"
+  ],
+  "summary": "Organisasi kemahasiswaan Polinema terdiri dari Lembaga Tinggi (DPM dan BEM), Himpunan Mahasiswa Jurusan untuk enam jurusan, dan Unit Kegiatan Mahasiswa. Kegiatannya dikelompokkan dalam bidang pendidikan dan penalaran, minat dan bakat, kesejahteraan mahasiswa, serta pengembangan mahasiswa dan alumni.",
+  "tags": [
+    "organisasi",
+    "BEM",
+    "DPM",
+    "HMJ",
+    "himpunan",
+    "kemahasiswaan",
+    "struktur"
+  ],
+  "content": "Organisasi kemahasiswaan di Politeknik Negeri Malang terdiri dari tiga tingkatan. Lembaga Tinggi terdiri dari Dewan Perwakilan Mahasiswa (DPM) dan Badan Eksekutif Mahasiswa (BEM). Himpunan Mahasiswa Jurusan terdiri dari Himpunan Mahasiswa Jurusan Teknik Elektro (HME), Teknik Mesin (HMM), Teknik Sipil (HMS), Teknik Kimia (HMTK), Akuntansi (HMA), dan Administrasi Niaga (HIMANIA). Unit Aktivitas Mahasiswa terdiri dari berbagai Unit Kegiatan Mahasiswa. Bidang kegiatan organisasi kemahasiswaan dikelompokkan menjadi bidang pendidikan dan penalaran, bidang minat dan bakat, bidang kesejahteraan mahasiswa, serta bidang pengembangan mahasiswa dan alumni. Organisasi kemahasiswaan bertujuan menambah pengalaman dan kemampuan berorganisasi, menumbuhkan percaya diri, tanggung jawab, dan kemandirian, serta mengembangkan sikap berorientasi prestasi dan kemampuan berpikir ilmiah.",
+  "source": "https://www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

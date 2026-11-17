@@ -1,0 +1,26 @@
+{
+  "id": "akademik-kelas-kerjasama",
+  "title": "Kelas Kerja Sama Industri",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik",
+    "program-studi"
+  ],
+  "summary": "Polinema menyelenggarakan dua kelas kerja sama industri: Kelas PLN untuk Teknik Listrik dan Teknik Mesin, serta Kelas GMF AeroAsia untuk Airframe Powerplant di D-III Teknik Mesin dengan ikatan dinas. Tidak memuat biaya kuliah, jadwal seleksi, atau kuota.",
+  "tags": [
+    "kelas kerjasama",
+    "PLN",
+    "GMF",
+    "AeroAsia",
+    "ikatan dinas",
+    "kemitraan",
+    "industri"
+  ],
+  "content": "Polinema menyelenggarakan sistem pendidikan kemitraan yang dikenal sebagai kelas kerja sama, bekerja sama dengan industri. Kelas PLN adalah kelas kerja sama antara Polinema dan PLN, diselenggarakan di program studi Teknik Listrik dan Jurusan Teknik Mesin. Lulusannya bergelar Ahli Madya (A.Md) setara Diploma 3. Mahasiswa membayar biaya kuliah, sedangkan PLN memberi uang saku dan biaya selama mengikuti Praktek Kerja Lapangan pada semester 5, serta beasiswa bagi mahasiswa berprestasi. Kelas GMF adalah kerja sama dengan PT GMF AeroAsia Tbk pada bidang keahlian Airframe Powerplant di bawah Program Studi Diploma III Teknik Mesin, dengan ikatan dinas. Kurikulumnya dikembangkan bersama mengikuti Civil Aviation Safety Regulation dan peraturan pendidikan tinggi. Lulusan memperoleh ijazah D-III dan Sertifikat Basic Aircraft Maintenance sesuai CASR 65. Calon mahasiswa diseleksi bersama oleh PT GMF AeroAsia Tbk dan Polinema, dan lulusannya langsung diterima bekerja sebagai teknisi di PT GMF AeroAsia Tbk atau PT Garuda Daya Pratama Sejahtera.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

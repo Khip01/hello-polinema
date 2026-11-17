@@ -1,0 +1,26 @@
+{
+  "id": "pendaftaran-tautan-resmi",
+  "title": "Tautan Resmi Pendaftaran Mahasiswa Baru",
+  "topic": "pendaftaran",
+  "routingTopics": [
+    "calon-mahasiswa"
+  ],
+  "summary": "Informasi resmi SNBP dan SNBT berada di laman SNPMB Kemdikbud, sedangkan informasi Jalur Mandiri Polinema berada di spmb.polinema.ac.id. Tidak memuat tanggal, kuota, atau hasil seleksi.",
+  "tags": [
+    "SNBP",
+    "SNBT",
+    "Mandiri",
+    "SPMB",
+    "SNPMB",
+    "pendaftaran",
+    "pengumuman",
+    "tautan"
+  ],
+  "content": "Polinema menerima mahasiswa baru melalui SNBP, SNBT, dan Jalur Mandiri. SNBP dan SNBT dilaksanakan serentak dalam satu sistem terpadu di bawah koordinasi Tim Seleksi Nasional Penerimaan Mahasiswa Baru, dan informasi lengkapnya tersedia di https://snpmb.bppp.kemdikbud.go.id/. Jalur Mandiri merupakan seleksi berdasarkan ujian akademis yang diselenggarakan Polinema untuk jenjang Diploma III dan Diploma IV, dengan informasi lengkap di https://spmb.polinema.ac.id/info/. Pengumuman hasil seleksi, tanggal, dan kuota tidak dimuat pada halaman sumber sehingga harus dilihat pada kedua laman resmi tersebut.",
+  "source": "https://www.polinema.ac.id/penerimaan-mahasiswa-baru/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

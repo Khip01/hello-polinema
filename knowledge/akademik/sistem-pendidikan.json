@@ -1,0 +1,27 @@
+{
+  "id": "akademik-sistem-pendidikan",
+  "title": "Sistem Pendidikan Vokasi Polinema",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Perkuliahan Polinema memakai sistem paket dengan 40% teori dan 60% praktik, Kurikulum Berbasis Kompetensi 5+1 untuk D-III dan 7+1 untuk D-IV, kelas maksimal 30 mahasiswa. Gelar lulusan A.Md untuk D-III dan S.ST untuk D-IV. Tidak memuat kalender akademik atau jadwal kuliah.",
+  "tags": [
+    "sistem pendidikan",
+    "vokasi",
+    "kurikulum",
+    "KBK",
+    "praktik",
+    "gelar",
+    "A.Md",
+    "S.ST",
+    "kelas"
+  ],
+  "content": "Politeknik Negeri Malang menyelenggarakan pendidikan vokasi. Menurut Pasal 15 UU No 20 Tahun 2003 tentang SISDIKNAS, pendidikan vokasi adalah pendidikan tinggi yang mempersiapkan peserta didik untuk memiliki pekerjaan dengan keahlian terapan tertentu maksimal setara dengan program sarjana. Ciri khas sistem pendidikan politeknik adalah perkuliahan memakai sistem paket dengan pembelajaran yang dirancang agar lulusan siap kerja. Proses pembelajaran hard skill memakai konsep learning by doing dengan materi 40% teori dan 60% praktik, disampaikan melalui Kurikulum Berbasis Kompetensi 5+1 untuk Program Diploma III dan 7+1 untuk Program Diploma IV. Pembelajaran memakai ukuran kelas kecil dengan maksimal 30 mahasiswa per kelas. Penekanan soft skill diarahkan pada kejujuran, kepemimpinan, kedisiplinan, kerja sama tim, dan kecerdasan bekerja. Kedisiplinan dibentuk melalui pendidikan dasar kedisiplinan di lembaga pendidikan kemiliteran saat penerimaan mahasiswa baru. Sesuai Peraturan Pemerintah Nomor 60 Tahun 1999, gelar lulusan Diploma Tiga adalah Ahli Madya (A.Md) dan lulusan Diploma Empat adalah Sarjana Sains Terapan (S.ST), ditulis di belakang nama penyandang.",
+  "source": "https://www.polinema.ac.id/profil/sistem-pendidikan/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

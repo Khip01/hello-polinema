@@ -1,0 +1,26 @@
+{
+  "id": "kehidupan-fasilitas-olahraga",
+  "title": "Fasilitas Olahraga Kampus",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus"
+  ],
+  "summary": "Fasilitas olahraga Polinema meliputi lapangan Mini Soccer dan Bola Voli di depan kampus, Panjat Tebing dan Bola Basket di sisi kanan, Badminton di Aula Pertamina, serta Tenis Meja di Auditorium Gedung AH. Tidak memuat jadwal pemakaian atau prosedur pemesanan.",
+  "tags": [
+    "olahraga",
+    "lapangan",
+    "mini soccer",
+    "voli",
+    "basket",
+    "badminton",
+    "panjat tebing",
+    "tenis meja"
+  ],
+  "content": "Polinema melengkapi kampus dengan fasilitas olahraga untuk mendukung kesehatan jasmani mahasiswa. Di bagian depan kampus terdapat lapangan Mini Soccer dan lapangan Bola Voli. Di sisi kanan terdapat arena Panjat Tebing yang berdampingan dengan lapangan Bola Basket. Di dalam Aula Pertamina terdapat lapangan Badminton, dan di Auditorium Gedung AH terdapat arena Tenis Meja. Fasilitas tersebut dapat digunakan mahasiswa untuk berolahraga di tengah aktivitas perkuliahan.",
+  "source": "https://www.polinema.ac.id/kehidupan-kampus/kehidupan-mahasiswa/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

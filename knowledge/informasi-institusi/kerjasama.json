@@ -1,0 +1,26 @@
+{
+  "id": "institusi-kerjasama",
+  "title": "Kerja Sama Institusi",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi",
+    "layanan-kampus"
+  ],
+  "summary": "Polinema membuka peluang kerja sama dengan pihak dalam dan luar negeri pada berbagai bidang, termasuk pelatihan dan sertifikasi keahlian, uji kompetensi, layanan produksi dan jasa, konsultansi, serta pengiriman tenaga ahli. Tidak memuat daftar mitra atau formulir pengajuan kerja sama.",
+  "tags": [
+    "kerjasama",
+    "mitra",
+    "industri",
+    "sertifikasi",
+    "uji kompetensi",
+    "konsultansi",
+    "link and match"
+  ],
+  "content": "Politeknik Negeri Malang membuka peluang kerja sama dengan semua pihak di berbagai bidang, baik dalam maupun luar negeri, sebagai bagian dari karakter pendidikan tinggi vokasi yang mengutamakan keunggulan profesionalisme, keahlian, kedisiplinan, dan link and match dengan mitra kerja atau mitra usaha. Bentuk kerja sama yang telah berjalan antara lain pelatihan dan sertifikasi bidang keahlian termasuk uji kompetensi, layanan produksi dan layanan jasa termasuk konsultansi, serta pengiriman tenaga ahli. Banyak institusi dan perusahaan, baik badan usaha milik negara maupun swasta, telah menjalin kerja sama dengan Polinema.",
+  "source": "https://www.polinema.ac.id/kerjasama/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

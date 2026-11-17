@@ -1,0 +1,25 @@
+{
+  "id": "institusi-jaminan-mutu",
+  "title": "Kantor Jaminan Mutu",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi"
+  ],
+  "summary": "Kantor Jaminan Mutu (KJM) Polinema mengelola sistem manajemen mutu dan menerbitkan dokumen mutu empat level, dari pedoman mutu hingga formulir dan rekaman mutu. Halaman sumber masih menyebut sertifikat ISO 9001:2008, jadi status sertifikasi terbaru perlu dicek ke unit terkait.",
+  "tags": [
+    "jaminan mutu",
+    "KJM",
+    "ISO",
+    "mutu",
+    "audit internal",
+    "SOP",
+    "akreditasi"
+  ],
+  "content": "Pembentukan Kantor Jaminan Mutu (KJM) merupakan wujud komitmen Politeknik Negeri Malang untuk menjaga dan meningkatkan kualitas pendidikan. Capaian yang tercatat adalah sertifikat ISO 9001:2008 tentang implementasi sistem manajemen mutu, mencakup layanan akademik program Diploma III pada beberapa jurusan dan unit kerja pendukung seperti BAUK, BAAK, dan unit pelayanan teknis. KJM menerbitkan dokumen mutu dalam empat level, yaitu Dokumen Level I berupa Pedoman Mutu, Level II berupa Prosedur Mutu, Level III berisi instruksi kerja atau Standard Operating Procedure, dan Level IV berupa formulir isian, catatan mutu, atau rekaman mutu. Kegiatan KJM dalam implementasi ISO meliputi audit internal, pengendalian dokumen ISO, pengukuran kepuasan pelanggan, pengendalian matriks kompetensi, workshop layanan prima, diseminasi dan publikasi, seminar ISO, serta pelatihan audit internal. Kantor KJM berada di Graha Polinema Lantai 3, Jl. Soekarno Hatta No. 9 Malang, telepon 0341-404 424 pesawat 2430, email kjm@polinema.ac.id.",
+  "source": "https://www.polinema.ac.id/layanan/kantor-jaminan-mutu/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

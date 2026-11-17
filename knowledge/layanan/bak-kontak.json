@@ -1,0 +1,25 @@
+{
+  "id": "layanan-bak-kontak",
+  "title": "Kontak Bagian Administrasi Akademik dan Kemahasiswaan",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "Bagian Administrasi Akademik dan Kemahasiswaan berada di Gedung AW, Jl. Soekarno Hatta No. 9 Malang, dengan telepon 0341-404 424. Tidak memuat nomor ekstensi petugas atau jam layanan.",
+  "tags": [
+    "BAK",
+    "BAAK",
+    "kontak",
+    "telepon",
+    "alamat",
+    "gedung AW",
+    "jam layanan"
+  ],
+  "content": "Bagian Administrasi Akademik dan Kemahasiswaan (BAK) beralamat di Gedung AW, Jl. Soekarno Hatta No. 9 Malang, dengan nomor telepon 0341-404 424. Halaman sumber tidak mencantumkan alamat email, situs khusus, nomor ekstensi petugas, maupun jam layanan.",
+  "source": "https://www.polinema.ac.id/layanan/bak/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

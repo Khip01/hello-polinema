@@ -1,0 +1,24 @@
+{
+  "id": "layanan-bak-bantuan",
+  "title": "Bantuan Akademik, Bebas Tanggungan, dan SKLA",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "Konsultasi dan pengaduan akademik, Surat Bebas Tanggungan, serta Surat Keterangan Lunas Administrasi dilayani melalui helpakademik.polinema.ac.id. Tidak memuat alur rinci atau lama proses.",
+  "tags": [
+    "helpakademik",
+    "bebas tanggungan",
+    "SKLA",
+    "pengaduan",
+    "konsultasi",
+    "lunas administrasi"
+  ],
+  "content": "Pelayanan melalui https://helpakademik.polinema.ac.id/ mencakup pelayanan konsultasi dan pengaduan, Surat Bebas Tanggungan, serta Surat Keterangan Lunas Administrasi (SKLA). Ketiga layanan tersebut diajukan melalui portal tersebut, bukan melalui loket luring.",
+  "source": "https://www.polinema.ac.id/layanan/bak/",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

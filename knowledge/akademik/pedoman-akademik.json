@@ -1,0 +1,23 @@
+{
+  "id": "akademik-pedoman",
+  "title": "Pedoman Akademik dan Pedoman MBKM",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Polinema menerbitkan Pedoman Akademik Institusi TA 2026-2027 dan Pedoman MBKM dalam bentuk berkas unduhan di situs resmi. Isi rinci kedua dokumen tidak dimuat di sini, jadi pertanyaan tentang aturan akademik spesifik harus merujuk ke dokumen tersebut.",
+  "tags": [
+    "pedoman akademik",
+    "MBKM",
+    "panduan",
+    "unduh",
+    "dokumen"
+  ],
+  "content": "Politeknik Negeri Malang menyediakan Pedoman Akademik Institusi untuk Tahun Akademik 2026-2027 dalam bentuk berkas unduhan pada halaman Akademik di situs resmi. Polinema juga menyediakan Pedoman MBKM (Merdeka Belajar Kampus Merdeka) sebagai berkas unduhan terpisah. Kedua dokumen tersebut memuat aturan akademik rinci, termasuk ketentuan perkuliahan, penilaian, dan pelaksanaan MBKM. Halaman sumber hanya memuat tautan unduhan, bukan isi dokumen, sehingga jawaban rinci harus mengacu pada berkas pedoman terbaru di situs resmi.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "reviewInterval": "annually",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

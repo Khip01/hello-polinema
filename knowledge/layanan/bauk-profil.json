@@ -1,0 +1,25 @@
+{
+  "id": "layanan-bauk",
+  "title": "Bagian Administrasi Umum dan Keuangan",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "BAUK menangani kepegawaian, keuangan, ketatalaksanaan, dan kerumahtanggaan, terdiri dari Subbagian Tata Usaha dan Subbagian Kepegawaian. Layanan keuangannya mencakup SIPUK untuk pembayaran uang kuliah serta laporan kinerja daring. Tidak memuat prosedur pengajuan atau kontak petugas.",
+  "tags": [
+    "BAUK",
+    "keuangan",
+    "kepegawaian",
+    "SIPUK",
+    "UKT",
+    "anggaran",
+    "tata usaha"
+  ],
+  "content": "Bagian Administrasi Umum dan Keuangan (BAUK) Politeknik Negeri Malang diatur dalam Permendiknas RI Nomor 147/O/2004. BAUK adalah jabatan struktural unsur pembantu pimpinan di bidang kepegawaian, keuangan, ketatalaksanaan, dan kerumahtanggaan, berada di bawah dan bertanggung jawab langsung kepada Direktur, serta dibina secara fungsional oleh Pembantu Direktur II. BAUK terdiri dari Subbagian Tata Usaha dan Subbagian Kepegawaian. Subbagian Tata Usaha menangani persuratan, dokumentasi, kerumahtanggaan, perlengkapan, hukum ketatalaksanaan, dan keuangan, dengan dukungan Kepala Urusan Hukum Tatalaksana, Perlengkapan, Persuratan dan Dokumentasi, Perbendaharaan, serta Monitoring dan Evaluasi. Layanan keuangannya antara lain SPP/SPM gaji dan non-gaji, rekonsiliasi SAK dan SIMAK BMN, penerimaan BLU dan daftar ulang mahasiswa, SIPUK sebagai sistem pembayaran uang kuliah, laporan keuangan, laporan kinerja daring, serta pengelolaan barang milik negara.",
+  "source": "https://www.polinema.ac.id/layanan/bauk/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

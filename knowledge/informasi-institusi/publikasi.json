@@ -1,0 +1,25 @@
+{
+  "id": "institusi-publikasi",
+  "title": "Publikasi Ilmiah Polinema",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi"
+  ],
+  "summary": "Polinema memfasilitasi publikasi karya ilmiah melalui forum seminar dan jurnal ilmiah, dengan peer review oleh reviewer internal maupun eksternal. Publikasi yang tercatat antara lain Jurnal ELTEK dan SENTIA. Tidak memuat jadwal terbit atau biaya publikasi.",
+  "tags": [
+    "publikasi",
+    "jurnal",
+    "ELTEK",
+    "SENTIA",
+    "seminar",
+    "peer review",
+    "karya ilmiah"
+  ],
+  "content": "Dalam rangka memfasilitasi para peneliti dari kalangan dosen, mahasiswa, pakar, dan praktisi untuk mempublikasikan karya ilmiah, Polinema menyediakan forum seminar ilmiah dan jurnal ilmiah dalam berbagai bidang keilmuan. Peneliti menuliskan hasil penelitiannya dalam bentuk artikel ilmiah yang kemudian menjalani peer review oleh tim reviewer dari internal Polinema maupun institusi di luar Polinema. Jenis publikasi ilmiah yang diselenggarakan Polinema antara lain Jurnal ELTEK dan SENTIA.",
+  "source": "https://www.polinema.ac.id/penelitian/publikasi/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

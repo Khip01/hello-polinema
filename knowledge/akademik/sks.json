@@ -1,0 +1,24 @@
+{
+  "id": "akademik-sks",
+  "title": "Satuan Kredit Semester dan Beban Belajar",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Satu sks setara 45 jam per semester atau 160 menit per minggu selama 17 minggu. Beban total 108-114 sks untuk Diploma Tiga dan 144-150 sks untuk Sarjana Terapan. Pengambilan maksimal 20 sks pada semester 1 dan 2, lalu 24 sks pada semester 3 dan seterusnya.",
+  "tags": [
+    "sks",
+    "satuan kredit semester",
+    "beban belajar",
+    "beban studi",
+    "jumlah sks",
+    "paket mata kuliah"
+  ],
+  "content": "Satuan Kredit Semester (sks) adalah takaran waktu kegiatan belajar yang dibebankan kepada mahasiswa per semester dan besarnya pengakuan atas keberhasilan usaha mahasiswa dalam mengikuti kegiatan kurikuler di suatu program studi. Beban belajar 1 sks setara dengan 45 jam per semester atau 160 menit per minggu untuk 17 minggu per semester. Bobot 1 sks per minggu untuk pembelajaran teori minimal 50 menit kegiatan belajar terbimbing dengan 110 menit penugasan terstruktur dan mandiri, sedangkan untuk praktikum minimal 100 menit kegiatan terbimbing dengan 60 menit kegiatan mandiri. Beban belajar total masing-masing program adalah Diploma Dua 72 sampai 78 sks, Diploma Tiga 108 sampai 114 sks, Sarjana Terapan 144 sampai 150 sks, Magister Terapan 36 sampai 46 sks, dan Doktor Terapan 42 sampai 52 sks. Distribusi beban belajar paling banyak adalah 20 sks pada semester 1 dan 2, serta 24 sks pada semester 3 dan seterusnya. Pengambilan sks dilakukan secara paket mata kuliah, dan mahasiswa wajib menempuh seluruh mata kuliah yang diprogramkan setiap semester dalam paket yang disediakan.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

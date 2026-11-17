@@ -1,0 +1,26 @@
+{
+  "id": "akademik-ketidakhadiran",
+  "title": "Izin, Sakit, dan Ketidakhadiran Perkuliahan",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Ketidakhadiran kuliah dibedakan menjadi dispensasi, sakit, izin, dan alpa. Sakit lebih dari satu hari memerlukan surat keterangan dokter paling lambat 2 hari kerja, sedangkan izin memerlukan surat keterangan tertulis dan pengisian formulir izin kepada dosen pengampu. Ketidakhadiran tanpa keterangan dihitung alpa.",
+  "tags": [
+    "izin",
+    "sakit",
+    "alpa",
+    "dispensasi",
+    "surat izin",
+    "tidak masuk kuliah",
+    "kehadiran",
+    "surat dokter"
+  ],
+  "content": "Mahasiswa dapat tidak hadir dalam perkuliahan karena dispensasi, sakit, izin, atau alpa. Dispensasi adalah izin ketidakhadiran karena tugas dari Polinema atas persetujuan pimpinan Polinema atau pimpinan jurusan; mahasiswa wajib menyerahkan surat tugas atau surat dispensasi kepada jurusan, program studi, dan dosen pengampu paling lambat 3 hari kerja setelah kegiatan berlangsung, dan dianggap hadir. Untuk sakit, mahasiswa wajib menyerahkan surat keterangan tertulis bila tidak hadir 1 hari, atau surat keterangan dokter paling lambat 2 hari kerja sejak ketidakhadiran bila tidak hadir lebih dari satu hari, serta mengisi formulir izin dan meminta izin dosen pengampu bila meninggalkan kuliah saat perkuliahan berlangsung. Untuk izin, mahasiswa wajib menyerahkan surat keterangan izin secara tertulis dan mengisi formulir izin kepada dosen pengampu. Ketidakhadiran yang tidak memenuhi ketentuan tersebut dinyatakan alpa. Alpa mencakup tidak hadir tanpa izin, meninggalkan pelajaran tanpa izin dosen pengampu, dan tidak hadir karena sakit lebih dari satu hari tanpa surat keterangan dokter.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

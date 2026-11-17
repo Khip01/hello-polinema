@@ -250,6 +250,21 @@ satu batch: `data.json` untuk data, `reviews/` untuk semua catatan review.
 - Perintah: `npm run validate:training:batch <batch>` dan
   `npm run check:training:similarity <batch>`.
 
+### Knowledge sebelum label
+
+Urutan yang mengikat: knowledge dikumpulkan dulu, label mengikuti knowledge.
+
+- Label item training harus mengikuti area knowledge yang benar-benar menjawab
+  pertanyaan itu. Definisi label di `CHOICE_QUESTION.criteria` adalah acuan
+  kanonik, tetapi bukan pengganti ketersediaan knowledge.
+- Pertanyaan yang jawabannya tidak ada di knowledge mana pun bukan `in-scope`.
+- Jangan meminta manusia memilih label untuk pertanyaan yang tidak punya
+  knowledge di label mana pun. Pilihannya semu.
+- Review manusia atas label tidak memadai tanpa akses ke isi knowledge.
+- Bahan mentah situs ada di `exploration/polinema-site/`. `robots.txt` situs
+  melarang crawl bebas (`Disallow: /`), jadi pengambilan harus terarah dan
+  konservatif, bukan crawler menyeluruh.
+
 ## Status eksekusi
 
 Terakhir diperbarui: 15 November 2026, setelah review manusia dan evaluasi ulang pilot batch kedua.

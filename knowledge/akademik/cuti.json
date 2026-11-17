@@ -1,0 +1,24 @@
+{
+  "id": "akademik-cuti",
+  "title": "Cuti Akademik",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Cuti akademik diajukan kepada Wakil Direktur Bidang Akademik setelah mendapat persetujuan Ketua Jurusan dan Koordinator Program Studi, sesuai jadwal Kalender Akademik. Diberikan untuk 2 semester berturut-turut, paling banyak 3 kali, dan mahasiswa wajib mengulang semua mata kuliah semester tersebut pada tahun berikutnya.",
+  "tags": [
+    "cuti akademik",
+    "CA",
+    "cuti",
+    "penundaan studi",
+    "UKT cuti",
+    "wakil direktur akademik"
+  ],
+  "content": "Cuti Akademik (CA) adalah penundaan mengikuti kegiatan akademik atas permohonan mahasiswa dalam jangka waktu 2 semester berturut-turut disertai alasan kuat dan diketahui orang tua atau wali. Pengajuan dilakukan sesuai jadwal di Kalender Akademik kepada Wakil Direktur Bidang Akademik setelah mendapatkan persetujuan Ketua Jurusan dan Koordinator Program Studi. Mahasiswa yang cuti tidak dapat mengikuti pembelajaran yang terjadwal, dan pada semester berikutnya harus mengulang semua mata kuliah mulai awal semester yang sama pada tahun berikutnya. Cuti dapat diambil paling banyak 3 kali sesuai batas akhir masa studi, baik berturut-turut maupun tidak. Mahasiswa yang telah selesai masa cuti wajib melakukan daftar ulang, dan dinyatakan mengundurkan diri apabila tidak melakukan daftar ulang setelah masa cuti berakhir. Mahasiswa yang mengajukan cuti untuk semester berikutnya sebelum semester tersebut dimulai dibebaskan dari kewajiban membayar UKT, sedangkan yang mengajukan cuti pada semester berjalan tetap dikenakan UKT dan UKT yang sudah dibayar tidak dapat ditarik kembali.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "layanan-bak-alumni",
+  "title": "Layanan Alumni dan Wisuda",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "Layanan alumni Polinema diakses melalui alumni.polinema.ac.id, meliputi pendaftaran wisuda, pengisian tracer study, dan unduhan ijazah digital. Tidak memuat jadwal periode wisuda atau syarat kelulusan.",
+  "tags": [
+    "alumni",
+    "wisuda",
+    "tracer study",
+    "ijazah digital",
+    "pendaftaran wisuda"
+  ],
+  "content": "Pelayanan daring untuk alumni disediakan melalui https://alumni.polinema.ac.id/ dengan jenis layanan pendaftaran wisuda, pengisian tracer study, dan unduh ijazah digital. Pendaftaran wisuda dilakukan melalui portal tersebut. Jadwal periode wisuda dan persyaratan kelulusan tidak dimuat pada halaman sumber, sehingga perlu dicek ke pengumuman resmi.",
+  "source": "https://www.polinema.ac.id/layanan/bak/",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

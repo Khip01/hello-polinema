@@ -1,0 +1,25 @@
+{
+  "id": "institusi-spi",
+  "title": "Satuan Pengawasan Intern",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi",
+    "layanan-kampus"
+  ],
+  "summary": "Satuan Pengawasan Intern (SPI) Polinema melaksanakan pengawasan internal non-akademik atas aktivitas unit kerja, mencakup aspek tugas dan fungsi, kepegawaian, keuangan, serta barang milik negara. Kontaknya di Gedung AA, telepon 0341-404 424 pesawat 2105, email spi@polinema.ac.id.",
+  "tags": [
+    "SPI",
+    "pengawasan",
+    "audit",
+    "akuntabilitas",
+    "integritas",
+    "kontak"
+  ],
+  "content": "Satuan Pengawasan Intern (SPI) Polinema dibentuk untuk memperkuat pelaksanaan pengawasan internal. Dasar hukumnya antara lain Peraturan Menteri Pendidikan Nasional Nomor 16 Tahun 2009 yang diperbarui dengan Nomor 47 Tahun 2011, serta petunjuk teknis SPI dari Inspektorat Jenderal Kementerian Pendidikan dan Kebudayaan tahun 2012. Visi SPI adalah menjadi satuan pengawasan intern yang berintegritas dan profesional dalam melaksanakan pengawasan berkualitas terhadap layanan pendidikan. Misinya mencakup mendorong kepatuhan pelaksanaan program, melaksanakan pengawasan intern non-akademik, melakukan reviu dan evaluasi pengendalian manajemen, operasional, dan keuangan, serta berkoordinasi dengan badan pengawas dan auditor eksternal. Ruang lingkup pengawasannya meliputi aspek tugas dan fungsi, kepegawaian, keuangan, serta barang milik negara termasuk prasarana teknologi informasi dan komunikasi. Kantor SPI berada di Gedung AA, Jl. Soekarno Hatta No. 9 Malang, telepon 0341-404 424 pesawat 2105, email spi@polinema.ac.id.",
+  "source": "https://www.polinema.ac.id/layanan/spi/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

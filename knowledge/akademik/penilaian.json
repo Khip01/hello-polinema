@@ -1,0 +1,28 @@
+{
+  "id": "akademik-penilaian",
+  "title": "Penilaian, Remedial, dan Yudisium",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Nilai ETS dan EAS diunggah dosen ke Siakad paling lambat 1 minggu setelah UTS dan 2 minggu setelah UAS. Dosen wajib melaksanakan remedial bagi mahasiswa yang berpotensi Tidak Lulus atau Lulus Percobaan. Yudisium dilaksanakan tiga kali: tengah semester, akhir semester, dan akhir studi.",
+  "tags": [
+    "nilai",
+    "remedial",
+    "perbaikan nilai",
+    "yudisium",
+    "UTS",
+    "UAS",
+    "ETS",
+    "EAS",
+    "siakad",
+    "tidak lulus"
+  ],
+  "content": "Dosen pengampu wajib memberikan umpan balik nilai kepada mahasiswa atas evaluasi hasil belajar, dan harus mengunggah hasil Evaluasi Tengah Semester melalui Siakad paling lambat 1 minggu setelah pelaksanaan UTS pada minggu ke-8, serta hasil Evaluasi Akhir Semester paling lambat 2 minggu setelah pelaksanaan UAS sesuai kalender akademik. Penyelenggaraan UAS dilaksanakan secara terjadwal pada tempat dan waktu yang diatur jurusan atau program studi sesuai kalender akademik, sedangkan UTS tidak dilaksanakan secara terjadwal. Dosen wajib melaksanakan remedial untuk memberikan kesempatan mahasiswa memperbaiki nilai yang berpotensi menyebabkan Tidak Lulus atau Lulus Percobaan. Rapat yudisium dilakukan tiga kali, yaitu Rapat Yudisium Tengah Semester, Rapat Yudisium Akhir Semester, dan Rapat Yudisium Akhir Studi yang dilaksanakan setelah penentuan kelulusan ujian tugas akhir. Sebelum Yudisium Akhir Semester, setiap program studi wajib melaksanakan rapat pra-yudisium. Mahasiswa dinyatakan Lulus Percobaan dengan masa percobaan setengah semester apabila mendapat Surat Peringatan III, memiliki lebih dari 3 mata kuliah bernilai D, atau ketidakhadiran karena alpa, izin, dan sakit mencapai 76 jam atau lebih dalam satu semester.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

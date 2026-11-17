@@ -1,0 +1,26 @@
+{
+  "id": "kehidupan-ppks",
+  "title": "Satgas Pencegahan dan Penanganan Kekerasan",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus",
+    "layanan-kampus"
+  ],
+  "summary": "Polinema membentuk Satgas PPKPT berdasarkan Keputusan Direktur Nomor 790/HK/2024 untuk periode 2024-2026, sebagai pelaksanaan Permendikbudristek Nomor 55 Tahun 2024. Satgas bertugas melakukan pencegahan dan penanganan kekerasan di lingkungan kampus.",
+  "tags": [
+    "PPKS",
+    "PPKPT",
+    "kekerasan",
+    "pelecehan",
+    "satgas",
+    "perlindungan",
+    "pelaporan"
+  ],
+  "content": "Politeknik Negeri Malang membentuk Satuan Tugas Pencegahan dan Penanganan Kekerasan di Lingkungan Perguruan Tinggi (Satgas PPKPT) berdasarkan Keputusan Direktur Politeknik Negeri Malang Nomor 790/HK/2024 untuk periode 2024-2026. Pembentukan ini merupakan implementasi Permendikbudristek Nomor 55 Tahun 2024 tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Perguruan Tinggi, yang mengubah Permendikbudristek Nomor 30 Tahun 2021. Struktur Satgas terdiri dari ketua, sekretaris, dan anggota dari unsur dosen, tenaga kependidikan, dan mahasiswa. Tugas utamanya mencakup pencegahan melalui penyusunan pedoman dan sosialisasi, serta penanganan kasus kekerasan di lingkungan kampus.",
+  "source": "https://www.polinema.ac.id/layanan/ppks-polinema/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}
