@@ -1,9 +1,10 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 /**
  * Pemeriksaan kemiripan teks satu batch kandidat.
- * Membandingkan item di dalam batch dan terhadap pilot serta evaluation set.
+ * Membandingkan item di dalam batch, terhadap batch lain di pool, serta
+ * terhadap pilot dan evaluation set.
  * Pemakaian: node scripts/check-training-v1-similarity.ts [batch-001]
  */
 
@@ -11,9 +12,10 @@ type Item = { id: string; text: string; label?: string | null };
 type Dataset = { items?: Item[] };
 
 const BATCH = process.argv[2] ?? "batch-001";
-const BATCH_DIR = fileURLToPath(new URL(`../data/training-v1/${BATCH}/`, import.meta.url));
+const POOL_DIR = fileURLToPath(new URL("../data/training-v1/", import.meta.url));
+const BATCH_DIR = `${POOL_DIR}${BATCH}/`;
 const DATA_PATH = `${BATCH_DIR}data.json`;
-const EXTERNAL_PATHS = [
+const BASE_EXTERNAL_PATHS = [
   fileURLToPath(new URL("../data/pilot-v1/dataset-reviewed.json", import.meta.url)),
   fileURLToPath(new URL("../data/pilot-v1/batch-2-draft.json", import.meta.url)),
   fileURLToPath(new URL("../data/routing-evaluation-v1.json", import.meta.url)),
@@ -52,12 +54,21 @@ function loadItems(raw: string): Item[] {
   return Array.isArray(parsed.items) ? parsed.items : [];
 }
 
+async function otherBatchPaths(): Promise<string[]> {
+  const entries = await readdir(POOL_DIR, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isDirectory() && /^batch-\d+$/.test(entry.name) && entry.name !== BATCH)
+    .map((entry) => `${POOL_DIR}${entry.name}/data.json`)
+    .sort();
+}
+
 async function main(): Promise<void> {
   const candidate = loadItems(await readFile(DATA_PATH, "utf8"));
   if (candidate.length === 0) throw new Error(`Data batch kosong atau tidak ditemukan: ${DATA_PATH}`);
 
+  const otherBatches = await otherBatchPaths();
   const external: Item[] = [];
-  for (const path of EXTERNAL_PATHS) {
+  for (const path of [...BASE_EXTERNAL_PATHS, ...otherBatches]) {
     external.push(...loadItems(await readFile(path, "utf8")));
   }
 
@@ -91,6 +102,7 @@ async function main(): Promise<void> {
 
   console.log(`training-v1 ${BATCH} similarity check (Jaccard >= ${THRESHOLD})`);
   console.log(`candidate items: ${candidate.length}`);
+  console.log(`other batches compared: ${otherBatches.length}`);
   console.log(`external items compared: ${external.length}`);
   console.log(`within-batch near-duplicate pairs: ${internalPairs.length}`);
   console.log(`cross-set near-duplicate pairs: ${externalPairs.length}`);

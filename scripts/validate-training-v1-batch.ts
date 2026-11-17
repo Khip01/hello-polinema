@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 /**
@@ -42,7 +42,8 @@ type SimpleItem = { id: string; text: string; label?: string | null };
 type SimpleDataset = { items?: SimpleItem[] };
 
 const BATCH = process.argv[2] ?? "batch-001";
-const BATCH_DIR = fileURLToPath(new URL(`../data/training-v1/${BATCH}/`, import.meta.url));
+const POOL_DIR = fileURLToPath(new URL("../data/training-v1/", import.meta.url));
+const BATCH_DIR = `${POOL_DIR}${BATCH}/`;
 const DATA_PATH = `${BATCH_DIR}data.json`;
 const FIRST_PILOT_PATH = fileURLToPath(new URL("../data/pilot-v1/dataset-reviewed.json", import.meta.url));
 const SECOND_PILOT_PATH = fileURLToPath(new URL("../data/pilot-v1/batch-2-draft.json", import.meta.url));
@@ -59,7 +60,7 @@ const LABELS: PilotLabel[] = [
   "luar-topik",
 ];
 const GROUPS: CandidateGroup[] = ["in-scope", "out-of-scope", "hard-negative"];
-const STYLES = new Set(["formal", "semi-formal", "sehari-hari", "telegraphic"]);
+const STYLES = new Set(["formal", "semi-formal", "sehari-hari", "telegraphic", "typo", "campur-jawa"]);
 const STATUSES = ["candidate_pending_quality_review", "candidate_quality_reviewed_pending_freeze"];
 
 /** Target komposisi per batch. Batch baru boleh berbeda, ubah di sini. */
@@ -80,6 +81,14 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+async function otherBatchPaths(): Promise<string[]> {
+  const entries = await readdir(POOL_DIR, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isDirectory() && /^batch-\d+$/.test(entry.name) && entry.name !== BATCH)
+    .map((entry) => `${POOL_DIR}${entry.name}/data.json`)
+    .sort();
+}
+
 function loadSimpleItems(raw: string): SimpleItem[] {
   const parsed = JSON.parse(raw) as SimpleDataset | SimpleItem[];
   if (Array.isArray(parsed)) return parsed;
@@ -98,6 +107,10 @@ async function main(): Promise<void> {
   const firstPilot = loadSimpleItems(await readFile(FIRST_PILOT_PATH, "utf8"));
   const secondPilot = loadSimpleItems(await readFile(SECOND_PILOT_PATH, "utf8"));
   const evaluation = loadSimpleItems(await readFile(EVALUATION_PATH, "utf8"));
+  const otherBatches: SimpleItem[] = [];
+  for (const path of await otherBatchPaths()) {
+    otherBatches.push(...loadSimpleItems(await readFile(path, "utf8")));
+  }
 
   if (!candidate.meta || candidate.meta.taxonomy_version !== "taxonomy-v1") {
     fail("Batch harus memiliki meta.taxonomy_version = taxonomy-v1.");
@@ -107,6 +120,15 @@ async function main(): Promise<void> {
   }
   if (!STATUSES.includes(candidate.meta.status)) {
     fail(`Status batch tidak dikenal: ${candidate.meta.status}`);
+  }
+  if (typeof candidate.meta.generated_by !== "string" || candidate.meta.generated_by.trim() === "") {
+    fail("Batch harus mencatat meta.generated_by (model pembuat).");
+  }
+  if (!Array.isArray(candidate.meta.reviewed_by) || candidate.meta.reviewed_by.length === 0) {
+    fail("Batch harus mencatat meta.reviewed_by minimal satu pemeriksa.");
+  }
+  if (typeof candidate.meta.review_independence !== "string" || candidate.meta.review_independence.trim() === "") {
+    fail("Batch harus mencatat meta.review_independence (jenis pemeriksaan).");
   }
   if (!Array.isArray(candidate.items) || candidate.items.length !== TARGET.totalItems) {
     fail(`Batch ${BATCH} harus memiliki tepat ${TARGET.totalItems} item.`);
@@ -118,8 +140,9 @@ async function main(): Promise<void> {
   const counts = new Map<PilotLabel, number>(LABELS.map((label) => [label, 0]));
   const hardNegativeCounts = new Map<PilotLabel, number>(LABELS.map((label) => [label, 0]));
   const groups = new Map<CandidateGroup, number>(GROUPS.map((group) => [group, 0]));
-  const externalIds = new Set([...firstPilot, ...secondPilot, ...evaluation].map((item) => item.id));
-  const externalTexts = new Set([...firstPilot, ...secondPilot, ...evaluation].map((item) => item.text));
+  const externalItems = [...firstPilot, ...secondPilot, ...evaluation, ...otherBatches];
+  const externalIds = new Set(externalItems.map((item) => item.id));
+  const externalTexts = new Set(externalItems.map((item) => item.text));
 
   for (const [index, item] of candidate.items.entries()) {
     const name = item?.id || `item-${index + 1}`;
@@ -129,8 +152,8 @@ async function main(): Promise<void> {
     }
     if (!item.id || ids.has(item.id)) errors.push(`${name}: ID kosong atau duplikat`);
     if (!item.text || texts.has(item.text)) errors.push(`${name}: teks kosong atau duplikat`);
-    if (externalIds.has(item.id)) errors.push(`${name}: ID bertabrakan dengan pilot/evaluation set`);
-    if (externalTexts.has(item.text)) errors.push(`${name}: teks bertabrakan dengan pilot/evaluation set`);
+    if (externalIds.has(item.id)) errors.push(`${name}: ID bertabrakan dengan pilot/evaluation set atau batch lain`);
+    if (externalTexts.has(item.text)) errors.push(`${name}: teks bertabrakan dengan pilot/evaluation set atau batch lain`);
     if (!isLabel(item.label)) errors.push(`${name}: label tidak sah`);
     if (!GROUPS.includes(item.group)) errors.push(`${name}: group tidak sah`);
     if (!STYLES.has(item.style)) errors.push(`${name}: style tidak sah`);
@@ -183,6 +206,7 @@ async function main(): Promise<void> {
   console.log(`unique IDs: ${ids.size}`);
   console.log(`unique texts: ${texts.size}`);
   console.log("cross-set exact ID/text collisions: 0");
+  console.log(`other batches compared: ${otherBatches.length > 0 ? "yes" : "none"}`);
   for (const label of LABELS) console.log(`${label}: ${counts.get(label)} (hard-negative ${hardNegativeCounts.get(label)})`);
   for (const group of GROUPS) console.log(`${group}: ${groups.get(group)}`);
   console.log(`status: ${candidate.meta.status}`);

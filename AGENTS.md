@@ -233,6 +233,23 @@ Menambah data memperpanjang waktu training, sebanding dengan jumlah contoh x epo
 
 Jangan latih di laptop Ryzen 3 3250U dan jangan latih di the export machine RTX 3060 Ti 8 GB. Contoh terkecil yang dipublikasikan memakai GPU 16 GB. Ekspor ONNX boleh di the export machine, itu bukan training.
 
+### Pool training bertahap
+
+Data training disusun per batch di `data/training-v1/batch-NNN/`. Satu folder
+satu batch: `data.json` untuk data, `reviews/` untuk semua catatan review.
+
+- Hanya `data.json` yang data training. Semua isi `reviews/` catatan review.
+- Setiap batch wajib mencatat `meta.generated_by`, `meta.reviewed_by`, dan
+  `meta.review_independence`.
+- Model pembuat dan pemeriksa boleh berbeda antar batch. Pergantian model
+  wajar, jejaknya wajib tercatat.
+- Pemeriksaan oleh model yang sama dengan pembuat disebut self-check, bukan
+  review silang, dan tidak boleh disebut validasi independen.
+- Review LLM bukan keputusan final. Manusia yang mengesahkan.
+- Dataset beku pindah ke `data/training-v1/frozen/`, tidak tetap di `batch-*`.
+- Perintah: `npm run validate:training:batch <batch>` dan
+  `npm run check:training:similarity <batch>`.
+
 ## Status eksekusi
 
 Terakhir diperbarui: 15 November 2026, setelah review manusia dan evaluasi ulang pilot batch kedua.

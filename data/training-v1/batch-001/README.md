@@ -35,8 +35,9 @@ boleh dipakai untuk training.
 
 ## Riwayat review
 
-1. Kandidat dibuat oleh generator.
-2. LLM Sol mereview 80 item: 71 diterima, 8 ditulis ulang, 1 ubah group.
+1. Kandidat dibuat oleh `xkiro/openai/gpt-6-luna`.
+2. LLM Sol (`xkiro/openai/gpt-6.1-sol`) mereview 80 item: 71 diterima,
+   8 ditulis ulang, 1 ubah group.
 3. Peneliti menyetujui seluruh rekomendasi Sol.
 4. Tiga item dipindah dari `hard-negative` ke `in-scope` karena tidak punya
    pengalih yang sah.
