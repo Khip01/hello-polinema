@@ -1,0 +1,27 @@
+{
+  "id": "layanan-upt-perpustakaan",
+  "title": "UPT Perpustakaan Polinema",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "UPT Perpustakaan Polinema berlokasi di Gedung AE dan buka Senin sampai Kamis pukul 08.00 sampai 16.00 WIB, serta Jumat pukul 08.00 sampai 11.00 dan 13.30 sampai 16.30 WIB. Layanannya mencakup keanggotaan, sirkulasi, penyerahan tugas akhir, dan fotokopi. Tidak memuat tarif atau denda.",
+  "tags": [
+    "perpustakaan",
+    "UPT perpustakaan",
+    "jam layanan",
+    "jam buka",
+    "keanggotaan",
+    "sirkulasi",
+    "surat bebas pustaka",
+    "tugas akhir",
+    "Gedung AE"
+  ],
+  "content": "UPT Perpustakaan Politeknik Negeri Malang berkantor di Gedung AE, Jl. Soekarno Hatta No. 9 Malang, dengan telepon 0341-404 424 pesawat 280 dan situs library.polinema.ac.id. Waktu pelayanan Senin sampai Kamis pukul 08.00 sampai 16.00 WIB, dan Jumat pukul 08.00 sampai 11.00 WIB serta 13.30 sampai 16.30 WIB. Layanan yang tercatat meliputi pendaftaran keanggotaan pada jam kerja, sirkulasi buku teks, layanan tugas akhir berupa penyerahan tugas akhir dan penelitian dalam bentuk softcopy dan hardcopy beserta surat bebas pustaka bagi mahasiswa yang lulus, layanan fotokopi, dan pengadaan bahan pustaka yang diperlukan pemustaka. Perpustakaan juga menyediakan layanan antar perpustakaan perguruan tinggi negeri yang tergabung dalam FKPT2N dan akses ke perguruan tinggi anggota FPPTI. Tarif dan denda tidak dimuat pada halaman sumber.",
+  "source": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-perpustakaan/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

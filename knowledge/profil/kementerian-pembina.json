@@ -1,0 +1,25 @@
+{
+  "id": "profil-kementerian-pembina",
+  "title": "Kementerian Pembina Polinema",
+  "topic": "profil",
+  "routingTopics": [
+    "profil-institusi"
+  ],
+  "summary": "Kop Kalender Akademik 2026/2027 Polinema mencantumkan Kementerian Pendidikan Tinggi, Sains, dan Teknologi. Sumber lain menyebut nama kementerian yang berbeda pada tahun lain, sehingga nama yang dipakai mengikuti dokumen terbaru. Tidak memuat struktur kementerian atau unit pembina.",
+  "tags": [
+    "kementerian",
+    "pembina",
+    "Kemdiktisaintek",
+    "Kemendikbud",
+    "Kementerian Pendidikan Tinggi",
+    "Sains dan Teknologi",
+    "vokasi"
+  ],
+  "content": "Kop surat Kalender Akademik Politeknik Negeri Malang Tahun Akademik 2026/2027 mencantumkan Kementerian Pendidikan Tinggi, Sains, dan Teknologi di atas nama Politeknik Negeri Malang. Polinema merupakan perguruan tinggi vokasi negeri di bawah kementerian tersebut. Beberapa halaman lain di situs resmi menyebut nama kementerian yang berbeda, antara lain Kementerian Pendidikan dan Kebudayaan dan Kementerian Riset, Teknologi dan Pendidikan Tinggi, sesuai tahun dokumen dibuat. Halaman sumber tidak memuat struktur kementerian atau unit pembina yang lebih rinci.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/kalender-akademik/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "layanan-kerjasama",
+  "title": "Layanan Kerja Sama Polinema",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus",
+    "informasi-institusi"
+  ],
+  "summary": "Layanan kerja sama Polinema dikelola dalam dua kategori: Pusat Layanan Bisnis Polinema (pelatihan, sertifikasi, layanan produksi dan jasa, inkubator bisnis) dan Tempat Uji Kompetensi. Pedoman kerja sama tersedia sebagai unduhan. Halaman tidak memuat formulir pengajuan atau kontak pengelola.",
+  "tags": [
+    "kerja sama",
+    "PLBP",
+    "TUK",
+    "uji kompetensi",
+    "pelatihan",
+    "sertifikasi",
+    "inkubator bisnis",
+    "pedoman kerja sama"
+  ],
+  "content": "Bidang Kerja Sama Polinema membentuk jalinan kerja sama dengan stakeholder, yaitu institusi pendidikan, institusi pemerintahan, dan perusahaan. Layanan kerja sama dibagi dua kategori. Pertama, Pusat Layanan Bisnis Polinema (PLBP) yang menyediakan pelatihan dan sertifikasi, layanan produksi dan jasa, konsultansi pendampingan usaha, jejaring bisnis, dan inkubasi bisnis bagi calon wirausaha. Kedua, Tempat Uji Kompetensi (TUK) untuk uji kompetensi, antara lain TUK Mekatronika, Instalasi Pemanfaatan Tenaga Listrik, Informatika, Logam Mesin, Otomotif, Refrigerasi, Proses Produksi Kayu, Akuntansi SMK, Administrasi Perkantoran, dan Penjualan. Pedoman kerja sama tersedia dalam bentuk unduhan di halaman layanan kerja sama. Halaman sumber tidak memuat formulir pengajuan kerja sama, prosedur pengajuan rinci, atau daftar mitra.",
+  "source": "https://www.polinema.ac.id/kerjasama/layanan-kerjasama/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

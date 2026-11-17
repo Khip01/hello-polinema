@@ -1,0 +1,30 @@
+{
+  "id": "akademik-kalender-2026-2027",
+  "title": "Kalender Akademik 2026/2027",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Kalender Akademik 2026/2027 memuat tanggal perkuliahan semester ganjil (24 Agustus sampai 18 Desember 2026) dan genap (8 Februari sampai 18 Juni 2027), UTS, UAS, daftar ulang, yudisium, dan wisuda. Tidak memuat jadwal ujian per prodi, batas pengisian KRS, atau jadwal pendaftaran mahasiswa baru.",
+  "tags": [
+    "kalender akademik",
+    "jadwal",
+    "perkuliahan",
+    "UTS",
+    "UAS",
+    "daftar ulang",
+    "yudisium",
+    "wisuda",
+    "semester ganjil",
+    "semester genap",
+    "remedial",
+    "libur"
+  ],
+  "content": "Kalender Akademik Politeknik Negeri Malang Tahun Akademik 2026/2027 (Nomor 7766/PL2/PK/2026, revisi) memuat jadwal kegiatan berikut. Semester Ganjil 2026/2027: daftar ulang mahasiswa lama 10 sampai 14 Agustus 2026; perkuliahan 24 Agustus sampai 18 Desember 2026 (minggu 1 sampai 17); wisuda pada 29 Agustus, 26 September, 31 Oktober, dan 28 November 2026; UTS 12 sampai 16 Oktober 2026 (minggu ke-8); input nilai tengah semester 19 sampai 24 Oktober 2026; yudisium tengah semester 26 sampai 30 Oktober 2026; pengumuman hasil yudisium tengah semester 2 sampai 6 November 2026; UAS 14 sampai 18 Desember 2026 (minggu ke-17); remedial 21 sampai 23 Desember 2026; libur akhir semester 24 Desember 2026 sampai 6 Februari 2027; evaluasi dosen oleh mahasiswa 14 sampai 29 Desember 2026; input nilai akhir semester 24 sampai 29 Desember 2026; pengumuman nilai pra-yudisium 30 Desember 2026 sampai 1 Januari 2027; yudisium akhir semester 4 sampai 8 Januari 2027; pengumuman hasil yudisium akhir semester 11 sampai 15 Januari 2027; batas yudisium akhir studi dan batas akhir semester ganjil pada 22 Januari 2027. Semester Genap 2026/2027: daftar ulang mahasiswa lama 25 sampai 29 Januari 2027; perkuliahan 8 Februari sampai 18 Juni 2027 (minggu 1 sampai 17); libur Idul Fitri 8 sampai 19 Maret 2027; UTS 12 sampai 16 April 2027 (minggu ke-8); input nilai tengah semester 19 sampai 24 April 2027; yudisium tengah semester 26 sampai 30 April 2027; pengumuman hasil 3 sampai 7 Mei 2027; UAS 14 sampai 18 Juni 2027 (minggu ke-17); remedial 21 sampai 23 Juni 2027; libur akhir semester 24 Juni sampai 21 Agustus 2027; yudisium akhir semester 5 sampai 9 Juli 2027; pengumuman hasil yudisium akhir semester 12 sampai 16 Juli 2027; batas yudisium akhir studi dan batas akhir semester genap pada 6 Agustus 2027. Kalender juga memuat jadwal pelaporan PDDikti, monitoring evaluasi pembelajaran, audit mutu internal, dan rapat tinjauan manajemen. Jadwal dapat berubah sesuai keputusan institusi. Kalender tidak memuat baris pengisian KRS, jadwal ujian per program studi, atau jadwal pendaftaran mahasiswa baru.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/kalender-akademik/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

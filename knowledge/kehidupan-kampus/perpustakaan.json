@@ -1,0 +1,26 @@
+{
+  "id": "kehidupan-perpustakaan",
+  "title": "Perpustakaan Polinema",
+  "topic": "kehidupan-kampus",
+  "routingTopics": [
+    "kehidupan-kampus"
+  ],
+  "summary": "Perpustakaan Polinema memiliki koleksi buku dari fiksi hingga ilmu pengetahuan dalam bentuk cetak dan digital, termasuk CD-ROM, CD, VCD, dan DVD, serta koran dan majalah harian dan bulanan. Tidak memuat jam buka, prosedur peminjaman, atau denda.",
+  "tags": [
+    "perpustakaan",
+    "buku",
+    "koleksi",
+    "koran",
+    "majalah",
+    "jurnal",
+    "digital",
+    "peminjaman"
+  ],
+  "content": "Perpustakaan Polinema menyediakan berbagai koleksi, mulai dari buku fiksi hingga buku ilmu pengetahuan, dalam bentuk cetak maupun digital seperti CD-ROM, CD, VCD, dan DVD. Koleksi terbitan harian berupa koran dan terbitan bulanan berupa majalah juga tersedia, sehingga mahasiswa dapat memperbarui pengetahuan secara luas. Jam buka dan prosedur peminjaman tidak dimuat pada halaman sumber.",
+  "source": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

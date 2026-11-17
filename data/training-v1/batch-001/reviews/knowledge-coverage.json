@@ -3,28 +3,26 @@
   "checked_at": "2026-11-18",
   "checked_by": "agent semantic pass, menunggu konfirmasi manusia",
   "method": "Setiap item dibandingkan dengan knowledge yang memuat area routing labelnya. hard-negative dinilai terhadap label pengalihnya.",
-  "knowledge_snapshot": "57 item, knowledge/ per 2026-11-18",
+  "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 48,
-    "partial": 15,
-    "gap": 9,
+    "covered": 52,
+    "partial": 14,
+    "gap": 6,
     "by-design": 8
   },
   "per_label": {
     "profil-institusi": {
-      "covered": 8,
-      "partial": 1,
-      "gap": 1
+      "covered": 9,
+      "partial": 1
     },
     "informasi-institusi": {
-      "gap": 6,
+      "gap": 5,
       "partial": 1,
-      "covered": 3
+      "covered": 4
     },
     "akademik": {
-      "covered": 4,
-      "partial": 5,
-      "gap": 1
+      "covered": 6,
+      "partial": 4
     },
     "program-studi": {
       "covered": 9,
@@ -286,16 +284,16 @@
       "text": "Kapan mahasiswa Polinema mulai mengikuti perkuliahan semester baru?",
       "label": "akademik",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Kalender akademik belum punya knowledge; PDF sumber hasil pindai."
+      "status": "covered",
+      "note": "akademik-kalender-2026-2027 memuat tanggal perkuliahan semester ganjil dan genap."
     },
     {
       "item_id": "training-v1-candidate-031",
       "text": "Kalender akademik Polinema memuat informasi apa saja?",
       "label": "akademik",
       "group": "in-scope",
-      "status": "partial",
-      "note": "akademik-krs dan akademik-penilaian merujuk kalender akademik, tanpa daftar isinya."
+      "status": "covered",
+      "note": "akademik-kalender-2026-2027 memuat daftar kegiatan dalam kalender akademik."
     },
     {
       "item_id": "training-v1-candidate-032",
@@ -566,8 +564,8 @@
       "text": "Dokumen resmi kerja sama Polinema tersedia di situs mana?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Belum ada knowledge dokumen kerja sama."
+      "status": "covered",
+      "note": "layanan-kerjasama memuat tautan pedoman kerja sama sebagai unduhan."
     },
     {
       "item_id": "training-v1-candidate-069",
@@ -670,8 +668,8 @@
       "text": "Polinema termasuk perguruan tinggi vokasi di bawah kementerian apa?",
       "label": "profil-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Belum ada knowledge kementerian pembina."
+      "status": "covered",
+      "note": "profil-kementerian-pembina memuat kementerian pada kop Kalender Akademik 2026/2027."
     },
     {
       "item_id": "training-v1-candidate-083",

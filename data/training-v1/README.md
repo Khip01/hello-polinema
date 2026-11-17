@@ -56,26 +56,26 @@ npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
 
 Dicatat 18 November 2026. Urutan kerja dibalik: knowledge dulu, label menyusul.
 
-Knowledge runtime sudah dinaikkan dari 19 menjadi 57 item pada 18 November 2026,
+Knowledge runtime sudah dinaikkan dari 19 menjadi 64 item pada 18 November 2026,
 sehingga ketujuh label in-scope kini punya knowledge:
 
 | Label | Knowledge | Status label |
 |---|---:|---|
-| `layanan-kampus` | 17 | punya dasar |
-| `akademik` | 13 | punya dasar |
+| `layanan-kampus` | 19 | punya dasar |
+| `akademik` | 14 | punya dasar |
 | `program-studi` | 10 | punya dasar |
-| `kehidupan-kampus` | 8 | punya dasar |
-| `informasi-institusi` | 8 | punya dasar |
-| `profil-institusi` | 6 | punya dasar |
-| `calon-mahasiswa` | 6 | punya dasar |
+| `kehidupan-kampus` | 10 | punya dasar |
+| `informasi-institusi` | 9 | punya dasar |
+| `profil-institusi` | 7 | punya dasar |
+| `calon-mahasiswa` | 7 | punya dasar |
 | `luar-topik` | 0 | tanpa knowledge by design |
 
 Jumlah knowledge bukan ukuran kelengkapan. Uji silang per 18 November 2026:
 
 | Batch | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `batch-001` | 48 | 15 | 9 | 8 |
-| `batch-002` | 27 | 15 | 30 | 8 |
+| `batch-001` | 52 | 14 | 6 | 8 |
+| `batch-002` | 30 | 17 | 25 | 8 |
 
 Rinciannya di `batch-001/reviews/knowledge-coverage.md` dan
 `batch-002/reviews/knowledge-coverage.md`.
@@ -85,9 +85,10 @@ knowledge lama. Batch-002 bertanya hal operasional yang lebih spesifik, sehingga
 banyak yang belum terjawab. Itu bukan cacat batch-002; justru pertanyaan spesifik
 yang lebih berguna untuk training, asalkan knowledge-nya dilengkapi.
 
-Celah terbesar sekarang di `informasi-institusi` batch-001 (daftar mitra, laporan
-tahunan, kanal berita) dan di topik pendaftaran serta kehidupan kampus batch-002
-(kuota, tes fisik, kantin, tempat ibadah).
+Sisa celah yang tidak punya sumber di snapshot: daftar mitra industri, laporan
+tahunan, dokumen dan program inovasi, kuota dan tes fisik pendaftaran, lulusan SMK,
+KIP Kuliah, asrama, dan kantin dengan jam buka. Berita sengaja dikecualikan dari
+knowledge timeless.
 
 Aturan:
 

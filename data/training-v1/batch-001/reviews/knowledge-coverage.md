@@ -4,7 +4,7 @@
 >
 > **Tanggal:** 2026-11-18
 >
-> **Snapshot knowledge:** 57 item
+> **Snapshot knowledge:** 64 item
 >
 > **Status:** penilaian agen, menunggu konfirmasi manusia
 
@@ -19,9 +19,9 @@ bukan label item itu sendiri.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 48 |
-| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 15 |
-| `gap` | Label benar, knowledge belum memuat topik ini | 9 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 52 |
+| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 14 |
+| `gap` | Label benar, knowledge belum memuat topik ini | 6 |
 | `by-design` | Luar topik, memang tanpa knowledge | 8 |
 | **Total** | | **80** |
 
@@ -29,16 +29,16 @@ bukan label item itu sendiri.
 
 | Label | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `profil-institusi` | 8 | 1 | 1 | 0 |
+| `profil-institusi` | 9 | 1 | 0 | 0 |
 | `program-studi` | 9 | 1 | 0 | 0 |
 | `calon-mahasiswa` | 6 | 4 | 0 | 0 |
-| `akademik` | 4 | 5 | 1 | 0 |
+| `akademik` | 6 | 4 | 0 | 0 |
 | `layanan-kampus` | 9 | 1 | 0 | 0 |
 | `kehidupan-kampus` | 7 | 2 | 1 | 0 |
-| `informasi-institusi` | 3 | 1 | 6 | 0 |
+| `informasi-institusi` | 4 | 1 | 5 | 0 |
 | `luar-topik` | 2 | 0 | 0 | 8 |
 
-## covered (48)
+## covered (52)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -64,6 +64,8 @@ bukan label item itu sendiri.
 | `training-v1-candidate-026` | `calon-mahasiswa` | Apakah calon mahasiswa bisa mengajukan beasiswa? | pendaftaran-beasiswa memuat jenis dan sumber beasiswa. |
 | `training-v1-candidate-027` | `calon-mahasiswa` | Situs resmi untuk daftar Polinema yang mana? | pendaftaran-tautan-resmi memuat spmb.polinema.ac.id dan laman SNPMB. |
 | `training-v1-candidate-028` | `calon-mahasiswa` | Saya baru lulus SMA, bagaimana cara memilih jalur masuk Polinema? | pendaftaran-jalur menjelaskan perbedaan jalur masuk. |
+| `training-v1-candidate-030` | `akademik` | Kapan mahasiswa Polinema mulai mengikuti perkuliahan semester baru? | akademik-kalender-2026-2027 memuat tanggal perkuliahan semester ganjil dan genap. |
+| `training-v1-candidate-031` | `akademik` | Kalender akademik Polinema memuat informasi apa saja? | akademik-kalender-2026-2027 memuat daftar kegiatan dalam kalender akademik. |
 | `training-v1-candidate-032` | `akademik` | Pedoman akademik mahasiswa bisa dibaca di mana? | akademik-pedoman memuat lokasi unduhan pedoman akademik. |
 | `training-v1-candidate-035` | `akademik` | Cara isi KRS gimana ya? | akademik-krs memuat cara pengisian KRS dan persetujuan DPA. |
 | `training-v1-candidate-040` | `layanan-kampus` | Bagian mana yang membantu perubahan data mahasiswa? | layanan-bak-akademik memuat Perubahan Data Mahasiswa melalui Siakad. |
@@ -84,14 +86,16 @@ bukan label item itu sendiri.
 | `training-v1-candidate-060` | `layanan-kampus` | Bagaimana prosedur meminta surat keterangan mahasiswa? | layanan-bak-akademik memuat Surat Keterangan Kuliah. |
 | `training-v1-candidate-062` | `informasi-institusi` | Informasi pengabdian kepada masyarakat Polinema ditemukan di mana? | institusi-pengabdian-masyarakat memuat informasi PKM. |
 | `training-v1-candidate-064` | `informasi-institusi` | Publikasi resmi hasil penelitian Polinema dibaca melalui kanal apa? | institusi-publikasi memuat Jurnal ELTEK dan SENTIA. |
+| `training-v1-candidate-068` | `informasi-institusi` | Dokumen resmi kerja sama Polinema tersedia di situs mana? | layanan-kerjasama memuat tautan pedoman kerja sama sebagai unduhan. |
 | `training-v1-candidate-069` | `kehidupan-kampus` | Selain UKM, organisasi mahasiswa apa yang tersedia di Polinema? | kehidupan-organisasi-mahasiswa memuat DPM, BEM, dan HMJ. |
 | `training-v1-candidate-070` | `program-studi` | Apa perbedaan jurusan dan program studi di Polinema? | jurusan-daftar dan program-studi-diploma-tiga membedakan jurusan dan program studi. |
 | `training-v1-candidate-079` | `luar-topik` | Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya? | jurusan-akuntansi membatasi cakupan pada bidang akuntansi dan keuangan. |
 | `training-v1-candidate-081` | `profil-institusi` | Polinema memiliki senat atau badan akademik seperti apa? | profil-pimpinan memuat senat dan fungsinya. |
+| `training-v1-candidate-082` | `profil-institusi` | Polinema termasuk perguruan tinggi vokasi di bawah kementerian apa? | profil-kementerian-pembina memuat kementerian pada kop Kalender Akademik 2026/2027. |
 | `training-v1-candidate-083` | `program-studi` | Ada jurusan yang fokus pada teknik sipil di Polinema? | jurusan-teknik-sipil memuat bidang teknik sipil. |
 | `training-v1-candidate-084` | `informasi-institusi` | Kerja sama riset Polinema dengan lembaga lain dibahas di mana? | institusi-kerjasama dan institusi-kui memuat kerja sama riset. |
 
-## partial (15)
+## partial (14)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
@@ -100,7 +104,6 @@ bukan label item itu sendiri.
 | `training-v1-candidate-019` | `akademik` | Saya mahasiswa Teknik Mesin, jadwal ujian dilihat di mana? | akademik-penilaian menyebut jadwal ujian diatur prodi, bukan tempat melihat jadwal. |
 | `training-v1-candidate-024` | `calon-mahasiswa` | Kapan periode pendaftaran jalur mandiri Polinema dibuka? | pendaftaran-jadwal menyatakan tidak memuat tanggal spesifik. |
 | `training-v1-candidate-025` | `calon-mahasiswa` | Biaya daftar Polinema berapa? | pendaftaran-biaya memuat kebijakan, bukan nominal. |
-| `training-v1-candidate-031` | `akademik` | Kalender akademik Polinema memuat informasi apa saja? | akademik-krs dan akademik-penilaian merujuk kalender akademik, tanpa daftar isinya. |
 | `training-v1-candidate-033` | `akademik` | Program MBKM di Polinema dijalankan seperti apa? | akademik-pedoman hanya memuat tautan unduhan MBKM, bukan pelaksanaannya. |
 | `training-v1-candidate-034` | `akademik` | Jadwal kuliah semester ini diakses melalui sistem apa? | layanan-bak-akademik menyebut Siakad, bukan kanal jadwal kuliah. |
 | `training-v1-candidate-038` | `akademik` | Apakah kegiatan magang dapat diakui dalam urusan akademik? | akademik-pedoman memuat tautan MBKM, tetapi pengakuan magang tidak dirinci. |
@@ -111,19 +114,16 @@ bukan label item itu sendiri.
 | `training-v1-candidate-059` | `calon-mahasiswa` | Lulusan SMK bisa memilih jalur masuk Polinema yang mana? | pendaftaran-jalur memuat jalur masuk, tanpa ketentuan khusus lulusan SMK. |
 | `training-v1-candidate-061` | `informasi-institusi` | Penelitian terapan apa yang dikembangkan Polinema? | institusi-penelitian memuat strategi penelitian, tanpa daftar penelitian terapan. |
 
-## gap (9)
+## gap (6)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
 | `training-v1-candidate-009` | `informasi-institusi` | Mitra industri apa saja yang bekerja sama dengan Polinema untuk magang? | institusi-kerjasama menyatakan tidak memuat daftar mitra. |
 | `training-v1-candidate-029` | `kehidupan-kampus` | Saya ingin mendaftar UKM di Polinema, prosedurnya bagaimana? | kehidupan-ukm menyatakan tidak memuat prosedur rekrutmen. |
-| `training-v1-candidate-030` | `akademik` | Kapan mahasiswa Polinema mulai mengikuti perkuliahan semester baru? | Kalender akademik belum punya knowledge; PDF sumber hasil pindai. |
 | `training-v1-candidate-063` | `informasi-institusi` | Polinema memiliki kerja sama dengan lembaga atau perusahaan apa? | institusi-kerjasama menyatakan tidak memuat daftar mitra. |
 | `training-v1-candidate-065` | `informasi-institusi` | Di mana publikasi laporan tahunan Polinema dapat diakses? | Belum ada knowledge laporan tahunan. |
 | `training-v1-candidate-066` | `informasi-institusi` | Berita kegiatan Polinema ada di mana? | Belum ada knowledge kanal berita kampus. |
 | `training-v1-candidate-067` | `informasi-institusi` | Program inovasi kelembagaan Polinema membahas bidang apa? | Belum ada knowledge program inovasi kelembagaan. |
-| `training-v1-candidate-068` | `informasi-institusi` | Dokumen resmi kerja sama Polinema tersedia di situs mana? | Belum ada knowledge dokumen kerja sama. |
-| `training-v1-candidate-082` | `profil-institusi` | Polinema termasuk perguruan tinggi vokasi di bawah kementerian apa? | Belum ada knowledge kementerian pembina. |
 
 ## by-design (8)
 

@@ -1,0 +1,26 @@
+{
+  "id": "pendaftaran-pengumuman-hasil",
+  "title": "Pengumuman Hasil Seleksi Penerimaan",
+  "topic": "pendaftaran",
+  "routingTopics": [
+    "calon-mahasiswa"
+  ],
+  "summary": "Hasil seleksi penerimaan mahasiswa baru Polinema diumumkan di halaman Pengumuman SPMB dalam bentuk berkas unduhan per jalur dan gelombang. Berkas yang tercatat berasal dari seleksi tahun 2025. Tidak memuat tanggal pengumuman tahun berjalan.",
+  "tags": [
+    "pengumuman",
+    "hasil seleksi",
+    "cek hasil",
+    "SPMB",
+    "jalur mandiri",
+    "daftar ulang",
+    "RPL",
+    "afirmasi"
+  ],
+  "content": "Hasil seleksi penerimaan mahasiswa baru Politeknik Negeri Malang diumumkan melalui halaman Pengumuman SPMB pada situs resmi. Hasil ditampilkan sebagai berkas unduhan yang dipisah per jalur dan gelombang, misalnya hasil seleksi Jalur Mandiri, Jalur RPL, penerima Beasiswa Afirmasi, serta program Joint Degree dan Kelas Internasional. Halaman tersebut juga memuat tahapan daftar ulang bagi calon mahasiswa yang diterima pada jalur Mandiri dan konsorsium. Berkas yang tercatat pada snapshot adalah hasil seleksi tahun 2025. Halaman tidak memuat tanggal pengumuman tertulis, sehingga jadwal tahun berjalan perlu dicek di halaman pengumuman terbaru atau di Kalender Akademik.",
+  "source": "https://www.polinema.ac.id/pengumuman-spmb/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

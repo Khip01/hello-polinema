@@ -9,11 +9,11 @@
     "partial": 4,
     "gap": 57
   },
-  "knowledge_snapshot": "57 item, knowledge/ per 2026-11-18",
+  "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 27,
-    "gap": 30,
-    "partial": 15,
+    "covered": 30,
+    "gap": 25,
+    "partial": 17,
     "by-design": 8
   },
   "per_label": {
@@ -28,8 +28,9 @@
       "partial": 1
     },
     "calon-mahasiswa": {
-      "partial": 4,
-      "gap": 6
+      "partial": 3,
+      "gap": 6,
+      "covered": 1
     },
     "akademik": {
       "covered": 6,
@@ -41,13 +42,14 @@
       "partial": 1
     },
     "kehidupan-kampus": {
-      "gap": 7,
-      "covered": 3
+      "covered": 5,
+      "partial": 2,
+      "gap": 3
     },
     "informasi-institusi": {
-      "partial": 4,
+      "partial": 5,
       "covered": 1,
-      "gap": 5
+      "gap": 4
     },
     "luar-topik": {
       "by-design": 8,
@@ -236,8 +238,8 @@
       "text": "Bagaimana cara cek hasil seleksi masuk Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "partial",
-      "note": "pendaftaran-tautan-resmi mengarahkan ke laman SNPMB dan SPMB, tanpa prosedur cek hasil."
+      "status": "covered",
+      "note": "pendaftaran-pengumuman-hasil memuat tempat cek hasil seleksi di halaman Pengumuman SPMB."
     },
     {
       "item_id": "training-v1-candidate-124",
@@ -460,8 +462,8 @@
       "text": "Apakah ada kantin di dalam kampus?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge kantin."
+      "status": "covered",
+      "note": "kantin.json memuat kantin kampus sebagai tempat makan dan berkumpul."
     },
     {
       "item_id": "training-v1-candidate-152",
@@ -492,16 +494,16 @@
       "text": "Bagaimana suasana kegiatan mahasiswa saat orientasi?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge orientasi mahasiswa baru."
+      "status": "partial",
+      "note": "organisasi-mahasiswa memuat kegiatan kemahasiswaan, tanpa kegiatan orientasi."
     },
     {
       "item_id": "training-v1-candidate-156",
       "text": "Apakah kampus menyediakan tempat ibadah?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge tempat ibadah."
+      "status": "covered",
+      "note": "fasilitas.json memuat Masjid An Nur untuk kegiatan rohani civitas akademika."
     },
     {
       "item_id": "training-v1-candidate-157",
@@ -516,8 +518,8 @@
       "text": "Bagaimana cara menyewa lapangan kampus?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "kehidupan-fasilitas-olahraga menyatakan tidak memuat prosedur pemesanan."
+      "status": "partial",
+      "note": "fasilitas.json memuat Aula Pertamina dan Graha Teater, tanpa prosedur penyewaan."
     },
     {
       "item_id": "training-v1-candidate-159",
@@ -525,7 +527,7 @@
       "label": "kehidupan-kampus",
       "group": "hard-negative",
       "status": "gap",
-      "note": "kehidupan-ukm menyatakan tidak memuat biaya pendaftaran."
+      "note": "kehidupan-ukm dan fasilitas tidak memuat biaya pendaftaran UKM."
     },
     {
       "item_id": "training-v1-candidate-160",
@@ -588,8 +590,8 @@
       "text": "Bagaimana cara mengajukan kerja sama dengan Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "institusi-kerjasama menyatakan tidak memuat formulir pengajuan."
+      "status": "partial",
+      "note": "layanan-kerjasama memuat pedoman kerja sama, tanpa formulir atau prosedur pengajuan."
     },
     {
       "item_id": "training-v1-candidate-168",

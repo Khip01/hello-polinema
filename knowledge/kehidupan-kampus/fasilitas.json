@@ -5,16 +5,22 @@
   "routingTopics": [
     "kehidupan-kampus"
   ],
-  "summary": "Fasilitas pembelajaran Polinema mencakup akses internet, jaringan WiFi, ruang kelas, laboratorium di setiap jurusan, LCD, dan Active Board di beberapa lab. Di area depan kampus tersedia ATM Center berbagai bank nasional. Tidak memuat harga, jam operasional, atau prosedur peminjaman.",
+  "summary": "Polinema menyediakan fasilitas pembelajaran (internet, WiFi, ruang kelas, laboratorium di setiap jurusan) serta fasilitas pendukung kegiatan kampus: masjid, Aula Pertamina, Graha Teater, kantin, poliklinik, perpustakaan, dan gazebo. Tidak memuat jam operasional, tarif sewa, atau prosedur peminjaman.",
   "tags": [
     "fasilitas",
     "wifi",
     "laboratorium",
     "ruang kelas",
     "ATM",
-    "gedung"
+    "masjid",
+    "aula",
+    "graha teater",
+    "kantin",
+    "gazebo",
+    "perpustakaan",
+    "poliklinik"
   ],
-  "content": "Polinema memiliki fasilitas untuk menunjang pembelajaran maupun kegiatan di luar pembelajaran. Fasilitas pembelajaran antara lain akses internet, jaringan WiFi, ruang kelas yang memadai, laboratorium lengkap di setiap jurusan atau program studi, LCD di setiap ruang kelas dan laboratorium yang relevan, serta Active Board di beberapa laboratorium. Gedung kuliah memiliki ruang teori dan ruang praktik yang memadai. Lokasi kampus berada di tengah area pendidikan Kota Malang sehingga mudah diakses dengan transportasi umum. Di area depan kampus terdapat ATM Center yang memuat ATM dari berbagai bank nasional. Polinema juga menyediakan sarana dan prasarana pendukung lain untuk kegiatan civitas akademika di luar proses pembelajaran.",
+  "content": "Polinema memiliki fasilitas untuk menunjang pembelajaran maupun kegiatan di luar pembelajaran. Fasilitas pembelajaran meliputi akses internet, jaringan WiFi, ruang kelas yang memadai, laboratorium lengkap di setiap jurusan atau program studi, LCD di setiap ruang kelas dan laboratorium yang relevan, serta Active Board di beberapa laboratorium. Gedung kuliah memiliki ruang teori dan ruang praktik yang memadai. Lokasi kampus berada di tengah area pendidikan Kota Malang sehingga mudah diakses dengan transportasi umum, dan di area depan kampus terdapat ATM Center yang memuat ATM dari berbagai bank nasional. Fasilitas pendukung kegiatan di luar pembelajaran meliputi Masjid An Nur yang terletak di bagian selatan kampus dekat bengkel Elektro untuk kegiatan rohani seluruh civitas akademika; Aula Pertamina yang dibangun dengan dukungan Pertamina dan juga melayani masyarakat umum; Graha Teater di belakang Gedung AA yang sering dipakai untuk pertunjukan seni, bazaar, dan lomba mahasiswa; kantin kampus yang menyediakan makanan dan minuman dengan harga terjangkau serta menjadi tempat berkumpul mahasiswa; Poliklinik yang melayani pemeriksaan kesehatan pada jam kerja; perpustakaan dengan koleksi cetak dan digital, serta koran dan majalah; dan gazebo sebagai tempat mahasiswa berkegiatan.",
   "source": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
