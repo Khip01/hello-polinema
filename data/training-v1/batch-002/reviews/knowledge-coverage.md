@@ -33,8 +33,8 @@ belum bisa ditulis tanpa sumber baru.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 50 |
-| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 20 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 57 |
+| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 13 |
 | `gap` | Label benar, knowledge belum memuat topik ini | 0 |
 | `by-design` | Luar topik, memang tanpa knowledge | 10 |
 | **Total** | | **80** |
@@ -43,16 +43,16 @@ belum bisa ditulis tanpa sumber baru.
 
 | Label | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `profil-institusi` | 8 | 2 | 0 | 0 |
+| `profil-institusi` | 9 | 1 | 0 | 0 |
 | `program-studi` | 8 | 2 | 0 | 0 |
-| `calon-mahasiswa` | 7 | 3 | 0 | 0 |
+| `calon-mahasiswa` | 9 | 1 | 0 | 0 |
 | `akademik` | 6 | 4 | 0 | 0 |
-| `layanan-kampus` | 9 | 1 | 0 | 0 |
-| `kehidupan-kampus` | 7 | 3 | 0 | 0 |
-| `informasi-institusi` | 5 | 5 | 0 | 0 |
+| `layanan-kampus` | 10 | 0 | 0 | 0 |
+| `kehidupan-kampus` | 8 | 2 | 0 | 0 |
+| `informasi-institusi` | 7 | 3 | 0 | 0 |
 | `luar-topik` | 0 | 0 | 0 | 10 |
 
-## covered (50)
+## covered (57)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -62,6 +62,7 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-104` | `profil-institusi` | Ceritakan singkat awal berdirinya Polinema. | profil-sejarah-rinci memuat awal berdirinya Polinema dan perubahan status. |
 | `training-v1-candidate-106` | `profil-institusi` | Siapa saja pimpinan di lingkungan Polinema? | profil-pimpinan-struktur memuat Direktur dan empat wakil direktur. |
 | `training-v1-candidate-107` | `profil-institusi` | Siapa Direktur Polinema saat ini? | profil-pimpinan-struktur memuat nama Direktur Polinema. |
+| `training-v1-candidate-108` | `profil-institusi` | Polinema punya berapa jurusan dan prodi sih? | profil-gambaran-umum memuat 7 jurusan dan 46 program studi. |
 | `training-v1-candidate-109` | `profil-institusi` | Di gedung mana Unit Layanan Akademik Polinema berada? | layanan-bak-akademik memuat Unit Layanan Akademik di Gedung AW lantai 1 dan 2. |
 | `training-v1-candidate-110` | `profil-institusi` | Bagaimana akreditasi prodi Teknologi Kimia Industri Polinema? | program-studi-akreditasi-teknik-kimia memuat akreditasi UNGGUL LAM Teknik. |
 | `training-v1-candidate-111` | `program-studi` | Jurusan apa saja yang termasuk rumpun teknik di Polinema? | jurusan-daftar memuat enam jurusan. |
@@ -72,6 +73,7 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-117` | `program-studi` | Saya suka mesin, jurusan apa yang pas di Polinema? | jurusan-teknik-mesin memuat bidang mesin dan manufaktur. |
 | `training-v1-candidate-118` | `program-studi` | Apa prospek kerja lulusan Teknik Sipil Polinema? | jurusan-teknik-sipil memuat prospek kerja. |
 | `training-v1-candidate-119` | `program-studi` | Apakah mahasiswa D4 menempuh Praktek Kerja Lapangan di semester akhir? | program-studi-sarjana-terapan memuat PKL dan skripsi pada semester terakhir. |
+| `training-v1-candidate-121` | `calon-mahasiswa` | Apakah mahasiswa asing bisa kuliah di Polinema? | pendaftaran-kelas-internasional memuat kesempatan bagi siswa asing. |
 | `training-v1-candidate-122` | `calon-mahasiswa` | Polinema punya program Diploma IV juga, ya? | program-studi-sarjana-terapan memuat jenjang Diploma IV. |
 | `training-v1-candidate-123` | `calon-mahasiswa` | Bagaimana cara cek hasil seleksi masuk Polinema? | pendaftaran-pengumuman-hasil memuat tempat cek hasil seleksi di halaman Pengumuman SPMB. |
 | `training-v1-candidate-124` | `calon-mahasiswa` | Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa? | pendaftaran-kelas-internasional memuat tugas akhir berbahasa Inggris. |
@@ -79,6 +81,7 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-126` | `calon-mahasiswa` | Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak? | program-studi-diploma-tiga memuat alih jenjang D-III ke D-IV. |
 | `training-v1-candidate-128` | `calon-mahasiswa` | Dokumen apa saja yang diperlukan untuk mendaftar Polinema? | pendaftaran-syarat memuat daftar dokumen pendaftaran. |
 | `training-v1-candidate-129` | `calon-mahasiswa` | Apakah ada kuota untuk penerima beasiswa Polinema? | pendaftaran-beasiswa memuat kuota menyesuaikan pemberi beasiswa. |
+| `training-v1-candidate-130` | `calon-mahasiswa` | Beasiswa apa saja yang rutin diberikan Polinema setiap tahun? | pendaftaran-beasiswa memuat jenis beasiswa yang rutin diberikan. |
 | `training-v1-candidate-131` | `akademik` | Berapa SKS maksimal yang boleh diambil semester ini? | akademik-sks memuat batas 20 sks semester 1-2 dan 24 sks semester 3 ke atas. |
 | `training-v1-candidate-132` | `akademik` | Bagaimana prosedur cuti akademik? | akademik-cuti memuat prosedur dan batas cuti akademik. |
 | `training-v1-candidate-135` | `akademik` | Bagaimana cara mengajukan perbaikan nilai? | akademik-penilaian memuat kewajiban remedial oleh dosen pengampu. |
@@ -90,6 +93,7 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-143` | `layanan-kampus` | Ke mana mahasiswa bisa menanyakan informasi beasiswa? | pendaftaran-beasiswa memuat sekretariat beasiswa dan beasiswa.polinema.ac.id. |
 | `training-v1-candidate-144` | `layanan-kampus` | Bagaimana cara mendapatkan surat keterangan aktif kuliah? | layanan-bak-akademik memuat permintaan Surat Keterangan Kuliah melalui SIAKAD. |
 | `training-v1-candidate-145` | `layanan-kampus` | Di mana mengurus bebas tanggungan? | layanan-bak-bantuan memuat Surat Bebas Tanggungan melalui helpakademik. |
+| `training-v1-candidate-146` | `layanan-kampus` | Kalau saya butuh bantuan teknis sistem informasi kampus, hubungi siapa? | layanan-puskom memuat kontak Puskom untuk bantuan teknis sistem informasi. |
 | `training-v1-candidate-147` | `layanan-kampus` | Nomor telepon BAK berapa? | layanan-bak-kontak memuat telepon 0341-404 424. |
 | `training-v1-candidate-148` | `layanan-kampus` | Di mana saya bisa meminta Surat Keterangan Kuliah? | layanan-bak-akademik memuat Surat Keterangan Kuliah melalui siakad. |
 | `training-v1-candidate-149` | `layanan-kampus` | Bagaimana cara mendaftar wisuda? | layanan-bak-alumni memuat pendaftaran wisuda melalui portal alumni. |
@@ -98,39 +102,35 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-152` | `kehidupan-kampus` | Bagaimana cara ikut kegiatan olahraga kampus? | kehidupan-fasilitas-olahraga memuat daftar fasilitas olahraga. |
 | `training-v1-candidate-153` | `kehidupan-kampus` | Apakah Polinema punya unit kegiatan seni? | kehidupan-ukm memuat UKM seni THEATRISIC. |
 | `training-v1-candidate-154` | `kehidupan-kampus` | Apa saja organisasi tingkat jurusan di Polinema? | kehidupan-organisasi-mahasiswa memuat HMJ. |
+| `training-v1-candidate-155` | `kehidupan-kampus` | UKM kerohanian apa aja yang ada di Polinema? | kehidupan-ukm memuat UKM kerohanian Islam, Katolik, dan Kristen. |
 | `training-v1-candidate-156` | `kehidupan-kampus` | Apakah kampus menyediakan tempat ibadah? | fasilitas.json memuat Masjid An Nur untuk kegiatan rohani civitas akademika. |
 | `training-v1-candidate-157` | `kehidupan-kampus` | Ana UKM olahraga neng Polinema? | kehidupan-ukm memuat UKM olahraga. |
-| `training-v1-candidate-159` | `kehidupan-kampus` | UKM apa saja yang bisa diikuti mahasiswa baru Polinema? | kehidupan-ukm memuat UKM seni THEATRISIC. |
+| `training-v1-candidate-159` | `kehidupan-kampus` | UKM seni dan budaya apa yang bisa diikuti mahasiswa baru Polinema? | kehidupan-ukm memuat UKM seni THEATRISIC. |
+| `training-v1-candidate-161` | `informasi-institusi` | Apa visi Satuan Pengawasan Intern Polinema? | institusi-spi memuat visi SPI. |
 | `training-v1-candidate-164` | `informasi-institusi` | Siapa mitra internasional Polinema? | profil-gambaran-umum dan institusi-kui menyebut mitra MSU, SJU, SDUST, dan SAU. |
 | `training-v1-candidate-165` | `informasi-institusi` | Bentuk kerja sama apa yang bisa diambil industri dengan Polinema? | institusi-kerjasama memuat bentuk kerja sama untuk mitra usaha. |
 | `training-v1-candidate-166` | `informasi-institusi` | Apakah Polinema menerbitkan laporan kinerja tahunan? | institusi-laporan-kinerja memuat laporan kinerja tahunan 2015-2025. |
+| `training-v1-candidate-168` | `informasi-institusi` | Apakah laporan keuangan Polinema dipublikasikan per semester? | institusi-laporan-keuangan memuat laporan semester 2015-2025. |
 | `training-v1-candidate-169` | `informasi-institusi` | UPT apa yang mengelola penelitian dan pengabdian di Polinema? | institusi-penelitian memuat UPT-P2M. |
 | `training-v1-candidate-170` | `informasi-institusi` | Skema PKM Hibah apa saja yang dikelola Polinema? | institusi-pengabdian-masyarakat memuat tujuh skema PKM Hibah. |
 
-## partial (20)
+## partial (13)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
 | `training-v1-candidate-105` | `profil-institusi` | Apa arah pengembangan Polinema ke depan? | institusi-rencana-strategis memuat tema dan target Renstra, tetapi isi Renstra 2025-2029 tidak dimuat. |
-| `training-v1-candidate-108` | `profil-institusi` | Apa yang membedakan Polinema dari politeknik lain? | profil-gambaran-umum memuat skala institusi, bukan perbandingan dengan politeknik lain. |
 | `training-v1-candidate-113` | `program-studi` | Apakah ada program studi yang bisa diikuti sambil bekerja? | akademik-jalur-program memuat RPL untuk pengalaman kerja, tetapi tidak menyatakan ada prodi khusus kelas karyawan. |
 | `training-v1-candidate-120` | `program-studi` | Kapan jadwal pendaftaran prodi D4 dibuka? | pendaftaran-tautan-resmi memberi laman resmi, bukan tanggal. |
-| `training-v1-candidate-121` | `calon-mahasiswa` | Apa syarat nilai rapor untuk SNBP Polinema? | pendaftaran-syarat memuat dokumen, bukan ambang nilai rapor. |
 | `training-v1-candidate-127` | `calon-mahasiswa` | kpan pngumuman SNBT kluar? | pendaftaran-tautan-resmi mengarahkan ke laman SNPMB, tanpa tanggal pengumuman. |
-| `training-v1-candidate-130` | `calon-mahasiswa` | Bagaimana cara mengurus KIP Kuliah setelah diterima? | pendaftaran-beasiswa memuat daftar beasiswa, tetapi tidak menyebut KIP Kuliah. |
 | `training-v1-candidate-133` | `akademik` | Apa syarat mengikuti sidang tugas akhir? | akademik-tugas-akhir memuat bobot sks dan batas kelulusan, bukan syarat administratif pendaftaran sidang. |
 | `training-v1-candidate-134` | `akademik` | Kapan batas pengisian KRS? | akademik-krs memuat mekanisme dan rujukan Kalender Akademik, tanpa tanggal batas. |
 | `training-v1-candidate-139` | `akademik` | Di mana mengambil formulir cuti akademik? | akademik-cuti memuat prosedur pengajuan, tetapi tidak menyebut formulir khusus. |
 | `training-v1-candidate-140` | `akademik` | Siapa yang bisa dihubungi soal nilai yang belum keluar? | akademik-penilaian memuat tenggat unggah nilai, tanpa kontak pengaduan. |
-| `training-v1-candidate-146` | `layanan-kampus` | Saya lupa password portal mahasiswa, harus ke mana? | layanan-puskom memuat dukungan teknis TI, bukan prosedur reset password. |
-| `training-v1-candidate-155` | `kehidupan-kampus` | Bagaimana suasana kegiatan mahasiswa saat orientasi? | organisasi-mahasiswa memuat kegiatan kemahasiswaan, tanpa kegiatan orientasi. |
 | `training-v1-candidate-158` | `kehidupan-kampus` | Bagaimana cara menyewa lapangan kampus? | fasilitas.json memuat Aula Pertamina dan Graha Teater, tanpa prosedur penyewaan. |
 | `training-v1-candidate-160` | `kehidupan-kampus` | Apakah UKM bisa dijadikan pengganti mata kuliah? | layanan-skkm menyebut sistem SKKM, tanpa ketentuan pengakuan kegiatan sebagai mata kuliah. |
-| `training-v1-candidate-161` | `informasi-institusi` | Apa saja pusat penelitian yang dimiliki Polinema? | institusi-penelitian memuat UPT-P2M, bukan daftar pusat penelitian. |
 | `training-v1-candidate-162` | `informasi-institusi` | Bagaimana cara mengakses jurnal terbitan Polinema? | institusi-publikasi memuat nama jurnal, bukan cara mengakses. |
 | `training-v1-candidate-163` | `informasi-institusi` | Apakah Polinema punya program pengabdian di desa? | institusi-pengabdian-masyarakat memuat skema wilayah, bukan program desa spesifik. |
 | `training-v1-candidate-167` | `informasi-institusi` | Bagaimana cara mengajukan kerja sama dengan Polinema? | layanan-kerjasama memuat pedoman kerja sama, tanpa formulir atau prosedur pengajuan. |
-| `training-v1-candidate-168` | `informasi-institusi` | Apa saja inovasi yang dihasilkan Polinema? | institusi-rencana-strategis memuat program pengembangan kelembagaan, bukan daftar inovasi. |
 
 ## by-design (10)
 

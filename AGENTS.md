@@ -271,6 +271,40 @@ Urutan yang mengikat: knowledge dikumpulkan dulu, label mengikuti knowledge.
   melarang crawl bebas (`Disallow: /`), jadi pengambilan harus terarah dan
   konservatif, bukan crawler menyeluruh.
 
+### Aturan partial dan gap
+
+Dua kondisi ini berbeda dan perlakuannya berbeda.
+
+| Status | Arti | Boleh masuk training |
+|---|---|---|
+| `covered` | Pertanyaan dan jawabannya ada di knowledge | Ya |
+| `partial` | Subjeknya dibahas di knowledge, jawaban rinci belum ada | Ya |
+| `gap` | Subjeknya tidak dibahas di knowledge mana pun | Tidak |
+
+Alasannya: Laya hanya mengarahkan ke area yang memang punya pembahasan. Untuk
+item `partial`, area yang dipilih benar dan Gemini menerima knowledge yang
+relevan, lalu menjawab sebagian atau menawarkan opsi yang tersedia. Untuk item
+`gap`, tidak ada dasar untuk menentukan label, sehingga melatihnya berarti
+mengarang kebenaran.
+
+Uji batas yang dipakai: apakah ada knowledge item yang membahas **subjek yang
+ditanyakan**, bukan hanya kategori induknya.
+
+- Contoh `partial` yang sah: "Kapan batas pengisian KRS?" Subjek KRS dibahas,
+  tanggal batasnya tidak.
+- Contoh `gap`: "Bagaimana mengurus KIP Kuliah?" Knowledge membahas beasiswa
+  lain, tetapi skema KIP Kuliah sendiri tidak disebut di sumber mana pun.
+
+`tags` bukan bukti. Field `tags` ditulis saat membuat knowledge item, bukan
+kutipan dari sumber. Uji `partial` dan `gap` hanya boleh memakai `content` dan
+`summary`. Contoh kesalahan nyata: item "lupa password portal" sempat dinilai
+`partial` karena kata "password" ada di `tags` Puskom, padahal `content` hanya
+menyebut bantuan teknis secara umum dan sumbernya tidak memuat reset password.
+Item itu kemudian diganti.
+
+Item `partial` tidak perlu diganti. Item `gap` tidak dilatih. Perilaku runtime
+tetap sama pada kedua kasus: Gemini yang menyatakan bagian yang tidak ada.
+
 ### Cara kerja skripsi: knowledge dulu, freeze, baru data
 
 Tujuan data training adalah melatih Laya agar mengarahkan pertanyaan ke label

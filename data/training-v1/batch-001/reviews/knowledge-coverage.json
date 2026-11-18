@@ -5,8 +5,8 @@
   "method": "Setiap item dibandingkan dengan knowledge yang memuat area routing labelnya. hard-negative dinilai terhadap label pengalihnya.",
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 58,
-    "partial": 12,
+    "covered": 60,
+    "partial": 10,
     "by-design": 10
   },
   "per_label": {
@@ -18,8 +18,8 @@
       "partial": 1
     },
     "akademik": {
-      "covered": 6,
-      "partial": 4
+      "covered": 7,
+      "partial": 3
     },
     "program-studi": {
       "covered": 10
@@ -28,8 +28,8 @@
       "by-design": 10
     },
     "calon-mahasiswa": {
-      "covered": 6,
-      "partial": 4
+      "covered": 7,
+      "partial": 3
     },
     "kehidupan-kampus": {
       "covered": 8,
@@ -307,11 +307,11 @@
     },
     {
       "item_id": "training-v1-candidate-034",
-      "text": "Jadwal kuliah semester ini diakses melalui sistem apa?",
+      "text": "Apakah mahasiswa bisa mengulang ujian tugas akhir kalau tidak lulus?",
       "label": "akademik",
       "group": "in-scope",
-      "status": "partial",
-      "note": "layanan-bak-akademik menyebut Siakad, bukan kanal jadwal kuliah."
+      "status": "covered",
+      "note": "akademik-tugas-akhir memuat mahasiswa yang tidak lulus dapat mengulang ujian."
     },
     {
       "item_id": "training-v1-candidate-035",
@@ -483,11 +483,11 @@
     },
     {
       "item_id": "training-v1-candidate-059",
-      "text": "Lulusan SMK bisa memilih jalur masuk Polinema yang mana?",
+      "text": "Jalur masuk mana yang memakai hasil UTBK?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "partial",
-      "note": "pendaftaran-jalur memuat jalur masuk, tanpa ketentuan khusus lulusan SMK."
+      "status": "covered",
+      "note": "pendaftaran-jalur dan tautan-resmi memuat SNBT berbasis UTBK."
     },
     {
       "item_id": "training-v1-candidate-060",

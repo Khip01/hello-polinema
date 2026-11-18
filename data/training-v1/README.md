@@ -81,8 +81,8 @@ Jumlah knowledge bukan ukuran kelengkapan. Uji silang per 18 November 2026:
 
 | Batch | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `batch-001` | 58 | 12 | 0 | 10 |
-| `batch-002` | 50 | 20 | 0 | 10 |
+| `batch-001` | 60 | 10 | 0 | 10 |
+| `batch-002` | 57 | 13 | 0 | 10 |
 
 Rinciannya di `batch-001/reviews/knowledge-coverage.md` dan
 `batch-002/reviews/knowledge-coverage.md`.
@@ -92,10 +92,22 @@ knowledge lama. Batch-002 bertanya hal operasional yang lebih spesifik, sehingga
 banyak yang belum terjawab. Itu bukan cacat batch-002; justru pertanyaan spesifik
 yang lebih berguna untuk training, asalkan knowledge-nya dilengkapi.
 
-Gap item sudah nol di kedua batch. Sembilan belas item batch-002 diganti dengan
-pertanyaan yang knowledge-nya ada, label dan group tidak berubah. Sisa 20 item
-berstatus partial, artinya knowledge menyentuh topik tetapi tidak menjawab penuh.
+Gap item sudah nol di kedua batch. Dua puluh tujuh item diganti dengan pertanyaan
+yang subjeknya dibahas knowledge, label dan group tidak berubah. Sisa 23 item
+berstatus partial, artinya subjeknya dibahas tetapi jawaban rincinya belum ada.
 Berita tetap dikecualikan dari knowledge timeless.
+
+Aturan `partial` dan `gap`:
+
+- `partial` artinya subjeknya dibahas di knowledge tetapi jawaban rincinya belum
+  ada. Item seperti ini tetap dipakai. Laya mengarahkan ke area yang benar, dan
+  Gemini menjawab sebagian atau menawarkan opsi yang tersedia.
+- `gap` artinya subjeknya tidak dibahas di knowledge mana pun. Item seperti ini
+  tidak dilatih, karena tidak ada dasar untuk menentukan labelnya.
+- Uji batasnya: apakah ada knowledge item yang membahas subjek yang ditanyakan,
+  bukan hanya kategori induknya.
+- `tags` bukan bukti. Uji hanya memakai `content` dan `summary`, karena `tags`
+  ditulis saat membuat knowledge, bukan kutipan sumber.
 
 Aturan:
 

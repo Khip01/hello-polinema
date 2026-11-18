@@ -11,38 +11,37 @@
   },
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 50,
-    "partial": 20,
+    "covered": 57,
+    "partial": 13,
     "by-design": 10
   },
   "per_label": {
     "profil-institusi": {
-      "covered": 8,
-      "partial": 2
+      "covered": 9,
+      "partial": 1
     },
     "program-studi": {
       "covered": 8,
       "partial": 2
     },
     "calon-mahasiswa": {
-      "partial": 3,
-      "covered": 7
+      "covered": 9,
+      "partial": 1
     },
     "akademik": {
       "covered": 6,
       "partial": 4
     },
     "layanan-kampus": {
-      "covered": 9,
-      "partial": 1
+      "covered": 10
     },
     "kehidupan-kampus": {
-      "covered": 7,
-      "partial": 3
+      "covered": 8,
+      "partial": 2
     },
     "informasi-institusi": {
-      "partial": 5,
-      "covered": 5
+      "covered": 7,
+      "partial": 3
     },
     "luar-topik": {
       "by-design": 10
@@ -107,11 +106,11 @@
     },
     {
       "item_id": "training-v1-candidate-108",
-      "text": "Apa yang membedakan Polinema dari politeknik lain?",
+      "text": "Polinema punya berapa jurusan dan prodi sih?",
       "label": "profil-institusi",
       "group": "in-scope",
-      "status": "partial",
-      "note": "profil-gambaran-umum memuat skala institusi, bukan perbandingan dengan politeknik lain."
+      "status": "covered",
+      "note": "profil-gambaran-umum memuat 7 jurusan dan 46 program studi."
     },
     {
       "item_id": "training-v1-candidate-109",
@@ -211,11 +210,11 @@
     },
     {
       "item_id": "training-v1-candidate-121",
-      "text": "Apa syarat nilai rapor untuk SNBP Polinema?",
+      "text": "Apakah mahasiswa asing bisa kuliah di Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "partial",
-      "note": "pendaftaran-syarat memuat dokumen, bukan ambang nilai rapor."
+      "status": "covered",
+      "note": "pendaftaran-kelas-internasional memuat kesempatan bagi siswa asing."
     },
     {
       "item_id": "training-v1-candidate-122",
@@ -283,11 +282,11 @@
     },
     {
       "item_id": "training-v1-candidate-130",
-      "text": "Bagaimana cara mengurus KIP Kuliah setelah diterima?",
+      "text": "Beasiswa apa saja yang rutin diberikan Polinema setiap tahun?",
       "label": "calon-mahasiswa",
       "group": "hard-negative",
-      "status": "partial",
-      "note": "pendaftaran-beasiswa memuat daftar beasiswa, tetapi tidak menyebut KIP Kuliah."
+      "status": "covered",
+      "note": "pendaftaran-beasiswa memuat jenis beasiswa yang rutin diberikan."
     },
     {
       "item_id": "training-v1-candidate-131",
@@ -411,11 +410,11 @@
     },
     {
       "item_id": "training-v1-candidate-146",
-      "text": "Saya lupa password portal mahasiswa, harus ke mana?",
+      "text": "Kalau saya butuh bantuan teknis sistem informasi kampus, hubungi siapa?",
       "label": "layanan-kampus",
       "group": "in-scope",
-      "status": "partial",
-      "note": "layanan-puskom memuat dukungan teknis TI, bukan prosedur reset password."
+      "status": "covered",
+      "note": "layanan-puskom memuat kontak Puskom untuk bantuan teknis sistem informasi."
     },
     {
       "item_id": "training-v1-candidate-147",
@@ -483,11 +482,11 @@
     },
     {
       "item_id": "training-v1-candidate-155",
-      "text": "Bagaimana suasana kegiatan mahasiswa saat orientasi?",
+      "text": "UKM kerohanian apa aja yang ada di Polinema?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
-      "status": "partial",
-      "note": "organisasi-mahasiswa memuat kegiatan kemahasiswaan, tanpa kegiatan orientasi."
+      "status": "covered",
+      "note": "kehidupan-ukm memuat UKM kerohanian Islam, Katolik, dan Kristen."
     },
     {
       "item_id": "training-v1-candidate-156",
@@ -515,7 +514,7 @@
     },
     {
       "item_id": "training-v1-candidate-159",
-      "text": "UKM apa saja yang bisa diikuti mahasiswa baru Polinema?",
+      "text": "UKM seni dan budaya apa yang bisa diikuti mahasiswa baru Polinema?",
       "label": "kehidupan-kampus",
       "group": "hard-negative",
       "status": "covered",
@@ -531,11 +530,11 @@
     },
     {
       "item_id": "training-v1-candidate-161",
-      "text": "Apa saja pusat penelitian yang dimiliki Polinema?",
+      "text": "Apa visi Satuan Pengawasan Intern Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "partial",
-      "note": "institusi-penelitian memuat UPT-P2M, bukan daftar pusat penelitian."
+      "status": "covered",
+      "note": "institusi-spi memuat visi SPI."
     },
     {
       "item_id": "training-v1-candidate-162",
@@ -587,11 +586,11 @@
     },
     {
       "item_id": "training-v1-candidate-168",
-      "text": "Apa saja inovasi yang dihasilkan Polinema?",
+      "text": "Apakah laporan keuangan Polinema dipublikasikan per semester?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "partial",
-      "note": "institusi-rencana-strategis memuat program pengembangan kelembagaan, bukan daftar inovasi."
+      "status": "covered",
+      "note": "institusi-laporan-keuangan memuat laporan semester 2015-2025."
     },
     {
       "item_id": "training-v1-candidate-169",

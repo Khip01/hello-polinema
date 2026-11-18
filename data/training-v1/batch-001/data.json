@@ -32,6 +32,14 @@
         "066",
         "067"
       ]
+    },
+    "gap_replacements_strict": {
+      "date": "2026-11-18",
+      "rule": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+      "ids": [
+        "034",
+        "059"
+      ]
     }
   },
   "items": [
@@ -310,7 +318,7 @@
     },
     {
       "id": "training-v1-candidate-034",
-      "text": "Jadwal kuliah semester ini diakses melalui sistem apa?",
+      "text": "Apakah mahasiswa bisa mengulang ujian tugas akhir kalau tidak lulus?",
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
@@ -491,7 +499,7 @@
     },
     {
       "id": "training-v1-candidate-059",
-      "text": "Lulusan SMK bisa memilih jalur masuk Polinema yang mana?",
+      "text": "Jalur masuk mana yang memakai hasil UTBK?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",

@@ -60,6 +60,19 @@
         "169",
         "170"
       ]
+    },
+    "gap_replacements_strict": {
+      "date": "2026-11-18",
+      "rule": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+      "ids": [
+        "108",
+        "121",
+        "130",
+        "155",
+        "161",
+        "168",
+        "146"
+      ]
     }
   },
   "items": [
@@ -121,7 +134,7 @@
     },
     {
       "id": "training-v1-candidate-108",
-      "text": "Apa yang membedakan Polinema dari politeknik lain?",
+      "text": "Polinema punya berapa jurusan dan prodi sih?",
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "semi-formal",
@@ -229,7 +242,7 @@
     },
     {
       "id": "training-v1-candidate-121",
-      "text": "Apa syarat nilai rapor untuk SNBP Polinema?",
+      "text": "Apakah mahasiswa asing bisa kuliah di Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
@@ -302,7 +315,7 @@
     },
     {
       "id": "training-v1-candidate-130",
-      "text": "Bagaimana cara mengurus KIP Kuliah setelah diterima?",
+      "text": "Beasiswa apa saja yang rutin diberikan Polinema setiap tahun?",
       "label": "calon-mahasiswa",
       "group": "hard-negative",
       "style": "formal",
@@ -433,7 +446,7 @@
     },
     {
       "id": "training-v1-candidate-146",
-      "text": "Saya lupa password portal mahasiswa, harus ke mana?",
+      "text": "Kalau saya butuh bantuan teknis sistem informasi kampus, hubungi siapa?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "sehari-hari",
@@ -507,7 +520,7 @@
     },
     {
       "id": "training-v1-candidate-155",
-      "text": "Bagaimana suasana kegiatan mahasiswa saat orientasi?",
+      "text": "UKM kerohanian apa aja yang ada di Polinema?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
@@ -557,7 +570,7 @@
     },
     {
       "id": "training-v1-candidate-161",
-      "text": "Apa saja pusat penelitian yang dimiliki Polinema?",
+      "text": "Apa visi Satuan Pengawasan Intern Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
@@ -613,7 +626,7 @@
     },
     {
       "id": "training-v1-candidate-168",
-      "text": "Apa saja inovasi yang dihasilkan Polinema?",
+      "text": "Apakah laporan keuangan Polinema dipublikasikan per semester?",
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
