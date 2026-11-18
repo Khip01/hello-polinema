@@ -1,23 +1,24 @@
 {
   "id": "pendaftaran-biaya",
-  "title": "Biaya Pendaftaran",
+  "title": "Biaya Pendaftaran dan Kuliah",
   "topic": "pendaftaran",
-  "summary": "Kebijakan biaya pendaftaran per jalur: SNBP gratis, SNBT dan Mandiri mengikuti ketentuan. Tidak mencakup UKT, biaya kuliah per semester, atau nominal rinci.",
-  "tags": [
-    "biaya",
-    "uang",
-    "tarif",
-    "pembayaran",
-    "bayar"
-  ],
-  "content": "Biaya pendaftaran mahasiswa baru Politeknik Negeri Malang bervariasi tergantung jalur masuk. Untuk jalur SNBP tidak dipungut biaya pendaftaran. Untuk jalur SNBT dan Mandiri, biaya pendaftaran mengikuti ketentuan yang berlaku. Informasi biaya lengkap tersedia di situs resmi Polinema.",
-  "source": "https://www.polinema.ac.id/pendaftaran",
   "routingTopics": [
     "calon-mahasiswa"
   ],
+  "summary": "Halaman penerimaan mahasiswa baru Polinema tidak memuat nominal biaya pendaftaran, UKT, atau biaya kuliah per semester. Tidak ada angka biaya di knowledge ini.",
+  "tags": [
+    "biaya",
+    "uang kuliah",
+    "UKT",
+    "SPP",
+    "biaya pendaftaran",
+    "tarif"
+  ],
+  "content": "Halaman penerimaan mahasiswa baru Politeknik Negeri Malang hanya menjelaskan jalur seleksi SNBP, SNBT, dan Jalur Mandiri beserta tautan resminya. Halaman tersebut tidak memuat nominal biaya pendaftaran, UKT, SPP, atau biaya kuliah per semester. Angka biaya tidak tersedia dalam knowledge ini dan harus dilihat pada pengumuman resmi atau laman pendaftaran masing-masing jalur.",
+  "source": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
   "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "per-cycle",
-  "freshness": "dynamic",
-  "currentInfoWarning": true
+  "lastReviewed": "2026-11-18"
 }

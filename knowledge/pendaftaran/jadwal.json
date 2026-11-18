@@ -1,23 +1,25 @@
 {
   "id": "pendaftaran-jadwal",
-  "title": "Jadwal Pendaftaran",
+  "title": "Jadwal Pendaftaran Mahasiswa Baru",
   "topic": "pendaftaran",
-  "summary": "Pola jadwal pendaftaran: mengikuti jadwal nasional untuk SNBP dan SNBT, sedangkan jalur Mandiri ditentukan Polinema. Tidak memuat tanggal spesifik, hanya rujukan pengumuman di situs resmi.",
-  "tags": [
-    "jadwal",
-    "tanggal",
-    "waktu",
-    "deadline",
-    "periode"
-  ],
-  "content": "Jadwal pendaftaran mahasiswa baru Politeknik Negeri Malang mengikuti jadwal nasional untuk jalur SNBP dan SNBT, serta jadwal mandiri yang ditentukan oleh Polinema. Informasi jadwal terbaru selalu diumumkan di situs resmi Polinema.",
-  "source": "https://www.polinema.ac.id/pendaftaran",
   "routingTopics": [
     "calon-mahasiswa"
   ],
+  "summary": "Halaman penerimaan mahasiswa baru Polinema tidak memuat tanggal pendaftaran. Jadwal SNBP dan SNBT mengikuti laman SNPMB, sedangkan jadwal Jalur Mandiri diumumkan di spmb.polinema.ac.id. Tidak memuat tanggal pengumuman hasil.",
+  "tags": [
+    "jadwal",
+    "tanggal",
+    "pendaftaran",
+    "SNBP",
+    "SNBT",
+    "Mandiri",
+    "pengumuman"
+  ],
+  "content": "Halaman penerimaan mahasiswa baru Politeknik Negeri Malang tidak mencantumkan tanggal atau periode pendaftaran. Untuk SNBP dan SNBT, jadwal mengikuti ketentuan laman SNPMB di https://snpmb.bppp.kemdikbud.go.id/. Untuk Jalur Mandiri, jadwal dan gelombang seleksi diumumkan melalui laman https://spmb.polinema.ac.id/info/. Tanggal pengumuman hasil seleksi juga tidak dimuat pada halaman sumber.",
+  "source": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
   "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "per-cycle",
-  "freshness": "dynamic",
-  "currentInfoWarning": true
+  "lastReviewed": "2026-11-18"
 }

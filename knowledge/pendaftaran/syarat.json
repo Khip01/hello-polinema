@@ -1,23 +1,24 @@
 {
   "id": "pendaftaran-syarat",
-  "title": "Syarat Pendaftaran",
+  "title": "Syarat Pendaftaran Mahasiswa Baru",
   "topic": "pendaftaran",
-  "summary": "Daftar umum dokumen pendaftaran: ijazah atau SKL, transkrip, pas foto, fotokopi KTP, dan dokumen pendukung per jalur. Tidak memuat spesifikasi ukuran atau format berkas.",
-  "tags": [
-    "syarat",
-    "dokumen",
-    "berkas",
-    "persyaratan",
-    "kelengkapan"
-  ],
-  "content": "Syarat pendaftaran mahasiswa baru Politeknik Negeri Malang umumnya meliputi: ijazah atau surat keterangan lulus, transkrip nilai, pas foto, fotokopi KTP, dan dokumen pendukung lainnya sesuai jalur masuk yang dipilih. Persyaratan lengkap dapat dilihat di situs resmi.",
-  "source": "https://www.polinema.ac.id/pendaftaran",
   "routingTopics": [
     "calon-mahasiswa"
   ],
+  "summary": "Halaman penerimaan mahasiswa baru Polinema hanya menjelaskan jalur SNBP, SNBT, dan Mandiri beserta tautan resminya. Daftar dokumen pendaftaran tidak dimuat, sehingga rincian syarat harus dilihat di laman SNPMB atau SPMB Polinema.",
+  "tags": [
+    "syarat",
+    "persyaratan",
+    "dokumen",
+    "pendaftaran",
+    "ijazah",
+    "rapor"
+  ],
+  "content": "Halaman penerimaan mahasiswa baru Politeknik Negeri Malang menjelaskan tiga jalur seleksi, yaitu SNBP, SNBT, dan Jalur Mandiri, beserta tautan resmi masing-masing. Halaman tersebut tidak memuat daftar dokumen pendaftaran, spesifikasi berkas, ambang nilai rapor, atau persyaratan administratif lain. Rincian syarat mengikuti ketentuan laman SNPMB untuk SNBP dan SNBT serta laman spmb.polinema.ac.id untuk Jalur Mandiri, dan tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
   "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "per-cycle",
-  "freshness": "dynamic",
-  "currentInfoWarning": true
+  "lastReviewed": "2026-11-18"
 }

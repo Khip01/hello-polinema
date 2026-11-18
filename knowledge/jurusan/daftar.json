@@ -2,22 +2,23 @@
   "id": "jurusan-daftar",
   "title": "Daftar Jurusan dan Program Studi",
   "topic": "jurusan",
-  "summary": "Enam jurusan: Teknik Elektro, Teknik Mesin, Teknik Sipil, Akuntansi, Administrasi Bisnis, dan Teknologi Informasi, dengan program studi D3 dan D4. Tidak memuat detail tiap prodi.",
-  "tags": [
-    "jurusan",
-    "prodi",
-    "program studi",
-    "daftar",
-    "pilihan"
-  ],
-  "content": "Politeknik Negeri Malang memiliki beberapa jurusan dan program studi diploma, antara lain: Teknik Elektro, Teknik Mesin, Teknik Sipil, Akuntansi, Administrasi Bisnis, dan Teknologi Informasi. Setiap jurusan memiliki program studi diploma III dan diploma IV.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan",
   "routingTopics": [
     "program-studi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "semesterly",
+  "summary": "Polinema memiliki 7 jurusan dengan 46 program studi pada jenjang Diploma II, Diploma III, Diploma IV, dan Magister Terapan, ditambah tiga kampus PSDKU. Tidak memuat daftar nama seluruh program studi per jurusan.",
+  "tags": [
+    "daftar jurusan",
+    "jumlah jurusan",
+    "jumlah prodi",
+    "program studi",
+    "jenjang",
+    "PSDKU"
+  ],
+  "content": "Politeknik Negeri Malang memiliki 7 jurusan dengan 46 program studi pada jenjang Diploma II, Diploma III, Diploma IV, dan Magister Terapan. Selain kampus utama di Kota Malang, Polinema menyelenggarakan Program Studi di Luar Kampus Utama di Kota Kediri, Kabupaten Lumajang, dan Kabupaten Pamekasan. Nama dan rincian program studi per jurusan dimuat pada knowledge jurusan masing-masing, bukan pada item ini.",
+  "source": "https://www.polinema.ac.id/profil/sambutan-direktur/",
+  "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

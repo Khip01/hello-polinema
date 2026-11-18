@@ -2,22 +2,23 @@
   "id": "kontak-telepon",
   "title": "Nomor Telepon Polinema",
   "topic": "kontak",
-  "summary": "Arahan ke halaman kontak resmi untuk nomor telepon Polinema. Tidak memuat nomor telepon spesifik.",
-  "tags": [
-    "telepon",
-    "nomor",
-    "hp",
-    "hubungi",
-    "call"
-  ],
-  "content": "Informasi nomor telepon Politeknik Negeri Malang tersedia di halaman kontak situs resmi. Untuk pertanyaan lebih lanjut, silakan kunjungi https://www.polinema.ac.id/kontak.",
-  "source": "https://www.polinema.ac.id/kontak",
   "routingTopics": [
     "layanan-kampus"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
+  "summary": "Nomor telepon Polinema adalah 0341-404 424, dengan nomor pesawat berbeda per unit, misalnya 1201 untuk Puskom, 2105 untuk SPI, 2430 untuk Kantor Jaminan Mutu, dan 280 untuk UPT Perpustakaan. Tidak memuat nomor ponsel petugas.",
+  "tags": [
+    "telepon",
+    "nomor",
+    "kontak",
+    "pesawat",
+    "ekstensi",
+    "0341-404 424"
+  ],
+  "content": "Nomor telepon Politeknik Negeri Malang adalah 0341-404 424. Beberapa unit mencantumkan nomor pesawat masing-masing, yaitu Puskom pesawat 1201, Satuan Pengawasan Intern pesawat 2105, Kantor Jaminan Mutu pesawat 2430, UPT Perpustakaan pesawat 280, BAUK pesawat 1012, dan ETU pesawat 1416. Sebagian halaman jurusan mencantumkan nomor 0341-404424 dengan ekstensi berbeda, misalnya 1122 untuk Jurusan Teknologi Informasi, 1050 untuk Administrasi Niaga, dan 1144 untuk Akuntansi. Nomor ponsel petugas tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/layanan/bak/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

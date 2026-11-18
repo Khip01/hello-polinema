@@ -2,21 +2,22 @@
   "id": "jurusan-akuntansi",
   "title": "Jurusan Akuntansi",
   "topic": "jurusan",
-  "summary": "Bidang akuntansi dan keuangan serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": [
-    "akuntansi",
-    "keuangan",
-    "bisnis",
-    "pembukuan"
-  ],
-  "content": "Jurusan Akuntansi Polinema menawarkan program studi di bidang akuntansi dan keuangan. Lulusan jurusan ini siap bekerja di perusahaan, instansi pemerintah, dan lembaga keuangan.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan",
   "routingTopics": [
     "program-studi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "semesterly",
+  "summary": "Jurusan Akuntansi menyelenggarakan S-2 Sistem Informasi Akuntansi, D-IV Akuntansi Manajemen, D-IV Keuangan, dan D-III Akuntansi. Tidak memuat rincian mata kuliah, jumlah dosen, atau data prestasi.",
+  "tags": [
+    "akuntansi",
+    "akuntansi manajemen",
+    "keuangan",
+    "sistem informasi akuntansi",
+    "magister terapan"
+  ],
+  "content": "Jurusan Akuntansi Politeknik Negeri Malang menyelenggarakan program studi S-2 Sistem Informasi Akuntansi (Magister Terapan), D-IV Akuntansi Manajemen, D-IV Keuangan, dan D-III Akuntansi. Program Magister Terapan Sistem Informasi Akuntansi berdurasi 2 tahun atau 4 semester dan dirancang menghasilkan lulusan yang mampu merancang serta mengembangkan sistem informasi akuntansi. Halaman jurusan memuat deskripsi kompetensi dan profil lulusan setiap program studi, serta daftar fasilitas jurusan. Rincian mata kuliah, jumlah dosen, dan data prestasi tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/jurusan/akuntansi/",
+  "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

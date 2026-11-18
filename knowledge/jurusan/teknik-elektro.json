@@ -2,22 +2,23 @@
   "id": "jurusan-teknik-elektro",
   "title": "Jurusan Teknik Elektro",
   "topic": "jurusan",
-  "summary": "Bidang elektro, elektronika, dan otomasi serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": [
-    "teknik elektro",
-    "elektro",
-    "teknik",
-    "listrik",
-    "otomasi"
-  ],
-  "content": "Jurusan Teknik Elektro Polinema menawarkan program studi di bidang teknik elektro, teknik elektronika, dan teknik otomasi. Lulusan jurusan ini siap bekerja di industri manufaktur, energi, dan otomasi.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan",
   "routingTopics": [
     "program-studi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "semesterly",
+  "summary": "Jurusan Teknik Elektro menyelenggarakan S-2 Teknik Elektro, D-IV Teknik Elektronika, D-IV Sistem Kelistrikan, D-IV Jaringan Telekomunikasi Digital, D-III Teknik Elektronika, D-III Teknik Listrik, dan D-III Teknik Telekomunikasi. Tidak memuat rincian mata kuliah atau jumlah dosen.",
+  "tags": [
+    "teknik elektro",
+    "elektronika",
+    "sistem kelistrikan",
+    "telekomunikasi",
+    "jaringan telekomunikasi digital",
+    "magister terapan"
+  ],
+  "content": "Jurusan Teknik Elektro Politeknik Negeri Malang menyelenggarakan program studi S-2 Teknik Elektro (Magister Terapan), D-IV Teknik Elektronika, D-IV Sistem Kelistrikan, D-IV Jaringan Telekomunikasi Digital, D-III Teknik Elektronika, D-III Teknik Listrik, dan D-III Teknik Telekomunikasi. Program Magister Terapan Teknik Elektro memfokuskan pendidikan pada teknik kontrol dan robotika, konversi energi dan sistem tenaga, telekomunikasi dan teknologi informasi, serta ilmu dan teknik komputer. Halaman jurusan memuat deskripsi kompetensi lulusan dan profil lulusan setiap program studi. Rincian mata kuliah, jumlah dosen, dan data prestasi tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/jurusan/jurusan-teknik-elektro/",
+  "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

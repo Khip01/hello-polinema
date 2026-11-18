@@ -2,22 +2,24 @@
   "id": "jurusan-teknologi-informasi",
   "title": "Jurusan Teknologi Informasi",
   "topic": "jurusan",
-  "summary": "Bidang informatika, sistem informasi, dan multimedia serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": [
-    "teknologi informasi",
-    "informatika",
-    "komputer",
-    "programming",
-    "software"
-  ],
-  "content": "Jurusan Teknologi Informasi Polinema menawarkan program studi di bidang teknik informatika, sistem informasi, dan multimedia. Lulusan jurusan ini siap bekerja di industri teknologi informasi, software house, dan startup.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan",
   "routingTopics": [
     "program-studi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "semesterly",
+  "summary": "Jurusan Teknologi Informasi menyelenggarakan S-2 Rekayasa Teknologi Informasi, D-IV Teknik Informatika, dan D-IV Sistem Informasi Bisnis. Prodi D-III Manajemen Informatika ditingkatkan menjadi D-IV Sistem Informasi Bisnis. Tidak memuat rincian mata kuliah atau jumlah dosen.",
+  "tags": [
+    "teknologi informasi",
+    "teknik informatika",
+    "sistem informasi bisnis",
+    "manajemen informatika",
+    "multimedia",
+    "kecerdasan buatan",
+    "magister terapan"
+  ],
+  "content": "Jurusan Teknologi Informasi Politeknik Negeri Malang menyelenggarakan program studi S-2 Rekayasa Teknologi Informasi (Magister Terapan), D-IV Teknik Informatika, dan D-IV Sistem Informasi Bisnis. Program Magister Terapan Rekayasa Teknologi Informasi memfokuskan pendidikan pada visi komputer, data analitik, transformasi digital, technopreneurship, kecerdasan buatan, dan teknologi pembelajaran. Program D-IV Sistem Informasi Bisnis merupakan hasil peningkatan dari program D-III Manajemen Informatika. Halaman jurusan memuat deskripsi kompetensi dan profil lulusan setiap program studi. Rincian mata kuliah, jumlah dosen, dan data prestasi tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/jurusan/teknologi-informasi/",
+  "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

@@ -1,0 +1,23 @@
+{
+  "id": "jurusan-teknik-kimia",
+  "title": "Jurusan Teknik Kimia",
+  "topic": "jurusan",
+  "routingTopics": [
+    "program-studi"
+  ],
+  "summary": "Jurusan Teknik Kimia berdiri pada 1987 dan menyelenggarakan Magister Terapan Optimasi Rekayasa Kimia, D-IV Teknologi Kimia Industri, dan D-III Teknik Kimia. D-IV TKI dan D-III Teknik Kimia terakreditasi UNGGUL dari LAM Teknik. Tidak memuat rincian mata kuliah atau jumlah dosen.",
+  "tags": [
+    "teknik kimia",
+    "teknologi kimia industri",
+    "optimasi rekayasa kimia",
+    "proses industri",
+    "akreditasi unggul"
+  ],
+  "content": "Jurusan Teknik Kimia Politeknik Negeri Malang berdiri pada tahun 1987 sebagai salah satu dari lima jurusan serupa di politeknik negeri di Indonesia. Jurusan ini menyelenggarakan Program Studi Magister Terapan Optimasi Rekayasa Kimia, D-IV Teknologi Kimia Industri, dan D-III Teknik Kimia. Program D-IV Teknologi Kimia Industri berdurasi 4 tahun atau 8 semester dan telah terakreditasi UNGGUL oleh LAM Teknik. Program D-III Teknik Kimia juga telah memperoleh akreditasi UNGGUL dari LAM Teknik. Pembelajaran menekankan keseimbangan teori dan praktik. Lulusan bekerja di industri polimer, kemasan, tekstil, semen, minyak, susu, gula, dan gas, termasuk sebagai operator di industri minyak di luar negeri. Rincian mata kuliah dan jumlah dosen tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/jurusan/jurusan-teknik-kimia/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

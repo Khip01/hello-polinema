@@ -2,21 +2,24 @@
   "id": "jurusan-teknik-sipil",
   "title": "Jurusan Teknik Sipil",
   "topic": "jurusan",
-  "summary": "Bidang teknik sipil dan konstruksi serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": [
-    "teknik sipil",
-    "sipil",
-    "konstruksi",
-    "bangunan"
-  ],
-  "content": "Jurusan Teknik Sipil Polinema menawarkan program studi di bidang teknik sipil dan teknik konstruksi. Lulusan jurusan ini siap bekerja di industri konstruksi, perencanaan bangunan, dan infrastruktur.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan",
   "routingTopics": [
     "program-studi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "semesterly",
+  "summary": "Jurusan Teknik Sipil menyelenggarakan D-IV Manajemen Rekayasa Konstruksi, D-IV Teknologi Rekayasa Konstruksi Jalan dan Jembatan, D-III Teknik Sipil, D-III Teknologi Konstruksi Jalan, Jembatan, dan Bangunan Air, serta D-III Teknologi Pertambangan. Tidak memuat rincian mata kuliah atau jumlah dosen.",
+  "tags": [
+    "teknik sipil",
+    "konstruksi",
+    "jalan",
+    "jembatan",
+    "bangunan air",
+    "pertambangan",
+    "manajemen rekayasa konstruksi"
+  ],
+  "content": "Jurusan Teknik Sipil Politeknik Negeri Malang menyelenggarakan program studi D-IV Manajemen Rekayasa Konstruksi, D-IV Teknologi Rekayasa Konstruksi Jalan dan Jembatan, D-III Teknik Sipil, D-III Teknologi Konstruksi Jalan, Jembatan, dan Bangunan Air, serta D-III Teknologi Pertambangan. Program D-IV Manajemen Rekayasa Konstruksi dirancang menghasilkan tenaga manajerial bidang konstruksi bangunan gedung, bangunan air, dan bangunan transportasi. Program D-III Teknologi Pertambangan diselenggarakan bekerja sama dengan BUMN dan industri alat berat. Halaman jurusan memuat deskripsi kompetensi dan profil lulusan setiap program studi. Rincian mata kuliah, jumlah dosen, dan data prestasi tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/jurusan/teknik-sipil/",
+  "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

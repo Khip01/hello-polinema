@@ -33,8 +33,8 @@ belum bisa ditulis tanpa sumber baru.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 57 |
-| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 13 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 56 |
+| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 14 |
 | `gap` | Label benar, knowledge belum memuat topik ini | 0 |
 | `by-design` | Luar topik, memang tanpa knowledge | 10 |
 | **Total** | | **80** |
@@ -45,14 +45,14 @@ belum bisa ditulis tanpa sumber baru.
 |---|---:|---:|---:|---:|
 | `profil-institusi` | 9 | 1 | 0 | 0 |
 | `program-studi` | 8 | 2 | 0 | 0 |
-| `calon-mahasiswa` | 9 | 1 | 0 | 0 |
+| `calon-mahasiswa` | 8 | 2 | 0 | 0 |
 | `akademik` | 6 | 4 | 0 | 0 |
 | `layanan-kampus` | 10 | 0 | 0 | 0 |
 | `kehidupan-kampus` | 8 | 2 | 0 | 0 |
 | `informasi-institusi` | 7 | 3 | 0 | 0 |
 | `luar-topik` | 0 | 0 | 0 | 10 |
 
-## covered (57)
+## covered (56)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -79,7 +79,6 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-124` | `calon-mahasiswa` | Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa? | pendaftaran-kelas-internasional memuat tugas akhir berbahasa Inggris. |
 | `training-v1-candidate-125` | `calon-mahasiswa` | Berapa lama masa studi Program Sarjana Terapan Polinema? | program-studi-sarjana-terapan memuat masa studi 4 tahun atau 8 semester. |
 | `training-v1-candidate-126` | `calon-mahasiswa` | Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak? | program-studi-diploma-tiga memuat alih jenjang D-III ke D-IV. |
-| `training-v1-candidate-128` | `calon-mahasiswa` | Dokumen apa saja yang diperlukan untuk mendaftar Polinema? | pendaftaran-syarat memuat daftar dokumen pendaftaran. |
 | `training-v1-candidate-129` | `calon-mahasiswa` | Apakah ada kuota untuk penerima beasiswa Polinema? | pendaftaran-beasiswa memuat kuota menyesuaikan pemberi beasiswa. |
 | `training-v1-candidate-130` | `calon-mahasiswa` | Beasiswa apa saja yang rutin diberikan Polinema setiap tahun? | pendaftaran-beasiswa memuat jenis beasiswa yang rutin diberikan. |
 | `training-v1-candidate-131` | `akademik` | Berapa SKS maksimal yang boleh diambil semester ini? | akademik-sks memuat batas 20 sks semester 1-2 dan 24 sks semester 3 ke atas. |
@@ -114,7 +113,7 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-169` | `informasi-institusi` | UPT apa yang mengelola penelitian dan pengabdian di Polinema? | institusi-penelitian memuat UPT-P2M. |
 | `training-v1-candidate-170` | `informasi-institusi` | Skema PKM Hibah apa saja yang dikelola Polinema? | institusi-pengabdian-masyarakat memuat tujuh skema PKM Hibah. |
 
-## partial (13)
+## partial (14)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
@@ -122,6 +121,7 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-113` | `program-studi` | Apakah ada program studi yang bisa diikuti sambil bekerja? | akademik-jalur-program memuat RPL untuk pengalaman kerja, tetapi tidak menyatakan ada prodi khusus kelas karyawan. |
 | `training-v1-candidate-120` | `program-studi` | Kapan jadwal pendaftaran prodi D4 dibuka? | pendaftaran-tautan-resmi memberi laman resmi, bukan tanggal. |
 | `training-v1-candidate-127` | `calon-mahasiswa` | kpan pngumuman SNBT kluar? | pendaftaran-tautan-resmi mengarahkan ke laman SNPMB, tanpa tanggal pengumuman. |
+| `training-v1-candidate-128` | `calon-mahasiswa` | Dokumen apa saja yang diperlukan untuk mendaftar Polinema? | pendaftaran-syarat menyatakan daftar dokumen tidak dimuat di halaman sumber. |
 | `training-v1-candidate-133` | `akademik` | Apa syarat mengikuti sidang tugas akhir? | akademik-tugas-akhir memuat bobot sks dan batas kelulusan, bukan syarat administratif pendaftaran sidang. |
 | `training-v1-candidate-134` | `akademik` | Kapan batas pengisian KRS? | akademik-krs memuat mekanisme dan rujukan Kalender Akademik, tanpa tanggal batas. |
 | `training-v1-candidate-139` | `akademik` | Di mana mengambil formulir cuti akademik? | akademik-cuti memuat prosedur pengajuan, tetapi tidak menyebut formulir khusus. |

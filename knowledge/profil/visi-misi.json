@@ -1,22 +1,25 @@
 {
   "id": "profil-visi-misi",
-  "title": "Visi dan Misi Polinema",
+  "title": "Visi, Misi, dan Tujuan Polinema",
   "topic": "profil",
-  "summary": "Visi menjadi perguruan tinggi vokasi unggul teknologi terapan dan kewirausahaan; misi mencakup pendidikan, penelitian terapan, dan pengabdian masyarakat. Tidak memuat target strategis per unit.",
+  "routingTopics": [
+    "profil-institusi"
+  ],
+  "summary": "Visi Polinema adalah menjadi lembaga pendidikan tinggi vokasi yang unggul dalam persaingan global. Misi mencakup pendidikan vokasi, penelitian terapan dan pengabdian, tata kelola yang baik, serta kerja sama dalam dan luar negeri. Tidak memuat target strategis per unit.",
   "tags": [
     "visi",
     "misi",
     "tujuan",
-    "arahan"
+    "unggul",
+    "persaingan global",
+    "tata kelola",
+    "kerja sama"
   ],
-  "content": "Visi Politeknik Negeri Malang adalah menjadi perguruan tinggi vokasi yang unggul dalam bidang teknologi terapan dan kewirausahaan. Misinya adalah menyelenggarakan pendidikan vokasi berkualitas, mengembangkan penelitian terapan, dan melaksanakan pengabdian masyarakat.",
-  "source": "https://www.polinema.ac.id",
-  "routingTopics": [
-    "profil-institusi"
-  ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
+  "content": "Visi Politeknik Negeri Malang adalah menjadi Lembaga Pendidikan Tinggi Vokasi yang Unggul dalam Persaingan Global. Misinya meliputi menyelenggarakan dan mengembangkan pendidikan tinggi vokasi yang unggul, inovatif, dan berdaya saing global; menyelenggarakan penelitian terapan dan pengabdian kepada masyarakat yang bermanfaat bagi pengembangan ilmu pengetahuan dan teknologi serta kesejahteraan masyarakat; menyelenggarakan sistem pengelolaan pendidikan berdasarkan prinsip tata kelola yang baik; serta mengembangkan kerja sama yang saling menguntungkan dengan berbagai pihak di dalam maupun di luar negeri pada bidang yang relevan. Tujuannya antara lain menghasilkan lulusan dengan hard skill dan soft skill yang unggul dan berdaya saing tinggi selaras dengan dunia kerja, menghasilkan penelitian terapan dan pengabdian yang mendorong hilirisasi, serta mewujudkan sistem pengelolaan pendidikan yang efektif dan akuntabel. Target strategis per unit tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/profil/visi-misi/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

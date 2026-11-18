@@ -2,22 +2,24 @@
   "id": "profil-lokasi",
   "title": "Lokasi Kampus Polinema",
   "topic": "profil",
-  "summary": "Alamat dan letak kampus Polinema di Jl. Soekarno Hatta No. 9, Malang, termasuk kemudahan akses. Tidak memuat detail peta atau transportasi umum.",
-  "tags": [
-    "lokasi",
-    "alamat",
-    "kampus",
-    "letak",
-    "posisi"
-  ],
-  "content": "Politeknik Negeri Malang beralamat di Jl. Soekarno Hatta No. 9, Malang, Jawa Timur. Kampus ini berlokasi strategis di pusat Kota Malang dan mudah diakses dari berbagai arah.",
-  "source": "https://www.polinema.ac.id",
   "routingTopics": [
     "profil-institusi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
+  "summary": "Kampus utama Polinema berada di Jl. Soekarno Hatta No. 9 Malang, Jawa Timur, di area pendidikan Kota Malang. Selain itu ada tiga kampus PSDKU di Kediri, Lumajang, dan Pamekasan. Tidak memuat detail peta atau rute transportasi.",
+  "tags": [
+    "lokasi",
+    "alamat",
+    "kampus utama",
+    "Malang",
+    "Jawa Timur",
+    "PSDKU",
+    "akses"
+  ],
+  "content": "Kampus utama Politeknik Negeri Malang berada di Jl. Soekarno Hatta No. 9, Malang, Jawa Timur. Lokasinya berada di area pendidikan Kota Malang sehingga mudah diakses dengan transportasi umum. Selain kampus utama, Polinema memiliki tiga kampus Program Studi di Luar Kampus Utama, yaitu di Kota Kediri, Kabupaten Lumajang, dan Kabupaten Pamekasan. Detail peta, rute transportasi, dan jarak antar kampus tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/layanan/bak/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

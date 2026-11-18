@@ -2,21 +2,23 @@
   "id": "profil-akreditasi",
   "title": "Akreditasi Polinema",
   "topic": "profil",
-  "summary": "Peringkat akreditasi institusi Baik Sekali dari BAN-PT, dan program studi memiliki akreditasi tersendiri. Tidak memuat peringkat per program studi.",
-  "tags": [
-    "akreditasi",
-    "peringkat",
-    "b",
-    "ban-pt"
-  ],
-  "content": "Politeknik Negeri Malang telah terakreditasi dengan peringkat Baik Sekali dari Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT). Beberapa program studi juga memiliki akreditasi tersendiri dari lembaga akreditasi terkait.",
-  "source": "https://www.polinema.ac.id",
   "routingTopics": [
     "profil-institusi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
+  "summary": "Snapshot situs tidak memuat peringkat akreditasi institusi Polinema. Yang tercatat adalah dokumen Surat Keterangan Akreditasi Institusi Sebelum Tahun 2016 pada halaman dokumen resmi, serta akreditasi UNGGUL LAM Teknik untuk prodi Teknik Kimia. Tidak memuat peringkat akreditasi per program studi.",
+  "tags": [
+    "akreditasi",
+    "BAN-PT",
+    "peringkat",
+    "dokumen resmi",
+    "LAM Teknik",
+    "UNGGUL"
+  ],
+  "content": "Halaman yang tersimpan di snapshot tidak mencantumkan peringkat akreditasi institusi Politeknik Negeri Malang. Halaman dokumen resmi mencantumkan berkas Surat Keterangan Akreditasi Institusi Sebelum Tahun 2016 sebagai dokumen yang dapat diunduh, tanpa menyebut peringkatnya. Untuk program studi, halaman Jurusan Teknik Kimia menyebut D-IV Teknologi Kimia Industri dan D-III Teknik Kimia terakreditasi UNGGUL oleh LAM Teknik. Peringkat akreditasi program studi lain tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/profil/dokumen-resmi/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

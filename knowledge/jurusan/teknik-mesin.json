@@ -2,21 +2,23 @@
   "id": "jurusan-teknik-mesin",
   "title": "Jurusan Teknik Mesin",
   "topic": "jurusan",
-  "summary": "Bidang teknik mesin dan manufaktur serta prospek kerja lulusan. Tidak memuat rincian prodi, kurikulum, atau prestasi.",
-  "tags": [
-    "teknik mesin",
-    "mesin",
-    "manufaktur",
-    "otomotif"
-  ],
-  "content": "Jurusan Teknik Mesin Polinema menawarkan program studi di bidang teknik mesin dan teknik manufaktur. Lulusan jurusan ini siap bekerja di industri manufaktur, otomotif, dan permesinan.",
-  "source": "https://www.polinema.ac.id/akademik/jurusan",
   "routingTopics": [
     "program-studi"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "semesterly",
+  "summary": "Jurusan Teknik Mesin menyelenggarakan S3 Doktor Terapan Optimasi Desain Mekanik, S-2 Rekayasa Teknologi Manufaktur, D-IV Teknik Otomotif Elektronik, D-IV Teknik Mesin Produksi dan Perawatan, D-III Teknik Mesin, dan D-III Teknologi Pemeliharaan Pesawat Udara. Tidak memuat rincian mata kuliah atau jumlah dosen.",
+  "tags": [
+    "teknik mesin",
+    "otomotif",
+    "manufaktur",
+    "pesawat udara",
+    "doktor terapan",
+    "magister terapan"
+  ],
+  "content": "Jurusan Teknik Mesin Politeknik Negeri Malang menyelenggarakan program studi S3 Doktor Terapan Optimasi Desain Mekanik, S-2 Rekayasa Teknologi Manufaktur, D-IV Teknik Otomotif Elektronik, D-IV Teknik Mesin Produksi dan Perawatan, D-III Teknik Mesin, dan D-III Teknologi Pemeliharaan Pesawat Udara. Program S3 Doktor Terapan Optimasi Desain Mekanik berdurasi 3 tahun atau 6 semester dan berfokus pada optimasi desain mekanik, simulasi, dan analisis sistem mekanik. Halaman jurusan memuat deskripsi kompetensi lulusan dan profil lulusan setiap program studi. Rincian mata kuliah, jumlah dosen, dan data prestasi tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/jurusan/jurusan-teknik-mesin/",
+  "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

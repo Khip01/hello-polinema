@@ -1,22 +1,26 @@
 {
   "id": "kontak-email",
-  "title": "Email Polinema",
+  "title": "Alamat Email Unit Polinema",
   "topic": "kontak",
-  "summary": "Arahan ke halaman kontak resmi untuk informasi email Polinema. Tidak memuat alamat email spesifik.",
-  "tags": [
-    "email",
-    "surel",
-    "mail",
-    "surat"
-  ],
-  "content": "Informasi email resmi Politeknik Negeri Malang tersedia di halaman kontak situs resmi. Untuk pertanyaan lebih lanjut, silakan kunjungi https://www.polinema.ac.id/kontak.",
-  "source": "https://www.polinema.ac.id/kontak",
   "routingTopics": [
     "layanan-kampus"
   ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
+  "summary": "Polinema tidak mencantumkan satu email umum, tetapi setiap unit memiliki alamat sendiri, misalnya puskom@polinema.ac.id, spi@polinema.ac.id, kjm@polinema.ac.id, jpc@polinema.ac.id, dan international@polinema.ac.id. Tidak memuat daftar lengkap email seluruh unit.",
+  "tags": [
+    "email",
+    "surel",
+    "kontak",
+    "puskom",
+    "spi",
+    "kjm",
+    "jpc",
+    "international"
+  ],
+  "content": "Politeknik Negeri Malang tidak mencantumkan satu alamat email umum pada halaman yang tersimpan di snapshot. Setiap unit mencantumkan alamat email sendiri, antara lain Puskom di puskom@polinema.ac.id, Satuan Pengawasan Intern di spi@polinema.ac.id, Kantor Jaminan Mutu di kjm@polinema.ac.id, Job Placement Center di jpc@polinema.ac.id, dan Kantor Urusan Internasional di international@polinema.ac.id. Sebagian halaman jurusan juga mencantumkan email program studi, misalnya ps.mi@polinema.ac.id untuk Manajemen Informatika dan sipil@polinema.ac.id untuk Teknik Sipil. Daftar lengkap email seluruh unit tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/layanan/puskom/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

@@ -11,8 +11,8 @@
   },
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 57,
-    "partial": 13,
+    "covered": 56,
+    "partial": 14,
     "by-design": 10
   },
   "per_label": {
@@ -25,8 +25,8 @@
       "partial": 2
     },
     "calon-mahasiswa": {
-      "covered": 9,
-      "partial": 1
+      "covered": 8,
+      "partial": 2
     },
     "akademik": {
       "covered": 6,
@@ -269,8 +269,8 @@
       "text": "Dokumen apa saja yang diperlukan untuk mendaftar Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "covered",
-      "note": "pendaftaran-syarat memuat daftar dokumen pendaftaran."
+      "status": "partial",
+      "note": "pendaftaran-syarat menyatakan daftar dokumen tidak dimuat di halaman sumber."
     },
     {
       "item_id": "training-v1-candidate-129",

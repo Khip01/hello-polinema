@@ -1,0 +1,25 @@
+{
+  "id": "jurusan-administrasi-niaga",
+  "title": "Jurusan Administrasi Niaga",
+  "topic": "jurusan",
+  "routingTopics": [
+    "program-studi"
+  ],
+  "summary": "Jurusan Administrasi Niaga menyelenggarakan D-IV Manajemen Pemasaran, D-IV Bahasa Inggris untuk Komunikasi Bisnis dan Profesional, D-IV Pengelolaan Arsip dan Rekaman Informasi, D-IV Usaha Perjalanan Wisata, D-IV Bahasa Inggris untuk Industri Pariwisata, dan D-III Administrasi Bisnis. Tidak memuat rincian mata kuliah atau jumlah dosen.",
+  "tags": [
+    "administrasi niaga",
+    "administrasi bisnis",
+    "manajemen pemasaran",
+    "bahasa inggris",
+    "kearsipan",
+    "usaha perjalanan wisata",
+    "pariwisata"
+  ],
+  "content": "Jurusan Administrasi Niaga Politeknik Negeri Malang menyelenggarakan program studi D-IV Manajemen Pemasaran, D-IV Bahasa Inggris untuk Komunikasi Bisnis dan Profesional, D-IV Pengelolaan Arsip dan Rekaman Informasi, D-IV Usaha Perjalanan Wisata, D-IV Bahasa Inggris untuk Industri Pariwisata, dan D-III Administrasi Bisnis. Program D-IV Manajemen Pemasaran menghasilkan sarjana terapan bidang manajemen pemasaran yang mencakup perencanaan, pelaksanaan, dan evaluasi program pemasaran berbasis teknologi. Program D-III Administrasi Bisnis menghasilkan tenaga ahli madya di bidang administrasi dan bisnis. Halaman jurusan memuat deskripsi kompetensi, profil lulusan, dan peluang karier setiap program studi. Rincian mata kuliah, jumlah dosen, dan data prestasi tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/jurusan/administrasi-niaga/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

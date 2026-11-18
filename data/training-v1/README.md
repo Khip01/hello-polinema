@@ -59,30 +59,57 @@ ini metadata, tidak masuk training. Batch-001 43/80 benar, batch-002 28/80 setel
 Jalankan ulang dengan `scripts/probe-training-v1-laya.ts <batch>` setelah
 runlaya aktif dan `RUNLAYA_URL`, `RUNLAYA_TOKEN`, `RUNLAYA_MODEL` diatur.
 
+## Kriteria beku knowledge
+
+Knowledge dianggap beku hanya jika lulus kriteria wajib. Diperiksa dengan
+`npm run audit:knowledge:freeze`.
+
+Kriteria wajib:
+
+| Kode | Kriteria | Alasan |
+|---|---|---|
+| K1 | Field wajib lengkap dan id unik | Tanpa metadata, item tidak bisa ditelusuri |
+| K2 | `source` menunjuk halaman yang tersimpan di snapshot bertanggal | Klaim harus bisa diaudit ulang, bukan dari ingatan |
+| K3 | Item `date-scoped` atau `dynamic` punya `currentInfoWarning` | Info berubah harus diberi peringatan |
+| K4 | Tidak ada item yang subjeknya hanya muncul di `tags` | `tags` ditulis sendiri, bukan kutipan sumber |
+
+Kriteria saran (ditinjau manusia, tidak menggagalkan otomatis):
+
+| Kode | Kriteria | Alasan |
+|---|---|---|
+| S1 | `content` minimal 300 karakter | Item pendek biasanya menyebut kategori, bukan subjek |
+| S2 | `summary` menyatakan batas cakupan dengan "Tidak memuat" | Mengurangi halusinasi lanjutan |
+
+Kriteria cakupan yang dinilai manusia:
+
+- Setiap label in-scope punya minimal satu item untuk tiap sub-topik di
+  `CHOICE_QUESTION.criteria`.
+- Tidak ada sub-topik yang hanya dijawab item `partial`.
+
 ## Peringatan: label harus punya knowledge
 
 Dicatat 18 November 2026. Urutan kerja dibalik: knowledge dulu, label menyusul.
 
-Knowledge runtime sudah dinaikkan dari 19 menjadi 64 item pada 18 November 2026,
+Knowledge runtime sudah dinaikkan dari 19 menjadi 76 item pada 18 November 2026,
 sehingga ketujuh label in-scope kini punya knowledge:
 
 | Label | Knowledge | Status label |
 |---|---:|---|
-| `layanan-kampus` | 19 | punya dasar |
-| `akademik` | 14 | punya dasar |
-| `program-studi` | 10 | punya dasar |
-| `kehidupan-kampus` | 10 | punya dasar |
-| `informasi-institusi` | 9 | punya dasar |
-| `profil-institusi` | 7 | punya dasar |
-| `calon-mahasiswa` | 7 | punya dasar |
+| `layanan-kampus` | 21 | punya dasar |
+| `akademik` | 15 | punya dasar |
+| `program-studi` | 15 | punya dasar |
+| `informasi-institusi` | 12 | punya dasar |
+| `profil-institusi` | 12 | punya dasar |
+| `kehidupan-kampus` | 11 | punya dasar |
+| `calon-mahasiswa` | 11 | punya dasar |
 | `luar-topik` | 0 | tanpa knowledge by design |
 
 Jumlah knowledge bukan ukuran kelengkapan. Uji silang per 18 November 2026:
 
 | Batch | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `batch-001` | 60 | 10 | 0 | 10 |
-| `batch-002` | 57 | 13 | 0 | 10 |
+| `batch-001` | 58 | 12 | 0 | 10 |
+| `batch-002` | 56 | 14 | 0 | 10 |
 
 Rinciannya di `batch-001/reviews/knowledge-coverage.md` dan
 `batch-002/reviews/knowledge-coverage.md`.

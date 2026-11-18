@@ -6,18 +6,18 @@
     "calon-mahasiswa",
     "layanan-kampus"
   ],
-  "summary": "Beasiswa Polinema bersumber dari dana DIPA pemerintah, yayasan sosial, dan perusahaan swasta, diberikan rutin setiap tahun dengan kuota menyesuaikan pemberi. Jenisnya Bidikmisi, PPA, Afirmasi, Toyota Astra, dan Pemerintah Daerah, dengan informasi melalui beasiswa.polinema.ac.id atau sekretariat beasiswa.",
+  "summary": "Beasiswa Polinema bersumber dari dana DIPA pemerintah, yayasan sosial, dan perusahaan swasta, diberikan rutin setiap tahun dengan kuota menyesuaikan pemberi. Jenisnya Bidikmisi, PPA, Afirmasi, Toyota Astra, dan Pemerintah Daerah. Tidak memuat KIP Kuliah, syarat, atau nominal.",
   "tags": [
     "beasiswa",
     "Bidikmisi",
     "PPA",
     "Afirmasi",
     "Toyota Astra",
-    "KIP Kuliah",
+    "Pemerintah Daerah",
     "bantuan biaya"
   ],
-  "content": "Pemberian beasiswa di Politeknik Negeri Malang merupakan bagian bidang Kemahasiswaan yang ditujukan membantu kesejahteraan mahasiswa. Sumber dananya berasal dari pemerintah dalam bentuk dana DIPA, yayasan sosial, dan perusahaan swasta. Pemberian dilakukan rutin setiap tahun dengan kuota calon penerima menyesuaikan kuota dari pemerintah, yayasan sosial, atau perusahaan swasta. Jenis beasiswa yang tercatat adalah Beasiswa Bidikmisi, Beasiswa PPA, Beasiswa Afirmasi, Beasiswa Toyota Astra, dan Beasiswa Pemerintah Daerah. Informasi lebih lanjut dapat diperoleh melalui sekretariat beasiswa di Subbagian Kemahasiswaan atau aplikasi Beasiswa Online di http://beasiswa.polinema.ac.id. Halaman sumber tidak menyebut KIP Kuliah secara khusus.",
-  "source": "https://www.polinema.ac.id/kemahasiswaan/beasiswa/",
+  "content": "Pemberian beasiswa di Politeknik Negeri Malang merupakan bagian bidang Kemahasiswaan yang ditujukan membantu kesejahteraan mahasiswa. Sumber dananya berasal dari pemerintah dalam bentuk dana DIPA, yayasan sosial, dan perusahaan swasta. Pemberian dilakukan rutin setiap tahun dengan kuota calon penerima menyesuaikan kuota dari pemerintah, yayasan sosial, atau perusahaan swasta. Jenis beasiswa yang tercatat adalah Beasiswa Bidikmisi, Beasiswa PPA, Beasiswa Afirmasi, Beasiswa Toyota Astra, dan Beasiswa Pemerintah Daerah. Informasi lebih lanjut dapat diperoleh melalui sekretariat beasiswa di Subbagian Kemahasiswaan atau aplikasi Beasiswa Online di http://beasiswa.polinema.ac.id. Halaman sumber tidak menyebut KIP Kuliah, syarat penerima, atau nominal bantuan.",
+  "source": "https://www.polinema.ac.id/akademik/calon-mahasiswa/beasiswa/",
   "reviewInterval": "semesterly",
   "freshness": "date-scoped",
   "currentInfoWarning": true,

@@ -2,23 +2,25 @@
   "id": "pendaftaran-jalur",
   "title": "Jalur Masuk Polinema",
   "topic": "pendaftaran",
-  "summary": "Tiga jalur masuk Polinema: SNBP, SNBT, dan Mandiri, dengan jadwal dan persyaratan yang berbeda. Tidak memuat kuota atau passing grade.",
-  "tags": [
-    "jalur",
-    "masuk",
-    "snbp",
-    "snbt",
-    "mandiri",
-    "daftar"
-  ],
-  "content": "Pendaftaran mahasiswa baru Politeknik Negeri Malang melalui beberapa jalur masuk: SNBP (Seleksi Nasional Berdasarkan Prestasi), SNBT (Seleksi Nasional Berdasarkan Tes), dan Jalur Mandiri. Setiap jalur memiliki jadwal dan persyaratan yang berbeda.",
-  "source": "https://www.polinema.ac.id/pendaftaran",
   "routingTopics": [
     "calon-mahasiswa"
   ],
+  "summary": "Polinema menerima mahasiswa baru melalui SNBP, SNBT, dan Jalur Mandiri untuk jenjang Diploma III dan Sarjana Terapan. SNBP dan SNBT terkoordinasi nasional, sedangkan Mandiri memakai ujian akademis Polinema. Tidak memuat kuota atau passing grade.",
+  "tags": [
+    "jalur masuk",
+    "SNBP",
+    "SNBT",
+    "Mandiri",
+    "SPMB",
+    "SNPMB",
+    "UTBK",
+    "seleksi"
+  ],
+  "content": "Politeknik Negeri Malang menerima penerimaan mahasiswa baru melalui tiga jalur seleksi, yaitu SNBP, SNBT, dan Jalur Mandiri. SNBP adalah jalur seleksi penerimaan mahasiswa baru Program Diploma III dan Sarjana Terapan (Diploma IV) pada perguruan tinggi negeri vokasi, dilaksanakan serentak dalam satu sistem terpadu di bawah koordinasi Tim Seleksi Nasional Penerimaan Mahasiswa Baru. SNBT adalah jalur seleksi yang sama cakupannya, berdasarkan hasil Ujian Tulis Berbasis Komputer (UTBK). Jalur Mandiri merupakan penerimaan mahasiswa baru Polinema berdasarkan ujian akademis untuk mengukur kemampuan peserta dalam menyelesaikan studi, dan pendaftar dapat memilih Program Studi Diploma III maupun Diploma IV. Kuota tiap jalur dan passing grade tidak dimuat pada halaman sumber.",
+  "source": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+  "reviewInterval": "semesterly",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
   "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
-  "reviewInterval": "per-cycle",
-  "freshness": "dynamic",
-  "currentInfoWarning": true
+  "lastReviewed": "2026-11-18"
 }

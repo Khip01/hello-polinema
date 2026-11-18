@@ -1,24 +1,24 @@
 {
   "id": "kontak-media-sosial",
-  "title": "Media Sosial Polinema",
+  "title": "Media Sosial Resmi Polinema",
   "topic": "kontak",
-  "summary": "Platform media sosial resmi Polinema: Instagram, Facebook, Twitter, dan YouTube. Tidak memuat nama akun atau tautan spesifik.",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "Snapshot situs tidak memuat daftar akun media sosial resmi Polinema. Yang tercatat hanya Instagram Satgas PPKPT @satgasppkpt.polinema dan Instagram Job Placement Center @careercenter.polinema. Tidak memuat akun resmi institusi.",
   "tags": [
     "media sosial",
     "instagram",
     "facebook",
-    "twitter",
     "youtube",
-    "sosmed"
+    "twitter",
+    "akun resmi"
   ],
-  "content": "Politeknik Negeri Malang memiliki akun media sosial resmi di Instagram, Facebook, Twitter, dan YouTube. Informasi lengkap akun media sosial tersedia di situs resmi Polinema.",
-  "source": "https://www.polinema.ac.id/kontak",
-  "routingTopics": [
-    "layanan-kampus"
-  ],
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
+  "content": "Halaman yang tersimpan di snapshot tidak memuat daftar akun media sosial resmi Politeknik Negeri Malang. Akun yang tercatat hanya akun unit, yaitu Instagram Satgas PPKPT di @satgasppkpt.polinema dan Instagram Job Placement Center di @careercenter.polinema. Akun resmi institusi di Instagram, Facebook, YouTube, atau platform lain tidak dimuat dalam knowledge ini, sehingga pertanyaan tentang akun resmi institusi belum bisa dijawab.",
+  "source": "https://www.polinema.ac.id/layanan/ppks-polinema/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
 }

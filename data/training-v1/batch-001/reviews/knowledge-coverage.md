@@ -19,8 +19,8 @@ bukan label item itu sendiri.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 60 |
-| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 10 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 58 |
+| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 12 |
 | `gap` | Label benar, knowledge belum memuat topik ini | 0 |
 | `by-design` | Luar topik, memang tanpa knowledge | 10 |
 | **Total** | | **80** |
@@ -29,23 +29,22 @@ bukan label item itu sendiri.
 
 | Label | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `profil-institusi` | 10 | 0 | 0 | 0 |
+| `profil-institusi` | 9 | 1 | 0 | 0 |
 | `program-studi` | 10 | 0 | 0 | 0 |
-| `calon-mahasiswa` | 7 | 3 | 0 | 0 |
+| `calon-mahasiswa` | 6 | 4 | 0 | 0 |
 | `akademik` | 7 | 3 | 0 | 0 |
 | `layanan-kampus` | 9 | 1 | 0 | 0 |
 | `kehidupan-kampus` | 8 | 2 | 0 | 0 |
 | `informasi-institusi` | 9 | 1 | 0 | 0 |
 | `luar-topik` | 0 | 0 | 0 | 10 |
 
-## covered (60)
+## covered (58)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
 | `training-v1-candidate-001` | `profil-institusi` | Polinema dikenal sebagai perguruan tinggi dengan karakter pendidikan seperti apa? | profil-gambaran-umum dan akademik-sistem-pendidikan memuat karakter pendidikan vokasi. |
 | `training-v1-candidate-002` | `profil-institusi` | Kapan Polinema mulai berdiri sebagai perguruan tinggi vokasi? | profil-sejarah memuat tahun berdiri 1982. |
 | `training-v1-candidate-003` | `profil-institusi` | Visi Polinema mengarah pada keunggulan di bidang apa? | profil-visi-misi memuat visi keunggulan teknologi terapan. |
-| `training-v1-candidate-004` | `profil-institusi` | Bagaimana status akreditasi institusi Polinema? | profil-akreditasi memuat peringkat akreditasi institusi. |
 | `training-v1-candidate-005` | `profil-institusi` | Alamat kampus utama Polinema berada di daerah mana? | profil-lokasi dan kontak-alamat memuat alamat kampus. |
 | `training-v1-candidate-006` | `profil-institusi` | Apa misi Polinema dalam pendidikan dan pengabdian? | profil-visi-misi memuat misi pendidikan dan pengabdian. |
 | `training-v1-candidate-007` | `profil-institusi` | Struktur organisasi Polinema? | profil-pimpinan-struktur memuat empat wakil direktur dan bidangnya, bukan bagan lengkap. |
@@ -56,13 +55,12 @@ bukan label item itu sendiri.
 | `training-v1-candidate-012` | `program-studi` | Saya ingin belajar bidang komputer, prodi Polinema yang cocok apa? | jurusan-teknologi-informasi dan program-studi-diploma-tiga memuat bidang komputer. |
 | `training-v1-candidate-013` | `program-studi` | Jenjang diploma yang bisa dipilih di Polinema apa saja? | program-studi-diploma-tiga dan sarjana-terapan memuat jenjang D-III dan D-IV. |
 | `training-v1-candidate-014` | `program-studi` | Program studi apa yang tersedia di PSDKU Polinema? | program-studi-psdku memuat daftar prodi tiap kampus PSDKU. |
-| `training-v1-candidate-015` | `program-studi` | Lulusan program studi bisnis Polinema biasanya bekerja di bidang apa? | jurusan-administrasi-bisnis memuat prospek kerja lulusan. |
+| `training-v1-candidate-015` | `program-studi` | Lulusan program studi bisnis Polinema biasanya bekerja di bidang apa? | jurusan-administrasi-niaga memuat peluang karier lulusan. |
 | `training-v1-candidate-016` | `program-studi` | Ada prodi elektro di Polinema gak? | jurusan-teknik-elektro memuat bidang elektro. |
 | `training-v1-candidate-017` | `program-studi` | Apa perbedaan jurusan yang tersedia di Polinema? | jurusan-daftar membedakan bidang tiap jurusan. |
 | `training-v1-candidate-018` | `program-studi` | Prodi teknologi informasi di Polinema mempelajari bidang apa? | jurusan-teknologi-informasi memuat bidang informatika dan sistem informasi. |
 | `training-v1-candidate-021` | `calon-mahasiswa` | Bagaimana tahapan mendaftar sebagai mahasiswa baru Polinema? | pendaftaran-tautan-resmi dan pendaftaran-jalur memuat tahapan dan jalur. |
 | `training-v1-candidate-022` | `calon-mahasiswa` | Jalur penerimaan mahasiswa baru Polinema apa saja? | pendaftaran-jalur memuat SNBP, SNBT, dan Mandiri. |
-| `training-v1-candidate-023` | `calon-mahasiswa` | Dokumen apa yang perlu disiapkan untuk pendaftaran? | pendaftaran-syarat memuat daftar dokumen. |
 | `training-v1-candidate-026` | `calon-mahasiswa` | Apakah calon mahasiswa bisa mengajukan beasiswa? | pendaftaran-beasiswa memuat jenis dan sumber beasiswa. |
 | `training-v1-candidate-027` | `calon-mahasiswa` | Situs resmi untuk daftar Polinema yang mana? | pendaftaran-tautan-resmi memuat spmb.polinema.ac.id dan laman SNPMB. |
 | `training-v1-candidate-028` | `calon-mahasiswa` | Saya baru lulus SMA, bagaimana cara memilih jalur masuk Polinema? | pendaftaran-jalur menjelaskan perbedaan jalur masuk. |
@@ -103,11 +101,13 @@ bukan label item itu sendiri.
 | `training-v1-candidate-083` | `program-studi` | Ada jurusan yang fokus pada teknik sipil di Polinema? | jurusan-teknik-sipil memuat bidang teknik sipil. |
 | `training-v1-candidate-084` | `informasi-institusi` | Kerja sama riset Polinema dengan lembaga lain dibahas di mana? | institusi-kerjasama dan institusi-kui memuat kerja sama riset. |
 
-## partial (10)
+## partial (12)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
+| `training-v1-candidate-004` | `profil-institusi` | Bagaimana status akreditasi institusi Polinema? | profil-akreditasi menyebut dokumen akreditasi institusi, tanpa peringkat. |
 | `training-v1-candidate-019` | `akademik` | Saya mahasiswa Teknik Mesin, jadwal ujian dilihat di mana? | akademik-penilaian menyebut jadwal ujian diatur prodi, bukan tempat melihat jadwal. |
+| `training-v1-candidate-023` | `calon-mahasiswa` | Dokumen apa yang perlu disiapkan untuk pendaftaran? | pendaftaran-syarat menyatakan daftar dokumen tidak dimuat di halaman sumber. |
 | `training-v1-candidate-024` | `calon-mahasiswa` | Kapan periode pendaftaran jalur mandiri Polinema dibuka? | pendaftaran-jadwal menyatakan tidak memuat tanggal spesifik. |
 | `training-v1-candidate-025` | `calon-mahasiswa` | Biaya daftar Polinema berapa? | pendaftaran-biaya memuat kebijakan, bukan nominal. |
 | `training-v1-candidate-033` | `akademik` | Program MBKM di Polinema dijalankan seperti apa? | akademik-pedoman hanya memuat tautan unduhan MBKM, bukan pelaksanaannya. |

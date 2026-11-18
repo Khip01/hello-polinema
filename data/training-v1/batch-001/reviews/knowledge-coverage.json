@@ -5,13 +5,14 @@
   "method": "Setiap item dibandingkan dengan knowledge yang memuat area routing labelnya. hard-negative dinilai terhadap label pengalihnya.",
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 60,
-    "partial": 10,
+    "covered": 58,
+    "partial": 12,
     "by-design": 10
   },
   "per_label": {
     "profil-institusi": {
-      "covered": 10
+      "covered": 9,
+      "partial": 1
     },
     "informasi-institusi": {
       "covered": 9,
@@ -28,8 +29,8 @@
       "by-design": 10
     },
     "calon-mahasiswa": {
-      "covered": 7,
-      "partial": 3
+      "covered": 6,
+      "partial": 4
     },
     "kehidupan-kampus": {
       "covered": 8,
@@ -70,8 +71,8 @@
       "text": "Bagaimana status akreditasi institusi Polinema?",
       "label": "profil-institusi",
       "group": "in-scope",
-      "status": "covered",
-      "note": "profil-akreditasi memuat peringkat akreditasi institusi."
+      "status": "partial",
+      "note": "profil-akreditasi menyebut dokumen akreditasi institusi, tanpa peringkat."
     },
     {
       "item_id": "training-v1-candidate-005",
@@ -159,7 +160,7 @@
       "label": "program-studi",
       "group": "in-scope",
       "status": "covered",
-      "note": "jurusan-administrasi-bisnis memuat prospek kerja lulusan."
+      "note": "jurusan-administrasi-niaga memuat peluang karier lulusan."
     },
     {
       "item_id": "training-v1-candidate-016",
@@ -222,8 +223,8 @@
       "text": "Dokumen apa yang perlu disiapkan untuk pendaftaran?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "covered",
-      "note": "pendaftaran-syarat memuat daftar dokumen."
+      "status": "partial",
+      "note": "pendaftaran-syarat menyatakan daftar dokumen tidak dimuat di halaman sumber."
     },
     {
       "item_id": "training-v1-candidate-024",
