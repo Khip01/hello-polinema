@@ -87,7 +87,7 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "status": "covered",
-      "note": "profil-sejarah memuat awal berdirinya."
+      "note": "profil-sejarah-rinci memuat awal berdirinya Polinema dan perubahan status."
     },
     {
       "item_id": "training-v1-candidate-105",
@@ -103,7 +103,7 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "status": "covered",
-      "note": "profil-pimpinan memuat struktur pimpinan dan senat."
+      "note": "profil-pimpinan-struktur memuat Direktur dan empat wakil direktur."
     },
     {
       "item_id": "training-v1-candidate-107",

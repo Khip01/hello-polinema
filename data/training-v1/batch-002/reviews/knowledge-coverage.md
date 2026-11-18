@@ -59,8 +59,8 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-101` | `profil-institusi` | Polinema dipimpin oleh siapa? | profil-pimpinan memuat nama Direktur Polinema. |
 | `training-v1-candidate-102` | `profil-institusi` | Nilai apa yang dipegang Polinema sebagai kampus vokasi? | profil-visi-misi memuat visi dan misi. |
 | `training-v1-candidate-103` | `profil-institusi` | Polinema terletak di provinsi apa? | profil-lokasi dan kontak-alamat menyebut Jawa Timur. |
-| `training-v1-candidate-104` | `profil-institusi` | Ceritakan singkat awal berdirinya Polinema. | profil-sejarah memuat awal berdirinya. |
-| `training-v1-candidate-106` | `profil-institusi` | Siapa saja pimpinan di lingkungan Polinema? | profil-pimpinan memuat struktur pimpinan dan senat. |
+| `training-v1-candidate-104` | `profil-institusi` | Ceritakan singkat awal berdirinya Polinema. | profil-sejarah-rinci memuat awal berdirinya Polinema dan perubahan status. |
+| `training-v1-candidate-106` | `profil-institusi` | Siapa saja pimpinan di lingkungan Polinema? | profil-pimpinan-struktur memuat Direktur dan empat wakil direktur. |
 | `training-v1-candidate-111` | `program-studi` | Jurusan apa saja yang termasuk rumpun teknik di Polinema? | jurusan-daftar memuat enam jurusan. |
 | `training-v1-candidate-112` | `program-studi` | Prodi apa yang cocok kalau saya suka desain? | jurusan-teknologi-informasi menyebut multimedia. |
 | `training-v1-candidate-114` | `program-studi` | Berapa lama masa studi D4 di Polinema? | program-studi-sarjana-terapan memuat masa studi 4 tahun atau 8 semester. |

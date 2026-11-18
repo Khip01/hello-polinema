@@ -1,0 +1,28 @@
+{
+  "id": "profil-pimpinan-struktur",
+  "title": "Struktur Pimpinan Polinema",
+  "topic": "profil",
+  "routingTopics": [
+    "profil-institusi"
+  ],
+  "summary": "Struktur pimpinan Polinema terdiri dari Direktur Ir. Supriatna Adhisuwignjo, ST., MT., dan empat Wakil Direktur: Bidang I Akademik (Prof. Ratih Indri Hapsari), Bidang II Keuangan dan Umum (Jaswadi), Bidang III Kemahasiswaan dan Alumni (Ir. Pipit Wahyu Nugroho), dan Bidang IV Perencanaan dan Kerja Sama (Prof. Dr. Eng. Rosa Andrie Asmara). Tidak memuat unit di bawah wakil direktur.",
+  "tags": [
+    "struktur organisasi",
+    "pimpinan",
+    "direktur",
+    "wakil direktur",
+    "Wakil Direktur I",
+    "Wakil Direktur II",
+    "Wakil Direktur III",
+    "Wakil Direktur IV",
+    "bidang akademik",
+    "bidang kemahasiswaan"
+  ],
+  "content": "Struktur organisasi pimpinan Politeknik Negeri Malang dimulai dari Direktur, Ir. Supriatna Adhisuwignjo, ST., MT. Empat Wakil Direktur membidangi: Wakil Direktur I Bidang Akademik, Prof. Ratih Indri Hapsari, ST., MT., Ph.D.; Wakil Direktur II Bidang Keuangan dan Umum, Jaswadi, SE., M.Si., DBA., Ak., CA., CPA; Wakil Direktur III Bidang Kemahasiswaan dan Alumni, Ir. Pipit Wahyu Nugroho, M.T.; dan Wakil Direktur IV Bidang Perencanaan dan Kerja Sama, Prof. Dr. Eng. Rosa Andrie Asmara, S.T., M.T. Halaman sumber memuat jabatan dan latar belakang masing-masing pimpinan, serta tautan unduhan curriculum vitae Direktur. Struktur di bawah wakil direktur, seperti ketua jurusan dan kepala unit, tidak dimuat pada halaman ini.",
+  "source": "https://www.polinema.ac.id/profil/organisasi/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

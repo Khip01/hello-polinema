@@ -19,8 +19,8 @@ bukan label item itu sendiri.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 58 |
-| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 14 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 59 |
+| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 13 |
 | `gap` | Label benar, knowledge belum memuat topik ini | 0 |
 | `by-design` | Luar topik, memang tanpa knowledge | 8 |
 | **Total** | | **80** |
@@ -29,7 +29,7 @@ bukan label item itu sendiri.
 
 | Label | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `profil-institusi` | 9 | 1 | 0 | 0 |
+| `profil-institusi` | 10 | 0 | 0 | 0 |
 | `program-studi` | 9 | 1 | 0 | 0 |
 | `calon-mahasiswa` | 6 | 4 | 0 | 0 |
 | `akademik` | 6 | 4 | 0 | 0 |
@@ -38,7 +38,7 @@ bukan label item itu sendiri.
 | `informasi-institusi` | 9 | 1 | 0 | 0 |
 | `luar-topik` | 2 | 0 | 0 | 8 |
 
-## covered (58)
+## covered (59)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -48,6 +48,7 @@ bukan label item itu sendiri.
 | `training-v1-candidate-004` | `profil-institusi` | Bagaimana status akreditasi institusi Polinema? | profil-akreditasi memuat peringkat akreditasi institusi. |
 | `training-v1-candidate-005` | `profil-institusi` | Alamat kampus utama Polinema berada di daerah mana? | profil-lokasi dan kontak-alamat memuat alamat kampus. |
 | `training-v1-candidate-006` | `profil-institusi` | Apa misi Polinema dalam pendidikan dan pengabdian? | profil-visi-misi memuat misi pendidikan dan pengabdian. |
+| `training-v1-candidate-007` | `profil-institusi` | Struktur organisasi Polinema? | profil-pimpinan-struktur memuat empat wakil direktur dan bidangnya, bukan bagan lengkap. |
 | `training-v1-candidate-008` | `profil-institusi` | Polinema itu kampus negeri atau swasta? | profil-gambaran-umum dan profil-sejarah menyatakan politeknik negeri. |
 | `training-v1-candidate-009` | `informasi-institusi` | Apa saja ruang lingkup pengawasan Satuan Pengawasan Intern Polinema? | satuan pengawasan intern (SPI) memuat ruang lingkup pengawasan non-akademik. |
 | `training-v1-candidate-010` | `akademik` | Sistem akademik di Polinema dipakai untuk mengatur apa saja? | akademik-sks dan akademik-sistem-pendidikan memuat aturan akademik. |
@@ -101,11 +102,10 @@ bukan label item itu sendiri.
 | `training-v1-candidate-083` | `program-studi` | Ada jurusan yang fokus pada teknik sipil di Polinema? | jurusan-teknik-sipil memuat bidang teknik sipil. |
 | `training-v1-candidate-084` | `informasi-institusi` | Kerja sama riset Polinema dengan lembaga lain dibahas di mana? | institusi-kerjasama dan institusi-kui memuat kerja sama riset. |
 
-## partial (14)
+## partial (13)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
-| `training-v1-candidate-007` | `profil-institusi` | Struktur organisasi Polinema? | profil-pimpinan memuat pimpinan dan senat, bukan bagan struktur organisasi. |
 | `training-v1-candidate-014` | `program-studi` | Program studi apa yang tersedia di PSDKU Polinema? | program-studi-diploma-tiga menyebut PSDKU Kediri, Lumajang, Pamekasan, tanpa daftar prodi per lokasi. |
 | `training-v1-candidate-019` | `akademik` | Saya mahasiswa Teknik Mesin, jadwal ujian dilihat di mana? | akademik-penilaian menyebut jadwal ujian diatur prodi, bukan tempat melihat jadwal. |
 | `training-v1-candidate-024` | `calon-mahasiswa` | Kapan periode pendaftaran jalur mandiri Polinema dibuka? | pendaftaran-jadwal menyatakan tidak memuat tanggal spesifik. |

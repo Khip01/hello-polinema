@@ -5,14 +5,13 @@
   "method": "Setiap item dibandingkan dengan knowledge yang memuat area routing labelnya. hard-negative dinilai terhadap label pengalihnya.",
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 58,
-    "partial": 14,
+    "covered": 59,
+    "partial": 13,
     "by-design": 8
   },
   "per_label": {
     "profil-institusi": {
-      "covered": 9,
-      "partial": 1
+      "covered": 10
     },
     "informasi-institusi": {
       "covered": 9,
@@ -97,8 +96,8 @@
       "text": "Struktur organisasi Polinema?",
       "label": "profil-institusi",
       "group": "hard-negative",
-      "status": "partial",
-      "note": "profil-pimpinan memuat pimpinan dan senat, bukan bagan struktur organisasi."
+      "status": "covered",
+      "note": "profil-pimpinan-struktur memuat empat wakil direktur dan bidangnya, bukan bagan lengkap."
     },
     {
       "item_id": "training-v1-candidate-008",

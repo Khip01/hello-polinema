@@ -1,0 +1,27 @@
+{
+  "id": "profil-sejarah-rinci",
+  "title": "Sejarah Singkat Polinema",
+  "topic": "profil",
+  "routingTopics": [
+    "profil-institusi"
+  ],
+  "summary": "Riwayat Polinema dari Program Pendidikan Diploma Bidang Teknik Universitas Brawijaya (1979), berdiri 1982 dengan empat jurusan, hingga menjadi Politeknik Negeri Malang berdasarkan SK Mendiknas No. 147/O/2004. Tidak memuat detail legalitas setiap program studi.",
+  "tags": [
+    "sejarah",
+    "berdiri",
+    "riwayat",
+    "Universitas Brawijaya",
+    "Bank Dunia",
+    "1982",
+    "2004",
+    "kemandirian",
+    "Politeknik Negeri Malang"
+  ],
+  "content": "Politeknik Negeri Malang awalnya bernama Program Pendidikan Diploma Bidang Teknik, Universitas Brawijaya, dibuka berdasarkan Surat Keputusan Dirjen DIKTI Mendikbud Nomor 03/DJ/Kep/1979. Polinema didirikan Pemerintah Indonesia melalui dana Bank Dunia dengan tenaga ahli dari Swiss. Pada tahun 1982, susunan organisasinya diatur melalui Keputusan Presiden Nomor 59 Tahun 1982 dengan nama Fakultas Non Gelar Teknologi, Universitas Brawijaya, dan mulai menerima mahasiswa angkatan pertama melalui empat jurusan: Teknik Elektronika, Teknik Listrik, Teknik Mesin, dan Teknik Sipil. Pada tahun 1986 dibuka Jurusan Teknik Telekomunikasi, Akuntansi, dan Administrasi Niaga, dengan bantuan The Australian Project. Pada tahun 1987 dibuka Jurusan Teknik Kimia. Melalui SK Mendikbud Nomor 0313/O/1991, Politeknik Malang ditetapkan di lingkungan Universitas Brawijaya dengan nama Politeknik Universitas Brawijaya, menyelenggarakan Diploma III dengan tujuh jurusan. Berdasarkan SK Mendiknas Nomor 147/O/2004, Politeknik Universitas Brawijaya memperoleh status kemandirian dengan nama Politeknik Negeri Malang (Polinema). Sejak 2004 Polinema mengembangkan program studi Diploma III dan Diploma IV untuk memenuhi kebutuhan stakeholder. Rincian legalitas setiap program studi tidak dimuat dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/profil/sejarah-singkat/",
+  "reviewInterval": "static",
+  "freshness": "static",
+  "currentInfoWarning": false,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

@@ -2,20 +2,20 @@
   "id": "profil-sejarah",
   "title": "Sejarah Polinema",
   "topic": "profil",
-  "summary": "Berdiri pada 1982 sebagai salah satu politeknik vokasi negeri pertama di Indonesia. Gambaran umum, bukan tonggak sejarah per tahun.",
+  "summary": "Polinema berdiri pada 1982 dan menjadi Politeknik Negeri Malang sejak SK Mendiknas No. 147/O/2004. Riwayat lengkap ada di knowledge profil-sejarah-rinci.",
   "tags": [
     "sejarah",
     "berdiri",
     "riwayat",
     "awal"
   ],
-  "content": "Politeknik Negeri Malang (Polinema) adalah perguruan tinggi vokasi negeri yang berdiri pada tahun 1982. Polinema merupakan salah satu politeknik pertama di Indonesia yang menyelenggarakan pendidikan diploma di bidang teknik, bisnis, dan informatika.",
-  "source": "https://www.polinema.ac.id",
+  "content": "Politeknik Negeri Malang (Polinema) adalah perguruan tinggi vokasi negeri yang berdiri pada tahun 1982, dengan awal berupa program pendidikan diploma bidang teknik di lingkungan Universitas Brawijaya. Status kemandirian sebagai Politeknik Negeri Malang diperoleh berdasarkan SK Mendiknas Nomor 147/O/2004. Riwayat rinci ada di knowledge profil-sejarah-rinci.",
+  "source": "https://www.polinema.ac.id/profil/sejarah-singkat/",
   "routingTopics": [
     "profil-institusi"
   ],
   "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-01",
+  "lastReviewed": "2026-11-18",
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true
