@@ -5,7 +5,7 @@
   "routingTopics": [
     "akademik"
   ],
-  "summary": "KRS adalah daftar mata kuliah yang diprogramkan mahasiswa pada satu semester, diisi sekali di awal semester melalui Siakad sesuai jadwal Kalender Akademik dan harus disetujui DPA. Mahasiswa yang tidak mengisi KRS tidak dapat mengikuti perkuliahan atau konsultasi tugas akhir. Tanggal batas pengisian tidak dimuat di sini.",
+  "summary": "KRS adalah daftar mata kuliah yang diprogramkan mahasiswa pada satu semester, diisi sekali di awal semester melalui Siakad sesuai jadwal Kalender Akademik dan harus disetujui DPA. Mahasiswa yang tidak mengisi KRS tidak dapat mengikuti perkuliahan atau konsultasi tugas akhir. Tanggal batas pengisian tidak dimuat di sini. Tidak memuat tanggal batas pengisian atau tampilan menu Siakad.",
   "tags": [
     "KRS",
     "kartu rencana studi",

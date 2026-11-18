@@ -3,7 +3,7 @@
   "checked_at": "2026-11-18",
   "checked_by": "agent semantic pass, menunggu konfirmasi manusia",
   "method": "Setiap item dibandingkan dengan knowledge yang memuat area routing labelnya. hard-negative dinilai terhadap label pengalihnya.",
-  "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
+  "knowledge_snapshot": "75 item, knowledge/ per 2026-11-18",
   "summary": {
     "covered": 58,
     "partial": 12,

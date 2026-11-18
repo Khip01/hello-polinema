@@ -5,7 +5,7 @@
   "routingTopics": [
     "akademik"
   ],
-  "summary": "Nilai ETS dan EAS diunggah dosen ke Siakad paling lambat 1 minggu setelah UTS dan 2 minggu setelah UAS. Dosen wajib melaksanakan remedial bagi mahasiswa yang berpotensi Tidak Lulus atau Lulus Percobaan. Yudisium dilaksanakan tiga kali: tengah semester, akhir semester, dan akhir studi.",
+  "summary": "Nilai ETS dan EAS diunggah dosen ke Siakad paling lambat 1 minggu setelah UTS dan 2 minggu setelah UAS. Dosen wajib melaksanakan remedial bagi mahasiswa yang berpotensi Tidak Lulus atau Lulus Percobaan. Yudisium dilaksanakan tiga kali: tengah semester, akhir semester, dan akhir studi. Tidak memuat bobot nilai per komponen atau kontak pengaduan nilai.",
   "tags": [
     "nilai",
     "remedial",

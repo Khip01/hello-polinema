@@ -9,7 +9,7 @@
     "partial": 4,
     "gap": 57
   },
-  "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
+  "knowledge_snapshot": "75 item, knowledge/ per 2026-11-18",
   "summary": {
     "covered": 56,
     "partial": 14,
@@ -454,7 +454,7 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "status": "covered",
-      "note": "kantin.json memuat kantin kampus sebagai tempat makan dan berkumpul."
+      "note": "kehidupan-fasilitas memuat kantin kampus sebagai tempat makan dan berkumpul."
     },
     {
       "item_id": "training-v1-candidate-152",

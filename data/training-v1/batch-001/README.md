@@ -20,6 +20,9 @@ boleh dipakai untuk training.
 | `reviews/human.json` | Keputusan manusia dalam bentuk mesin |
 | `reviews/llm-sol.md` | Lembar review LLM Sol |
 | `reviews/llm-sol.json` | Keputusan LLM Sol dalam bentuk mesin |
+| `reviews/knowledge-coverage.md` | Uji silang setiap item terhadap knowledge |
+| `reviews/knowledge-coverage.json` | Uji silang dalam bentuk mesin |
+| `reviews/laya-probe.json` | Hasil Laya basis per item, metadata saja |
 
 ## Komposisi data
 
@@ -43,6 +46,24 @@ boleh dipakai untuk training.
    pengalih yang sah.
 5. Tiga item `in-scope` dipromosikan ke `hard-negative` agar tetap dua per label.
 6. Dua item ditulis ulang karena terlalu mirip evaluation set.
+7. Enam item tanpa knowledge diganti dengan pertanyaan yang subjeknya dibahas
+   knowledge: `009`, `029`, `063`, `065`, `066`, `067`.
+8. Dua item dinilai ulang dengan uji ketat dan diganti karena subjeknya tidak
+   dibahas di knowledge mana pun: `034`, `059`.
+9. Tujuh item jurusan diarahkan ulang ke halaman jurusan masing-masing pada
+   18 November 2026, dan isinya diperkaya daftar program studi.
+
+## Uji silang knowledge
+
+Per 18 November 2026: 58 covered, 12 partial, 0 gap, 10 by-design dari 80 item.
+Arti status ada di `../README.md`. Item `partial` tetap dipakai karena subjeknya
+dibahas knowledge. Rincian per item ada di `reviews/knowledge-coverage.md`.
+
+## Pengukuran Laya basis
+
+Laya basis (`laya-base`) benar pada 43 dari 80 item (53,75%). Hasil per item ada
+di `reviews/laya-probe.json`, termasuk prediksi, confidence, dan probabilitas
+semua label. Angka ini metadata, tidak masuk training.
 
 ## Yang belum dilakukan
 

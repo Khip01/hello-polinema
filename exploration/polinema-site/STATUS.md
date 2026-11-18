@@ -5,11 +5,15 @@
 - Exploration date: 2026-11-01
 - Source: https://www.polinema.ac.id/
 - Mode: read-only
-- Runtime knowledge changed: provisional routing metadata only; expanded batch not approved
+- Runtime knowledge changed: yes, 75 items across 10 topics as of 2026-11-18
 - Laya labels changed: no
-- Dataset or training changed: no
+- Dataset or training changed: candidate batches only, not frozen
 - Broad routing taxonomy: approved as `taxonomy-v1` on 2026-11-01
-- First runtime knowledge batch: not approved yet
+- First runtime knowledge batch: built and passing freeze audit, awaiting
+  researcher approval to freeze
+- Freeze audit: `npm run audit:knowledge:freeze` passes all required criteria
+  (K1 fields and ids, K2 snapshot-backed sources, K3 freshness flags) and both
+  advisory criteria (S1 content length, S2 summary scope)
 
 ## Completed
 
@@ -46,14 +50,30 @@
 
 ## Currently processing
 
-- Approving the first runtime knowledge batch from the candidate backlog.
+- Freezing the first runtime knowledge batch after researcher approval.
 - Reconciling program names, education levels, PSDKU locations, and source dates.
 - Comparing current SPMB and scholarship destinations with old main-site prose.
 - Preparing a taxonomy-v1 routing evaluation before any training dataset.
 
+## Completed on 2026-11-18
+
+- Raised runtime knowledge from 19 to 75 items, all sourced from the
+  2026-11-01 snapshot or OCR of official documents.
+- Read `academic-regulation-2026.pdf` through OCR (86 pages) for academic rules.
+- Read `academic-calendar.pdf` through OCR and visual check for the 2026/2027
+  calendar dates.
+- Corrected 22 knowledge items whose `source` pointed to pages that do not
+  exist in the snapshot.
+- Removed two unsourced claims: institution accreditation rank and the
+  admission document list.
+- Measured Laya base per item for both candidate batches, stored as metadata in
+  `data/training-v1/batch-00N/reviews/laya-probe.json`.
+- Cross-checked every candidate item against available knowledge and record
+  covered, partial, gap, and by-design status per item.
+
 ## Next actions
 
-1. Approve the first runtime knowledge batch from the candidate backlog.
+1. Freeze the approved runtime knowledge batch, recording the date and commit.
 2. Map each approved item to its detailed `topic` and one or more v1
    `routingTopics`.
 3. Inspect linked PDF and image documents selectively, recording their URLs and
@@ -65,7 +85,7 @@
 
 ## Open decisions
 
-- Which v1 knowledge items are approved for the first runtime batch?
+- When does the researcher approve the first knowledge batch for freezing?
 - Which semi-static pages require `lastReviewed` and a review interval?
 - Which current PDF documents need OCR or manual transcription?
 - Should research, services, accountability, and campus life be factual items or

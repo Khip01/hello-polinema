@@ -4,7 +4,7 @@
 >
 > **Tanggal:** 2026-11-18
 >
-> **Snapshot knowledge:** 64 item
+> **Snapshot knowledge:** 75 item
 >
 > **Status:** penilaian agen, menunggu konfirmasi manusia
 
@@ -97,7 +97,7 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-148` | `layanan-kampus` | Di mana saya bisa meminta Surat Keterangan Kuliah? | layanan-bak-akademik memuat Surat Keterangan Kuliah melalui siakad. |
 | `training-v1-candidate-149` | `layanan-kampus` | Bagaimana cara mendaftar wisuda? | layanan-bak-alumni memuat pendaftaran wisuda melalui portal alumni. |
 | `training-v1-candidate-150` | `layanan-kampus` | Apakah Polinema punya layanan bursa kerja untuk alumni? | kehidupan-jpc memuat layanan bursa kerja untuk alumni. |
-| `training-v1-candidate-151` | `kehidupan-kampus` | Apakah ada kantin di dalam kampus? | kantin.json memuat kantin kampus sebagai tempat makan dan berkumpul. |
+| `training-v1-candidate-151` | `kehidupan-kampus` | Apakah ada kantin di dalam kampus? | kehidupan-fasilitas memuat kantin kampus sebagai tempat makan dan berkumpul. |
 | `training-v1-candidate-152` | `kehidupan-kampus` | Bagaimana cara ikut kegiatan olahraga kampus? | kehidupan-fasilitas-olahraga memuat daftar fasilitas olahraga. |
 | `training-v1-candidate-153` | `kehidupan-kampus` | Apakah Polinema punya unit kegiatan seni? | kehidupan-ukm memuat UKM seni THEATRISIC. |
 | `training-v1-candidate-154` | `kehidupan-kampus` | Apa saja organisasi tingkat jurusan di Polinema? | kehidupan-organisasi-mahasiswa memuat HMJ. |

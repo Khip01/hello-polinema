@@ -4,7 +4,7 @@
 >
 > **Tanggal:** 2026-11-18
 >
-> **Snapshot knowledge:** 64 item
+> **Snapshot knowledge:** 75 item
 >
 > **Status:** penilaian agen, menunggu konfirmasi manusia
 

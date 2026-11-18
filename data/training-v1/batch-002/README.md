@@ -20,6 +20,9 @@ belum boleh dipakai untuk training.
 | `reviews/human.json` | Belum ada, dibuat setelah review selesai |
 | `reviews/llm-deepseek.md` | Self-check model yang sama dengan generator |
 | `reviews/llm-deepseek.json` | Self-check dalam bentuk mesin |
+| `reviews/knowledge-coverage.md` | Uji silang setiap item terhadap knowledge |
+| `reviews/knowledge-coverage.json` | Uji silang dalam bentuk mesin |
+| `reviews/laya-probe.json` | Hasil Laya basis per item, metadata saja |
 
 ## Komposisi data
 
@@ -58,6 +61,23 @@ batch-001.
 4. Peneliti menyetujui dua usul tulis ulang, teks sudah diperbarui.
 5. Review manusia belum dijalankan.
 6. Review silang antarvarian belum dijalankan.
+7. Sembilan belas item tanpa knowledge diganti dengan pertanyaan yang subjeknya
+   dibahas knowledge, label dan group tetap.
+8. Sembilan item lain dinilai ulang dengan uji ketat dan diganti karena
+   subjeknya hanya muncul di `tags` atau tidak dibahas sama sekali.
+9. `data.json` berubah setelah self-check, sehingga lembar `llm-deepseek.md`
+   merujuk sebagian teks lama. Self-check perlu dibaca dengan catatan ini.
+
+## Uji silang knowledge
+
+Per 18 November 2026: 56 covered, 14 partial, 0 gap, 10 by-design dari 80 item.
+Arti status ada di `../README.md`. Item `partial` tetap dipakai karena subjeknya
+dibahas knowledge. Rincian per item ada di `reviews/knowledge-coverage.md`.
+
+## Pengukuran Laya basis
+
+Laya basis (`laya-base`) benar pada 28 dari 80 item (35%). Hasil per item ada di
+`reviews/laya-probe.json`. Angka ini metadata, tidak masuk training.
 
 ## Catatan kualitas
 
@@ -67,7 +87,7 @@ batch ini bergantung pada review manusia, bukan pada hasil self-check.
 
 ## Yang belum dilakukan
 
-- Review manusia pada 80 item.
+- Review manusia pada 80 item, termasuk membaca ulang teks yang sudah diganti.
 - Review silang oleh model lain.
 - Pembekuan dataset dan split train/validation/test.
 

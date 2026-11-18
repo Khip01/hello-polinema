@@ -157,8 +157,10 @@ website-detail `topic` and one or more `routingTopics`, so cross-area facts can
 be reused without creating one Laya label per website section. Adding or
 splitting an area requires a new taxonomy version and a new evaluation set.
 
-The current runtime knowledge still contains the original 19 items. Their
-`routingTopics` are provisional until the expanded knowledge batch is approved.
+Runtime knowledge now holds 75 items across 10 topics, raised from the original
+19 on 2026-11-18. Every item passes `npm run audit:knowledge:freeze`, so its
+`routingTopics` and `source` are traceable to the dated snapshot. Freezing the
+batch still needs researcher approval.
 
 Satu knowledge set per area routing dimuat dari sumber resmi. Isinya dapat
 memuat teks, tautan, batasan cakupan, dan metadata freshness.
@@ -332,9 +334,11 @@ Yang tidak boleh dilakukan:
 - Menyebut kode routing yang menentukan ada atau tidaknya jawaban. Yang
   menilai makna adalah Gemini (lihat `API.md`, "Pembagian tanggung jawab runtime").
 
-Kondisi per 18 November 2026: knowledge 64 item, belum dibekukan. Uji silang
-batch-001 52/80 covered, batch-002 30/80 covered. Laya basis batch-001 43/80,
-batch-002 31/80. `profil-institusi` 0/10 di kedua batch.
+Kondisi per 18 November 2026: knowledge 75 item, lulus seluruh kriteria beku
+(`npm run audit:knowledge:freeze`), tetapi pembekuan resmi menunggu persetujuan
+peneliti. Uji silang batch-001 58/80 covered, 12 partial, 0 gap. Batch-002
+56/80 covered, 14 partial, 0 gap. Laya basis batch-001 43/80, batch-002 28/80
+setelah penggantian item. `profil-institusi` 0/10 di kedua batch.
 
 ## Status eksekusi
 

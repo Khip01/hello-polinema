@@ -2,6 +2,14 @@
 
 This is a backlog, not approved runtime knowledge.
 
+Status update 2026-11-18: most of this backlog is now implemented as runtime
+knowledge. `knowledge/` holds 75 items across 10 topics and passes
+`npm run audit:knowledge:freeze`. Remaining backlog items that are still absent
+because no source exists in the snapshot: admission quota, entrance physical
+test, SMK-specific admission rules, KIP Kuliah scheme, dormitory, BAK service
+hours, and a partner list. The backlog below is kept as the original planning
+record, not as the current state.
+
 ## Priority 1: prospective users and institutional basics
 
 These areas are closest to the current chatbot purpose and likely user needs:

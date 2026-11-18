@@ -5,7 +5,7 @@
   "routingTopics": [
     "akademik"
   ],
-  "summary": "Ketidakhadiran kuliah dibedakan menjadi dispensasi, sakit, izin, dan alpa. Sakit lebih dari satu hari memerlukan surat keterangan dokter paling lambat 2 hari kerja, sedangkan izin memerlukan surat keterangan tertulis dan pengisian formulir izin kepada dosen pengampu. Ketidakhadiran tanpa keterangan dihitung alpa.",
+  "summary": "Ketidakhadiran kuliah dibedakan menjadi dispensasi, sakit, izin, dan alpa. Sakit lebih dari satu hari memerlukan surat keterangan dokter paling lambat 2 hari kerja, sedangkan izin memerlukan surat keterangan tertulis dan pengisian formulir izin kepada dosen pengampu. Ketidakhadiran tanpa keterangan dihitung alpa. Tidak memuat formulir resmi atau tenggat pengumpulan surat.",
   "tags": [
     "izin",
     "sakit",

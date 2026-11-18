@@ -5,7 +5,7 @@
   "routingTopics": [
     "calon-mahasiswa"
   ],
-  "summary": "Halaman penerimaan mahasiswa baru Polinema hanya menjelaskan jalur SNBP, SNBT, dan Mandiri beserta tautan resminya. Daftar dokumen pendaftaran tidak dimuat, sehingga rincian syarat harus dilihat di laman SNPMB atau SPMB Polinema.",
+  "summary": "Halaman penerimaan mahasiswa baru Polinema hanya menjelaskan jalur SNBP, SNBT, dan Mandiri beserta tautan resminya. Daftar dokumen pendaftaran tidak dimuat, sehingga rincian syarat harus dilihat di laman SNPMB atau SPMB Polinema. Tidak memuat daftar dokumen atau ambang nilai rapor.",
   "tags": [
     "syarat",
     "persyaratan",

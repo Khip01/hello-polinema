@@ -90,7 +90,7 @@ Kriteria cakupan yang dinilai manusia:
 
 Dicatat 18 November 2026. Urutan kerja dibalik: knowledge dulu, label menyusul.
 
-Knowledge runtime sudah dinaikkan dari 19 menjadi 76 item pada 18 November 2026,
+Knowledge runtime sudah dinaikkan dari 19 menjadi 75 item pada 18 November 2026,
 sehingga ketujuh label in-scope kini punya knowledge:
 
 | Label | Knowledge | Status label |
@@ -100,7 +100,7 @@ sehingga ketujuh label in-scope kini punya knowledge:
 | `program-studi` | 15 | punya dasar |
 | `informasi-institusi` | 12 | punya dasar |
 | `profil-institusi` | 12 | punya dasar |
-| `kehidupan-kampus` | 11 | punya dasar |
+| `kehidupan-kampus` | 10 | punya dasar |
 | `calon-mahasiswa` | 11 | punya dasar |
 | `luar-topik` | 0 | tanpa knowledge by design |
 
