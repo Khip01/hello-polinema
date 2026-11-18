@@ -52,6 +52,13 @@ npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
 - Outlier ditandai untuk review, bukan otomatis dihapus.
 - Review LLM bukan keputusan final. Keputusan akhir tetap manusia.
 
+## Pengukuran Laya basis
+
+`reviews/laya-probe.json` per batch menyimpan hasil Laya basis per item. Hasil
+ini metadata, tidak masuk training. Batch-001 43/80 benar, batch-002 31/80.
+Jalankan ulang dengan `scripts/probe-training-v1-laya.ts <batch>` setelah
+runlaya aktif dan `RUNLAYA_URL`, `RUNLAYA_TOKEN`, `RUNLAYA_MODEL` diatur.
+
 ## Peringatan: label harus punya knowledge
 
 Dicatat 18 November 2026. Urutan kerja dibalik: knowledge dulu, label menyusul.

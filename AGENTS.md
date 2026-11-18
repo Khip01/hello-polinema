@@ -261,9 +261,46 @@ Urutan yang mengikat: knowledge dikumpulkan dulu, label mengikuti knowledge.
 - Jangan meminta manusia memilih label untuk pertanyaan yang tidak punya
   knowledge di label mana pun. Pilihannya semu.
 - Review manusia atas label tidak memadai tanpa akses ke isi knowledge.
+- Pembagian runtime (detail di `API.md`, bagian "Pembagian tanggung jawab runtime"):
+  Laya memilih area dari teks pertanyaan saja. Kode hanya mengambil item yang
+  `routingTopics`-nya memuat area itu, tanpa pencarian kata. Gemini membaca
+  seluruh item itu dan yang memutuskan ada atau tidak jawabannya. Jangan
+  menyebut kode sebagai penentu "knowledge kosong" untuk kasus gap, dan jangan
+  menyebut Laya membaca knowledge.
 - Bahan mentah situs ada di `exploration/polinema-site/`. `robots.txt` situs
   melarang crawl bebas (`Disallow: /`), jadi pengambilan harus terarah dan
   konservatif, bukan crawler menyeluruh.
+
+### Cara kerja skripsi: knowledge dulu, freeze, baru data
+
+Tujuan data training adalah melatih Laya agar mengarahkan pertanyaan ke label
+yang benar. Setiap item harus bisa dijawab knowledge, jadi knowledge adalah
+dasar seluruh data.
+
+Urutan kerja yang mengikat:
+
+1. Scraping knowledge dari `https://www.polinema.ac.id/` secara terarah, per
+   label. Hormati `robots.txt` (`Disallow: /`): tidak ada crawling menyeluruh.
+2. Knowledge dibekukan (freeze) setelah cukup kuat dan disetujui peneliti.
+   Knowledge yang belum dibekukan belum boleh jadi acuan data.
+3. Pembuatan data training membaca knowledge yang sudah dibekukan. LLM
+   pembuat item wajib memastikan jawaban pertanyaan ada di knowledge.
+4. Pengukuran Laya basis dilakukan per item (`scripts/probe-training-v1-laya.ts`),
+   hasilnya disimpan di `reviews/laya-probe.json`. Hasil ini metadata saja,
+   tidak masuk training.
+5. Setiap langkah dicatat di `private_thesis_needs/skripsi-notes/dataset.md`.
+
+Yang tidak boleh dilakukan:
+
+- Menilai "lure lemah" atau "menarik ke label X" dari intuisi. Angka hanya
+  dari `laya-probe.json`.
+- Menyebut item sudah benar tanpa mengecek apakah jawabannya ada di knowledge.
+- Menyebut kode routing yang menentukan ada atau tidaknya jawaban. Yang
+  menilai makna adalah Gemini (lihat `API.md`, "Pembagian tanggung jawab runtime").
+
+Kondisi per 18 November 2026: knowledge 64 item, belum dibekukan. Uji silang
+batch-001 52/80 covered, batch-002 30/80 covered. Laya basis batch-001 43/80,
+batch-002 31/80. `profil-institusi` 0/10 di kedua batch.
 
 ## Status eksekusi
 

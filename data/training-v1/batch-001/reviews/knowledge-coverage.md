@@ -19,9 +19,9 @@ bukan label item itu sendiri.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 52 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 58 |
 | `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 14 |
-| `gap` | Label benar, knowledge belum memuat topik ini | 6 |
+| `gap` | Label benar, knowledge belum memuat topik ini | 0 |
 | `by-design` | Luar topik, memang tanpa knowledge | 8 |
 | **Total** | | **80** |
 
@@ -34,11 +34,11 @@ bukan label item itu sendiri.
 | `calon-mahasiswa` | 6 | 4 | 0 | 0 |
 | `akademik` | 6 | 4 | 0 | 0 |
 | `layanan-kampus` | 9 | 1 | 0 | 0 |
-| `kehidupan-kampus` | 7 | 2 | 1 | 0 |
-| `informasi-institusi` | 4 | 1 | 5 | 0 |
+| `kehidupan-kampus` | 8 | 2 | 0 | 0 |
+| `informasi-institusi` | 9 | 1 | 0 | 0 |
 | `luar-topik` | 2 | 0 | 0 | 8 |
 
-## covered (52)
+## covered (58)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -49,6 +49,7 @@ bukan label item itu sendiri.
 | `training-v1-candidate-005` | `profil-institusi` | Alamat kampus utama Polinema berada di daerah mana? | profil-lokasi dan kontak-alamat memuat alamat kampus. |
 | `training-v1-candidate-006` | `profil-institusi` | Apa misi Polinema dalam pendidikan dan pengabdian? | profil-visi-misi memuat misi pendidikan dan pengabdian. |
 | `training-v1-candidate-008` | `profil-institusi` | Polinema itu kampus negeri atau swasta? | profil-gambaran-umum dan profil-sejarah menyatakan politeknik negeri. |
+| `training-v1-candidate-009` | `informasi-institusi` | Apa saja ruang lingkup pengawasan Satuan Pengawasan Intern Polinema? | satuan pengawasan intern (SPI) memuat ruang lingkup pengawasan non-akademik. |
 | `training-v1-candidate-010` | `akademik` | Sistem akademik di Polinema dipakai untuk mengatur apa saja? | akademik-sks dan akademik-sistem-pendidikan memuat aturan akademik. |
 | `training-v1-candidate-011` | `program-studi` | Sebutkan pilihan jurusan yang ada di Polinema. | jurusan-daftar memuat enam jurusan. |
 | `training-v1-candidate-012` | `program-studi` | Saya ingin belajar bidang komputer, prodi Polinema yang cocok apa? | jurusan-teknologi-informasi dan program-studi-diploma-tiga memuat bidang komputer. |
@@ -64,6 +65,7 @@ bukan label item itu sendiri.
 | `training-v1-candidate-026` | `calon-mahasiswa` | Apakah calon mahasiswa bisa mengajukan beasiswa? | pendaftaran-beasiswa memuat jenis dan sumber beasiswa. |
 | `training-v1-candidate-027` | `calon-mahasiswa` | Situs resmi untuk daftar Polinema yang mana? | pendaftaran-tautan-resmi memuat spmb.polinema.ac.id dan laman SNPMB. |
 | `training-v1-candidate-028` | `calon-mahasiswa` | Saya baru lulus SMA, bagaimana cara memilih jalur masuk Polinema? | pendaftaran-jalur menjelaskan perbedaan jalur masuk. |
+| `training-v1-candidate-029` | `kehidupan-kampus` | Saya mau ikut UKM di Polinema, ada apa saja pilihannya? | unit-kegiatan-mahasiswa memuat daftar UKM yang tersedia. |
 | `training-v1-candidate-030` | `akademik` | Kapan mahasiswa Polinema mulai mengikuti perkuliahan semester baru? | akademik-kalender-2026-2027 memuat tanggal perkuliahan semester ganjil dan genap. |
 | `training-v1-candidate-031` | `akademik` | Kalender akademik Polinema memuat informasi apa saja? | akademik-kalender-2026-2027 memuat daftar kegiatan dalam kalender akademik. |
 | `training-v1-candidate-032` | `akademik` | Pedoman akademik mahasiswa bisa dibaca di mana? | akademik-pedoman memuat lokasi unduhan pedoman akademik. |
@@ -85,7 +87,11 @@ bukan label item itu sendiri.
 | `training-v1-candidate-055` | `kehidupan-kampus` | Tempat olahraga mahasiswa Polinema ada di mana? | kehidupan-fasilitas-olahraga memuat letak fasilitas olahraga. |
 | `training-v1-candidate-060` | `layanan-kampus` | Bagaimana prosedur meminta surat keterangan mahasiswa? | layanan-bak-akademik memuat Surat Keterangan Kuliah. |
 | `training-v1-candidate-062` | `informasi-institusi` | Informasi pengabdian kepada masyarakat Polinema ditemukan di mana? | institusi-pengabdian-masyarakat memuat informasi PKM. |
+| `training-v1-candidate-063` | `informasi-institusi` | Apa saja bentuk kerja sama yang ditawarkan Polinema kepada mitra usaha? | institusi-kerjasama memuat bentuk kerja sama dengan pihak dalam dan luar negeri. |
 | `training-v1-candidate-064` | `informasi-institusi` | Publikasi resmi hasil penelitian Polinema dibaca melalui kanal apa? | institusi-publikasi memuat Jurnal ELTEK dan SENTIA. |
+| `training-v1-candidate-065` | `informasi-institusi` | dana pengabdian masyarakat polinema berasal dari mana | institusi-pengabdian-masyarakat memuat PKM DIPA dan PKM hibah dari pihak luar. |
+| `training-v1-candidate-066` | `informasi-institusi` | Penelitian dosen Polinema dibiayai dari mana? | institusi-penelitian memuat penelitian swadana DIPA dan penelitian hibah. |
+| `training-v1-candidate-067` | `informasi-institusi` | Apa saja skema PKM Hibah yang tersedia di Polinema? | institusi-pengabdian-masyarakat memuat tujuh skema PKM hibah. |
 | `training-v1-candidate-068` | `informasi-institusi` | Dokumen resmi kerja sama Polinema tersedia di situs mana? | layanan-kerjasama memuat tautan pedoman kerja sama sebagai unduhan. |
 | `training-v1-candidate-069` | `kehidupan-kampus` | Selain UKM, organisasi mahasiswa apa yang tersedia di Polinema? | kehidupan-organisasi-mahasiswa memuat DPM, BEM, dan HMJ. |
 | `training-v1-candidate-070` | `program-studi` | Apa perbedaan jurusan dan program studi di Polinema? | jurusan-daftar dan program-studi-diploma-tiga membedakan jurusan dan program studi. |
@@ -113,17 +119,6 @@ bukan label item itu sendiri.
 | `training-v1-candidate-057` | `kehidupan-kampus` | Kehidupan mahasiswa di lingkungan Polinema seperti apa? | Fasilitas, kesehatan, dan keamanan tercakup, tetapi narasi kehidupan mahasiswa tidak utuh. |
 | `training-v1-candidate-059` | `calon-mahasiswa` | Lulusan SMK bisa memilih jalur masuk Polinema yang mana? | pendaftaran-jalur memuat jalur masuk, tanpa ketentuan khusus lulusan SMK. |
 | `training-v1-candidate-061` | `informasi-institusi` | Penelitian terapan apa yang dikembangkan Polinema? | institusi-penelitian memuat strategi penelitian, tanpa daftar penelitian terapan. |
-
-## gap (6)
-
-| ID | Label | Pertanyaan | Kendala |
-|---|---|---|---|
-| `training-v1-candidate-009` | `informasi-institusi` | Mitra industri apa saja yang bekerja sama dengan Polinema untuk magang? | institusi-kerjasama menyatakan tidak memuat daftar mitra. |
-| `training-v1-candidate-029` | `kehidupan-kampus` | Saya ingin mendaftar UKM di Polinema, prosedurnya bagaimana? | kehidupan-ukm menyatakan tidak memuat prosedur rekrutmen. |
-| `training-v1-candidate-063` | `informasi-institusi` | Polinema memiliki kerja sama dengan lembaga atau perusahaan apa? | institusi-kerjasama menyatakan tidak memuat daftar mitra. |
-| `training-v1-candidate-065` | `informasi-institusi` | Di mana publikasi laporan tahunan Polinema dapat diakses? | Belum ada knowledge laporan tahunan. |
-| `training-v1-candidate-066` | `informasi-institusi` | Berita kegiatan Polinema ada di mana? | Belum ada knowledge kanal berita kampus. |
-| `training-v1-candidate-067` | `informasi-institusi` | Program inovasi kelembagaan Polinema membahas bidang apa? | Belum ada knowledge program inovasi kelembagaan. |
 
 ## by-design (8)
 

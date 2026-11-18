@@ -319,6 +319,23 @@ Ini adalah baseline awal, bukan hasil final atau pembanding langsung dengan
 hasil historical lima label. Dataset perlu diperluas dan dibekukan setelah
 review knowledge batch dan kriteria evaluasi.
 
+## Pembagian tanggung jawab runtime
+
+Keputusan dibuat oleh tiga bagian yang berbeda. Jangan menggabungkannya.
+
+| Tahap | Yang memutuskan | Dasar keputusan | Kode |
+|---|---|---|---|
+| Pilih area (label) | Laya (runlaya `/v1/predict`) | Teks pertanyaan dan `CHOICE_QUESTION.criteria`. Laya tidak membaca knowledge. | `src/lib/laya.ts` `routeMessage` |
+| Ambil knowledge | Kode, filter deterministik | Hanya memeriksa apakah `routingTopics` item memuat area hasil Laya. Tidak ada pencarian kata (`LIKE`), tidak ada penilaian makna. | `src/lib/knowledge.ts` `getKnowledgeByRoutingTopic` |
+| Ada atau tidak jawabannya | Gemini (`answerWithKnowledge`) | Membaca seluruh isi item yang diambil di tahap 2, lalu menjawab, atau menyatakan belum tersedia bila isinya tidak memuat jawaban. | `src/lib/summarizer.ts` |
+
+Akibatnya:
+
+- Kode hanya menentukan knowledge apa yang dikirim ke Gemini. Kode tidak menilai apakah knowledge itu menjawab pertanyaan.
+- Jika area hasil Laya tidak punya item sama sekali, kode membalas statis "knowledge untuk topik ... belum tersedia" dan Gemini tidak dipanggil.
+- Jika area punya item tetapi tidak ada yang menjawab, Gemini yang menyatakan "belum tersedia" berdasarkan isi item. Keputusan ini tidak deterministik dan bergantung pada kepatuhan terhadap prompt.
+- Jika pemanggilan Gemini gagal, `src/routes/ask.ts` mengembalikan isi knowledge mentah sebagai jawaban. Ini fallback, bukan pesan "belum tersedia".
+
 ## Gemini Answer Generation
 
 Setelah routing, Gemini menjawab pertanyaan user berdasarkan knowledge base yang sesuai dengan `routingTopics`.

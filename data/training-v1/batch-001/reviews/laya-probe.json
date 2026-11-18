@@ -1,0 +1,1613 @@
+{
+  "batch": "batch-001",
+  "model": "laya-base",
+  "probed_at": "2026-11-18T03:27:46.401Z",
+  "purpose": "Metadata pengukuran Laya basis per item. Tidak masuk training. Dipakai untuk menilai kesulitan item, bukan untuk mengubah label.",
+  "summary": {
+    "total": 80,
+    "correct": 43,
+    "accuracy": 0.5375
+  },
+  "items": [
+    {
+      "item_id": "training-v1-candidate-001",
+      "text": "Polinema dikenal sebagai perguruan tinggi dengan karakter pendidikan seperti apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": false,
+      "confidence": 0.4575,
+      "probabilities": {
+        "profil-institusi": 0.0057,
+        "program-studi": 0.5793,
+        "calon-mahasiswa": 0.0054,
+        "akademik": 0.2963,
+        "layanan-kampus": 0.0109,
+        "kehidupan-kampus": 0.0394,
+        "informasi-institusi": 0.0265,
+        "luar-topik": 0.0367
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-002",
+      "text": "Kapan Polinema mulai berdiri sebagai perguruan tinggi vokasi?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.4557,
+      "probabilities": {
+        "profil-institusi": 0.0474,
+        "program-studi": 0.0931,
+        "calon-mahasiswa": 0.0111,
+        "akademik": 0.6996,
+        "layanan-kampus": 0.0076,
+        "kehidupan-kampus": 0.036,
+        "informasi-institusi": 0.0561,
+        "luar-topik": 0.0492
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-003",
+      "text": "Visi Polinema mengarah pada keunggulan di bidang apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": false,
+      "confidence": 0.2614,
+      "probabilities": {
+        "profil-institusi": 0.0635,
+        "program-studi": 0.049,
+        "calon-mahasiswa": 0.0128,
+        "akademik": 0.2607,
+        "layanan-kampus": 0.0089,
+        "kehidupan-kampus": 0.0095,
+        "informasi-institusi": 0.3154,
+        "luar-topik": 0.2802
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-004",
+      "text": "Bagaimana status akreditasi institusi Polinema?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": false,
+      "confidence": 0.5237,
+      "probabilities": {
+        "profil-institusi": 0.1109,
+        "program-studi": 0.0157,
+        "calon-mahasiswa": 0.0082,
+        "akademik": 0.1368,
+        "layanan-kampus": 0.0057,
+        "kehidupan-kampus": 0.0102,
+        "informasi-institusi": 0.7027,
+        "luar-topik": 0.0099
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-005",
+      "text": "Alamat kampus utama Polinema berada di daerah mana?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "confusable_with": "kehidupan-kampus",
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.3401,
+      "probabilities": {
+        "profil-institusi": 0.0063,
+        "program-studi": 0.0169,
+        "calon-mahasiswa": 0.0175,
+        "akademik": 0.4033,
+        "layanan-kampus": 0.1177,
+        "kehidupan-kampus": 0.3668,
+        "informasi-institusi": 0.0085,
+        "luar-topik": 0.0629
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-006",
+      "text": "Apa misi Polinema dalam pendidikan dan pengabdian?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.2058,
+      "probabilities": {
+        "profil-institusi": 0.0401,
+        "program-studi": 0.3056,
+        "calon-mahasiswa": 0.0262,
+        "akademik": 0.3543,
+        "layanan-kampus": 0.0377,
+        "kehidupan-kampus": 0.0751,
+        "informasi-institusi": 0.0357,
+        "luar-topik": 0.1254
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-007",
+      "text": "Struktur organisasi Polinema?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "confusable_with": "informasi-institusi",
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.1232,
+      "probabilities": {
+        "profil-institusi": 0.0754,
+        "program-studi": 0.1976,
+        "calon-mahasiswa": 0.0466,
+        "akademik": 0.3375,
+        "layanan-kampus": 0.0322,
+        "kehidupan-kampus": 0.1083,
+        "informasi-institusi": 0.061,
+        "luar-topik": 0.1414
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-008",
+      "text": "Polinema itu kampus negeri atau swasta?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.2507,
+      "probabilities": {
+        "profil-institusi": 0.0255,
+        "program-studi": 0.1252,
+        "calon-mahasiswa": 0.036,
+        "akademik": 0.5016,
+        "layanan-kampus": 0.0583,
+        "kehidupan-kampus": 0.1611,
+        "informasi-institusi": 0.031,
+        "luar-topik": 0.0611
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-009",
+      "text": "Apa saja ruang lingkup pengawasan Satuan Pengawasan Intern Polinema?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "confusable_with": "kehidupan-kampus",
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.2233,
+      "probabilities": {
+        "profil-institusi": 0.0955,
+        "program-studi": 0.1025,
+        "calon-mahasiswa": 0.0116,
+        "akademik": 0.1795,
+        "layanan-kampus": 0.0261,
+        "kehidupan-kampus": 0.0302,
+        "informasi-institusi": 0.4493,
+        "luar-topik": 0.1053
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-010",
+      "text": "Sistem akademik di Polinema dipakai untuk mengatur apa saja?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "confusable_with": "layanan-kampus",
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.9836,
+      "probabilities": {
+        "profil-institusi": 0.0005,
+        "program-studi": 0.0008,
+        "calon-mahasiswa": 0.0001,
+        "akademik": 0.9959,
+        "layanan-kampus": 0.0006,
+        "kehidupan-kampus": 0.0007,
+        "informasi-institusi": 0.0008,
+        "luar-topik": 0.0006
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-011",
+      "text": "Sebutkan pilihan jurusan yang ada di Polinema.",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.9775,
+      "probabilities": {
+        "profil-institusi": 0.0001,
+        "program-studi": 0.9935,
+        "calon-mahasiswa": 0.0004,
+        "akademik": 0.0042,
+        "layanan-kampus": 0.0002,
+        "kehidupan-kampus": 0.0004,
+        "informasi-institusi": 0.0003,
+        "luar-topik": 0.0008
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-012",
+      "text": "Saya ingin belajar bidang komputer, prodi Polinema yang cocok apa?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.7131,
+      "probabilities": {
+        "profil-institusi": 0.0015,
+        "program-studi": 0.8331,
+        "calon-mahasiswa": 0.0131,
+        "akademik": 0.13,
+        "layanan-kampus": 0.0013,
+        "kehidupan-kampus": 0.008,
+        "informasi-institusi": 0.0075,
+        "luar-topik": 0.0055
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-013",
+      "text": "Jenjang diploma yang bisa dipilih di Polinema apa saja?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.3197,
+      "probabilities": {
+        "profil-institusi": 0.0153,
+        "program-studi": 0.4814,
+        "calon-mahasiswa": 0.1154,
+        "akademik": 0.2731,
+        "layanan-kampus": 0.0197,
+        "kehidupan-kampus": 0.0491,
+        "informasi-institusi": 0.032,
+        "luar-topik": 0.0139
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-014",
+      "text": "Program studi apa yang tersedia di PSDKU Polinema?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "confusable_with": "profil-institusi",
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.7287,
+      "probabilities": {
+        "profil-institusi": 0.0084,
+        "program-studi": 0.8845,
+        "calon-mahasiswa": 0.0035,
+        "akademik": 0.0214,
+        "layanan-kampus": 0.0182,
+        "kehidupan-kampus": 0.0291,
+        "informasi-institusi": 0.0095,
+        "luar-topik": 0.0255
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-015",
+      "text": "Lulusan program studi bisnis Polinema biasanya bekerja di bidang apa?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": false,
+      "confidence": 0.1306,
+      "probabilities": {
+        "profil-institusi": 0.0196,
+        "program-studi": 0.2535,
+        "calon-mahasiswa": 0.1712,
+        "akademik": 0.0924,
+        "layanan-kampus": 0.0231,
+        "kehidupan-kampus": 0.055,
+        "informasi-institusi": 0.2547,
+        "luar-topik": 0.1306
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-016",
+      "text": "Ada prodi elektro di Polinema gak?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.567,
+      "probabilities": {
+        "profil-institusi": 0.0059,
+        "program-studi": 0.6717,
+        "calon-mahasiswa": 0.0041,
+        "akademik": 0.2584,
+        "layanan-kampus": 0.003,
+        "kehidupan-kampus": 0.0134,
+        "informasi-institusi": 0.0367,
+        "luar-topik": 0.0069
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-017",
+      "text": "Apa perbedaan jurusan yang tersedia di Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.7645,
+      "probabilities": {
+        "profil-institusi": 0.0007,
+        "program-studi": 0.8542,
+        "calon-mahasiswa": 0.0005,
+        "akademik": 0.1292,
+        "layanan-kampus": 0.0016,
+        "kehidupan-kampus": 0.0048,
+        "informasi-institusi": 0.0014,
+        "luar-topik": 0.0077
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-018",
+      "text": "Prodi teknologi informasi di Polinema mempelajari bidang apa?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "confusable_with": "akademik",
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.3133,
+      "probabilities": {
+        "profil-institusi": 0.0555,
+        "program-studi": 0.3563,
+        "calon-mahasiswa": 0.014,
+        "akademik": 0.2237,
+        "layanan-kampus": 0.006,
+        "kehidupan-kampus": 0.0079,
+        "informasi-institusi": 0.3188,
+        "luar-topik": 0.0178
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-019",
+      "text": "Saya mahasiswa Teknik Mesin, jadwal ujian dilihat di mana?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.5584,
+      "probabilities": {
+        "profil-institusi": 0.0026,
+        "program-studi": 0.21,
+        "calon-mahasiswa": 0.0383,
+        "akademik": 0.7028,
+        "layanan-kampus": 0.0051,
+        "kehidupan-kampus": 0.0152,
+        "informasi-institusi": 0.009,
+        "luar-topik": 0.0171
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-020",
+      "text": "Apakah jurusan informatika Polinema bisa memperbaiki laptop saya?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "confusable_with": "program-studi",
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.4705,
+      "probabilities": {
+        "profil-institusi": 0.0073,
+        "program-studi": 0.0572,
+        "calon-mahasiswa": 0.0107,
+        "akademik": 0.6857,
+        "layanan-kampus": 0.0263,
+        "kehidupan-kampus": 0.0084,
+        "informasi-institusi": 0.1299,
+        "luar-topik": 0.0746
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-021",
+      "text": "Bagaimana tahapan mendaftar sebagai mahasiswa baru Polinema?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.8832,
+      "probabilities": {
+        "profil-institusi": 0.0004,
+        "program-studi": 0.0089,
+        "calon-mahasiswa": 0.9516,
+        "akademik": 0.0332,
+        "layanan-kampus": 0.0007,
+        "kehidupan-kampus": 0.0028,
+        "informasi-institusi": 0.0019,
+        "luar-topik": 0.0006
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-022",
+      "text": "Jalur penerimaan mahasiswa baru Polinema apa saja?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.813,
+      "probabilities": {
+        "profil-institusi": 0.0019,
+        "program-studi": 0.008,
+        "calon-mahasiswa": 0.927,
+        "akademik": 0.0203,
+        "layanan-kampus": 0.0076,
+        "kehidupan-kampus": 0.0152,
+        "informasi-institusi": 0.004,
+        "luar-topik": 0.016
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-023",
+      "text": "Dokumen apa yang perlu disiapkan untuk pendaftaran?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.1671,
+      "probabilities": {
+        "profil-institusi": 0.015,
+        "program-studi": 0.1728,
+        "calon-mahasiswa": 0.1976,
+        "akademik": 0.3334,
+        "layanan-kampus": 0.0176,
+        "kehidupan-kampus": 0.0437,
+        "informasi-institusi": 0.1494,
+        "luar-topik": 0.0705
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-024",
+      "text": "Kapan periode pendaftaran jalur mandiri Polinema dibuka?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.3099,
+      "probabilities": {
+        "profil-institusi": 0.0176,
+        "program-studi": 0.1269,
+        "calon-mahasiswa": 0.5421,
+        "akademik": 0.1703,
+        "layanan-kampus": 0.0217,
+        "kehidupan-kampus": 0.0271,
+        "informasi-institusi": 0.0511,
+        "luar-topik": 0.0431
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-025",
+      "text": "Biaya daftar Polinema berapa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.732,
+      "probabilities": {
+        "profil-institusi": 0.0017,
+        "program-studi": 0.0056,
+        "calon-mahasiswa": 0.8594,
+        "akademik": 0.0971,
+        "layanan-kampus": 0.0036,
+        "kehidupan-kampus": 0.0074,
+        "informasi-institusi": 0.0045,
+        "luar-topik": 0.0208
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-026",
+      "text": "Apakah calon mahasiswa bisa mengajukan beasiswa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.736,
+      "probabilities": {
+        "profil-institusi": 0.0032,
+        "program-studi": 0.0243,
+        "calon-mahasiswa": 0.8834,
+        "akademik": 0.0334,
+        "layanan-kampus": 0.0084,
+        "kehidupan-kampus": 0.036,
+        "informasi-institusi": 0.008,
+        "luar-topik": 0.0033
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-027",
+      "text": "Situs resmi untuk daftar Polinema yang mana?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "confusable_with": "layanan-kampus",
+      "predicted": "informasi-institusi",
+      "correct": false,
+      "confidence": 0.2241,
+      "probabilities": {
+        "profil-institusi": 0.0476,
+        "program-studi": 0.0504,
+        "calon-mahasiswa": 0.0766,
+        "akademik": 0.3073,
+        "layanan-kampus": 0.0205,
+        "kehidupan-kampus": 0.0338,
+        "informasi-institusi": 0.3871,
+        "luar-topik": 0.0767
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-028",
+      "text": "Saya baru lulus SMA, bagaimana cara memilih jalur masuk Polinema?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.986,
+      "probabilities": {
+        "profil-institusi": 0.0002,
+        "program-studi": 0.0007,
+        "calon-mahasiswa": 0.9965,
+        "akademik": 0.0011,
+        "layanan-kampus": 0.0002,
+        "kehidupan-kampus": 0.0003,
+        "informasi-institusi": 0.0007,
+        "luar-topik": 0.0003
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-029",
+      "text": "Saya mau ikut UKM di Polinema, ada apa saja pilihannya?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "confusable_with": "calon-mahasiswa",
+      "predicted": "calon-mahasiswa",
+      "correct": false,
+      "confidence": 0.385,
+      "probabilities": {
+        "profil-institusi": 0.0102,
+        "program-studi": 0.1111,
+        "calon-mahasiswa": 0.6189,
+        "akademik": 0.1321,
+        "layanan-kampus": 0.0119,
+        "kehidupan-kampus": 0.0443,
+        "informasi-institusi": 0.0491,
+        "luar-topik": 0.0223
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-030",
+      "text": "Kapan mahasiswa Polinema mulai mengikuti perkuliahan semester baru?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.5218,
+      "probabilities": {
+        "profil-institusi": 0.0068,
+        "program-studi": 0.0314,
+        "calon-mahasiswa": 0.1907,
+        "akademik": 0.6908,
+        "layanan-kampus": 0.001,
+        "kehidupan-kampus": 0.0486,
+        "informasi-institusi": 0.0105,
+        "luar-topik": 0.0201
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-031",
+      "text": "Kalender akademik Polinema memuat informasi apa saja?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.9997,
+      "probabilities": {
+        "profil-institusi": 0,
+        "program-studi": 0,
+        "calon-mahasiswa": 0,
+        "akademik": 1,
+        "layanan-kampus": 0,
+        "kehidupan-kampus": 0,
+        "informasi-institusi": 0,
+        "luar-topik": 0
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-032",
+      "text": "Pedoman akademik mahasiswa bisa dibaca di mana?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.9012,
+      "probabilities": {
+        "profil-institusi": 0.0013,
+        "program-studi": 0.0112,
+        "calon-mahasiswa": 0.0012,
+        "akademik": 0.9656,
+        "layanan-kampus": 0.0019,
+        "kehidupan-kampus": 0.0093,
+        "informasi-institusi": 0.0075,
+        "luar-topik": 0.0021
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-033",
+      "text": "Program MBKM di Polinema dijalankan seperti apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": false,
+      "confidence": 0.2436,
+      "probabilities": {
+        "profil-institusi": 0.0302,
+        "program-studi": 0.4925,
+        "calon-mahasiswa": 0.0093,
+        "akademik": 0.1413,
+        "layanan-kampus": 0.0365,
+        "kehidupan-kampus": 0.0955,
+        "informasi-institusi": 0.1025,
+        "luar-topik": 0.092
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-034",
+      "text": "Jadwal kuliah semester ini diakses melalui sistem apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.274,
+      "probabilities": {
+        "profil-institusi": 0.0116,
+        "program-studi": 0.2674,
+        "calon-mahasiswa": 0.0262,
+        "akademik": 0.4605,
+        "layanan-kampus": 0.0672,
+        "kehidupan-kampus": 0.0765,
+        "informasi-institusi": 0.0296,
+        "luar-topik": 0.0609
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-035",
+      "text": "Cara isi KRS gimana ya?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.468,
+      "probabilities": {
+        "profil-institusi": 0.0329,
+        "program-studi": 0.0213,
+        "calon-mahasiswa": 0.0096,
+        "akademik": 0.5365,
+        "layanan-kampus": 0.0144,
+        "kehidupan-kampus": 0.0145,
+        "informasi-institusi": 0.3616,
+        "luar-topik": 0.0092
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-038",
+      "text": "Apakah kegiatan magang dapat diakui dalam urusan akademik?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "confusable_with": "informasi-institusi",
+      "predicted": "akademik",
+      "correct": true,
+      "confidence": 0.626,
+      "probabilities": {
+        "profil-institusi": 0.0031,
+        "program-studi": 0.156,
+        "calon-mahasiswa": 0.0035,
+        "akademik": 0.7757,
+        "layanan-kampus": 0.0172,
+        "kehidupan-kampus": 0.0241,
+        "informasi-institusi": 0.009,
+        "luar-topik": 0.0114
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-039",
+      "text": "Kapan pendaftaran mahasiswa baru Polinema dimulai?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "confusable_with": "akademik",
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.9884,
+      "probabilities": {
+        "profil-institusi": 0.0001,
+        "program-studi": 0.0002,
+        "calon-mahasiswa": 0.997,
+        "akademik": 0.0019,
+        "layanan-kampus": 0.0001,
+        "kehidupan-kampus": 0.0004,
+        "informasi-institusi": 0.0001,
+        "luar-topik": 0.0002
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-040",
+      "text": "Bagian mana yang membantu perubahan data mahasiswa?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "confusable_with": "akademik",
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.2628,
+      "probabilities": {
+        "profil-institusi": 0.016,
+        "program-studi": 0.0685,
+        "calon-mahasiswa": 0.078,
+        "akademik": 0.5164,
+        "layanan-kampus": 0.0255,
+        "kehidupan-kampus": 0.163,
+        "informasi-institusi": 0.0866,
+        "luar-topik": 0.046
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-041",
+      "text": "BAK menangani kebutuhan administrasi mahasiswa yang mana?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "layanan-kampus",
+      "correct": true,
+      "confidence": 0.167,
+      "probabilities": {
+        "profil-institusi": 0.0366,
+        "program-studi": 0.0573,
+        "calon-mahasiswa": 0.1523,
+        "akademik": 0.0623,
+        "layanan-kampus": 0.4313,
+        "kehidupan-kampus": 0.0947,
+        "informasi-institusi": 0.1122,
+        "luar-topik": 0.0534
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-042",
+      "text": "Layanan PUSKOM Polinema dapat membantu masalah apa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "layanan-kampus",
+      "correct": true,
+      "confidence": 0.4079,
+      "probabilities": {
+        "profil-institusi": 0.0119,
+        "program-studi": 0.0224,
+        "calon-mahasiswa": 0.0203,
+        "akademik": 0.0096,
+        "layanan-kampus": 0.4582,
+        "kehidupan-kampus": 0.0168,
+        "informasi-institusi": 0.0644,
+        "luar-topik": 0.3965
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-043",
+      "text": "Bagaimana cara menghubungi unit resmi Polinema?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "profil-institusi",
+      "correct": false,
+      "confidence": 0.1471,
+      "probabilities": {
+        "profil-institusi": 0.3579,
+        "program-studi": 0.1165,
+        "calon-mahasiswa": 0.019,
+        "akademik": 0.1101,
+        "layanan-kampus": 0.1011,
+        "kehidupan-kampus": 0.0672,
+        "informasi-institusi": 0.1992,
+        "luar-topik": 0.029
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-044",
+      "text": "Kartu mahasiswa hilang, urus ke mana?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "confusable_with": "kehidupan-kampus",
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.249,
+      "probabilities": {
+        "profil-institusi": 0.0494,
+        "program-studi": 0.0128,
+        "calon-mahasiswa": 0.0348,
+        "akademik": 0.4939,
+        "layanan-kampus": 0.0721,
+        "kehidupan-kampus": 0.1802,
+        "informasi-institusi": 0.0994,
+        "luar-topik": 0.0575
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-045",
+      "text": "Bagaimana cara memperbarui data pribadi mahasiswa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.4421,
+      "probabilities": {
+        "profil-institusi": 0.0025,
+        "program-studi": 0.0177,
+        "calon-mahasiswa": 0.3495,
+        "akademik": 0.517,
+        "layanan-kampus": 0.0054,
+        "kehidupan-kampus": 0.0336,
+        "informasi-institusi": 0.0104,
+        "luar-topik": 0.0638
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-046",
+      "text": "Akun sistem kampus saya bermasalah, harus menghubungi siapa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "layanan-kampus",
+      "correct": true,
+      "confidence": 0.7537,
+      "probabilities": {
+        "profil-institusi": 0.0116,
+        "program-studi": 0.0066,
+        "calon-mahasiswa": 0.0052,
+        "akademik": 0.0269,
+        "layanan-kampus": 0.893,
+        "kehidupan-kampus": 0.04,
+        "informasi-institusi": 0.0155,
+        "luar-topik": 0.0013
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-047",
+      "text": "Portal layanan resmi mahasiswa Polinema diakses melalui mana?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "layanan-kampus",
+      "correct": true,
+      "confidence": 0.5469,
+      "probabilities": {
+        "profil-institusi": 0.0087,
+        "program-studi": 0.0277,
+        "calon-mahasiswa": 0.0069,
+        "akademik": 0.043,
+        "layanan-kampus": 0.6994,
+        "kehidupan-kampus": 0.0049,
+        "informasi-institusi": 0.2031,
+        "luar-topik": 0.0063
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-048",
+      "text": "Bagian BAUK melayani urusan mahasiswa yang seperti apa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": false,
+      "confidence": 0.1606,
+      "probabilities": {
+        "profil-institusi": 0.0559,
+        "program-studi": 0.3964,
+        "calon-mahasiswa": 0.0552,
+        "akademik": 0.1189,
+        "layanan-kampus": 0.0723,
+        "kehidupan-kampus": 0.0932,
+        "informasi-institusi": 0.0204,
+        "luar-topik": 0.1877
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-049",
+      "text": "Di mana melihat KHS semester saya?",
+      "label": "akademik",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": false,
+      "confidence": 0.415,
+      "probabilities": {
+        "profil-institusi": 0.0057,
+        "program-studi": 0.5486,
+        "calon-mahasiswa": 0.027,
+        "akademik": 0.1184,
+        "layanan-kampus": 0.0062,
+        "kehidupan-kampus": 0.2632,
+        "informasi-institusi": 0.0234,
+        "luar-topik": 0.0076
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-050",
+      "text": "Apakah Polinema memiliki lapangan olahraga untuk mahasiswa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "luar-topik",
+      "correct": false,
+      "confidence": 0.1536,
+      "probabilities": {
+        "profil-institusi": 0.0566,
+        "program-studi": 0.0746,
+        "calon-mahasiswa": 0.063,
+        "akademik": 0.1258,
+        "layanan-kampus": 0.0304,
+        "kehidupan-kampus": 0.2097,
+        "informasi-institusi": 0.0593,
+        "luar-topik": 0.3807
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-051",
+      "text": "Fasilitas belajar apa yang tersedia bagi mahasiswa Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": false,
+      "confidence": 0.5144,
+      "probabilities": {
+        "profil-institusi": 0.0094,
+        "program-studi": 0.6812,
+        "calon-mahasiswa": 0.0125,
+        "akademik": 0.2078,
+        "layanan-kampus": 0.0181,
+        "kehidupan-kampus": 0.0466,
+        "informasi-institusi": 0.0106,
+        "luar-topik": 0.0138
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-052",
+      "text": "UKM apa aja yang bisa diikuti mahasiswa baru?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": false,
+      "confidence": 0.4626,
+      "probabilities": {
+        "profil-institusi": 0.004,
+        "program-studi": 0.1963,
+        "calon-mahasiswa": 0.6208,
+        "akademik": 0.1247,
+        "layanan-kampus": 0.0051,
+        "kehidupan-kampus": 0.0305,
+        "informasi-institusi": 0.0089,
+        "luar-topik": 0.0096
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-053",
+      "text": "Bagaimana kegiatan organisasi mahasiswa di Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.3327,
+      "probabilities": {
+        "profil-institusi": 0.03,
+        "program-studi": 0.0899,
+        "calon-mahasiswa": 0.031,
+        "akademik": 0.4561,
+        "layanan-kampus": 0.015,
+        "kehidupan-kampus": 0.3329,
+        "informasi-institusi": 0.0212,
+        "luar-topik": 0.0239
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-054",
+      "text": "Apakah Polinema menyediakan layanan kesehatan di kampus?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "confusable_with": "layanan-kampus",
+      "predicted": "layanan-kampus",
+      "correct": false,
+      "confidence": 0.6194,
+      "probabilities": {
+        "profil-institusi": 0.0298,
+        "program-studi": 0.0317,
+        "calon-mahasiswa": 0.0037,
+        "akademik": 0.0225,
+        "layanan-kampus": 0.8228,
+        "kehidupan-kampus": 0.019,
+        "informasi-institusi": 0.0319,
+        "luar-topik": 0.0387
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-055",
+      "text": "Tempat olahraga mahasiswa Polinema ada di mana?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "kehidupan-kampus",
+      "correct": true,
+      "confidence": 0.2425,
+      "probabilities": {
+        "profil-institusi": 0.0197,
+        "program-studi": 0.0474,
+        "calon-mahasiswa": 0.0814,
+        "akademik": 0.1568,
+        "layanan-kampus": 0.0883,
+        "kehidupan-kampus": 0.4899,
+        "informasi-institusi": 0.1018,
+        "luar-topik": 0.0149
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-056",
+      "text": "Bagaimana informasi keamanan dan bantuan darurat di kampus?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.261,
+      "probabilities": {
+        "profil-institusi": 0.0574,
+        "program-studi": 0.1208,
+        "calon-mahasiswa": 0.0334,
+        "akademik": 0.5278,
+        "layanan-kampus": 0.0224,
+        "kehidupan-kampus": 0.1227,
+        "informasi-institusi": 0.0752,
+        "luar-topik": 0.0402
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-057",
+      "text": "Kehidupan mahasiswa di lingkungan Polinema seperti apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "kehidupan-kampus",
+      "correct": true,
+      "confidence": 0.5993,
+      "probabilities": {
+        "profil-institusi": 0.0078,
+        "program-studi": 0.0479,
+        "calon-mahasiswa": 0.0196,
+        "akademik": 0.1329,
+        "layanan-kampus": 0.0038,
+        "kehidupan-kampus": 0.7706,
+        "informasi-institusi": 0.0096,
+        "luar-topik": 0.0077
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-059",
+      "text": "Lulusan SMK bisa memilih jalur masuk Polinema yang mana?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "calon-mahasiswa",
+      "correct": true,
+      "confidence": 0.8874,
+      "probabilities": {
+        "profil-institusi": 0.001,
+        "program-studi": 0.0066,
+        "calon-mahasiswa": 0.9592,
+        "akademik": 0.0164,
+        "layanan-kampus": 0.0009,
+        "kehidupan-kampus": 0.002,
+        "informasi-institusi": 0.0093,
+        "luar-topik": 0.0046
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-060",
+      "text": "Bagaimana prosedur meminta surat keterangan mahasiswa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.446,
+      "probabilities": {
+        "profil-institusi": 0.0138,
+        "program-studi": 0.0663,
+        "calon-mahasiswa": 0.0149,
+        "akademik": 0.6956,
+        "layanan-kampus": 0.0313,
+        "kehidupan-kampus": 0.0904,
+        "informasi-institusi": 0.0341,
+        "luar-topik": 0.0535
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-061",
+      "text": "Penelitian terapan apa yang dikembangkan Polinema?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.584,
+      "probabilities": {
+        "profil-institusi": 0.0283,
+        "program-studi": 0.1174,
+        "calon-mahasiswa": 0.0089,
+        "akademik": 0.0665,
+        "layanan-kampus": 0.0024,
+        "kehidupan-kampus": 0.0038,
+        "informasi-institusi": 0.7622,
+        "luar-topik": 0.0104
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-062",
+      "text": "Informasi pengabdian kepada masyarakat Polinema ditemukan di mana?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.7289,
+      "probabilities": {
+        "profil-institusi": 0.0356,
+        "program-studi": 0.0236,
+        "calon-mahasiswa": 0.0051,
+        "akademik": 0.0398,
+        "layanan-kampus": 0.0036,
+        "kehidupan-kampus": 0.0072,
+        "informasi-institusi": 0.8788,
+        "luar-topik": 0.0064
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-063",
+      "text": "Apa saja bentuk kerja sama yang ditawarkan Polinema kepada mitra usaha?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.1363,
+      "probabilities": {
+        "profil-institusi": 0.0779,
+        "program-studi": 0.1871,
+        "calon-mahasiswa": 0.0181,
+        "akademik": 0.3253,
+        "layanan-kampus": 0.0483,
+        "kehidupan-kampus": 0.0456,
+        "informasi-institusi": 0.1844,
+        "luar-topik": 0.1133
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-064",
+      "text": "Publikasi resmi hasil penelitian Polinema dibaca melalui kanal apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.327,
+      "probabilities": {
+        "profil-institusi": 0.0662,
+        "program-studi": 0.0565,
+        "calon-mahasiswa": 0.0117,
+        "akademik": 0.1781,
+        "layanan-kampus": 0.0215,
+        "kehidupan-kampus": 0.021,
+        "informasi-institusi": 0.5599,
+        "luar-topik": 0.0851
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-065",
+      "text": "dana pengabdian masyarakat polinema berasal dari mana",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.3399,
+      "probabilities": {
+        "profil-institusi": 0.0471,
+        "program-studi": 0.0506,
+        "calon-mahasiswa": 0.0066,
+        "akademik": 0.1119,
+        "layanan-kampus": 0.0079,
+        "kehidupan-kampus": 0.0091,
+        "informasi-institusi": 0.4628,
+        "luar-topik": 0.3041
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-066",
+      "text": "Penelitian dosen Polinema dibiayai dari mana?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "confusable_with": "kehidupan-kampus",
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.8321,
+      "probabilities": {
+        "profil-institusi": 0.0062,
+        "program-studi": 0.007,
+        "calon-mahasiswa": 0.001,
+        "akademik": 0.064,
+        "layanan-kampus": 0.001,
+        "kehidupan-kampus": 0.0009,
+        "informasi-institusi": 0.9186,
+        "luar-topik": 0.0013
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-067",
+      "text": "Apa saja skema PKM Hibah yang tersedia di Polinema?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": false,
+      "confidence": 0.0599,
+      "probabilities": {
+        "profil-institusi": 0.0572,
+        "program-studi": 0.2568,
+        "calon-mahasiswa": 0.0417,
+        "akademik": 0.1334,
+        "layanan-kampus": 0.1401,
+        "kehidupan-kampus": 0.1255,
+        "informasi-institusi": 0.1568,
+        "luar-topik": 0.0885
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-068",
+      "text": "Dokumen resmi kerja sama Polinema tersedia di situs mana?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.3483,
+      "probabilities": {
+        "profil-institusi": 0.036,
+        "program-studi": 0.0656,
+        "calon-mahasiswa": 0.0104,
+        "akademik": 0.2368,
+        "layanan-kampus": 0.022,
+        "kehidupan-kampus": 0.0218,
+        "informasi-institusi": 0.5464,
+        "luar-topik": 0.061
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-069",
+      "text": "Selain UKM, organisasi mahasiswa apa yang tersedia di Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.3707,
+      "probabilities": {
+        "profil-institusi": 0.0327,
+        "program-studi": 0.1175,
+        "calon-mahasiswa": 0.0225,
+        "akademik": 0.6223,
+        "layanan-kampus": 0.0226,
+        "kehidupan-kampus": 0.1085,
+        "informasi-institusi": 0.0514,
+        "luar-topik": 0.0225
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-070",
+      "text": "Apa perbedaan jurusan dan program studi di Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.522,
+      "probabilities": {
+        "profil-institusi": 0.0064,
+        "program-studi": 0.701,
+        "calon-mahasiswa": 0.0047,
+        "akademik": 0.1752,
+        "layanan-kampus": 0.0089,
+        "kehidupan-kampus": 0.0264,
+        "informasi-institusi": 0.022,
+        "luar-topik": 0.0554
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-071",
+      "text": "Bagaimana resep soto ayam yang sederhana?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "luar-topik",
+      "correct": true,
+      "confidence": 0.1512,
+      "probabilities": {
+        "profil-institusi": 0.0228,
+        "program-studi": 0.1403,
+        "calon-mahasiswa": 0.0418,
+        "akademik": 0.2466,
+        "layanan-kampus": 0.0308,
+        "kehidupan-kampus": 0.1484,
+        "informasi-institusi": 0.062,
+        "luar-topik": 0.3073
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-072",
+      "text": "Buatkan program Python untuk menghitung rata-rata nilai.",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "luar-topik",
+      "correct": true,
+      "confidence": 0.6796,
+      "probabilities": {
+        "profil-institusi": 0.0024,
+        "program-studi": 0.0577,
+        "calon-mahasiswa": 0.0152,
+        "akademik": 0.0816,
+        "layanan-kampus": 0.0018,
+        "kehidupan-kampus": 0.0059,
+        "informasi-institusi": 0.0044,
+        "luar-topik": 0.8311
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-073",
+      "text": "Cuaca Malang besok?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.4263,
+      "probabilities": {
+        "profil-institusi": 0.0131,
+        "program-studi": 0.048,
+        "calon-mahasiswa": 0.027,
+        "akademik": 0.6589,
+        "layanan-kampus": 0.0451,
+        "kehidupan-kampus": 0.1554,
+        "informasi-institusi": 0.0188,
+        "luar-topik": 0.0337
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-074",
+      "text": "Film keluarga apa yang bagus untuk akhir pekan?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.094,
+      "probabilities": {
+        "profil-institusi": 0.0315,
+        "program-studi": 0.1968,
+        "calon-mahasiswa": 0.0498,
+        "akademik": 0.2609,
+        "layanan-kampus": 0.0455,
+        "kehidupan-kampus": 0.1725,
+        "informasi-institusi": 0.1313,
+        "luar-topik": 0.1117
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-075",
+      "text": "Laptop saya lambat, cara memperbaikinya bagaimana?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.3576,
+      "probabilities": {
+        "profil-institusi": 0.008,
+        "program-studi": 0.1429,
+        "calon-mahasiswa": 0.0396,
+        "akademik": 0.612,
+        "layanan-kampus": 0.0341,
+        "kehidupan-kampus": 0.0551,
+        "informasi-institusi": 0.0517,
+        "luar-topik": 0.0566
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-076",
+      "text": "Rute dari Malang ke Surabaya yang nyaman bagaimana?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.2267,
+      "probabilities": {
+        "profil-institusi": 0.0231,
+        "program-studi": 0.1001,
+        "calon-mahasiswa": 0.0684,
+        "akademik": 0.4593,
+        "layanan-kampus": 0.0567,
+        "kehidupan-kampus": 0.2075,
+        "informasi-institusi": 0.0598,
+        "luar-topik": 0.025
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-077",
+      "text": "Apa obat yang tepat untuk sakit kepala?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "luar-topik",
+      "correct": true,
+      "confidence": 0.264,
+      "probabilities": {
+        "profil-institusi": 0.0353,
+        "program-studi": 0.1032,
+        "calon-mahasiswa": 0.0209,
+        "akademik": 0.0841,
+        "layanan-kampus": 0.0505,
+        "kehidupan-kampus": 0.0371,
+        "informasi-institusi": 0.1429,
+        "luar-topik": 0.5259
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-078",
+      "text": "Tolong jelaskan cara menghitung luas segitiga.",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "confusable_with": null,
+      "predicted": "luar-topik",
+      "correct": true,
+      "confidence": 0.3582,
+      "probabilities": {
+        "profil-institusi": 0.0065,
+        "program-studi": 0.0409,
+        "calon-mahasiswa": 0.0472,
+        "akademik": 0.2238,
+        "layanan-kampus": 0.0275,
+        "kehidupan-kampus": 0.0786,
+        "informasi-institusi": 0.0166,
+        "luar-topik": 0.5589
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-079",
+      "text": "Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "confusable_with": "program-studi",
+      "predicted": "informasi-institusi",
+      "correct": false,
+      "confidence": 0.3228,
+      "probabilities": {
+        "profil-institusi": 0.0851,
+        "program-studi": 0.0902,
+        "calon-mahasiswa": 0.0098,
+        "akademik": 0.1986,
+        "layanan-kampus": 0.0199,
+        "kehidupan-kampus": 0.0086,
+        "informasi-institusi": 0.5323,
+        "luar-topik": 0.0556
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-081",
+      "text": "Polinema memiliki senat atau badan akademik seperti apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "akademik",
+      "correct": false,
+      "confidence": 0.9038,
+      "probabilities": {
+        "profil-institusi": 0.0035,
+        "program-studi": 0.0107,
+        "calon-mahasiswa": 0.0014,
+        "akademik": 0.9669,
+        "layanan-kampus": 0.001,
+        "kehidupan-kampus": 0.004,
+        "informasi-institusi": 0.0102,
+        "luar-topik": 0.0023
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-082",
+      "text": "Polinema termasuk perguruan tinggi vokasi di bawah kementerian apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": false,
+      "confidence": 0.2744,
+      "probabilities": {
+        "profil-institusi": 0.0437,
+        "program-studi": 0.068,
+        "calon-mahasiswa": 0.0156,
+        "akademik": 0.1728,
+        "layanan-kampus": 0.0361,
+        "kehidupan-kampus": 0.0338,
+        "informasi-institusi": 0.5176,
+        "luar-topik": 0.1123
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-083",
+      "text": "Ada jurusan yang fokus pada teknik sipil di Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "program-studi",
+      "correct": true,
+      "confidence": 0.9456,
+      "probabilities": {
+        "profil-institusi": 0.0003,
+        "program-studi": 0.9816,
+        "calon-mahasiswa": 0.0001,
+        "akademik": 0.0114,
+        "layanan-kampus": 0.0004,
+        "kehidupan-kampus": 0.0012,
+        "informasi-institusi": 0.0014,
+        "luar-topik": 0.0036
+      }
+    },
+    {
+      "item_id": "training-v1-candidate-084",
+      "text": "Kerja sama riset Polinema dengan lembaga lain dibahas di mana?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "confusable_with": null,
+      "predicted": "informasi-institusi",
+      "correct": true,
+      "confidence": 0.3697,
+      "probabilities": {
+        "profil-institusi": 0.0498,
+        "program-studi": 0.053,
+        "calon-mahasiswa": 0.0347,
+        "akademik": 0.2534,
+        "layanan-kampus": 0.0132,
+        "kehidupan-kampus": 0.0242,
+        "informasi-institusi": 0.5554,
+        "luar-topik": 0.0164
+      }
+    }
+  ]
+}

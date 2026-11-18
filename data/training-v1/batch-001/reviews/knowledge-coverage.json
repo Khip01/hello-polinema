@@ -5,9 +5,8 @@
   "method": "Setiap item dibandingkan dengan knowledge yang memuat area routing labelnya. hard-negative dinilai terhadap label pengalihnya.",
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 52,
+    "covered": 58,
     "partial": 14,
-    "gap": 6,
     "by-design": 8
   },
   "per_label": {
@@ -16,9 +15,8 @@
       "partial": 1
     },
     "informasi-institusi": {
-      "gap": 5,
-      "partial": 1,
-      "covered": 4
+      "covered": 9,
+      "partial": 1
     },
     "akademik": {
       "covered": 6,
@@ -37,8 +35,7 @@
       "partial": 4
     },
     "kehidupan-kampus": {
-      "gap": 1,
-      "covered": 7,
+      "covered": 8,
       "partial": 2
     },
     "layanan-kampus": {
@@ -113,11 +110,11 @@
     },
     {
       "item_id": "training-v1-candidate-009",
-      "text": "Mitra industri apa saja yang bekerja sama dengan Polinema untuk magang?",
+      "text": "Apa saja ruang lingkup pengawasan Satuan Pengawasan Intern Polinema?",
       "label": "informasi-institusi",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "institusi-kerjasama menyatakan tidak memuat daftar mitra."
+      "status": "covered",
+      "note": "satuan pengawasan intern (SPI) memuat ruang lingkup pengawasan non-akademik."
     },
     {
       "item_id": "training-v1-candidate-010",
@@ -273,11 +270,11 @@
     },
     {
       "item_id": "training-v1-candidate-029",
-      "text": "Saya ingin mendaftar UKM di Polinema, prosedurnya bagaimana?",
+      "text": "Saya mau ikut UKM di Polinema, ada apa saja pilihannya?",
       "label": "kehidupan-kampus",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "kehidupan-ukm menyatakan tidak memuat prosedur rekrutmen."
+      "status": "covered",
+      "note": "unit-kegiatan-mahasiswa memuat daftar UKM yang tersedia."
     },
     {
       "item_id": "training-v1-candidate-030",
@@ -521,11 +518,11 @@
     },
     {
       "item_id": "training-v1-candidate-063",
-      "text": "Polinema memiliki kerja sama dengan lembaga atau perusahaan apa?",
+      "text": "Apa saja bentuk kerja sama yang ditawarkan Polinema kepada mitra usaha?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "institusi-kerjasama menyatakan tidak memuat daftar mitra."
+      "status": "covered",
+      "note": "institusi-kerjasama memuat bentuk kerja sama dengan pihak dalam dan luar negeri."
     },
     {
       "item_id": "training-v1-candidate-064",
@@ -537,27 +534,27 @@
     },
     {
       "item_id": "training-v1-candidate-065",
-      "text": "Di mana publikasi laporan tahunan Polinema dapat diakses?",
+      "text": "dana pengabdian masyarakat polinema berasal dari mana",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Belum ada knowledge laporan tahunan."
+      "status": "covered",
+      "note": "institusi-pengabdian-masyarakat memuat PKM DIPA dan PKM hibah dari pihak luar."
     },
     {
       "item_id": "training-v1-candidate-066",
-      "text": "Berita kegiatan Polinema ada di mana?",
+      "text": "Penelitian dosen Polinema dibiayai dari mana?",
       "label": "informasi-institusi",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "Belum ada knowledge kanal berita kampus."
+      "status": "covered",
+      "note": "institusi-penelitian memuat penelitian swadana DIPA dan penelitian hibah."
     },
     {
       "item_id": "training-v1-candidate-067",
-      "text": "Program inovasi kelembagaan Polinema membahas bidang apa?",
+      "text": "Apa saja skema PKM Hibah yang tersedia di Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Belum ada knowledge program inovasi kelembagaan."
+      "status": "covered",
+      "note": "institusi-pengabdian-masyarakat memuat tujuh skema PKM hibah."
     },
     {
       "item_id": "training-v1-candidate-068",

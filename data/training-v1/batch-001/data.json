@@ -20,7 +20,19 @@
     "not_for_training_until": "split train/validation/test dibekukan",
     "distribution_note": "Batch awal diseimbangkan per label, bukan keputusan ukuran dataset final.",
     "human_review_date": "2026-11-18",
-    "human_review_selection": "Seluruh 80 item ditinjau; peneliti menyetujui 9 rekomendasi Sol dan rebalance group hard-negative."
+    "human_review_selection": "Seluruh 80 item ditinjau; peneliti menyetujui 9 rekomendasi Sol dan rebalance group hard-negative.",
+    "gap_replacements": {
+      "date": "2026-11-18",
+      "note": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+      "ids": [
+        "009",
+        "029",
+        "063",
+        "065",
+        "066",
+        "067"
+      ]
+    }
   },
   "items": [
     {
@@ -91,7 +103,7 @@
     },
     {
       "id": "training-v1-candidate-009",
-      "text": "Mitra industri apa saja yang bekerja sama dengan Polinema untuk magang?",
+      "text": "Apa saja ruang lingkup pengawasan Satuan Pengawasan Intern Polinema?",
       "label": "informasi-institusi",
       "group": "hard-negative",
       "style": "formal",
@@ -257,7 +269,7 @@
     },
     {
       "id": "training-v1-candidate-029",
-      "text": "Saya ingin mendaftar UKM di Polinema, prosedurnya bagaimana?",
+      "text": "Saya mau ikut UKM di Polinema, ada apa saja pilihannya?",
       "label": "kehidupan-kampus",
       "group": "hard-negative",
       "style": "sehari-hari",
@@ -511,7 +523,7 @@
     },
     {
       "id": "training-v1-candidate-063",
-      "text": "Polinema memiliki kerja sama dengan lembaga atau perusahaan apa?",
+      "text": "Apa saja bentuk kerja sama yang ditawarkan Polinema kepada mitra usaha?",
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
@@ -527,7 +539,7 @@
     },
     {
       "id": "training-v1-candidate-065",
-      "text": "Di mana publikasi laporan tahunan Polinema dapat diakses?",
+      "text": "dana pengabdian masyarakat polinema berasal dari mana",
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "telegraphic",
@@ -535,7 +547,7 @@
     },
     {
       "id": "training-v1-candidate-066",
-      "text": "Berita kegiatan Polinema ada di mana?",
+      "text": "Penelitian dosen Polinema dibiayai dari mana?",
       "label": "informasi-institusi",
       "group": "hard-negative",
       "style": "sehari-hari",
@@ -544,7 +556,7 @@
     },
     {
       "id": "training-v1-candidate-067",
-      "text": "Program inovasi kelembagaan Polinema membahas bidang apa?",
+      "text": "Apa saja skema PKM Hibah yang tersedia di Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
