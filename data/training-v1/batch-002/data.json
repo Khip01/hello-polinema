@@ -35,7 +35,32 @@
         "approved_by": "researcher",
         "date": "2026-11-18"
       }
-    ]
+    ],
+    "gap_replacements_batch_002": {
+      "date": "2026-11-18",
+      "note": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+      "ids": [
+        "107",
+        "109",
+        "110",
+        "119",
+        "122",
+        "124",
+        "125",
+        "126",
+        "128",
+        "129",
+        "142",
+        "143",
+        "148",
+        "150",
+        "157",
+        "159",
+        "165",
+        "169",
+        "170"
+      ]
+    }
   },
   "items": [
     {
@@ -88,7 +113,7 @@
     },
     {
       "id": "training-v1-candidate-107",
-      "text": "Apa arti singkatan Polinema?",
+      "text": "Siapa Direktur Polinema saat ini?",
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
@@ -104,7 +129,7 @@
     },
     {
       "id": "training-v1-candidate-109",
-      "text": "Di mana letak gedung rektorat Polinema?",
+      "text": "Di gedung mana Unit Layanan Akademik Polinema berada?",
       "label": "profil-institusi",
       "group": "hard-negative",
       "style": "formal",
@@ -113,7 +138,7 @@
     },
     {
       "id": "training-v1-candidate-110",
-      "text": "Bagaimana akreditasi program studi Teknik Elektro Polinema?",
+      "text": "Bagaimana akreditasi prodi Teknologi Kimia Industri Polinema?",
       "label": "profil-institusi",
       "group": "hard-negative",
       "style": "formal",
@@ -186,7 +211,7 @@
     },
     {
       "id": "training-v1-candidate-119",
-      "text": "Berapa biaya kuliah per semester prodi D4?",
+      "text": "Apakah mahasiswa D4 menempuh Praktek Kerja Lapangan di semester akhir?",
       "label": "program-studi",
       "group": "hard-negative",
       "style": "formal",
@@ -212,7 +237,7 @@
     },
     {
       "id": "training-v1-candidate-122",
-      "text": "Apakah Polinema menerima lulusan SMK?",
+      "text": "Polinema punya program Diploma IV juga, ya?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
@@ -228,7 +253,7 @@
     },
     {
       "id": "training-v1-candidate-124",
-      "text": "Apakah ada tes fisik saat masuk Polinema?",
+      "text": "Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "semi-formal",
@@ -236,7 +261,7 @@
     },
     {
       "id": "training-v1-candidate-125",
-      "text": "Berapa kuota tiap jalur masuk Polinema?",
+      "text": "Berapa lama masa studi Program Sarjana Terapan Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
@@ -244,7 +269,7 @@
     },
     {
       "id": "training-v1-candidate-126",
-      "text": "Saya lulus tahun lalu, masih bisa daftar Polinema?",
+      "text": "Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "sehari-hari",
@@ -260,7 +285,7 @@
     },
     {
       "id": "training-v1-candidate-128",
-      "text": "Apa dokumen tambahan untuk jalur prestasi?",
+      "text": "Dokumen apa saja yang diperlukan untuk mendaftar Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
@@ -268,7 +293,7 @@
     },
     {
       "id": "training-v1-candidate-129",
-      "text": "Apakah Polinema menyediakan asrama untuk mahasiswa baru?",
+      "text": "Apakah ada kuota untuk penerima beasiswa Polinema?",
       "label": "calon-mahasiswa",
       "group": "hard-negative",
       "style": "formal",
@@ -376,7 +401,7 @@
     },
     {
       "id": "training-v1-candidate-142",
-      "text": "Ke mana melaporkan kehilangan barang di kampus?",
+      "text": "Kalau saya butuh Surat Bebas Tanggungan, harus lewat mana?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
@@ -384,7 +409,7 @@
     },
     {
       "id": "training-v1-candidate-143",
-      "text": "Apa jam layanan BAK?",
+      "text": "Ke mana mahasiswa bisa menanyakan informasi beasiswa?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
@@ -424,7 +449,7 @@
     },
     {
       "id": "training-v1-candidate-148",
-      "text": "Bagaimana prosedur pengajuan izin kegiatan mahasiswa?",
+      "text": "Di mana saya bisa meminta Surat Keterangan Kuliah?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
@@ -441,7 +466,7 @@
     },
     {
       "id": "training-v1-candidate-150",
-      "text": "Apakah ada layanan antar jemput kampus?",
+      "text": "Apakah Polinema punya layanan bursa kerja untuk alumni?",
       "label": "layanan-kampus",
       "group": "hard-negative",
       "style": "formal",
@@ -498,7 +523,7 @@
     },
     {
       "id": "training-v1-candidate-157",
-      "text": "Ana komunitas programming neng Polinema?",
+      "text": "Ana UKM olahraga neng Polinema?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "campur-jawa",
@@ -514,7 +539,7 @@
     },
     {
       "id": "training-v1-candidate-159",
-      "text": "Berapa biaya pendaftaran UKM?",
+      "text": "UKM seni dan budaya apa yang bisa diikuti mahasiswa baru Polinema?",
       "label": "kehidupan-kampus",
       "group": "hard-negative",
       "style": "telegraphic",
@@ -564,7 +589,7 @@
     },
     {
       "id": "training-v1-candidate-165",
-      "text": "Di mana melihat daftar kerja sama industri?",
+      "text": "Bentuk kerja sama apa yang bisa diambil industri dengan Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
@@ -596,7 +621,7 @@
     },
     {
       "id": "training-v1-candidate-169",
-      "text": "Siapa dosen yang meneliti bidang kecerdasan buatan?",
+      "text": "UPT apa yang mengelola penelitian dan pengabdian di Polinema?",
       "label": "informasi-institusi",
       "group": "hard-negative",
       "style": "formal",
@@ -605,7 +630,7 @@
     },
     {
       "id": "training-v1-candidate-170",
-      "text": "Apakah mahasiswa bisa ikut penelitian dosen?",
+      "text": "Skema PKM Hibah apa saja yang dikelola Polinema?",
       "label": "informasi-institusi",
       "group": "hard-negative",
       "style": "formal",

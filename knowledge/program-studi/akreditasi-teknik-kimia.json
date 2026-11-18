@@ -1,0 +1,25 @@
+{
+  "id": "program-studi-akreditasi-teknik-kimia",
+  "title": "Akreditasi Program Studi Teknik Kimia",
+  "topic": "program-studi",
+  "routingTopics": [
+    "program-studi",
+    "profil-institusi"
+  ],
+  "summary": "Program Studi D-IV Teknologi Kimia Industri dan D3 Teknik Kimia Polinema terakreditasi UNGGUL dari LAM Teknik. Tidak memuat peringkat akreditasi program studi lain.",
+  "tags": [
+    "akreditasi",
+    "LAM Teknik",
+    "UNGGUL",
+    "Teknologi Kimia Industri",
+    "Teknik Kimia",
+    "peringkat"
+  ],
+  "content": "Halaman Jurusan Teknik Kimia Politeknik Negeri Malang menyebut bahwa Program Studi D-IV Teknologi Kimia Industri telah terakreditasi UNGGUL oleh LAM Teknik, yang menandakan kualitas pada sistem pendidikan, kurikulum, dosen, dan lulusannya. Program Studi D3 Teknik Kimia juga telah mendapatkan akreditasi UNGGUL dari LAM Teknik. Halaman tersebut tidak memuat peringkat akreditasi program studi lain di Polinema.",
+  "source": "https://www.polinema.ac.id/jurusan/jurusan-teknik-kimia/",
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}

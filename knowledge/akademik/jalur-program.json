@@ -1,0 +1,28 @@
+{
+  "id": "akademik-jalur-program",
+  "title": "Jalur Program Pendidikan dan Rekognisi Pembelajaran Lampau",
+  "topic": "akademik",
+  "routingTopics": [
+    "akademik",
+    "calon-mahasiswa"
+  ],
+  "summary": "Polinema menerima mahasiswa melalui empat jalur program pendidikan: Reguler, Kelas Internasional, Percepatan Pembelajaran (Fast Track), dan Rekognisi Pembelajaran Lampau (RPL). RPL memberi pengakuan capaian pembelajaran dari pengalaman kerja atau pendidikan sebelumnya. Tidak memuat syarat rinci atau biaya tiap jalur.",
+  "tags": [
+    "RPL",
+    "rekognisi pembelajaran lampau",
+    "pengalaman kerja",
+    "fast track",
+    "percepatan pembelajaran",
+    "reguler",
+    "kelas internasional",
+    "jalur program",
+    "sambil bekerja"
+  ],
+  "content": "Peraturan Direktur Politeknik Negeri Malang Nomor 6 Tahun 2026 tentang Peraturan Akademik mengatur bahwa penerimaan program pendidikan di Polinema terdiri dari empat jalur, yaitu Reguler, Program Kelas Internasional, Program Percepatan Pembelajaran (Fast Track), dan Rekognisi Pembelajaran Lampau (RPL). Pelaksanaan penerimaan mahasiswa baru mengikuti jalur yang diatur dalam Peraturan Direktur mengenai Penerimaan Mahasiswa Baru. Rekognisi Pembelajaran Lampau (RPL) didefinisikan sebagai pengakuan atas capaian pembelajaran yang diperoleh melalui pendidikan formal, nonformal, informal, dan/atau pengalaman kerja. Polinema dapat memberikan pengakuan capaian pembelajaran dari pengalaman kerja atau pendidikan sebelumnya atau RPL, dengan ketentuan mengikuti peraturan kementerian serta Pedoman RPL institusi maupun program studi. Besaran sks yang diakui melalui RPL tidak dimuat pada bagian ini, dan syarat administratif per jalur tidak dijelaskan dalam knowledge ini.",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}

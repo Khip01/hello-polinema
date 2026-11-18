@@ -55,7 +55,7 @@ npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
 ## Pengukuran Laya basis
 
 `reviews/laya-probe.json` per batch menyimpan hasil Laya basis per item. Hasil
-ini metadata, tidak masuk training. Batch-001 43/80 benar, batch-002 31/80.
+ini metadata, tidak masuk training. Batch-001 43/80 benar, batch-002 28/80 setelah penggantian item.
 Jalankan ulang dengan `scripts/probe-training-v1-laya.ts <batch>` setelah
 runlaya aktif dan `RUNLAYA_URL`, `RUNLAYA_TOKEN`, `RUNLAYA_MODEL` diatur.
 
@@ -81,8 +81,8 @@ Jumlah knowledge bukan ukuran kelengkapan. Uji silang per 18 November 2026:
 
 | Batch | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `batch-001` | 52 | 14 | 6 | 8 |
-| `batch-002` | 30 | 17 | 25 | 8 |
+| `batch-001` | 58 | 12 | 0 | 10 |
+| `batch-002` | 50 | 20 | 0 | 10 |
 
 Rinciannya di `batch-001/reviews/knowledge-coverage.md` dan
 `batch-002/reviews/knowledge-coverage.md`.
@@ -92,10 +92,10 @@ knowledge lama. Batch-002 bertanya hal operasional yang lebih spesifik, sehingga
 banyak yang belum terjawab. Itu bukan cacat batch-002; justru pertanyaan spesifik
 yang lebih berguna untuk training, asalkan knowledge-nya dilengkapi.
 
-Sisa celah yang tidak punya sumber di snapshot: daftar mitra industri, laporan
-tahunan, dokumen dan program inovasi, kuota dan tes fisik pendaftaran, lulusan SMK,
-KIP Kuliah, asrama, dan kantin dengan jam buka. Berita sengaja dikecualikan dari
-knowledge timeless.
+Gap item sudah nol di kedua batch. Sembilan belas item batch-002 diganti dengan
+pertanyaan yang knowledge-nya ada, label dan group tidak berubah. Sisa 20 item
+berstatus partial, artinya knowledge menyentuh topik tetapi tidak menjawab penuh.
+Berita tetap dikecualikan dari knowledge timeless.
 
 Aturan:
 

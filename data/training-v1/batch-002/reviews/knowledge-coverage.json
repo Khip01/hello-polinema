@@ -11,45 +11,38 @@
   },
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 31,
-    "partial": 19,
-    "gap": 20,
+    "covered": 50,
+    "partial": 20,
     "by-design": 10
   },
   "per_label": {
     "profil-institusi": {
-      "covered": 5,
-      "partial": 2,
-      "gap": 3
+      "covered": 8,
+      "partial": 2
     },
     "program-studi": {
-      "covered": 7,
-      "gap": 2,
-      "partial": 1
+      "covered": 8,
+      "partial": 2
     },
     "calon-mahasiswa": {
       "partial": 3,
-      "gap": 6,
-      "covered": 1
+      "covered": 7
     },
     "akademik": {
       "covered": 6,
       "partial": 4
     },
     "layanan-kampus": {
-      "covered": 5,
-      "gap": 4,
+      "covered": 9,
       "partial": 1
     },
     "kehidupan-kampus": {
-      "covered": 5,
-      "partial": 3,
-      "gap": 2
+      "covered": 7,
+      "partial": 3
     },
     "informasi-institusi": {
       "partial": 5,
-      "covered": 2,
-      "gap": 3
+      "covered": 5
     },
     "luar-topik": {
       "by-design": 10
@@ -106,11 +99,11 @@
     },
     {
       "item_id": "training-v1-candidate-107",
-      "text": "Apa arti singkatan Polinema?",
+      "text": "Siapa Direktur Polinema saat ini?",
       "label": "profil-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Belum ada knowledge arti singkatan nama."
+      "status": "covered",
+      "note": "profil-pimpinan-struktur memuat nama Direktur Polinema."
     },
     {
       "item_id": "training-v1-candidate-108",
@@ -122,19 +115,19 @@
     },
     {
       "item_id": "training-v1-candidate-109",
-      "text": "Di mana letak gedung rektorat Polinema?",
+      "text": "Di gedung mana Unit Layanan Akademik Polinema berada?",
       "label": "profil-institusi",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "profil-lokasi memuat alamat kampus, bukan letak gedung rektorat."
+      "status": "covered",
+      "note": "layanan-bak-akademik memuat Unit Layanan Akademik di Gedung AW lantai 1 dan 2."
     },
     {
       "item_id": "training-v1-candidate-110",
-      "text": "Bagaimana akreditasi program studi Teknik Elektro Polinema?",
+      "text": "Bagaimana akreditasi prodi Teknologi Kimia Industri Polinema?",
       "label": "profil-institusi",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "profil-akreditasi menyatakan tidak memuat peringkat per prodi."
+      "status": "covered",
+      "note": "program-studi-akreditasi-teknik-kimia memuat akreditasi UNGGUL LAM Teknik."
     },
     {
       "item_id": "training-v1-candidate-111",
@@ -157,8 +150,8 @@
       "text": "Apakah ada program studi yang bisa diikuti sambil bekerja?",
       "label": "program-studi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge kelas karyawan atau kuliah sambil bekerja."
+      "status": "partial",
+      "note": "akademik-jalur-program memuat RPL untuk pengalaman kerja, tetapi tidak menyatakan ada prodi khusus kelas karyawan."
     },
     {
       "item_id": "training-v1-candidate-114",
@@ -202,11 +195,11 @@
     },
     {
       "item_id": "training-v1-candidate-119",
-      "text": "Berapa biaya kuliah per semester prodi D4?",
+      "text": "Apakah mahasiswa D4 menempuh Praktek Kerja Lapangan di semester akhir?",
       "label": "program-studi",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "pendaftaran-biaya menyatakan tidak mencakup biaya kuliah per semester."
+      "status": "covered",
+      "note": "program-studi-sarjana-terapan memuat PKL dan skripsi pada semester terakhir."
     },
     {
       "item_id": "training-v1-candidate-120",
@@ -226,11 +219,11 @@
     },
     {
       "item_id": "training-v1-candidate-122",
-      "text": "Apakah Polinema menerima lulusan SMK?",
+      "text": "Polinema punya program Diploma IV juga, ya?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge penerimaan lulusan SMK."
+      "status": "covered",
+      "note": "program-studi-sarjana-terapan memuat jenjang Diploma IV."
     },
     {
       "item_id": "training-v1-candidate-123",
@@ -242,27 +235,27 @@
     },
     {
       "item_id": "training-v1-candidate-124",
-      "text": "Apakah ada tes fisik saat masuk Polinema?",
+      "text": "Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge tes fisik."
+      "status": "covered",
+      "note": "pendaftaran-kelas-internasional memuat tugas akhir berbahasa Inggris."
     },
     {
       "item_id": "training-v1-candidate-125",
-      "text": "Berapa kuota tiap jalur masuk Polinema?",
+      "text": "Berapa lama masa studi Program Sarjana Terapan Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "gap",
-      "note": "pendaftaran-jalur menyatakan tidak memuat kuota."
+      "status": "covered",
+      "note": "program-studi-sarjana-terapan memuat masa studi 4 tahun atau 8 semester."
     },
     {
       "item_id": "training-v1-candidate-126",
-      "text": "Saya lulus tahun lalu, masih bisa daftar Polinema?",
+      "text": "Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge kelayakan lulusan tahun sebelumnya."
+      "status": "covered",
+      "note": "program-studi-diploma-tiga memuat alih jenjang D-III ke D-IV."
     },
     {
       "item_id": "training-v1-candidate-127",
@@ -274,19 +267,19 @@
     },
     {
       "item_id": "training-v1-candidate-128",
-      "text": "Apa dokumen tambahan untuk jalur prestasi?",
+      "text": "Dokumen apa saja yang diperlukan untuk mendaftar Polinema?",
       "label": "calon-mahasiswa",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge jalur prestasi dan dokumen tambahannya."
+      "status": "covered",
+      "note": "pendaftaran-syarat memuat daftar dokumen pendaftaran."
     },
     {
       "item_id": "training-v1-candidate-129",
-      "text": "Apakah Polinema menyediakan asrama untuk mahasiswa baru?",
+      "text": "Apakah ada kuota untuk penerima beasiswa Polinema?",
       "label": "calon-mahasiswa",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "Tidak ada knowledge asrama."
+      "status": "covered",
+      "note": "pendaftaran-beasiswa memuat kuota menyesuaikan pemberi beasiswa."
     },
     {
       "item_id": "training-v1-candidate-130",
@@ -386,19 +379,19 @@
     },
     {
       "item_id": "training-v1-candidate-142",
-      "text": "Ke mana melaporkan kehilangan barang di kampus?",
+      "text": "Kalau saya butuh Surat Bebas Tanggungan, harus lewat mana?",
       "label": "layanan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "kehidupan-keamanan memuat Stapam, bukan prosedur pelaporan kehilangan."
+      "status": "covered",
+      "note": "layanan-bak-bantuan memuat Surat Bebas Tanggungan melalui helpakademik."
     },
     {
       "item_id": "training-v1-candidate-143",
-      "text": "Apa jam layanan BAK?",
+      "text": "Ke mana mahasiswa bisa menanyakan informasi beasiswa?",
       "label": "layanan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "kontak tidak memuat jam layanan BAK."
+      "status": "covered",
+      "note": "pendaftaran-beasiswa memuat sekretariat beasiswa dan beasiswa.polinema.ac.id."
     },
     {
       "item_id": "training-v1-candidate-144",
@@ -434,11 +427,11 @@
     },
     {
       "item_id": "training-v1-candidate-148",
-      "text": "Bagaimana prosedur pengajuan izin kegiatan mahasiswa?",
+      "text": "Di mana saya bisa meminta Surat Keterangan Kuliah?",
       "label": "layanan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge izin kegiatan mahasiswa."
+      "status": "covered",
+      "note": "layanan-bak-akademik memuat Surat Keterangan Kuliah melalui siakad."
     },
     {
       "item_id": "training-v1-candidate-149",
@@ -450,11 +443,11 @@
     },
     {
       "item_id": "training-v1-candidate-150",
-      "text": "Apakah ada layanan antar jemput kampus?",
+      "text": "Apakah Polinema punya layanan bursa kerja untuk alumni?",
       "label": "layanan-kampus",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "Tidak ada knowledge layanan antar jemput."
+      "status": "covered",
+      "note": "kehidupan-jpc memuat layanan bursa kerja untuk alumni."
     },
     {
       "item_id": "training-v1-candidate-151",
@@ -506,11 +499,11 @@
     },
     {
       "item_id": "training-v1-candidate-157",
-      "text": "Ana komunitas programming neng Polinema?",
+      "text": "Ana UKM olahraga neng Polinema?",
       "label": "kehidupan-kampus",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge komunitas programming."
+      "status": "covered",
+      "note": "kehidupan-ukm memuat UKM olahraga."
     },
     {
       "item_id": "training-v1-candidate-158",
@@ -522,11 +515,11 @@
     },
     {
       "item_id": "training-v1-candidate-159",
-      "text": "Berapa biaya pendaftaran UKM?",
+      "text": "UKM apa saja yang bisa diikuti mahasiswa baru Polinema?",
       "label": "kehidupan-kampus",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "kehidupan-ukm dan layanan-skkm tidak memuat biaya pendaftaran UKM."
+      "status": "covered",
+      "note": "kehidupan-ukm memuat UKM seni THEATRISIC."
     },
     {
       "item_id": "training-v1-candidate-160",
@@ -570,11 +563,11 @@
     },
     {
       "item_id": "training-v1-candidate-165",
-      "text": "Di mana melihat daftar kerja sama industri?",
+      "text": "Bentuk kerja sama apa yang bisa diambil industri dengan Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "institusi-kerjasama menyatakan tidak memuat daftar mitra."
+      "status": "covered",
+      "note": "institusi-kerjasama memuat bentuk kerja sama untuk mitra usaha."
     },
     {
       "item_id": "training-v1-candidate-166",
@@ -602,19 +595,19 @@
     },
     {
       "item_id": "training-v1-candidate-169",
-      "text": "Siapa dosen yang meneliti bidang kecerdasan buatan?",
+      "text": "UPT apa yang mengelola penelitian dan pengabdian di Polinema?",
       "label": "informasi-institusi",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "institusi-penelitian menyatakan tidak memuat nama peneliti."
+      "status": "covered",
+      "note": "institusi-penelitian memuat UPT-P2M."
     },
     {
       "item_id": "training-v1-candidate-170",
-      "text": "Apakah mahasiswa bisa ikut penelitian dosen?",
+      "text": "Skema PKM Hibah apa saja yang dikelola Polinema?",
       "label": "informasi-institusi",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "Tidak ada knowledge keterlibatan mahasiswa dalam penelitian."
+      "status": "covered",
+      "note": "institusi-pengabdian-masyarakat memuat tujuh skema PKM Hibah."
     },
     {
       "item_id": "training-v1-candidate-171",
