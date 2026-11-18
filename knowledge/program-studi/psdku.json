@@ -1,0 +1,28 @@
+{
+  "id": "program-studi-psdku",
+  "title": "Program Studi di Luar Kampus Utama",
+  "topic": "program-studi",
+  "routingTopics": [
+    "program-studi",
+    "calon-mahasiswa"
+  ],
+  "summary": "Polinema memiliki tiga kampus PSDKU: Kota Kediri, Kabupaten Lumajang, dan Kabupaten Pamekasan. Kediri membuka D-III Teknik Informatika, Teknik Mesin, Akuntansi, serta D-IV Teknik Elektronika, Teknik Mesin Produksi dan Perawatan, dan Keuangan. Lumajang membuka D-III Akuntansi, Teknologi Informasi, Teknologi Sipil, dan D-IV Teknologi Rekayasa Otomotif. Pamekasan membuka D-IV Teknik Otomotif Elektronik, D-IV Akuntansi Manajemen, dan D-III Manajemen Informatika.",
+  "tags": [
+    "PSDKU",
+    "Kediri",
+    "Lumajang",
+    "Pamekasan",
+    "kampus daerah",
+    "program studi luar kampus utama",
+    "PDD",
+    "D-III",
+    "D-IV"
+  ],
+  "content": "Politeknik Negeri Malang membuka Program Studi di Luar Kampus Utama (PSDKU) untuk memperluas akses pendidikan tinggi. Polinema memiliki tiga kampus PSDKU, yaitu Kota Kediri, Kabupaten Lumajang, dan Kabupaten Pamekasan. PSDKU Kota Kediri awalnya bernama Politeknik Kediri yang diselenggarakan Yayasan Pendidikan Tinggi Joyoboyo Kediri atas inisiatif Walikota Kediri tahun 2006, dengan tiga program studi yaitu D-III Teknik Informatika, D-III Teknik Mesin, dan D-III Akuntansi. Polinema memperoleh izin membuka PSDKU di Kota Kediri melalui SK Kemenristekdikti Nomor 354/KPT/1/2019, lalu menambah D-IV Teknik Elektronika, D-IV Teknik Mesin Produksi dan Perawatan, dan D-IV Keuangan. PSDKU Kabupaten Lumajang awalnya merupakan PDD Polinema di Lumajang sejak tahun 2014, dibuka berdasarkan Keputusan Menteri Pendidikan dan Kebudayaan Nomor 005/D/OT/2021 dengan tiga program studi Diploma III yaitu Akuntansi, Teknologi Informasi, dan Teknologi Sipil, serta satu Diploma IV yaitu Teknologi Rekayasa Industri Otomotif. PSDKU Kabupaten Pamekasan didirikan bersama Pemerintah Kabupaten Pamekasan berdasarkan SK Kemendikbud Nomor 061/D/OT/21 tanggal 14 April 2021, dengan tiga program studi yaitu D-IV Teknik Otomotif Elektronik, D-IV Akuntansi Manajemen, dan D-III Manajemen Informatika.",
+  "source": "https://www.polinema.ac.id/jurusan/psdku/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

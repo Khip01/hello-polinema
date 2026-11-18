@@ -1,0 +1,27 @@
+{
+  "id": "institusi-laporan-keuangan",
+  "title": "Laporan Keuangan dan Audit",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi",
+    "layanan-kampus"
+  ],
+  "summary": "Polinema sebagai satuan kerja BLU menyusun Laporan Keuangan berisi Laporan Realisasi Anggaran, Neraca, Laporan Operasional, Laporan Arus Kas, dan Catatan atas Laporan Keuangan. Laporan auditor independen dan laporan semester tersedia sebagai unduhan untuk tahun 2015 sampai 2025.",
+  "tags": [
+    "laporan keuangan",
+    "BLU",
+    "audit",
+    "auditor independen",
+    "neraca",
+    "anggaran",
+    "transparansi",
+    "PPK-BLU"
+  ],
+  "content": "Laporan Keuangan Badan Layanan Umum (BLU) Politeknik Negeri Malang merupakan bentuk pertanggungjawaban BLU yang disajikan dalam bentuk Laporan Realisasi Anggaran, Laporan Perubahan Saldo Anggaran Lebih, Neraca, Laporan Operasional, Laporan Arus Kas, Laporan Perubahan Ekuitas, dan Catatan atas Laporan Keuangan sesuai PSAP 13. Laporan auditor independen dan laporan semester tersedia sebagai unduhan di halaman Akuntabilitas untuk tahun 2015 sampai 2025. Halaman sumber hanya memuat tautan unduhan, bukan angka atau opini audit.",
+  "source": "https://www.polinema.ac.id/akuntabilitas/laporan-keuangan/",
+  "reviewInterval": "annually",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

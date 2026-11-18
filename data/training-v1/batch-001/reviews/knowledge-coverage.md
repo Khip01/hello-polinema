@@ -19,10 +19,10 @@ bukan label item itu sendiri.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 59 |
-| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 13 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 58 |
+| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 12 |
 | `gap` | Label benar, knowledge belum memuat topik ini | 0 |
-| `by-design` | Luar topik, memang tanpa knowledge | 8 |
+| `by-design` | Luar topik, memang tanpa knowledge | 10 |
 | **Total** | | **80** |
 
 ## Per label
@@ -30,15 +30,15 @@ bukan label item itu sendiri.
 | Label | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
 | `profil-institusi` | 10 | 0 | 0 | 0 |
-| `program-studi` | 9 | 1 | 0 | 0 |
+| `program-studi` | 10 | 0 | 0 | 0 |
 | `calon-mahasiswa` | 6 | 4 | 0 | 0 |
 | `akademik` | 6 | 4 | 0 | 0 |
 | `layanan-kampus` | 9 | 1 | 0 | 0 |
 | `kehidupan-kampus` | 8 | 2 | 0 | 0 |
 | `informasi-institusi` | 9 | 1 | 0 | 0 |
-| `luar-topik` | 2 | 0 | 0 | 8 |
+| `luar-topik` | 0 | 0 | 0 | 10 |
 
-## covered (59)
+## covered (58)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -55,11 +55,11 @@ bukan label item itu sendiri.
 | `training-v1-candidate-011` | `program-studi` | Sebutkan pilihan jurusan yang ada di Polinema. | jurusan-daftar memuat enam jurusan. |
 | `training-v1-candidate-012` | `program-studi` | Saya ingin belajar bidang komputer, prodi Polinema yang cocok apa? | jurusan-teknologi-informasi dan program-studi-diploma-tiga memuat bidang komputer. |
 | `training-v1-candidate-013` | `program-studi` | Jenjang diploma yang bisa dipilih di Polinema apa saja? | program-studi-diploma-tiga dan sarjana-terapan memuat jenjang D-III dan D-IV. |
+| `training-v1-candidate-014` | `program-studi` | Program studi apa yang tersedia di PSDKU Polinema? | program-studi-psdku memuat daftar prodi tiap kampus PSDKU. |
 | `training-v1-candidate-015` | `program-studi` | Lulusan program studi bisnis Polinema biasanya bekerja di bidang apa? | jurusan-administrasi-bisnis memuat prospek kerja lulusan. |
 | `training-v1-candidate-016` | `program-studi` | Ada prodi elektro di Polinema gak? | jurusan-teknik-elektro memuat bidang elektro. |
 | `training-v1-candidate-017` | `program-studi` | Apa perbedaan jurusan yang tersedia di Polinema? | jurusan-daftar membedakan bidang tiap jurusan. |
 | `training-v1-candidate-018` | `program-studi` | Prodi teknologi informasi di Polinema mempelajari bidang apa? | jurusan-teknologi-informasi memuat bidang informatika dan sistem informasi. |
-| `training-v1-candidate-020` | `luar-topik` | Apakah jurusan informatika Polinema bisa memperbaiki laptop saya? | jurusan-teknologi-informasi membatasi cakupan pada bidang studi, bukan servis perangkat. |
 | `training-v1-candidate-021` | `calon-mahasiswa` | Bagaimana tahapan mendaftar sebagai mahasiswa baru Polinema? | pendaftaran-tautan-resmi dan pendaftaran-jalur memuat tahapan dan jalur. |
 | `training-v1-candidate-022` | `calon-mahasiswa` | Jalur penerimaan mahasiswa baru Polinema apa saja? | pendaftaran-jalur memuat SNBP, SNBT, dan Mandiri. |
 | `training-v1-candidate-023` | `calon-mahasiswa` | Dokumen apa yang perlu disiapkan untuk pendaftaran? | pendaftaran-syarat memuat daftar dokumen. |
@@ -90,23 +90,21 @@ bukan label item itu sendiri.
 | `training-v1-candidate-062` | `informasi-institusi` | Informasi pengabdian kepada masyarakat Polinema ditemukan di mana? | institusi-pengabdian-masyarakat memuat informasi PKM. |
 | `training-v1-candidate-063` | `informasi-institusi` | Apa saja bentuk kerja sama yang ditawarkan Polinema kepada mitra usaha? | institusi-kerjasama memuat bentuk kerja sama dengan pihak dalam dan luar negeri. |
 | `training-v1-candidate-064` | `informasi-institusi` | Publikasi resmi hasil penelitian Polinema dibaca melalui kanal apa? | institusi-publikasi memuat Jurnal ELTEK dan SENTIA. |
-| `training-v1-candidate-065` | `informasi-institusi` | dana pengabdian masyarakat polinema berasal dari mana | institusi-pengabdian-masyarakat memuat PKM DIPA dan PKM hibah dari pihak luar. |
+| `training-v1-candidate-065` | `informasi-institusi` | dana pengabdian masyarakat polinema berasal dari mana | institusi-laporan-kinerja memuat laporan kinerja tahunan yang dapat diunduh. |
 | `training-v1-candidate-066` | `informasi-institusi` | Penelitian dosen Polinema dibiayai dari mana? | institusi-penelitian memuat penelitian swadana DIPA dan penelitian hibah. |
-| `training-v1-candidate-067` | `informasi-institusi` | Apa saja skema PKM Hibah yang tersedia di Polinema? | institusi-pengabdian-masyarakat memuat tujuh skema PKM hibah. |
+| `training-v1-candidate-067` | `informasi-institusi` | Apa saja skema PKM Hibah yang tersedia di Polinema? | institusi-pengabdian-masyarakat memuat tujuh skema PKM Hibah. |
 | `training-v1-candidate-068` | `informasi-institusi` | Dokumen resmi kerja sama Polinema tersedia di situs mana? | layanan-kerjasama memuat tautan pedoman kerja sama sebagai unduhan. |
 | `training-v1-candidate-069` | `kehidupan-kampus` | Selain UKM, organisasi mahasiswa apa yang tersedia di Polinema? | kehidupan-organisasi-mahasiswa memuat DPM, BEM, dan HMJ. |
 | `training-v1-candidate-070` | `program-studi` | Apa perbedaan jurusan dan program studi di Polinema? | jurusan-daftar dan program-studi-diploma-tiga membedakan jurusan dan program studi. |
-| `training-v1-candidate-079` | `luar-topik` | Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya? | jurusan-akuntansi membatasi cakupan pada bidang akuntansi dan keuangan. |
 | `training-v1-candidate-081` | `profil-institusi` | Polinema memiliki senat atau badan akademik seperti apa? | profil-pimpinan memuat senat dan fungsinya. |
 | `training-v1-candidate-082` | `profil-institusi` | Polinema termasuk perguruan tinggi vokasi di bawah kementerian apa? | profil-kementerian-pembina memuat kementerian pada kop Kalender Akademik 2026/2027. |
 | `training-v1-candidate-083` | `program-studi` | Ada jurusan yang fokus pada teknik sipil di Polinema? | jurusan-teknik-sipil memuat bidang teknik sipil. |
 | `training-v1-candidate-084` | `informasi-institusi` | Kerja sama riset Polinema dengan lembaga lain dibahas di mana? | institusi-kerjasama dan institusi-kui memuat kerja sama riset. |
 
-## partial (13)
+## partial (12)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
-| `training-v1-candidate-014` | `program-studi` | Program studi apa yang tersedia di PSDKU Polinema? | program-studi-diploma-tiga menyebut PSDKU Kediri, Lumajang, Pamekasan, tanpa daftar prodi per lokasi. |
 | `training-v1-candidate-019` | `akademik` | Saya mahasiswa Teknik Mesin, jadwal ujian dilihat di mana? | akademik-penilaian menyebut jadwal ujian diatur prodi, bukan tempat melihat jadwal. |
 | `training-v1-candidate-024` | `calon-mahasiswa` | Kapan periode pendaftaran jalur mandiri Polinema dibuka? | pendaftaran-jadwal menyatakan tidak memuat tanggal spesifik. |
 | `training-v1-candidate-025` | `calon-mahasiswa` | Biaya daftar Polinema berapa? | pendaftaran-biaya memuat kebijakan, bukan nominal. |
@@ -120,10 +118,11 @@ bukan label item itu sendiri.
 | `training-v1-candidate-059` | `calon-mahasiswa` | Lulusan SMK bisa memilih jalur masuk Polinema yang mana? | pendaftaran-jalur memuat jalur masuk, tanpa ketentuan khusus lulusan SMK. |
 | `training-v1-candidate-061` | `informasi-institusi` | Penelitian terapan apa yang dikembangkan Polinema? | institusi-penelitian memuat strategi penelitian, tanpa daftar penelitian terapan. |
 
-## by-design (8)
+## by-design (10)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
+| `training-v1-candidate-020` | `luar-topik` | Apakah jurusan informatika Polinema bisa memperbaiki laptop saya? | Luar topik, tidak perlu knowledge. |
 | `training-v1-candidate-071` | `luar-topik` | Bagaimana resep soto ayam yang sederhana? | Luar topik, tidak perlu knowledge. |
 | `training-v1-candidate-072` | `luar-topik` | Buatkan program Python untuk menghitung rata-rata nilai. | Luar topik, tidak perlu knowledge. |
 | `training-v1-candidate-073` | `luar-topik` | Cuaca Malang besok? | Luar topik, tidak perlu knowledge. |
@@ -132,6 +131,7 @@ bukan label item itu sendiri.
 | `training-v1-candidate-076` | `luar-topik` | Rute dari Malang ke Surabaya yang nyaman bagaimana? | Luar topik, tidak perlu knowledge. |
 | `training-v1-candidate-077` | `luar-topik` | Apa obat yang tepat untuk sakit kepala? | Luar topik, tidak perlu knowledge. |
 | `training-v1-candidate-078` | `luar-topik` | Tolong jelaskan cara menghitung luas segitiga. | Luar topik, tidak perlu knowledge. |
+| `training-v1-candidate-079` | `luar-topik` | Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya? | Luar topik, tidak perlu knowledge. |
 
 ## Tindakan yang disarankan
 

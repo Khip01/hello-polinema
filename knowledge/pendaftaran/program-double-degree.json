@@ -1,0 +1,29 @@
+{
+  "id": "pendaftaran-double-degree",
+  "title": "Program Double Degree",
+  "topic": "pendaftaran",
+  "routingTopics": [
+    "calon-mahasiswa",
+    "program-studi"
+  ],
+  "summary": "Program Double Degree bekerja sama dengan MSU Malaysia, SJU China, SDUST China, dan SAU China, memakai bahasa Inggris, dengan separuh masa studi di kampus mitra dan dua gelar dari Polinema serta kampus mitra. Kampus MSU memakai pola 3+1. Prodi yang tersedia berbeda per kampus mitra.",
+  "tags": [
+    "double degree",
+    "gelar ganda",
+    "MSU",
+    "SJU",
+    "SDUST",
+    "SAU",
+    "Malaysia",
+    "China",
+    "pertukaran",
+    "ijazah"
+  ],
+  "content": "Program Double Degree Polinema bekerja sama dengan Management and Science University (MSU) Malaysia, Shenyang Jianzu University (SJU) China, Shandong University of Science and Technology (SDUST) China, dan Shenyang Aerospace University (SAU) China. Program dilaksanakan dengan bahasa Inggris dan menghabiskan setengah masa studi di perguruan tinggi mitra di luar negeri, yaitu empat semester di Polinema dan empat semester di kampus mitra. Untuk kampus MSU, sistem pembelajaran memakai pola 3+1, yaitu enam semester di Polinema dan dua semester di MSU. Mahasiswa memperoleh dua gelar dan dua ijazah, dari Polinema dan dari kampus mitra luar negeri. Program studi per kampus mitra: MSU Malaysia meliputi Teknik Otomotif Elektronik, Teknik Mesin Produksi dan Perawatan, Jaringan Telekomunikasi Digital, Akuntansi Manajemen, dan Manajemen Pemasaran; SJU China meliputi Manajemen Rekayasa Konstruksi; SDUST China meliputi Jaringan Telekomunikasi Digital, Teknologi Kimia Industri, dan Teknik Mesin Produksi dan Perawatan; SAU China meliputi Teknik Informatika. Syarat pendaftaran dan biaya tidak dimuat pada halaman sumber.",
+  "source": "https://www.polinema.ac.id/akademik/calon-mahasiswa/program-double-degree/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

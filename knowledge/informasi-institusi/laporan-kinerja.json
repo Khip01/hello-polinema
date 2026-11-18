@@ -1,0 +1,25 @@
+{
+  "id": "institusi-laporan-kinerja",
+  "title": "Laporan Kinerja Tahunan",
+  "topic": "informasi-institusi",
+  "routingTopics": [
+    "informasi-institusi"
+  ],
+  "summary": "Polinema menerbitkan Laporan Kinerja tahunan yang dapat diunduh di halaman Akuntabilitas, tersedia untuk tahun 2015 sampai 2025. Dasarnya UU No. 8 Tahun 2006, Perpres No. 29 Tahun 2014, dan PermenPAN-RB No. 53 Tahun 2014. Isi laporan tidak dimuat di halaman.",
+  "tags": [
+    "laporan kinerja",
+    "laporan tahunan",
+    "akuntabilitas",
+    "LAKIP",
+    "kinerja",
+    "unduh",
+    "transparansi"
+  ],
+  "content": "Politeknik Negeri Malang menyusun Laporan Kinerja sebagai wujud kewajiban sebagai satuan kerja kementerian, berdasarkan Undang-Undang Nomor 8 Tahun 2006 tentang Pelaporan Keuangan dan Kinerja Instansi Pemerintah, Peraturan Presiden Nomor 29 Tahun 2014 tentang Sistem Akuntabilitas Kinerja Instansi Pemerintah, dan Peraturan Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi Nomor 53 Tahun 2014. Laporan Kinerja tersedia dalam bentuk unduhan di halaman Akuntabilitas situs resmi, untuk tahun 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, dan 2025. Halaman sumber hanya memuat tautan unduhan, bukan isi atau angka capaian kinerja.",
+  "source": "https://www.polinema.ac.id/akuntabilitas/laporan-kinerja/",
+  "reviewInterval": "annually",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

@@ -5,9 +5,9 @@
   "method": "Setiap item dibandingkan dengan knowledge yang memuat area routing labelnya. hard-negative dinilai terhadap label pengalihnya.",
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 59,
-    "partial": 13,
-    "by-design": 8
+    "covered": 58,
+    "partial": 12,
+    "by-design": 10
   },
   "per_label": {
     "profil-institusi": {
@@ -22,12 +22,10 @@
       "partial": 4
     },
     "program-studi": {
-      "covered": 9,
-      "partial": 1
+      "covered": 10
     },
     "luar-topik": {
-      "covered": 2,
-      "by-design": 8
+      "by-design": 10
     },
     "calon-mahasiswa": {
       "covered": 6,
@@ -152,8 +150,8 @@
       "text": "Program studi apa yang tersedia di PSDKU Polinema?",
       "label": "program-studi",
       "group": "hard-negative",
-      "status": "partial",
-      "note": "program-studi-diploma-tiga menyebut PSDKU Kediri, Lumajang, Pamekasan, tanpa daftar prodi per lokasi."
+      "status": "covered",
+      "note": "program-studi-psdku memuat daftar prodi tiap kampus PSDKU."
     },
     {
       "item_id": "training-v1-candidate-015",
@@ -200,8 +198,8 @@
       "text": "Apakah jurusan informatika Polinema bisa memperbaiki laptop saya?",
       "label": "luar-topik",
       "group": "hard-negative",
-      "status": "covered",
-      "note": "jurusan-teknologi-informasi membatasi cakupan pada bidang studi, bukan servis perangkat."
+      "status": "by-design",
+      "note": "Luar topik, tidak perlu knowledge."
     },
     {
       "item_id": "training-v1-candidate-021",
@@ -537,7 +535,7 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "status": "covered",
-      "note": "institusi-pengabdian-masyarakat memuat PKM DIPA dan PKM hibah dari pihak luar."
+      "note": "institusi-laporan-kinerja memuat laporan kinerja tahunan yang dapat diunduh."
     },
     {
       "item_id": "training-v1-candidate-066",
@@ -553,7 +551,7 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "status": "covered",
-      "note": "institusi-pengabdian-masyarakat memuat tujuh skema PKM hibah."
+      "note": "institusi-pengabdian-masyarakat memuat tujuh skema PKM Hibah."
     },
     {
       "item_id": "training-v1-candidate-068",
@@ -648,8 +646,8 @@
       "text": "Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya?",
       "label": "luar-topik",
       "group": "hard-negative",
-      "status": "covered",
-      "note": "jurusan-akuntansi membatasi cakupan pada bidang akuntansi dan keuangan."
+      "status": "by-design",
+      "note": "Luar topik, tidak perlu knowledge."
     },
     {
       "item_id": "training-v1-candidate-081",

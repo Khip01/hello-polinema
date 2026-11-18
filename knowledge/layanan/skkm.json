@@ -1,0 +1,25 @@
+{
+  "id": "layanan-skkm",
+  "title": "Sistem Satuan Kredit Kegiatan Mahasiswa",
+  "topic": "layanan",
+  "routingTopics": [
+    "layanan-kampus",
+    "kehidupan-kampus"
+  ],
+  "summary": "Polinema memiliki Sistem Satuan Kredit Kegiatan Mahasiswa (SKKM) yang diakses melalui skkm.polinema.ac.id, berlokasi di Jl. Soekarno Hatta No. 9 Malang. Halaman sumber hanya memuat nama sistem dan tautannya, tidak memuat cara kerja atau ketentuan pengakuan kegiatan.",
+  "tags": [
+    "SKKM",
+    "satuan kredit kegiatan mahasiswa",
+    "kegiatan mahasiswa",
+    "kredit kegiatan",
+    "UKM",
+    "sistem informasi"
+  ],
+  "content": "Politeknik Negeri Malang memiliki Sistem Satuan Kredit Kegiatan Mahasiswa (SKKM) yang dapat diakses melalui http://skkm.polinema.ac.id/. Alamat sekretariat tercatat di Jl. Soekarno Hatta No. 9 Malang. Halaman sumber hanya memuat nama sistem, alamat, dan tautan situs, tanpa penjelasan cara kerja, ketentuan pengakuan kegiatan, atau kaitan dengan mata kuliah.",
+  "source": "https://www.polinema.ac.id/sistem-informasi/skkm/",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "retrievedAt": "2026-11-01",
+  "lastReviewed": "2026-11-18"
+}

@@ -11,16 +11,16 @@
   },
   "knowledge_snapshot": "64 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 30,
-    "gap": 25,
-    "partial": 17,
-    "by-design": 8
+    "covered": 31,
+    "partial": 19,
+    "gap": 20,
+    "by-design": 10
   },
   "per_label": {
     "profil-institusi": {
       "covered": 5,
-      "gap": 4,
-      "partial": 1
+      "partial": 2,
+      "gap": 3
     },
     "program-studi": {
       "covered": 7,
@@ -43,17 +43,16 @@
     },
     "kehidupan-kampus": {
       "covered": 5,
-      "partial": 2,
-      "gap": 3
+      "partial": 3,
+      "gap": 2
     },
     "informasi-institusi": {
       "partial": 5,
-      "covered": 1,
-      "gap": 4
+      "covered": 2,
+      "gap": 3
     },
     "luar-topik": {
-      "by-design": 8,
-      "gap": 2
+      "by-design": 10
     }
   },
   "items": [
@@ -94,8 +93,8 @@
       "text": "Apa arah pengembangan Polinema ke depan?",
       "label": "profil-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Visi ada, tetapi arah pengembangan per periode tidak dimuat."
+      "status": "partial",
+      "note": "institusi-rencana-strategis memuat tema dan target Renstra, tetapi isi Renstra 2025-2029 tidak dimuat."
     },
     {
       "item_id": "training-v1-candidate-106",
@@ -527,15 +526,15 @@
       "label": "kehidupan-kampus",
       "group": "hard-negative",
       "status": "gap",
-      "note": "kehidupan-ukm dan fasilitas tidak memuat biaya pendaftaran UKM."
+      "note": "kehidupan-ukm dan layanan-skkm tidak memuat biaya pendaftaran UKM."
     },
     {
       "item_id": "training-v1-candidate-160",
       "text": "Apakah UKM bisa dijadikan pengganti mata kuliah?",
       "label": "kehidupan-kampus",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "Tidak ada knowledge konversi UKM menjadi mata kuliah."
+      "status": "partial",
+      "note": "layanan-skkm menyebut sistem SKKM, tanpa ketentuan pengakuan kegiatan sebagai mata kuliah."
     },
     {
       "item_id": "training-v1-candidate-161",
@@ -582,8 +581,8 @@
       "text": "Apakah Polinema menerbitkan laporan kinerja tahunan?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "partial",
-      "note": "layanan-bauk menyebut laporan kinerja daring, bukan publikasi laporan tahunan."
+      "status": "covered",
+      "note": "institusi-laporan-kinerja memuat laporan kinerja tahunan 2015-2025."
     },
     {
       "item_id": "training-v1-candidate-167",
@@ -598,8 +597,8 @@
       "text": "Apa saja inovasi yang dihasilkan Polinema?",
       "label": "informasi-institusi",
       "group": "in-scope",
-      "status": "gap",
-      "note": "Tidak ada knowledge daftar inovasi."
+      "status": "partial",
+      "note": "institusi-rencana-strategis memuat program pengembangan kelembagaan, bukan daftar inovasi."
     },
     {
       "item_id": "training-v1-candidate-169",
@@ -686,16 +685,16 @@
       "text": "Apakah kampus Polinema menyediakan servis motor mahasiswa?",
       "label": "luar-topik",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "Tidak ada knowledge servis motor mahasiswa."
+      "status": "by-design",
+      "note": "Luar topik, tidak perlu knowledge."
     },
     {
       "item_id": "training-v1-candidate-180",
       "text": "Saya mahasiswa Polinema, boleh minta dibuatkan skripsi otomatis?",
       "label": "luar-topik",
       "group": "hard-negative",
-      "status": "gap",
-      "note": "Tidak ada knowledge layanan pembuatan skripsi."
+      "status": "by-design",
+      "note": "Luar topik, tidak perlu knowledge."
     }
   ]
 }

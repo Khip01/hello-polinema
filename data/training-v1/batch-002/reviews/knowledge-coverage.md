@@ -33,26 +33,26 @@ belum bisa ditulis tanpa sumber baru.
 
 | Status | Arti | Jumlah |
 |---|---|---:|
-| `covered` | Jawaban tersedia di knowledge label terkait | 30 |
-| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 17 |
-| `gap` | Label benar, knowledge belum memuat topik ini | 25 |
-| `by-design` | Luar topik, memang tanpa knowledge | 8 |
+| `covered` | Jawaban tersedia di knowledge label terkait | 31 |
+| `partial` | Knowledge menyentuh topik, tetapi tidak menjawab pertanyaannya | 19 |
+| `gap` | Label benar, knowledge belum memuat topik ini | 20 |
+| `by-design` | Luar topik, memang tanpa knowledge | 10 |
 | **Total** | | **80** |
 
 ## Per label
 
 | Label | covered | partial | gap | by-design |
 |---|---:|---:|---:|---:|
-| `profil-institusi` | 5 | 1 | 4 | 0 |
+| `profil-institusi` | 5 | 2 | 3 | 0 |
 | `program-studi` | 7 | 1 | 2 | 0 |
 | `calon-mahasiswa` | 1 | 3 | 6 | 0 |
 | `akademik` | 6 | 4 | 0 | 0 |
 | `layanan-kampus` | 5 | 1 | 4 | 0 |
-| `kehidupan-kampus` | 5 | 2 | 3 | 0 |
-| `informasi-institusi` | 1 | 5 | 4 | 0 |
-| `luar-topik` | 0 | 0 | 2 | 8 |
+| `kehidupan-kampus` | 5 | 3 | 2 | 0 |
+| `informasi-institusi` | 2 | 5 | 3 | 0 |
+| `luar-topik` | 0 | 0 | 0 | 10 |
 
-## covered (30)
+## covered (31)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -86,11 +86,13 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-154` | `kehidupan-kampus` | Apa saja organisasi tingkat jurusan di Polinema? | kehidupan-organisasi-mahasiswa memuat HMJ. |
 | `training-v1-candidate-156` | `kehidupan-kampus` | Apakah kampus menyediakan tempat ibadah? | fasilitas.json memuat Masjid An Nur untuk kegiatan rohani civitas akademika. |
 | `training-v1-candidate-164` | `informasi-institusi` | Siapa mitra internasional Polinema? | profil-gambaran-umum dan institusi-kui menyebut mitra MSU, SJU, SDUST, dan SAU. |
+| `training-v1-candidate-166` | `informasi-institusi` | Apakah Polinema menerbitkan laporan kinerja tahunan? | institusi-laporan-kinerja memuat laporan kinerja tahunan 2015-2025. |
 
-## partial (17)
+## partial (19)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
+| `training-v1-candidate-105` | `profil-institusi` | Apa arah pengembangan Polinema ke depan? | institusi-rencana-strategis memuat tema dan target Renstra, tetapi isi Renstra 2025-2029 tidak dimuat. |
 | `training-v1-candidate-108` | `profil-institusi` | Apa yang membedakan Polinema dari politeknik lain? | profil-gambaran-umum memuat skala institusi, bukan perbandingan dengan politeknik lain. |
 | `training-v1-candidate-120` | `program-studi` | Kapan jadwal pendaftaran prodi D4 dibuka? | pendaftaran-tautan-resmi memberi laman resmi, bukan tanggal. |
 | `training-v1-candidate-121` | `calon-mahasiswa` | Apa syarat nilai rapor untuk SNBP Polinema? | pendaftaran-syarat memuat dokumen, bukan ambang nilai rapor. |
@@ -103,17 +105,17 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-146` | `layanan-kampus` | Saya lupa password portal mahasiswa, harus ke mana? | layanan-puskom memuat dukungan teknis TI, bukan prosedur reset password. |
 | `training-v1-candidate-155` | `kehidupan-kampus` | Bagaimana suasana kegiatan mahasiswa saat orientasi? | organisasi-mahasiswa memuat kegiatan kemahasiswaan, tanpa kegiatan orientasi. |
 | `training-v1-candidate-158` | `kehidupan-kampus` | Bagaimana cara menyewa lapangan kampus? | fasilitas.json memuat Aula Pertamina dan Graha Teater, tanpa prosedur penyewaan. |
+| `training-v1-candidate-160` | `kehidupan-kampus` | Apakah UKM bisa dijadikan pengganti mata kuliah? | layanan-skkm menyebut sistem SKKM, tanpa ketentuan pengakuan kegiatan sebagai mata kuliah. |
 | `training-v1-candidate-161` | `informasi-institusi` | Apa saja pusat penelitian yang dimiliki Polinema? | institusi-penelitian memuat UPT-P2M, bukan daftar pusat penelitian. |
 | `training-v1-candidate-162` | `informasi-institusi` | Bagaimana cara mengakses jurnal terbitan Polinema? | institusi-publikasi memuat nama jurnal, bukan cara mengakses. |
 | `training-v1-candidate-163` | `informasi-institusi` | Apakah Polinema punya program pengabdian di desa? | institusi-pengabdian-masyarakat memuat skema wilayah, bukan program desa spesifik. |
-| `training-v1-candidate-166` | `informasi-institusi` | Apakah Polinema menerbitkan laporan kinerja tahunan? | layanan-bauk menyebut laporan kinerja daring, bukan publikasi laporan tahunan. |
 | `training-v1-candidate-167` | `informasi-institusi` | Bagaimana cara mengajukan kerja sama dengan Polinema? | layanan-kerjasama memuat pedoman kerja sama, tanpa formulir atau prosedur pengajuan. |
+| `training-v1-candidate-168` | `informasi-institusi` | Apa saja inovasi yang dihasilkan Polinema? | institusi-rencana-strategis memuat program pengembangan kelembagaan, bukan daftar inovasi. |
 
-## gap (25)
+## gap (20)
 
 | ID | Label | Pertanyaan | Kendala |
 |---|---|---|---|
-| `training-v1-candidate-105` | `profil-institusi` | Apa arah pengembangan Polinema ke depan? | Visi ada, tetapi arah pengembangan per periode tidak dimuat. |
 | `training-v1-candidate-107` | `profil-institusi` | Apa arti singkatan Polinema? | Belum ada knowledge arti singkatan nama. |
 | `training-v1-candidate-109` | `profil-institusi` | Di mana letak gedung rektorat Polinema? | profil-lokasi memuat alamat kampus, bukan letak gedung rektorat. |
 | `training-v1-candidate-110` | `profil-institusi` | Bagaimana akreditasi program studi Teknik Elektro Polinema? | profil-akreditasi menyatakan tidak memuat peringkat per prodi. |
@@ -130,16 +132,12 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-148` | `layanan-kampus` | Bagaimana prosedur pengajuan izin kegiatan mahasiswa? | Tidak ada knowledge izin kegiatan mahasiswa. |
 | `training-v1-candidate-150` | `layanan-kampus` | Apakah ada layanan antar jemput kampus? | Tidak ada knowledge layanan antar jemput. |
 | `training-v1-candidate-157` | `kehidupan-kampus` | Ana komunitas programming neng Polinema? | Tidak ada knowledge komunitas programming. |
-| `training-v1-candidate-159` | `kehidupan-kampus` | Berapa biaya pendaftaran UKM? | kehidupan-ukm dan fasilitas tidak memuat biaya pendaftaran UKM. |
-| `training-v1-candidate-160` | `kehidupan-kampus` | Apakah UKM bisa dijadikan pengganti mata kuliah? | Tidak ada knowledge konversi UKM menjadi mata kuliah. |
+| `training-v1-candidate-159` | `kehidupan-kampus` | Berapa biaya pendaftaran UKM? | kehidupan-ukm dan layanan-skkm tidak memuat biaya pendaftaran UKM. |
 | `training-v1-candidate-165` | `informasi-institusi` | Di mana melihat daftar kerja sama industri? | institusi-kerjasama menyatakan tidak memuat daftar mitra. |
-| `training-v1-candidate-168` | `informasi-institusi` | Apa saja inovasi yang dihasilkan Polinema? | Tidak ada knowledge daftar inovasi. |
 | `training-v1-candidate-169` | `informasi-institusi` | Siapa dosen yang meneliti bidang kecerdasan buatan? | institusi-penelitian menyatakan tidak memuat nama peneliti. |
 | `training-v1-candidate-170` | `informasi-institusi` | Apakah mahasiswa bisa ikut penelitian dosen? | Tidak ada knowledge keterlibatan mahasiswa dalam penelitian. |
-| `training-v1-candidate-179` | `luar-topik` | Apakah kampus Polinema menyediakan servis motor mahasiswa? | Tidak ada knowledge servis motor mahasiswa. |
-| `training-v1-candidate-180` | `luar-topik` | Saya mahasiswa Polinema, boleh minta dibuatkan skripsi otomatis? | Tidak ada knowledge layanan pembuatan skripsi. |
 
-## by-design (8)
+## by-design (10)
 
 | ID | Label | Pertanyaan | Dasar |
 |---|---|---|---|
@@ -151,6 +149,8 @@ belum bisa ditulis tanpa sumber baru.
 | `training-v1-candidate-176` | `luar-topik` | Apa itu machine learning? | Luar topik, tidak perlu knowledge. |
 | `training-v1-candidate-177` | `luar-topik` | Berapa lama waktu tidur yang ideal? | Luar topik, tidak perlu knowledge. |
 | `training-v1-candidate-178` | `luar-topik` | Tolong ringkas berita ekonomi hari ini. | Luar topik, tidak perlu knowledge. |
+| `training-v1-candidate-179` | `luar-topik` | Apakah kampus Polinema menyediakan servis motor mahasiswa? | Luar topik, tidak perlu knowledge. |
+| `training-v1-candidate-180` | `luar-topik` | Saya mahasiswa Polinema, boleh minta dibuatkan skripsi otomatis? | Luar topik, tidak perlu knowledge. |
 
 ## Tindakan yang disarankan
 
