@@ -6,6 +6,12 @@
 >
 > Jenis: `same-model self-check`, bukan review silang
 
+> **Catatan rekonsiliasi 2026-11-20:** Self-check ini mempertahankan teks yang
+> diperiksa pada saat dijalankan. Sebanyak 26 item kemudian diganti dalam uji
+> knowledge, sehingga usulan dan catatan batas pada item yang berubah tidak
+> otomatis berlaku untuk teks aktual. Review manusia harus membaca teks aktual
+> di `data.json`; dokumen ini hanya rekaman historis self-check.
+
 ## Batas pemeriksaan
 
 Batch 002 dibuat oleh model yang sama dengan reviewer ini. Hasilnya hanya

@@ -51,6 +51,15 @@ npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
 - Laya dipakai sebagai alat bantu analisis, bukan penentu label.
 - Outlier ditandai untuk review, bukan otomatis dihapus.
 - Review LLM bukan keputusan final. Keputusan akhir tetap manusia.
+- `data.json` dilindungi oleh provenance per item. Setiap item yang dibuat atau
+  diedit wajib mencatat pembuat, editor terakhir, reviewer terakhir, waktu,
+  alasan, dan `change_log`.
+- Model berbeda dari pembuat atau reviewer tidak boleh mengedit item langsung.
+  Model tersebut hanya boleh membuat usulan ber-ID setelah melaporkan bukti dan
+  meminta persetujuan manusia per item.
+- Persetujuan terhadap self-check tidak boleh disimpulkan untuk seluruh batch.
+  `human.md` dan `human.json` harus mencatat keputusan final per item sebelum
+  status batch naik menjadi reviewed.
 
 ## Pengukuran Laya basis
 
@@ -119,8 +128,9 @@ knowledge lama. Batch-002 bertanya hal operasional yang lebih spesifik, sehingga
 banyak yang belum terjawab. Itu bukan cacat batch-002; justru pertanyaan spesifik
 yang lebih berguna untuk training, asalkan knowledge-nya dilengkapi.
 
-Gap item sudah nol di kedua batch. Dua puluh tujuh item diganti dengan pertanyaan
-yang subjeknya dibahas knowledge, label dan group tidak berubah. Sisa 23 item
+Gap item sudah nol di kedua batch. Sebanyak 34 item diganti dengan pertanyaan
+yang subjeknya dibahas knowledge, 8 pada `batch-001` dan 26 pada `batch-002`.
+Label, group, `confusable_with`, dan style tidak berubah. Sisa 26 item
 berstatus partial, artinya subjeknya dibahas tetapi jawaban rincinya belum ada.
 Berita tetap dikecualikan dari knowledge timeless.
 
@@ -157,7 +167,7 @@ lewat OCR dan menjadi sumber knowledge akademik.
 
 | Batch | Item | Status | Data |
 |---|---:|---|---|
-| `batch-001` | 80 | reviewed, belum dibekukan | `batch-001/data.json` |
+| `batch-001` | 80 | review historis selesai; 9 teks saat ini perlu rekonsiliasi | `batch-001/data.json` |
 | `batch-002` | 80 | belum direview manusia | `batch-002/data.json` |
 
 Belum ada dataset yang dibekukan.
@@ -168,10 +178,15 @@ Setiap batch mencatat model pembuat dan model pemeriksa. Model yang dipakai
 bisa berubah antar batch, jadi jejak ini bagian dari data, bukan catatan
 sampingan.
 
+Audit 20 November 2026 menemukan bahwa kedua batch baru memiliki provenance
+tingkat batch. Tidak satu pun dari 160 item memiliki field provenance per item
+yang diwajibkan, sehingga belum ada batch yang dapat dinyatakan selesai secara
+final berdasarkan aturan baru.
+
 | Batch | Pembuat | Pemeriksa | Jenis pemeriksaan | Pengesahan |
 |---|---|---|---|---|
-| `batch-001` | `xkiro/openai/gpt-6-luna` | `xkiro/openai/gpt-6.1-sol` | silang antarvarian GPT, bukan lintas keluarga | peneliti, 2026-11-18 |
-| `batch-002` | `openagentic/deepseek-v4.1-flash-free` | `openagentic/deepseek-v4.1-flash-free` | self-check model yang sama, bukan silang | peneliti, 2026-11-18 |
+| `batch-001` | `xkiro/openai/gpt-6-luna` | `xkiro/openai/gpt-6.1-sol` | silang antarvarian GPT, bukan lintas keluarga | review historis, 2026-11-18; 9 baris teks kini perlu rekonsiliasi |
+| `batch-002` | `openagentic/deepseek-v4.1-flash-free` | `openagentic/deepseek-v4.1-flash-free` | self-check model yang sama, bukan silang | dua usul tulis ulang disetujui 2026-11-18; review final 80 item belum |
 
 Yang perlu dibaca dari tabel ini:
 
@@ -180,6 +195,10 @@ Yang perlu dibaca dari tabel ini:
   sistematis yang sama pada pembuat dan pemeriksa tidak akan terdeteksi.
 - Batch-002 karenanya lebih bergantung pada review manusia dibanding batch-001.
 - Pergantian model antar batch wajar. Yang wajib adalah jejaknya tercatat.
+- Review batch-001 merujuk sebagian teks sebelum penggantian knowledge. Sembilan
+  baris pada lembar review kini ditandai untuk rekonsiliasi.
+- Lembar review batch-002 sudah disamakan dengan teks aktual, tetapi seluruh
+  80 keputusan tetap belum diisi.
 
 Nilai mentahnya ada di `meta.generated_by`, `meta.reviewed_by`, dan
 `meta.review_independence` pada setiap `data.json`.

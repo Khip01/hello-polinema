@@ -12,6 +12,11 @@
 >
 > **Distribusi:** 56 `in-scope`, 8 `out-of-scope`, 16 `hard-negative`
 
+> **Rekonsiliasi 2026-11-20:** Kolom pertanyaan di bawah disamakan dengan
+> `batch-002/data.json`. Dua puluh enam item sudah diganti sebelum review
+> manusia dimulai. Keputusan semua item tetap `Belum`; rekaman self-check yang
+> memakai teks lama tidak menjadi keputusan final.
+
 Batch ini dibuat oleh `openagentic/deepseek-v4.1-flash-free`. Review silang
 antarvarian belum dijalankan. Yang ada hanya self-check model yang sama,
 tersimpan di `batch-002/reviews/llm-deepseek.md`. Self-check itu bukan
@@ -75,15 +80,15 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Keputusan | Label final | Group final | Catatan |
 |---|---|---|---|---|---|---|---|---|
 | `training-v1-candidate-101` | Polinema dipimpin oleh siapa? | `in-scope` | `telegraphic` | - | Belum |  |  |  |
-| `training-v1-candidate-102` | Nilai apa yang dipegang Polinema sebagai kampus vokasi? | `in-scope` | `formal` | - | Belum |  |  | Teks sudah diperbaiki atas usul self-check, disetujui peneliti 2026-11-18. |
+| `training-v1-candidate-102` | Nilai apa yang dipegang Polinema sebagai kampus vokasi? | `in-scope` | `formal` | - | Belum |  |  | Usul tulis ulang self-check disetujui peneliti 2026-11-18; keputusan review manusia belum dicatat. |
 | `training-v1-candidate-103` | Polinema terletak di provinsi apa? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-104` | Ceritakan singkat awal berdirinya Polinema. | `in-scope` | `semi-formal` | - | Belum |  |  |  |
 | `training-v1-candidate-105` | Apa arah pengembangan Polinema ke depan? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-106` | Siapa saja pimpinan di lingkungan Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-107` | Apa arti singkatan Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-108` | Apa yang membedakan Polinema dari politeknik lain? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
-| `training-v1-candidate-109` | Di mana letak gedung rektorat Polinema? | `hard-negative` | `formal` | `kehidupan-kampus` | Belum |  |  |  |
-| `training-v1-candidate-110` | Bagaimana akreditasi program studi Teknik Elektro Polinema? | `hard-negative` | `formal` | `program-studi` | Belum |  |  |  |
+| `training-v1-candidate-107` | Siapa Direktur Polinema saat ini? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-108` | Polinema punya berapa jurusan dan prodi sih? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
+| `training-v1-candidate-109` | Di gedung mana Unit Layanan Akademik Polinema berada? | `hard-negative` | `formal` | `kehidupan-kampus` | Belum |  |  |  |
+| `training-v1-candidate-110` | Bagaimana akreditasi prodi Teknologi Kimia Industri Polinema? | `hard-negative` | `formal` | `program-studi` | Belum |  |  |  |
 
 ### program-studi
 
@@ -96,10 +101,10 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 | `training-v1-candidate-113` | Apakah ada program studi yang bisa diikuti sambil bekerja? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
 | `training-v1-candidate-114` | Berapa lama masa studi D4 di Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-115` | Jurusan apa yang menaungi prodi multimedia? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-116` | Prodi apa saja di Jurusan Teknologi Informasi Polinema? | `in-scope` | `telegraphic` | - | Belum |  |  | Teks sudah diperbaiki atas usul self-check, disetujui peneliti 2026-11-18. |
+| `training-v1-candidate-116` | Prodi apa saja di Jurusan Teknologi Informasi Polinema? | `in-scope` | `telegraphic` | - | Belum |  |  | Usul tulis ulang self-check disetujui peneliti 2026-11-18; keputusan review manusia belum dicatat. |
 | `training-v1-candidate-117` | Saya suka mesin, jurusan apa yang pas di Polinema? | `in-scope` | `sehari-hari` | - | Belum |  |  |  |
 | `training-v1-candidate-118` | Apa prospek kerja lulusan Teknik Sipil Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-119` | Berapa biaya kuliah per semester prodi D4? | `hard-negative` | `formal` | `calon-mahasiswa` | Belum |  |  |  |
+| `training-v1-candidate-119` | Apakah mahasiswa D4 menempuh Praktek Kerja Lapangan di semester akhir? | `hard-negative` | `formal` | `calon-mahasiswa` | Belum |  |  |  |
 | `training-v1-candidate-120` | Kapan jadwal pendaftaran prodi D4 dibuka? | `hard-negative` | `formal` | `calon-mahasiswa` | Belum |  |  |  |
 
 ### calon-mahasiswa
@@ -108,16 +113,16 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Keputusan | Label final | Group final | Catatan |
 |---|---|---|---|---|---|---|---|---|
-| `training-v1-candidate-121` | Apa syarat nilai rapor untuk SNBP Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-122` | Apakah Polinema menerima lulusan SMK? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-121` | Apakah mahasiswa asing bisa kuliah di Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-122` | Polinema punya program Diploma IV juga, ya? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-123` | Bagaimana cara cek hasil seleksi masuk Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-124` | Apakah ada tes fisik saat masuk Polinema? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
-| `training-v1-candidate-125` | Berapa kuota tiap jalur masuk Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-126` | Saya lulus tahun lalu, masih bisa daftar Polinema? | `in-scope` | `sehari-hari` | - | Belum |  |  |  |
+| `training-v1-candidate-124` | Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
+| `training-v1-candidate-125` | Berapa lama masa studi Program Sarjana Terapan Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-126` | Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak? | `in-scope` | `sehari-hari` | - | Belum |  |  |  |
 | `training-v1-candidate-127` | kpan pngumuman SNBT kluar? | `in-scope` | `typo` | - | Belum |  |  |  |
-| `training-v1-candidate-128` | Apa dokumen tambahan untuk jalur prestasi? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-129` | Apakah Polinema menyediakan asrama untuk mahasiswa baru? | `hard-negative` | `formal` | `kehidupan-kampus` | Belum |  |  |  |
-| `training-v1-candidate-130` | Bagaimana cara mengurus KIP Kuliah setelah diterima? | `hard-negative` | `formal` | `layanan-kampus` | Belum |  |  |  |
+| `training-v1-candidate-128` | Dokumen apa saja yang diperlukan untuk mendaftar Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-129` | Apakah ada kuota untuk penerima beasiswa Polinema? | `hard-negative` | `formal` | `kehidupan-kampus` | Belum |  |  |  |
+| `training-v1-candidate-130` | Beasiswa apa saja yang rutin diberikan Polinema setiap tahun? | `hard-negative` | `formal` | `layanan-kampus` | Belum |  |  |  |
 
 ### akademik
 
@@ -143,15 +148,15 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Keputusan | Label final | Group final | Catatan |
 |---|---|---|---|---|---|---|---|---|
 | `training-v1-candidate-141` | Bagaimana cara mengajukan legalisir ijazah? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-142` | Ke mana melaporkan kehilangan barang di kampus? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
-| `training-v1-candidate-143` | Apa jam layanan BAK? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-142` | Kalau saya butuh Surat Bebas Tanggungan, harus lewat mana? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
+| `training-v1-candidate-143` | Ke mana mahasiswa bisa menanyakan informasi beasiswa? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-144` | Bagaimana cara mendapatkan surat keterangan aktif kuliah? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-145` | Di mana mengurus bebas tanggungan? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-146` | Saya lupa password portal mahasiswa, harus ke mana? | `in-scope` | `sehari-hari` | - | Belum |  |  |  |
+| `training-v1-candidate-146` | Kalau saya butuh bantuan teknis sistem informasi kampus, hubungi siapa? | `in-scope` | `sehari-hari` | - | Belum |  |  |  |
 | `training-v1-candidate-147` | Nomor telepon BAK berapa? | `in-scope` | `telegraphic` | - | Belum |  |  |  |
-| `training-v1-candidate-148` | Bagaimana prosedur pengajuan izin kegiatan mahasiswa? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-148` | Di mana saya bisa meminta Surat Keterangan Kuliah? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-149` | Bagaimana cara mendaftar wisuda? | `hard-negative` | `formal` | `akademik` | Belum |  |  |  |
-| `training-v1-candidate-150` | Apakah ada layanan antar jemput kampus? | `hard-negative` | `formal` | `kehidupan-kampus` | Belum |  |  |  |
+| `training-v1-candidate-150` | Apakah Polinema punya layanan bursa kerja untuk alumni? | `hard-negative` | `formal` | `kehidupan-kampus` | Belum |  |  |  |
 
 ### kehidupan-kampus
 
@@ -163,11 +168,11 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 | `training-v1-candidate-152` | Bagaimana cara ikut kegiatan olahraga kampus? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
 | `training-v1-candidate-153` | Apakah Polinema punya unit kegiatan seni? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-154` | Apa saja organisasi tingkat jurusan di Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-155` | Bagaimana suasana kegiatan mahasiswa saat orientasi? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
+| `training-v1-candidate-155` | UKM kerohanian apa aja yang ada di Polinema? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
 | `training-v1-candidate-156` | Apakah kampus menyediakan tempat ibadah? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-157` | Ana komunitas programming neng Polinema? | `in-scope` | `campur-jawa` | - | Belum |  |  |  |
+| `training-v1-candidate-157` | Ana UKM olahraga neng Polinema? | `in-scope` | `campur-jawa` | - | Belum |  |  |  |
 | `training-v1-candidate-158` | Bagaimana cara menyewa lapangan kampus? | `in-scope` | `semi-formal` | - | Belum |  |  |  |
-| `training-v1-candidate-159` | Berapa biaya pendaftaran UKM? | `hard-negative` | `telegraphic` | `calon-mahasiswa` | Belum |  |  |  |
+| `training-v1-candidate-159` | UKM seni dan budaya apa yang bisa diikuti mahasiswa baru Polinema? | `hard-negative` | `telegraphic` | `calon-mahasiswa` | Belum |  |  |  |
 | `training-v1-candidate-160` | Apakah UKM bisa dijadikan pengganti mata kuliah? | `hard-negative` | `formal` | `akademik` | Belum |  |  |  |
 
 ### informasi-institusi
@@ -176,16 +181,16 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Keputusan | Label final | Group final | Catatan |
 |---|---|---|---|---|---|---|---|---|
-| `training-v1-candidate-161` | Apa saja pusat penelitian yang dimiliki Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-161` | Apa visi Satuan Pengawasan Intern Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-162` | Bagaimana cara mengakses jurnal terbitan Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-163` | Apakah Polinema punya program pengabdian di desa? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-164` | Siapa mitra internasional Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-165` | Di mana melihat daftar kerja sama industri? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-165` | Bentuk kerja sama apa yang bisa diambil industri dengan Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-166` | Apakah Polinema menerbitkan laporan kinerja tahunan? | `in-scope` | `formal` | - | Belum |  |  |  |
 | `training-v1-candidate-167` | Bagaimana cara mengajukan kerja sama dengan Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-168` | Apa saja inovasi yang dihasilkan Polinema? | `in-scope` | `formal` | - | Belum |  |  |  |
-| `training-v1-candidate-169` | Siapa dosen yang meneliti bidang kecerdasan buatan? | `hard-negative` | `formal` | `program-studi` | Belum |  |  |  |
-| `training-v1-candidate-170` | Apakah mahasiswa bisa ikut penelitian dosen? | `hard-negative` | `formal` | `akademik` | Belum |  |  |  |
+| `training-v1-candidate-168` | Apakah laporan keuangan Polinema dipublikasikan per semester? | `in-scope` | `formal` | - | Belum |  |  |  |
+| `training-v1-candidate-169` | UPT apa yang mengelola penelitian dan pengabdian di Polinema? | `hard-negative` | `formal` | `program-studi` | Belum |  |  |  |
+| `training-v1-candidate-170` | Skema PKM Hibah apa saja yang dikelola Polinema? | `hard-negative` | `formal` | `akademik` | Belum |  |  |  |
 
 ### luar-topik
 

@@ -6,6 +6,11 @@
 >
 > Status: rekomendasi reviewer LLM, keputusan manusia tetap diperlukan
 
+> **Catatan rekonsiliasi 2026-11-20:** Review ini adalah rekaman historis atas
+> teks sebelum 8 item diganti dalam uji knowledge. Untuk 8 item tersebut, isi
+> dan rekomendasi di sini tidak otomatis berlaku pada teks aktual di
+> `batch-001/data.json`. Review manusia ulang diperlukan per ID.
+
 ## Batas review
 
 Review ini dilakukan terpisah dari lembar review manusia. Lembar manusia

@@ -11,6 +11,12 @@ candidate_quality_reviewed_pending_freeze
 Artinya: sudah divalidasi dan direview, tetapi **belum dibekukan** dan belum
 boleh dipakai untuk training.
 
+Catatan rekonsiliasi 20 November 2026: review manusia historis tersimpan di
+`reviews/human.json`, tetapi 8 item kemudian diganti setelah uji knowledge dan
+1 baris lembar review berbeda dari data kandidat. Sebanyak 9 baris pada
+`reviews/human.md` kini ditandai perlu review ulang. Status review saat ini
+tidak boleh dianggap final untuk teks yang berubah.
+
 ## Isi
 
 | Berkas | Peran |
@@ -52,6 +58,8 @@ boleh dipakai untuk training.
    dibahas di knowledge mana pun: `034`, `059`.
 9. Tujuh item jurusan diarahkan ulang ke halaman jurusan masing-masing pada
    18 November 2026, dan isinya diperkaya daftar program studi.
+10. Delapan item diganti setelah uji knowledge. Rekonsiliasi terhadap review
+    manusia historis belum selesai untuk teks yang sekarang.
 
 ## Uji silang knowledge
 
@@ -73,6 +81,5 @@ semua label. Angka ini metadata, tidak masuk training.
 
 ## Berikutnya
 
-Batch ini belum cukup besar untuk training final. Pilihan yang tersedia:
-menambah `batch-002`, atau membekukan batch ini lebih dulu untuk menguji
-pipeline training skala kecil.
+Selesaikan review ulang 9 baris yang berubah, lengkapi provenance per item,
+lalu bekukan knowledge, pool, dan split train/validation/test sebelum training.

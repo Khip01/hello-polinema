@@ -243,6 +243,43 @@ satu batch: `data.json` untuk data, `reviews/` untuk semua catatan review.
 - Hanya `data.json` yang data training. Semua isi `reviews/` catatan review.
 - Setiap batch wajib mencatat `meta.generated_by`, `meta.reviewed_by`, dan
   `meta.review_independence`.
+- Setiap item juga wajib memiliki provenance per item sebelum batch boleh
+  dianggap reviewed. Minimal catat `created_by`, `created_at`, `last_edited_by`,
+  `last_edited_at`, `last_reviewed_by`, `last_reviewed_at`, `change_reason`,
+  dan `change_log` yang memuat model atau manusia, tindakan, tanggal, serta
+  alasan setiap perubahan.
+- Provenance model memakai identitas kanonik `<provider_id>/<model_id>`, bukan
+  nama panggilan atau asumsi agent. Record actor minimal berbentuk
+  `{actor_type, actor_id, at}`. Untuk model, `actor_id` wajib menyimpan
+  provider dan model yang sebenarnya; untuk manusia, simpan identitas reviewer
+  yang disepakati peneliti.
+- `change_log` per item wajib memuat waktu, actor, tindakan, field yang berubah,
+  ringkasan nilai lama dan baru, alasan, serta referensi persetujuan manusia.
+  Provenance yang hilang tidak boleh diisi dari ingatan atau ditebak. Item
+  tersebut tetap `provenance_incomplete` dan belum boleh dinyatakan reviewed.
+- Bentuk minimal provenance yang disarankan:
+  `created_by`, `created_at`, `last_edited_by`, `last_edited_at`,
+  `last_reviewed_by`, `last_reviewed_at`, `change_reason`, dan
+  `change_log[]`. Setiap actor menyimpan `actor_type` (`model` atau `human`),
+  `actor_id`, dan `at`; setiap log menyimpan `action`, `fields`, `before`,
+  `after`, `reason`, serta `human_approval_ref`.
+- Sebelum menyentuh `data.json`, agent wajib memeriksa identitas model yang
+  sedang berjalan dan mencocokkannya dengan `meta.generated_by`, `meta.reviewed_by`,
+  serta provenance item. Model yang berbeda dari pembuat tidak boleh mengubah
+  teks, label, group, atau metadata item secara diam-diam.
+- Model berbeda hanya boleh mengusulkan perubahan setelah melaporkan ID item,
+  nilai lama, nilai usulan, bukti knowledge atau review, dan identitas modelnya.
+  Perubahan baru boleh diterapkan setelah persetujuan manusia eksplisit.
+- Membaca self-check model lain tidak sama dengan menyetujui semua keputusan.
+  Persetujuan manusia harus dicatat per ID, termasuk `accepted`, `rejected`,
+  atau `deferred`. Jika perubahan sudah diterapkan sebelum provenance baru
+  tersedia, agent harus berhenti dan melaporkan keadaan, bukan memperbaiki
+  data secara spontan.
+- Tidak ada batch atau item yang boleh naik status berdasarkan kesimpulan lisan
+  saja. `human.md` dan `human.json` harus menyimpan keputusan final per item.
+- Agent wajib membedakan `usulan` dari `diterapkan`. Agent tidak boleh
+  menyebut perubahan sudah dicatat, disetujui, atau diterapkan sebelum file
+  tujuan benar-benar berubah dan diff-nya diperiksa.
 - Model pembuat dan pemeriksa boleh berbeda antar batch. Pergantian model
   wajar, jejaknya wajib tercatat.
 - Pemeriksaan oleh model yang sama dengan pembuat disebut self-check, bukan

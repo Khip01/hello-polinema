@@ -16,7 +16,7 @@ belum boleh dipakai untuk training.
 | Berkas | Peran |
 |---|---|
 | `data.json` | 80 item data kandidat (satu-satunya data training di folder ini) |
-| `reviews/human.md` | Lembar review manusia, masih kosong |
+| `reviews/human.md` | Lembar review manusia, seluruh keputusan masih `Belum` |
 | `reviews/human.json` | Belum ada, dibuat setelah review selesai |
 | `reviews/llm-deepseek.md` | Self-check model yang sama dengan generator |
 | `reviews/llm-deepseek.json` | Self-check dalam bentuk mesin |
@@ -58,15 +58,19 @@ batch-001.
 2. Validasi struktur dan kemiripan lulus, termasuk perbandingan dengan batch-001.
 3. Self-check oleh model yang sama: 78 terima, 2 usul tulis ulang, 3 item
    bertanda batas label tipis.
-4. Peneliti menyetujui dua usul tulis ulang, teks sudah diperbarui.
+4. Peneliti menyetujui dua usul tulis ulang pada teks awal, lalu teks sudah
+   diperbarui.
 5. Review manusia belum dijalankan.
 6. Review silang antarvarian belum dijalankan.
 7. Sembilan belas item tanpa knowledge diganti dengan pertanyaan yang subjeknya
    dibahas knowledge, label dan group tetap.
 8. Sembilan item lain dinilai ulang dengan uji ketat dan diganti karena
    subjeknya hanya muncul di `tags` atau tidak dibahas sama sekali.
-9. `data.json` berubah setelah self-check, sehingga lembar `llm-deepseek.md`
-   merujuk sebagian teks lama. Self-check perlu dibaca dengan catatan ini.
+9. Sebanyak 26 item berubah setelah self-check knowledge. Lembar
+   `llm-deepseek.md` merujuk teks lama pada sebagian item dan bukan keputusan
+   untuk teks aktual.
+10. Pada 20 November 2026, teks di `reviews/human.md` disamakan dengan
+    `data.json`, tetapi keputusan manusia tetap belum diisi.
 
 ## Uji silang knowledge
 
@@ -88,9 +92,11 @@ batch ini bergantung pada review manusia, bukan pada hasil self-check.
 ## Yang belum dilakukan
 
 - Review manusia pada 80 item, termasuk membaca ulang teks yang sudah diganti.
+  Seluruh keputusan masih `Belum`.
 - Review silang oleh model lain.
 - Pembekuan dataset dan split train/validation/test.
 
 ## Berikutnya
 
-Isi `reviews/human.md`, lalu catat keputusan mesin di `reviews/human.json`.
+Isi keputusan manusia per item di `reviews/human.md`, catat salinannya di
+`reviews/human.json`, lengkapi provenance, lalu bekukan pool dan split.

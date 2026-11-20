@@ -134,5 +134,23 @@
     "Tiga item in-scope dipromosikan menjadi hard-negative untuk menjaga keseimbangan dua per label.",
     "Kandidat belum boleh dipakai training sampai split train/validation/test dibekukan."
   ],
-  "candidate_source": "batch-001/data.json"
+  "candidate_source": "batch-001/data.json",
+  "current_reconciliation": {
+    "status": "pending",
+    "reconciled_at": "2026-11-20",
+    "current_source": "batch-001/data.json",
+    "historical_decisions_preserved": true,
+    "reason": "The current data contains eight knowledge replacements and one text mismatch not covered by the historical item decisions.",
+    "pending_item_ids": [
+      "training-v1-candidate-009",
+      "training-v1-candidate-013",
+      "training-v1-candidate-029",
+      "training-v1-candidate-034",
+      "training-v1-candidate-059",
+      "training-v1-candidate-063",
+      "training-v1-candidate-065",
+      "training-v1-candidate-066",
+      "training-v1-candidate-067"
+    ]
+  }
 }

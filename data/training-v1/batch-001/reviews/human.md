@@ -2,7 +2,7 @@
 
 > **Tujuan:** memeriksa apakah kandidat data layak masuk pool training.
 >
-> **Status:** Review manusia selesai, data belum dibekukan
+> **Status:** Review historis selesai, rekonsiliasi 9 baris belum selesai
 >
 > **Batch:** `batch-001`
 >
@@ -11,6 +11,13 @@
 > **Jumlah:** 80 item, 10 per label
 >
 > **Distribusi:** 56 `in-scope`, 8 `out-of-scope`, 16 `hard-negative`
+
+> **Rekonsiliasi 2026-11-20:** Kolom pertanyaan di bawah disamakan dengan
+> `batch-001/data.json`. Sembilan baris memiliki teks yang tidak sama dengan
+> rekaman review sebelumnya: delapan item diganti setelah review, dan satu
+> baris berbeda dari data kandidat yang tersimpan. Baris tersebut ditandai
+> `Belum` sampai review ulang tercatat. `human.json` tetap menjadi rekaman
+> historis keputusan sebelumnya.
 
 Reviewer LLM pendamping: `xkiro/openai/gpt-6.1-sol`. Seluruh rekomendasi Sol
 disetujui peneliti. Keputusan mesin tersimpan di
@@ -83,7 +90,7 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 |---|---|---|---|---|---|---|---|---|
 | `training-v1-candidate-011` | Sebutkan pilihan jurusan yang ada di Polinema. | `in-scope` | `formal` | - | terima | `program-studi` | `in-scope` |  |
 | `training-v1-candidate-012` | Saya ingin belajar bidang komputer, prodi Polinema yang cocok apa? | `in-scope` | `sehari-hari` | - | terima | `program-studi` | `in-scope` |  |
-| `training-v1-candidate-013` | Jenjang D3 dan D4 tersedia pada program studi apa saja? | `in-scope` | `formal` | - | terima | `program-studi` | `in-scope` |  |
+| `training-v1-candidate-013` | Jenjang diploma yang bisa dipilih di Polinema apa saja? | `in-scope` | `formal` | - | Belum |  |  | Teks historis pada lembar review berbeda dari data kandidat; review ulang belum dicatat. |
 | `training-v1-candidate-014` | Program studi apa yang tersedia di PSDKU Polinema? | `hard-negative` | `semi-formal` | `profil-institusi` | rewrite | `program-studi` | `hard-negative` | Pertanyaan menggabungkan lokasi PSDKU dan bidang studi. Ini menjadi dua maksud, bukan hard-negative yang bersih. |
 | `training-v1-candidate-015` | Lulusan program studi bisnis Polinema biasanya bekerja di bidang apa? | `in-scope` | `formal` | - | terima | `program-studi` | `in-scope` |  |
 | `training-v1-candidate-016` | Ada prodi elektro di Polinema gak? | `in-scope` | `sehari-hari` | - | terima | `program-studi` | `in-scope` |  |
@@ -107,7 +114,7 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 | `training-v1-candidate-027` | Situs resmi untuk daftar Polinema yang mana? | `hard-negative` | `sehari-hari` | `layanan-kampus` | ubah group | `calon-mahasiswa` | `hard-negative` | Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative. |
 | `training-v1-candidate-028` | Saya baru lulus SMA, bagaimana cara memilih jalur masuk Polinema? | `in-scope` | `semi-formal` | - | terima | `calon-mahasiswa` | `in-scope` |  |
 | `training-v1-candidate-039` | Kapan pendaftaran mahasiswa baru Polinema dimulai? | `hard-negative` | `formal` | `akademik` | terima | `calon-mahasiswa` | `hard-negative` |  |
-| `training-v1-candidate-059` | Lulusan SMK bisa memilih jalur masuk Polinema yang mana? | `in-scope` | `formal` | - | rewrite | `calon-mahasiswa` | `in-scope` | Hampir duplikat dengan candidate-021 dan tidak memiliki pengalih kehidupan-kampus yang jelas. |
+| `training-v1-candidate-059` | Jalur masuk mana yang memakai hasil UTBK? | `in-scope` | `formal` | - | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
 
 ### akademik
 
@@ -121,7 +128,7 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 | `training-v1-candidate-031` | Kalender akademik Polinema memuat informasi apa saja? | `in-scope` | `formal` | - | terima | `akademik` | `in-scope` |  |
 | `training-v1-candidate-032` | Pedoman akademik mahasiswa bisa dibaca di mana? | `in-scope` | `formal` | - | terima | `akademik` | `in-scope` |  |
 | `training-v1-candidate-033` | Program MBKM di Polinema dijalankan seperti apa? | `in-scope` | `semi-formal` | - | terima | `akademik` | `in-scope` |  |
-| `training-v1-candidate-034` | Jadwal kuliah semester ini diakses melalui sistem apa? | `in-scope` | `formal` | - | terima | `akademik` | `in-scope` |  |
+| `training-v1-candidate-034` | Apakah mahasiswa bisa mengulang ujian tugas akhir kalau tidak lulus? | `in-scope` | `formal` | - | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
 | `training-v1-candidate-035` | Cara isi KRS gimana ya? | `in-scope` | `sehari-hari` | - | change_group | `akademik` | `in-scope` | KRS adalah maksud akademik langsung. Tidak ada pengalih layanan yang cukup kuat untuk group hard-negative. |
 | `training-v1-candidate-038` | Apakah kegiatan magang dapat diakui dalam urusan akademik? | `hard-negative` | `formal` | `informasi-institusi` | ubah group | `akademik` | `hard-negative` | Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative. |
 | `training-v1-candidate-049` | Di mana melihat KHS semester saya? | `in-scope` | `formal` | - | rewrite | `akademik` | `in-scope` | Hampir duplikat dengan candidate-034 karena sama-sama menanyakan akses jadwal kuliah melalui sistem. |
@@ -149,7 +156,7 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Keputusan | Label final | Group final | Catatan |
 |---|---|---|---|---|---|---|---|---|
-| `training-v1-candidate-029` | Saya ingin mendaftar UKM di Polinema, prosedurnya bagaimana? | `hard-negative` | `sehari-hari` | `calon-mahasiswa` | terima | `kehidupan-kampus` | `hard-negative` |  |
+| `training-v1-candidate-029` | Saya mau ikut UKM di Polinema, ada apa saja pilihannya? | `hard-negative` | `sehari-hari` | `calon-mahasiswa` | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
 | `training-v1-candidate-050` | Apakah Polinema memiliki lapangan olahraga untuk mahasiswa? | `in-scope` | `formal` | - | terima | `kehidupan-kampus` | `in-scope` |  |
 | `training-v1-candidate-051` | Fasilitas belajar apa yang tersedia bagi mahasiswa Polinema? | `in-scope` | `formal` | - | terima | `kehidupan-kampus` | `in-scope` |  |
 | `training-v1-candidate-052` | UKM apa aja yang bisa diikuti mahasiswa baru? | `in-scope` | `sehari-hari` | - | terima | `kehidupan-kampus` | `in-scope` |  |
@@ -166,14 +173,14 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Keputusan | Label final | Group final | Catatan |
 |---|---|---|---|---|---|---|---|---|
-| `training-v1-candidate-009` | Mitra industri apa saja yang bekerja sama dengan Polinema untuk magang? | `hard-negative` | `formal` | `kehidupan-kampus` | terima | `informasi-institusi` | `hard-negative` |  |
+| `training-v1-candidate-009` | Apa saja ruang lingkup pengawasan Satuan Pengawasan Intern Polinema? | `hard-negative` | `formal` | `kehidupan-kampus` | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
 | `training-v1-candidate-061` | Penelitian terapan apa yang dikembangkan Polinema? | `in-scope` | `formal` | - | terima | `informasi-institusi` | `in-scope` |  |
 | `training-v1-candidate-062` | Informasi pengabdian kepada masyarakat Polinema ditemukan di mana? | `in-scope` | `formal` | - | terima | `informasi-institusi` | `in-scope` |  |
-| `training-v1-candidate-063` | Polinema memiliki kerja sama dengan lembaga atau perusahaan apa? | `in-scope` | `formal` | - | terima | `informasi-institusi` | `in-scope` |  |
+| `training-v1-candidate-063` | Apa saja bentuk kerja sama yang ditawarkan Polinema kepada mitra usaha? | `in-scope` | `formal` | - | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
 | `training-v1-candidate-064` | Publikasi resmi hasil penelitian Polinema dibaca melalui kanal apa? | `in-scope` | `formal` | - | terima | `informasi-institusi` | `in-scope` |  |
-| `training-v1-candidate-065` | Di mana menemukan laporan akuntabilitas Polinema? | `in-scope` | `telegraphic` | - | terima | `informasi-institusi` | `in-scope` |  |
-| `training-v1-candidate-066` | Berita kegiatan Polinema ada di mana? | `hard-negative` | `sehari-hari` | `kehidupan-kampus` | terima | `informasi-institusi` | `hard-negative` |  |
-| `training-v1-candidate-067` | Program inovasi kelembagaan Polinema membahas bidang apa? | `in-scope` | `formal` | - | terima | `informasi-institusi` | `in-scope` |  |
+| `training-v1-candidate-065` | dana pengabdian masyarakat polinema berasal dari mana | `in-scope` | `telegraphic` | - | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
+| `training-v1-candidate-066` | Penelitian dosen Polinema dibiayai dari mana? | `hard-negative` | `sehari-hari` | `kehidupan-kampus` | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
+| `training-v1-candidate-067` | Apa saja skema PKM Hibah yang tersedia di Polinema? | `in-scope` | `formal` | - | Belum |  |  | Teks diganti setelah review 2026-11-18; review ulang belum dicatat. |
 | `training-v1-candidate-068` | Dokumen resmi kerja sama Polinema tersedia di situs mana? | `in-scope` | `formal` | - | terima | `informasi-institusi` | `in-scope` |  |
 | `training-v1-candidate-084` | Kerja sama riset Polinema dengan lembaga lain dibahas di mana? | `in-scope` | `formal` | - | terima | `informasi-institusi` | `in-scope` |  |
 
@@ -198,13 +205,13 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Item sudah dibaca | 80/80 |
-| Label sudah diperiksa | 80/80 |
-| Group sudah diperiksa | 80/80 |
-| Kualitas bahasa sudah diperiksa | 80/80 |
-| Duplikasi atau kemiripan bermasalah sudah ditandai | 8 ditulis ulang |
+| Item sudah dibaca | 71/80 pada teks yang sekarang; 9 perlu review ulang |
+| Label sudah diperiksa | 71/80 pada teks yang sekarang; 9 perlu review ulang |
+| Group sudah diperiksa | 71/80 pada teks yang sekarang; 9 perlu review ulang |
+| Kualitas bahasa sudah diperiksa | 71/80 pada teks yang sekarang; 9 perlu review ulang |
+| Duplikasi atau kemiripan bermasalah sudah ditandai | 8 pada rekaman historis |
 | Outlier sudah ditandai | 0 |
-| Keputusan dipindahkan ke JSON | Selesai |
+| Keputusan historis dipindahkan ke JSON | Selesai; 9 baris teks aktual menunggu review ulang |
 
 ## Catatan reviewer umum
 
@@ -214,4 +221,5 @@ Isi kolom keputusan pada setiap baris. Gunakan pilihan berikut:
 - **Item yang perlu review kedua:** 3 item rebalance group hard-negative.
 - **Catatan distribusi atau variasi bahasa:** 56 `in-scope`, 8 `out-of-scope`, 16 `hard-negative`, dua hard-negative per label.
 
-**Catatan umum:** Kandidat belum boleh dipakai training sampai split dibekukan.
+**Catatan umum:** Kandidat belum boleh dipakai training sampai sembilan baris
+direkonsiliasi, provenance per item lengkap, dan split dibekukan.
