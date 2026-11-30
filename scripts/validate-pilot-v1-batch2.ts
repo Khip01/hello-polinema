@@ -120,13 +120,13 @@ async function main(): Promise<void> {
   const firstBatch = JSON.parse(await readFile(FIRST_BATCH_PATH, "utf8")) as FirstBatchDataset;
   const humanReview = await loadHumanReview();
   if (!dataset.meta || dataset.meta.taxonomy_version !== "taxonomy-v1") {
-    fail("Batch kedua harus memiliki meta.taxonomy_version = taxonomy-v1.");
+    fail("The second batch must set meta.taxonomy_version to taxonomy-v1.");
   }
   if (dataset.meta.batch !== "pilot-v1-batch-2") {
-    fail("Batch kedua harus memiliki meta.batch = pilot-v1-batch-2.");
+    fail("The second batch must set meta.batch to pilot-v1-batch-2.");
   }
   if (!Array.isArray(dataset.items) || dataset.items.length !== 16) {
-    fail("Batch kedua harus memiliki tepat 16 item.");
+    fail("The second batch must contain exactly 16 items.");
   }
 
   const ids = new Set<string>();
@@ -140,52 +140,52 @@ async function main(): Promise<void> {
   for (const [index, item] of dataset.items.entries()) {
     const name = isBatch2Item(item) && typeof item.id === "string" ? item.id : `item-${index + 1}`;
     if (!isBatch2Item(item)) {
-      errors.push(`${name}: bukan objek`);
+      errors.push(`${name}: expected an object`);
       continue;
     }
     if (typeof item.id !== "string" || item.id.length === 0 || ids.has(item.id)) {
-      errors.push(`${name}: ID kosong atau duplikat pada batch kedua`);
+      errors.push(`${name}: empty or duplicate ID in the second batch`);
     }
     if (typeof item.text !== "string" || item.text.length === 0 || texts.has(item.text)) {
-      errors.push(`${name}: teks kosong atau duplikat pada batch kedua`);
+      errors.push(`${name}: empty or duplicate text in the second batch`);
     }
     if (typeof item.id === "string" && firstIds.has(item.id)) {
-      errors.push(`${name}: ID sudah ada pada batch pertama`);
+      errors.push(`${name}: ID already exists in the first batch`);
     }
     if (typeof item.text === "string" && firstTexts.has(item.text)) {
-      errors.push(`${name}: teks sudah ada pada batch pertama`);
+      errors.push(`${name}: text already exists in the first batch`);
     }
-    if (!item.style || !item.source) errors.push(`${name}: metadata item tidak lengkap`);
+    if (!item.style || !item.source) errors.push(`${name}: incomplete item metadata`);
 
     if (item.group === "hard-negative") {
       hardNegativeCount += 1;
-      if (!isLabel(item.label)) errors.push(`${name}: hard-negative harus memiliki label rujukan`);
+      if (!isLabel(item.label)) errors.push(`${name}: hard-negative must have a reference label`);
       if (!isLabel(item.confusable_with) || item.confusable_with === item.label) {
-        errors.push(`${name}: confusable_with harus berupa label lain yang sah`);
+        errors.push(`${name}: confusable_with must be a different valid label`);
       }
     } else if (item.group === "ambiguous") {
       ambiguousCount += 1;
-      if (item.label !== null) errors.push(`${name}: ambiguous harus memiliki label null`);
+      if (item.label !== null) errors.push(`${name}: ambiguous items must have a null label`);
       if (
         !Array.isArray(item.candidate_labels) ||
         item.candidate_labels.length < 2 ||
         new Set(item.candidate_labels).size !== item.candidate_labels.length ||
         item.candidate_labels.some((label) => !isLabel(label))
       ) {
-        errors.push(`${name}: candidate_labels ambiguous tidak valid`);
+        errors.push(`${name}: invalid ambiguous candidate_labels`);
       }
       if (!item.ambiguity_reason || item.expected_resolution !== "clarification_required") {
-        errors.push(`${name}: alasan atau resolusi ambiguous tidak lengkap`);
+        errors.push(`${name}: incomplete ambiguity reason or resolution`);
       }
     } else {
-      errors.push(`${name}: group harus hard-negative atau ambiguous`);
+      errors.push(`${name}: group must be hard-negative or ambiguous`);
     }
     if (typeof item.id === "string") ids.add(item.id);
     if (typeof item.text === "string") texts.add(item.text);
   }
 
-  if (hardNegativeCount !== 8) errors.push(`Jumlah hard-negative harus 8, ditemukan ${hardNegativeCount}`);
-  if (ambiguousCount !== 8) errors.push(`Jumlah ambiguous harus 8, ditemukan ${ambiguousCount}`);
+  if (hardNegativeCount !== 8) errors.push(`Expected 8 hard-negative items, found ${hardNegativeCount}`);
+  if (ambiguousCount !== 8) errors.push(`Expected 8 ambiguous items, found ${ambiguousCount}`);
 
   if (errors.length > 0) {
     console.error("pilot-v1 batch-2 validation: FAIL");

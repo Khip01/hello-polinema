@@ -52,10 +52,10 @@ function fail(message: string): never {
 async function main(): Promise<void> {
   const dataset = JSON.parse(await readFile(DATASET_PATH, "utf8")) as Partial<PilotDataset>;
   if (!dataset.meta || dataset.meta.taxonomy_version !== "taxonomy-v1") {
-    fail("Dataset pilot harus memiliki meta.taxonomy_version = taxonomy-v1.");
+    fail("The pilot dataset must set meta.taxonomy_version to taxonomy-v1.");
   }
   if (!Array.isArray(dataset.items) || dataset.items.length === 0) {
-    fail("Dataset pilot harus memiliki items yang tidak kosong.");
+    fail("The pilot dataset must contain at least one item.");
   }
 
   const ids = new Set<string>();
@@ -65,20 +65,20 @@ async function main(): Promise<void> {
 
   for (const [index, item] of dataset.items.entries()) {
     if (!item || typeof item !== "object") {
-      errors.push(`item ${index + 1}: bukan objek`);
+      errors.push(`item ${index + 1}: expected an object`);
       continue;
     }
-    if (!item.id || ids.has(item.id)) errors.push(`${item.id || `item ${index + 1}`}: ID kosong atau duplikat`);
-    if (!item.text || texts.has(item.text)) errors.push(`${item.id || `item ${index + 1}`}: teks kosong atau duplikat`);
-    if (!isLabel(item.label)) errors.push(`${item.id || `item ${index + 1}`}: label tidak sah`);
-    if (!item.group || !item.style || !item.source) errors.push(`${item.id || `item ${index + 1}`}: metadata item tidak lengkap`);
+    if (!item.id || ids.has(item.id)) errors.push(`${item.id || `item ${index + 1}`}: empty or duplicate ID`);
+    if (!item.text || texts.has(item.text)) errors.push(`${item.id || `item ${index + 1}`}: empty or duplicate text`);
+    if (!isLabel(item.label)) errors.push(`${item.id || `item ${index + 1}`}: invalid label`);
+    if (!item.group || !item.style || !item.source) errors.push(`${item.id || `item ${index + 1}`}: incomplete item metadata`);
     ids.add(item.id);
     texts.add(item.text);
     if (isLabel(item.label)) counts.set(item.label, (counts.get(item.label) ?? 0) + 1);
   }
 
   for (const label of LABELS) {
-    if ((counts.get(label) ?? 0) === 0) errors.push(`label tidak memiliki item: ${label}`);
+    if ((counts.get(label) ?? 0) === 0) errors.push(`label has no items: ${label}`);
   }
 
   if (errors.length > 0) {

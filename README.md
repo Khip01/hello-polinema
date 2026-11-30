@@ -1,84 +1,95 @@
-# hello-polinema
+# Hello Polinema
 
-Chatbot informasi Politeknik Negeri Malang.
+Hello Polinema is an Indonesian-language campus information chatbot prototype
+for Politeknik Negeri Malang. It is a research project, not an official
+institutional service.
 
-Alurnya: model keputusan Laya memilih satu area routing broad dari pesan
-pengguna, kode memuat knowledge detail yang sesuai, lalu model jawaban
-menyusun respons grounded. Nama yang tepat adalah **routing area, knowledge
-terkurasi, lalu jawaban**, bukan RAG.
+The system uses Laya to select one broad routing area, loads the matching
+curated knowledge, and generates a grounded answer. The architecture is
+**routing area, curated knowledge, then answer generation**, not RAG.
 
-Fakta kampus tidak disimpan di dalam model. Knowledge ditulis manual dari
-sumber resmi, dan Laya hanya memilih area routing utama. Detail website dan
-area broad dipisahkan melalui `topic` dan `routingTopics`.
+The chatbot interface, prompts, knowledge content, routing criteria, training
+utterances, and evaluation data are intentionally written in Bahasa Indonesia.
+The repository's public technical documentation, source comments, identifiers,
+and command output use English.
 
-## Arsitektur
+## Architecture
 
-hello-polinema TIDAK menjalankan Laya sendiri. Routing area broad dilayani oleh
-inference API **runlaya** yang berjalan terpisah, sehingga model Laya bisa
-diganti (fine-tuned atau tidak) tanpa mengubah kode chatbot.
+The `hello-polinema` repository does not run Laya directly. Broad-area routing
+is provided by the separate **runlaya** inference API, so the Laya model can be
+changed without changing this chatbot runtime.
 
 ```
 User -> hello-polinema (POST /v1/ask)
-          -> runlaya (POST /v1/predict)  <- choice area routing Laya
-          -> knowledge + Gemini          <- jawaban grounded
+          -> runlaya (POST /v1/predict)  <- Laya choice routing
+          -> knowledge + Gemini          <- grounded Indonesian answer
 ```
 
-## Struktur repo
+Facts are kept in the curated knowledge layer rather than in Laya. Website
+detail topics and broad routing areas remain separate through `topic` and
+`routingTopics`.
 
-| Folder | Isi | Dijalankan di |
+## Repository structure
+
+| Folder | Contents | Runtime |
 |---|---|---|
-| `src/` | API `POST /v1/ask`, TypeScript + Fastify | Laptop, permanen |
-| `knowledge/` | Knowledge base per topic detail + routing area (JSON) | Laptop |
-| `tools/export-onnx/` | Ekspor checkpoint Laya ke ONNX, Python | the export machine, sekali per checkpoint |
-| `data/` | Evaluasi routing dan dataset eksperimen | Lokal/Kaggle |
+| `src/` | Fastify `POST /v1/ask` API and TypeScript runtime | Local machine, permanent |
+| `knowledge/` | Indonesian factual knowledge items and routing metadata | Local machine |
+| `tools/export-onnx/` | Python tools for exporting Laya checkpoints to ONNX | One-time per checkpoint |
+| `data/` | Indonesian routing evaluations and training artifacts | Local or Kaggle |
 
-Model ONNX dan inference engine ada di repo `runlaya` terpisah.
+The ONNX model and inference engine are managed by the separate `runlaya`
+repository. Model weights are intentionally excluded from this repository.
 
-## Dokumentasi
+## Documentation
 
-| Berkas | Isi |
+| File | Contents |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) | Keputusan yang sudah dikunci. Jangan diubah tanpa persetujuan |
-| [`API.md`](API.md) | Referensi endpoint `POST /v1/ask`, request/response, contoh |
-| [`flowchart.md`](flowchart.md) | Alur chatbot dalam diagram Mermaid |
-| [`tools/export-onnx/README.md`](tools/export-onnx/README.md) | Cara ekspor ONNX, alasan Torch CPU, langkah the export machine |
+| [`AGENTS.md`](AGENTS.md) | Project decisions and contribution constraints |
+| [`API.md`](API.md) | `POST /v1/ask` request, response, and runtime reference |
+| [`flowchart.md`](flowchart.md) | Mermaid diagrams for the chatbot and export workflows |
+| [`tools/export-onnx/README.md`](tools/export-onnx/README.md) | ONNX export workflow and reproducibility notes |
 
-## Menjalankan API
+## Running the API
 
-Prasyarat: **runlaya** berjalan dengan model terdaftar (lihat repo runlaya,
-cukup `./run` di sana).
+Prerequisite: **runlaya** must be running with a registered model. Start it
+from the runlaya repository before starting this service.
 
 ```sh
-# Install dependensi (wajib --ignore-scripts)
+# Install dependencies. The ignore-scripts flag is required on this machine.
 npm install --ignore-scripts
 
-# Set konfigurasi (lihat .env.example)
-#   API_TOKEN, GEMINI_API_KEY, PORT,
-#   RUNLAYA_URL, RUNLAYA_TOKEN, RUNLAYA_MODEL
+# Create configuration from the example file.
+# Set API_TOKEN, GEMINI_API_KEY, PORT,
+# RUNLAYA_URL, RUNLAYA_TOKEN, and RUNLAYA_MODEL as needed.
 cp .env.example .env
 
 npm start
 ```
 
-Server berjalan di `http://localhost:3001` (sesuai `PORT`).
-Dokumentasi interaktif (Scalar, dark mode) di `http://localhost:PORT/docs/`.
+The server listens at `http://localhost:3000` by default. Interactive Scalar
+documentation is available at `http://localhost:PORT/docs/`.
 
-Jika runlaya tidak berjalan, `POST /v1/ask` mengembalikan
-`503 routing_unavailable`. Tidak ada fallback Laya lokal, sesuai desain:
-inference sepenuhnya di runlaya. Evaluasi routing-v1 dijalankan terpisah dengan
-`npm run evaluate:routing:v1` setelah runlaya tersedia.
+If runlaya is unavailable, `POST /v1/ask` returns
+`503 routing_unavailable`. There is no local Laya fallback. Routing inference
+is intentionally delegated to runlaya. Run the taxonomy-v1 evaluation with
+`npm run evaluate:routing:v1` after runlaya is available.
 
-Detail endpoint dan contoh request/response di [`API.md`](API.md).
+See [`API.md`](API.md) for the complete endpoint reference and examples.
 
-## Status
+## Current status
 
-| Fase | Status | Keterangan |
+| Phase | State | Notes |
 |---|---|---|
-| 0. Ekspor ONNX | Selesai | Model ONNX, dikelola di repo runlaya |
-| 1. Verifikasi model | Selesai | Lewat `npm run verify` dengan contoh taxonomy-v1 (API runlaya) |
-| 2. Evaluasi routing lama | Selesai | `choice` 80% vs `noul` 50% pada taxonomy lima label, 30 kalimat |
-| 2b. Pilot dataset taxonomy-v1 | Berjalan | Batch pertama 16 item: 8/16; batch kedua: hard-negative 2/8, ambiguous candidate hit 5/8; review manusia selesai, 7 ambiguous memerlukan klarifikasi |
-| 2a. Evaluasi taxonomy-v1 | Selesai | Baseline `laya-base`: 13/32 (40,6%) pada dataset awal, hasil tersimpan di `data/results/routing-v1-latest.json` |
-| 3. API Fastify | Selesai | `POST /v1/ask` + Bearer + Scalar docs |
-| 4. Jawaban Gemini | Selesai | `gemini-3.5-flash-lite` + fallback |
-| 5. Integrasi runlaya | Selesai | Routing via API runlaya, tanpa Laya lokal |
+| 0. ONNX export | Complete | The ONNX model is managed by the runlaya repository |
+| 1. Model verification | Complete | Verified with taxonomy-v1 examples through the runlaya API |
+| 2. Historical routing evaluation | Complete | `choice` 80% versus `noul` 50% on the five-label historical taxonomy |
+| 2b. Taxonomy-v1 pilot dataset | In progress | Human review is recorded; ambiguous items require clarification behavior |
+| 2a. Taxonomy-v1 evaluation | Complete as an initial baseline | `laya-base`: 13/32 (40.6%) on the initial dataset |
+| 3. Fastify API | Complete | `POST /v1/ask`, Bearer authentication, and Scalar docs |
+| 4. Gemini answer generation | Complete | `gemini-3.5-flash-lite` with a knowledge fallback |
+| 5. runlaya integration | Complete | Routing through the runlaya API, with no local Laya runtime |
+
+The evaluation numbers are exploratory baselines, not final research results.
+The dataset, knowledge freeze, evaluation set, and fine-tuning decision still
+require researcher review.

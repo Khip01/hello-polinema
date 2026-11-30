@@ -1,7 +1,7 @@
 /**
- * Broad-area routing untuk chatbot Polinema.
- * Prediksi Laya dijalankan lewat API runlaya (lihat src/lib/runlaya.ts),
- * sehingga model dan criteria bisa diganti tanpa mengubah kode chatbot.
+ * Broad-area routing for Hello Polinema.
+ * Laya predictions are served by the runlaya API (see src/lib/runlaya.ts),
+ * so the model and criteria can change without changing the chatbot runtime.
  */
 import { TOPIC_LABELS, type TopicLabel } from "./cards.ts";
 import { predict, type RunlayaQuestion } from "./runlaya.ts";

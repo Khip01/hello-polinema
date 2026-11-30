@@ -56,13 +56,13 @@ function round(value: number): number {
 function loadDataset(raw: string): EvaluationDataset {
   const parsed = JSON.parse(raw) as Partial<EvaluationDataset>;
   if (!parsed.meta || parsed.meta.taxonomyVersion !== "taxonomy-v1") {
-    throw new Error("Dataset harus memiliki meta.taxonomyVersion = taxonomy-v1.");
+    throw new Error("The dataset must set meta.taxonomyVersion to taxonomy-v1.");
   }
   if (!Array.isArray(parsed.items) || parsed.items.length === 0) {
-    throw new Error("Dataset taxonomy-v1 harus memiliki items yang tidak kosong.");
+    throw new Error("The taxonomy-v1 dataset must contain at least one item.");
   }
   if (parsed.items.length < LABELS.length) {
-    throw new Error("Dataset taxonomy-v1 harus mencakup setiap label setidaknya sekali.");
+    throw new Error("The taxonomy-v1 dataset must include every label at least once.");
   }
 
   const labelsPresent = new Set<RoutingLabel>();
@@ -74,13 +74,13 @@ function loadDataset(raw: string): EvaluationDataset {
       typeof item.text !== "string" ||
       !isRoutingLabel(item.label)
     ) {
-      throw new Error("Setiap item dataset harus memiliki id, text, dan label routing-v1 yang valid.");
+      throw new Error("Every dataset item must have a valid id, text, and routing-v1 label.");
     }
     labelsPresent.add(item.label);
   }
   for (const label of LABELS) {
     if (!labelsPresent.has(label)) {
-      throw new Error(`Dataset taxonomy-v1 tidak memiliki contoh untuk label ${label}.`);
+      throw new Error(`The taxonomy-v1 dataset has no example for label ${label}.`);
     }
   }
 
@@ -116,9 +116,9 @@ async function main(): Promise<void> {
   ) as Record<RoutingLabel, { correct: number; total: number }>;
   let correct = 0;
 
-  console.log(`Model: ${model} lewat API runlaya`);
+  console.log(`Model: ${model} through the runlaya API`);
   console.log(`Taxonomy: ${dataset.meta.taxonomyVersion}`);
-  console.log(`Dataset: ${dataset.items.length} kalimat`);
+  console.log(`Dataset: ${dataset.items.length} utterances`);
 
   const outputs = await predictBatch(
     dataset.items.map((item) => item.text),
@@ -197,6 +197,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error("GAGAL:", error);
+  console.error("ERROR:", error);
   process.exit(1);
 });

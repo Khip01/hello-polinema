@@ -25,7 +25,7 @@ async function main() {
   });
 
   app.addHook("preHandler", async (req) => {
-    // Docs and spec requests are noisy, skip them.
+    // Documentation and specification requests are noisy, so skip them.
     if (req.url.startsWith("/docs") || req.url.startsWith("/openapi.json")) return;
     logRequest(req.method, req.url, req.body ?? {});
   });
@@ -38,7 +38,7 @@ async function main() {
     try {
       body = typeof payload === "string" ? JSON.parse(payload) : payload;
     } catch {
-      // keep raw payload when it is not JSON
+      // Keep the raw payload when it is not JSON.
     }
     logResponse(req.method, req.url, reply.statusCode, durationMs, body);
     return payload;
@@ -56,8 +56,8 @@ async function main() {
       info: {
         title: "Hello Polinema API",
         description:
-          "Chatbot informasi Politeknik Negeri Malang. " +
-          "Routing area broad Laya, knowledge terkurasi, lalu jawaban grounded.",
+          "Hello Polinema is an Indonesian-language campus information chatbot " +
+          "prototype with Laya routing, curated knowledge, and grounded answers.",
         version: "0.1.0",
         license: { name: "Apache-2.0" },
       },
@@ -66,7 +66,7 @@ async function main() {
           bearerAuth: {
             type: "http",
             scheme: "bearer",
-            description: "Masukkan token API.",
+            description: "Enter the API Bearer token.",
           },
         },
       },
@@ -87,8 +87,8 @@ async function main() {
 
   try {
     await app.listen({ port: PORT, host: "0.0.0.0" });
-    console.log(`Server berjalan di http://localhost:${PORT}`);
-    console.log(`Dokumentasi API di http://localhost:${PORT}/docs`);
+    console.log(`Server listening at http://localhost:${PORT}`);
+    console.log(`API documentation available at http://localhost:${PORT}/docs`);
   } catch (err) {
     app.log.error(err);
     process.exit(1);

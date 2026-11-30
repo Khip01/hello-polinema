@@ -26,7 +26,7 @@ export async function askRoutes(app: FastifyInstance) {
               type: "string",
               minLength: 1,
               maxLength: 1000,
-              description: "Pesan pengguna untuk chatbot Polinema.",
+              description: "User message sent to the Hello Polinema chatbot.",
             },
           },
         },
@@ -68,9 +68,10 @@ export async function askRoutes(app: FastifyInstance) {
         },
         security: [{ bearerAuth: [] }],
         tags: ["ask"],
-        summary: "Tanyakan informasi Polinema",
+        summary: "Ask for campus information",
         description:
-          "Menerima pesan pengguna, memilih area routing utama, dan menjawab berdasarkan knowledge base.",
+          "Accepts an Indonesian user message, selects a broad routing area, " +
+          "and returns an answer grounded in the knowledge base.",
       },
     },
     async (req, reply) => {
@@ -79,7 +80,7 @@ export async function askRoutes(app: FastifyInstance) {
       if (!authHeader || authHeader !== `Bearer ${authToken}`) {
         return reply.status(401).send({
           error: "unauthorized",
-          message: "Token tidak valid atau tidak ada.",
+          message: "The token is invalid or missing.",
         });
       }
 
@@ -92,8 +93,8 @@ export async function askRoutes(app: FastifyInstance) {
         return reply.status(503).send({
           error: "routing_unavailable",
           message:
-            "Layanan klasifikasi sedang tidak tersedia. " +
-            "Pastikan runlaya berjalan, lalu coba lagi.",
+            "The routing service is unavailable. " +
+            "Ensure that runlaya is running, then try again.",
         });
       }
 

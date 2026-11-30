@@ -23,9 +23,9 @@ export interface KnowledgeItem {
   freshness?: "static" | "semi-static" | "date-scoped" | "dynamic" | "external";
   currentInfoWarning?: boolean;
   /**
-   * Inti isi knowledge dalam 1-2 kalimat. Opsional, tapi sangat direkomendasikan:
-   * dipakai sebagai pijakan generator follow-up agar tidak mengusulkan pertanyaan
-   * yang tidak ada jawabannya. Tanpa summary, grounding memakai judul saja.
+   * The knowledge summary in one or two sentences. Optional, but strongly
+   * recommended. It grounds follow-up generation so unsupported questions are
+   * not suggested. Without a summary, only the title is used for grounding.
    */
   summary?: string;
   tags: string[];
@@ -52,16 +52,16 @@ function loadAllKnowledge(): KnowledgeItem[] {
       const item = JSON.parse(raw) as KnowledgeItem;
       if (!Array.isArray(item.routingTopics) || item.routingTopics.length === 0) {
         throw new Error(
-          `[knowledge] ${topic}/${file} harus memiliki routingTopics yang tidak kosong.`,
+          `[knowledge] ${topic}/${file} must have non-empty routingTopics.`,
         );
       }
       if (item.routingTopics.some((route) => !(TOPIC_LABELS as readonly string[]).includes(route))) {
-        throw new Error(`[knowledge] ${topic}/${file} memiliki routingTopics tidak dikenal.`);
+        throw new Error(`[knowledge] ${topic}/${file} contains an unknown routing topic.`);
       }
       if (typeof item.summary !== "string" || item.summary.trim() === "") {
         console.warn(
-          `[knowledge] ${topic}/${file} belum punya "summary". ` +
-            "Generator follow-up memakai judul saja, kualitas saran bisa menurun.",
+          `[knowledge] ${topic}/${file} has no "summary". ` +
+            "Follow-up generation will use the title only, which may reduce quality.",
         );
       }
       items.push(item);
@@ -101,9 +101,9 @@ export function formatKnowledgeForPrompt(items: KnowledgeItem[]): string {
 }
 
 /**
- * Susun katalog knowledge (judul + summary) untuk grounding generator follow-up.
- * Dikelompokkan per area routing agar batas cakupan tiap area terlihat jelas.
- * Tanpa summary, hanya judul yang tampil untuk item tersebut.
+ * Build a title-and-summary catalog for grounded follow-up generation.
+ * Group items by routing area so each area's coverage remains visible.
+ * Items without a summary expose their title only.
  */
 export function formatKnowledgeCatalog(items: KnowledgeItem[]): string {
   const groups = new Map<string, KnowledgeItem[]>();

@@ -1,112 +1,115 @@
-# Flowchart chatbot
+# Hello Polinema flowcharts
 
-Runtime menjawab pengguna sama pada kedua rancangan. Training tidak menyimpan fakta kampus ke dalam Laya dan tidak mengubah tabel keputusan.
+The runtime serves Indonesian users in both current designs. Training does not
+store campus facts in Laya or change the decision table.
 
-Routing runtime memakai satu pertanyaan `choice` yang memilih satu area broad.
-Teks instruksi dan criteria routing dijaga tetap untuk evaluasi. Teks mentah
-pengguna hanya dikirim ke router dan model jawaban sesuai alur API, bukan ke
-model jawaban sebagai instruksi yang tidak terkait knowledge.
+Runtime routing uses one `choice` question to select one broad area. Routing
+criteria and Indonesian user utterances remain unchanged for evaluation. The
+repository documentation and diagram labels use English.
 
-## Arsitektur dan alur ekspor
+## Architecture and export flow
 
-Ekspor ONNX terjadi sekali di the export machine. Laptop tidak pernah memuat PyTorch dan tidak pernah mengunduh model dari Hugging Face. Model dimuat oleh runlaya dari folder model hasil ekspor.
+ONNX export runs once on the export machine. The laptop does not load PyTorch
+or download the model from Hugging Face. runlaya loads the exported model.
 
 ```mermaid
 flowchart LR
-  subgraph the export machine["the export machine, sekali jalan"]
-    A["convaiinnovations/laya, subfolder multilingual"] --> B["laya-ts/scripts/export_onnx.py"]
-    B --> C{"verify torch vs ONNX, selisih di bawah 1e-4?"}
-    C -->|tidak| D["Ekspor gagal, jangan dilanjutkan"]
-    C -->|ya| E["encoder.onnx + encoder.onnx.data<br/>head.onnx + head.onnx.data<br/>tokenizer.json, rl_agent_config.json"]
+  subgraph export_machine["Export machine, one-time workflow"]
+    A["convaiinnovations/laya, multilingual subfolder"] --> B["laya-ts/scripts/export_onnx.py"]
+    B --> C{"Verify PyTorch versus ONNX, difference below 1e-4?"}
+    C -->|no| D["Export failed, stop"]
+    C -->|yes| E["encoder.onnx + encoder.onnx.data<br/>head.onnx + head.onnx.data<br/>tokenizer.json, rl_agent_config.json"]
   end
-  subgraph laptop["Laptop, permanen"]
-    F["hello-polinema, Fastify"] --> G["runlaya, model ONNX"]
+  subgraph laptop["Laptop, permanent runtime"]
+    F["Hello Polinema, Fastify"] --> G["runlaya, ONNX model"]
     G --> H["runlaya/models/<model-id>/"]
   end
-  E -->|"salin sekitar 1,3 GB"| H
+  E -->|"Copy approximately 1.3 GB"| H
 ```
 
-Catatan:
+Notes:
 
-- Checkpoint multilingual lebih kecil dari yang Inggris, karena mmBERT-base 322 juta parameter, bukan ModernBERT-large 421 juta.
-- Hasil ekspor enam berkas: graf `encoder.onnx` (2,6 MB) dan `head.onnx` (233 KB), bobotnya di `encoder.onnx.data` (1,23 GB) dan `head.onnx.data` (60 MB), plus `tokenizer.json` (34 MB) dan `rl_agent_config.json`. Graf dipisah dari bobot oleh `torch.onnx.export`.
-- Setelah fine-tune, langkah ini diulang dengan folder checkpoint hasil fine-tune sebagai sumber.
+- The multilingual checkpoint is smaller than the English checkpoint because
+  it uses mmBERT-base with 322 million parameters rather than ModernBERT-large
+  with 421 million parameters.
+- The export produces six files: encoder and head graphs, their external data
+  files, `tokenizer.json`, and `rl_agent_config.json`.
+- After fine-tuning, repeat the export with the new checkpoint directory.
 
-## Tanpa training
+## Runtime without training
 
-Model yang dipakai ditentukan oleh `RUNLAYA_MODEL`. Baseline taxonomy-v1 harus
-diuji pada dataset evaluasi terpisah sebelum threshold atau training diputuskan.
+The model is selected through `RUNLAYA_MODEL`. The taxonomy-v1 baseline must be
+tested on a separate evaluation dataset before a threshold or training plan is
+approved.
 
 ```mermaid
 flowchart TD
-  A["POST /v1/ask"] --> B{"Authorization Bearer valid?"}
-  B -->|tidak| C["401, Laya tidak dipanggil"]
-  B -->|ya| D["runlaya /v1/predict, satu forward pass"]
-  D --> E["Satu choice: area routing broad + luar-topik"]
-  E --> F{"Prediksi area dikenal dan bukan luar-topik?"}
-  F -->|tidak| G["Kalimat tolak tetap plus menu area"]
-  F -->|ya| H["Muat knowledge dengan routingTopics sesuai"]
-  H --> I{"Knowledge tersedia?"}
-  I -->|tidak| J["Pesan knowledge belum tersedia plus follow-up statis"]
-  I -->|ya| K["Jawab berdasarkan knowledge area"]
-  K --> L["Generate follow-up grounded atau fallback statis"]
-  L --> M["Balasan: jawaban, sumber, follow-up, status area"]
-  G --> N["Selesai, model jawaban tidak dipanggil"]
-  J --> O["Selesai"]
-  M --> P["Selesai"]
+  A["POST /v1/ask"] --> B{"Valid Bearer authorization?"}
+  B -->|no| C["401, do not call Laya"]
+  B -->|yes| D["runlaya /v1/predict, one forward pass"]
+  D --> E["One choice: broad routing area or luar-topik"]
+  E --> F{"Known area and not luar-topik?"}
+  F -->|no| G["Static Indonesian rejection message and area menu"]
+  F -->|yes| H["Load knowledge with matching routingTopics"]
+  H --> I{"Knowledge available?"}
+  I -->|no| J["Static Indonesian unavailable message and follow-up"]
+  I -->|yes| K["Answer in Indonesian from the selected knowledge"]
+  K --> L["Generate grounded Indonesian follow-up or use static fallback"]
+  L --> M["Response: answer, sources, follow-up, and area status"]
+  G --> N["Finish, do not call the answer model"]
+  J --> O["Finish"]
+  M --> P["Finish"]
 ```
 
-Demo pertama boleh menggunakan fallback isi knowledge tanpa Gemini. Model jawaban dipakai setelah area routing dan knowledge yang dimuat terbukti.
+The first demo may use the raw knowledge fallback without Gemini. Use the
+answer model after routing and loaded knowledge have been verified.
 
-## Dengan training
+## Runtime with training
 
-Training terjadi di luar permintaan pengguna. Dataset dan evaluasi harus memakai
-snapshot taxonomy yang sama, dan perubahan broad area menjadi taxonomy baru.
-Notebook resmi selalu mulai dari model dasar, bukan dari checkpoint hasil
-fine-tune sebelumnya. Setelah bobot baru dipasang, criteria dan ambang diukur
-ulang pada validasi.
+Training happens outside user requests. The dataset and evaluation must use the
+same taxonomy snapshot. Any broad-area change creates a new taxonomy version.
 
 ```mermaid
 flowchart TD
-  A["Dataset taxonomy-v1 yang sudah dibekukan"] --> B["Split train, validasi, test independen"]
-  B --> C["Fine-tune di Kaggle 2x T4"]
-  C --> D["Folder checkpoint"]
-  D --> E["Ekspor ONNX sekali di the export machine"]
-  E --> F["Ukur criteria dan ambang ulang pada validasi"]
-  F --> G["Pasang model fine-tuned di runlaya"]
+  A["Frozen taxonomy-v1 dataset"] --> B["Independent train, validation, and test split"]
+  B --> C["Fine-tune on Kaggle 2x T4"]
+  C --> D["Checkpoint directory"]
+  D --> E["Export ONNX once on the export machine"]
+  E --> F["Re-measure criteria and threshold on validation"]
+  F --> G["Install the fine-tuned model in runlaya"]
   G --> H["POST /v1/ask"]
-  H --> I["Satu choice taxonomy-v1"]
-  I --> J["Pilih satu area routing atau luar-topik"]
-  J --> K["Knowledge item dengan routingTopics sesuai"]
-  K --> L["Jawaban grounded dan follow-up"]
-  L --> M["Evaluasi pada test independen yang sama"]
+  H --> I["One taxonomy-v1 choice"]
+  I --> J["Select one routing area or luar-topik"]
+  J --> K["Knowledge items with matching routingTopics"]
+  K --> L["Grounded Indonesian answer and follow-up"]
+  L --> M["Evaluate on the same independent test set"]
 ```
 
-## Keputusan format routing
+## Routing format decision
 
-Runtime dan evaluasi taxonomy-v1 memakai satu `choice`, bukan beberapa `noul`
-independen. `choice` mengembalikan satu pemenang, sehingga pertanyaan
-multi-topik dirutekan ke area dominan. `luar-topik` menjadi salah satu pilihan
-untuk penolakan.
+Runtime and taxonomy-v1 evaluation use one `choice`, not several independent
+`noul` questions. `choice` returns one winner, so multi-topic questions route
+to the dominant area. `luar-topik` is one of the choices for rejection.
 
-`noul` tetap tersedia di runlaya dan catatan eksperimen lama, tetapi hasil
-historis `noul` tidak boleh dibandingkan langsung dengan runtime taxonomy-v1.
+`noul` remains available in runlaya and historical experiment notes, but the
+historical `noul` result must not be compared directly with taxonomy-v1 runtime.
 
 ```mermaid
 flowchart TD
-  A["Dataset taxonomy-v1"] --> B["Uji choice dengan criteria taxonomy-v1"]
-  B --> C{"Area dominan tepat dan luar-topik tertolak?"}
-  C -->|ya| D["Bekukan snapshot dan gunakan untuk baseline"]
-  C -->|tidak| E["Perbaiki dataset atau criteria, lalu evaluasi ulang"]
-  D --> F["Fine-tune hanya jika error sistem membenarkannya"]
+  A["Taxonomy-v1 dataset"] --> B["Evaluate choice with taxonomy-v1 criteria"]
+  B --> C{"Correct dominant area and off-topic rejection?"}
+  C -->|yes| D["Freeze the snapshot and use it as the baseline"]
+  C -->|no| E["Revise the dataset or criteria, then evaluate again"]
+  D --> F["Fine-tune only when the error analysis justifies it"]
 ```
 
-## Yang tidak berubah
+## Invariants
 
-- Fakta kampus tetap berada di knowledge layer, bukan di model Laya.
-- `choice` tetap memilih satu area dominan, sedangkan detail dapat lintas area
-  melalui `routingTopics`.
-- Model jawaban hanya memakai knowledge yang dipilih dan sumber resminya.
-- Pertanyaan di luar topik ditolak oleh kode, bukan oleh model generatif.
-- Angka akhir evaluasi hanya berasal dari test independen setelah taxonomy dan
-  criteria dibekukan.
+- Campus facts remain in the knowledge layer, not in Laya.
+- `choice` selects one dominant area, while detail can cross areas through
+  `routingTopics`.
+- The answer model uses only the selected knowledge and its official sources.
+- Off-topic messages are rejected by application logic, not by the generative
+  answer model.
+- Final evaluation numbers come only from an independent test set after the
+  taxonomy and criteria are frozen.

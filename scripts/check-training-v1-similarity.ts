@@ -2,10 +2,10 @@ import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 /**
- * Pemeriksaan kemiripan teks satu batch kandidat.
- * Membandingkan item di dalam batch, terhadap batch lain di pool, serta
- * terhadap pilot dan evaluation set.
- * Pemakaian: node scripts/check-training-v1-similarity.ts [batch-001]
+ * Check text similarity for one candidate batch.
+ * Compare items within the batch, against other pool batches, and against
+ * the pilot and evaluation sets.
+ * Usage: node scripts/check-training-v1-similarity.ts [batch-001]
  */
 
 type Item = { id: string; text: string; label?: string | null };
@@ -21,7 +21,7 @@ const BASE_EXTERNAL_PATHS = [
   fileURLToPath(new URL("../data/routing-evaluation-v1.json", import.meta.url)),
 ];
 
-/** Ambang Jaccard untuk menandai pasangan yang perlu dibaca manusia. */
+/** Jaccard threshold for pairs that require human review. */
 const THRESHOLD = 0.7;
 
 const STOPWORDS = new Set([
@@ -64,7 +64,7 @@ async function otherBatchPaths(): Promise<string[]> {
 
 async function main(): Promise<void> {
   const candidate = loadItems(await readFile(DATA_PATH, "utf8"));
-  if (candidate.length === 0) throw new Error(`Data batch kosong atau tidak ditemukan: ${DATA_PATH}`);
+  if (candidate.length === 0) throw new Error(`Batch data is empty or missing: ${DATA_PATH}`);
 
   const otherBatches = await otherBatchPaths();
   const external: Item[] = [];
@@ -115,9 +115,9 @@ async function main(): Promise<void> {
   }
 
   if (internalPairs.length > 0 || externalPairs.length > 0) {
-    console.log("\nTindakan: baca pasangan di atas sebelum freeze dataset.");
+    console.log("\nAction: review the pairs above before freezing the dataset.");
   } else {
-    console.log("\nTidak ada pasangan di atas ambang. Pemeriksaan makna tetap dilakukan manusia.");
+    console.log("\nNo pairs exceeded the threshold. Human semantic review is still required.");
   }
 }
 

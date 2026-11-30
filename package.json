@@ -1,7 +1,7 @@
 {
   "name": "hello-polinema",
   "version": "0.1.0",
-  "description": "Chatbot informasi Politeknik Negeri Malang: routing topik Laya, kartu statis, lalu peringkas.",
+  "description": "Hello Polinema: an Indonesian-language campus information chatbot with Laya routing, curated knowledge, and grounded answers.",
   "type": "module",
   "private": true,
   "license": "Apache-2.0",

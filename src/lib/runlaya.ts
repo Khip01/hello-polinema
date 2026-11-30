@@ -1,13 +1,13 @@
 /**
- * Client untuk inference API runlaya (lihat repo runlaya).
- * hello-polinema tidak lagi menjalankan Laya sendiri; routing area broad
- * dilakukan lewat POST /v1/predict, sehingga model bisa diganti tanpa
- * mengubah kode chatbot.
+ * Client for the runlaya inference API (see the runlaya repository).
+ * hello-polinema does not run Laya directly. Broad-area routing is handled
+ * through POST /v1/predict, so the model can change without changing the
+ * chatbot runtime.
  *
  * Env:
- *   RUNLAYA_URL    base URL runlaya (default http://localhost:3000)
- *   RUNLAYA_TOKEN  Bearer token, sama dengan API_TOKEN di runlaya
- *   RUNLAYA_MODEL  model_id yang dipakai (default laya-base)
+ *   RUNLAYA_URL    runlaya base URL (default http://localhost:3000)
+ *   RUNLAYA_TOKEN  Bearer token matching API_TOKEN in runlaya
+ *   RUNLAYA_MODEL  model ID to use (default laya-base)
  */
 
 import { logUpstream, logError } from "./tui-log.ts";
@@ -75,23 +75,23 @@ async function post<T>(path: string, body: unknown, timeoutMs = 120_000): Promis
   } catch (err) {
     logError(`RUNLAYA ${path}`, err);
     throw new Error(
-      `Layanan runlaya tidak terjangkau di ${baseUrl()}. ` +
-        `Pastikan runlaya sudah berjalan (./run). ` +
-        `Detail: ${err instanceof Error ? err.message : String(err)}`,
+      `The runlaya service is unreachable at ${baseUrl()}. ` +
+        `Ensure that runlaya is running (./run). ` +
+        `Details: ${err instanceof Error ? err.message : String(err)}`,
     );
   }
 
   const text = await res.text();
   if (!res.ok) {
     logError(`RUNLAYA ${path}`, `status ${res.status}: ${text}`);
-    throw new Error(`runlaya ${path} mengembalikan ${res.status}: ${text}`);
+    throw new Error(`runlaya ${path} returned ${res.status}: ${text}`);
   }
   const parsed = JSON.parse(text) as T;
   logUpstream(`RUNLAYA ${path}`, `model ${String((body as Record<string, unknown>)["model"] ?? "?")}`, Date.now() - t0, parsed);
   return parsed;
 }
 
-/** Prediksi satu teks dengan konfigurasi pertanyaan apa pun. */
+/** Predict one text with an arbitrary question configuration. */
 export async function predict(
   text: string,
   questions: Record<string, RunlayaQuestion>,
@@ -100,7 +100,7 @@ export async function predict(
   return post<RunlayaPredictResponse>("/v1/predict", { model, text, questions });
 }
 
-/** Prediksi banyak teks sekaligus. Urutan hasil sama dengan urutan teks. */
+/** Predict multiple texts. Results preserve the input order. */
 export async function predictBatch(
   texts: string[],
   questions: Record<string, RunlayaQuestion>,
@@ -127,7 +127,7 @@ export interface RunlayaModelInfo {
   missingFiles: string[];
 }
 
-/** Daftar model terpasang di runlaya. */
+/** List models registered with runlaya. */
 export async function listModels(): Promise<RunlayaModelInfo[]> {
   let res: Response;
   try {
@@ -137,11 +137,11 @@ export async function listModels(): Promise<RunlayaModelInfo[]> {
     });
   } catch (err) {
     throw new Error(
-      `Layanan runlaya tidak terjangkau di ${baseUrl()}. ` +
-        `Detail: ${err instanceof Error ? err.message : String(err)}`,
+      `The runlaya service is unreachable at ${baseUrl()}. ` +
+        `Details: ${err instanceof Error ? err.message : String(err)}`,
     );
   }
   const text = await res.text();
-  if (!res.ok) throw new Error(`runlaya /v1/models mengembalikan ${res.status}: ${text}`);
+  if (!res.ok) throw new Error(`runlaya /v1/models returned ${res.status}: ${text}`);
   return (JSON.parse(text) as { models: RunlayaModelInfo[] }).models;
 }

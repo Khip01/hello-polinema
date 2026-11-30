@@ -1,10 +1,10 @@
 #!/bin/sh
-# Siapkan lingkungan ekspor ONNX, sepenuhnya di dalam folder ini.
+# Prepare the ONNX export environment entirely inside this folder.
 #
-#   ./setup.sh     # sekali, sebelum ./run.sh
+#   ./setup.sh     # once, before ./run.sh
 #
-# Semua tulisan masuk .local/ dan .venv/ di folder ini. Tidak menyentuh ~,
-# tidak menulis shell rc, tidak butuh sudo. Hapus folder ini = bersih semua.
+# All files are stored in .local/ and .venv/ in this folder. The script does
+# not touch the user home, modify shell startup files, or require sudo.
 set -eu
 
 cd "$(dirname "$0")"
@@ -14,53 +14,53 @@ LOCAL="$PWD/.local"
 
 mkdir -p "$LOCAL/bin"
 
-echo "==> Memeriksa uv"
+echo "==> Checking uv"
 if [ -x "$LOCAL/bin/uv" ]; then
-  echo "    uv sudah ada di .local/bin"
+  echo "    uv already exists in .local/bin"
 else
-  echo "    memasang uv ke .local/bin (tidak menyentuh ~, tidak mengubah PATH)"
-  # UV_INSTALL_DIR: taruh binary di dalam proyek.
-  # UV_NO_MODIFY_PATH: installer tidak menulis shell rc dan tidak mengubah PATH.
+  echo "    installing uv into .local/bin (no home or PATH changes)"
+  # UV_INSTALL_DIR: place the binary inside the project.
+  # UV_NO_MODIFY_PATH: do not write shell startup files or modify PATH.
   curl -LsSf https://astral.sh/uv/install.sh \
     | UV_INSTALL_DIR="$LOCAL/bin" UV_NO_MODIFY_PATH=1 sh
 fi
 PATH="$LOCAL/bin:$PATH"
 export PATH
 
-echo "==> Memeriksa Python $PYTHON_VERSION milik uv"
+echo "==> Checking uv-managed Python $PYTHON_VERSION"
 export UV_PYTHON_INSTALL_DIR="$LOCAL/python"
 export UV_CACHE_DIR="$LOCAL/cache"
 if [ -d "$LOCAL/python" ] && [ -n "$(find "$LOCAL/python" -maxdepth 1 -mindepth 1 2>/dev/null)" ]; then
-  echo "    sudah terpasang di .local/python"
+  echo "    already installed in .local/python"
 else
   uv python install "$PYTHON_VERSION"
 fi
 
-echo "==> Menyiapkan venv .venv"
+echo "==> Preparing .venv virtual environment"
 if [ -d .venv ] && [ ! -x .venv/bin/python ]; then
-  echo "GAGAL: .venv ada tapi tidak berisi venv yang valid." >&2
-  echo "       Hapus .venv, lalu jalankan ulang." >&2
+  echo "ERROR: .venv exists but is not a valid virtual environment." >&2
+  echo "       Remove .venv and run the setup again." >&2
   exit 1
 fi
 if [ ! -d .venv ]; then
   uv venv --python "$PYTHON_VERSION" .venv
 else
-  echo "    .venv sudah ada, dipakai apa adanya"
+  echo "    .venv already exists, reusing it"
 fi
 
 PYVER="$(.venv/bin/python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
 cat <<EOF
 
-SELESAI. Lingkungan siap, semuanya di dalam folder ini:
+DONE. The environment is ready, entirely inside this folder:
 
   .local/bin/uv      uv binary
-  .local/python/     Python $PYVER milik uv
-  .local/cache/      cache uv
-  .venv/             virtualenv Python $PYVER
+  .local/python/     uv-managed Python $PYVER
+  .local/cache/      uv cache
+  .venv/             Python $PYVER virtual environment
 
-Langkah berikutnya:
+Next step:
 
   ./run.sh
 
-Membongkar semua ini: rm -rf .local .venv (atau hapus folder proyek).
+Remove everything with: rm -rf .local .venv (or delete this project folder).
 EOF

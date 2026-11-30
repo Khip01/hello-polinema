@@ -216,7 +216,7 @@ export function logError(where: string, err: unknown): void {
 }
 
 // ---------------------------------------------------------------
-// Laya model call logging
+// Laya model-call logging
 // ---------------------------------------------------------------
 
 function describeCriteria(criteria: unknown): string {

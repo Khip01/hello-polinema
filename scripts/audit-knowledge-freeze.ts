@@ -1,20 +1,22 @@
 /**
- * Audit kesiapan beku knowledge (advisory, exit 1 bila kriteria wajib gagal).
+ * Audit knowledge-freeze readiness (advisory; exits with 1 when a hard
+ * criterion fails).
  *
- * Kriteria wajib:
- *   K1 field wajib lengkap (id, title, topic, routingTopics, summary, content,
- *      source, retrievedAt, lastReviewed).
- *   K2 `source` harus menunjuk halaman yang benar-benar tersimpan di snapshot
- *      bertanggal. Tanpa ini klaim knowledge tidak bisa diaudit ulang.
- *   K3 id unik.
- *   K4 item `date-scoped` atau `dynamic` wajib `currentInfoWarning: true`.
+ * Hard criteria:
+ *   K1 required fields are complete (id, title, topic, routingTopics, summary,
+ *      content, source, retrievedAt, lastReviewed).
+ *   K2 `source` points to a page stored in the dated snapshot. Without this,
+ *      the knowledge claim cannot be audited again.
+ *   K3 IDs are unique.
+ *   K4 `date-scoped` and `dynamic` items require `currentInfoWarning: true`.
  *
- * Kriteria saran (peringatan, tidak menggagalkan):
- *   S1 `content` minimal 300 karakter, karena item pendek biasanya hanya
- *      menyebut kategori, bukan subjek.
- *   S2 `summary` menyatakan batas cakupan dengan kalimat "Tidak memuat".
+ * Advisory criteria:
+ *   S1 `content` is at least 300 characters because short items often name
+ *      only a category rather than the requested subject.
+ *   S2 `summary` states a coverage boundary with the Indonesian phrase
+ *      "Tidak memuat".
  *
- * Jalankan: npm run audit:knowledge:freeze
+ * Run: npm run audit:knowledge:freeze
  */
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -117,19 +119,19 @@ for (const { file, item } of items) {
   }
 
   const previous = seen.get(item.id);
-  if (previous) k1.push(`${file}: id duplikat dengan ${previous}`);
+  if (previous) k1.push(`${file}: duplicate ID with ${previous}`);
   else seen.set(item.id, file);
 }
 
 const groups: Array<{ code: string; label: string; items: string[]; hard: boolean }> = [
-  { code: "K1", label: "Field wajib dan id unik", items: k1, hard: true },
-  { code: "K2", label: "Sumber ada di snapshot", items: k2, hard: true },
-  { code: "K3", label: "Item date-scoped wajib currentInfoWarning", items: k4, hard: true },
-  { code: "S1", label: `Content minimal ${MIN_CONTENT} karakter`, items: s1, hard: false },
-  { code: "S2", label: "Summary menyatakan batas cakupan", items: s2, hard: false },
+  { code: "K1", label: "Required fields and unique IDs", items: k1, hard: true },
+  { code: "K2", label: "Sources exist in the snapshot", items: k2, hard: true },
+  { code: "K3", label: "Date-scoped items require currentInfoWarning", items: k4, hard: true },
+  { code: "S1", label: `Content is at least ${MIN_CONTENT} characters`, items: s1, hard: false },
+  { code: "S2", label: "Summary states a coverage boundary", items: s2, hard: false },
 ];
 
-console.log(`audit knowledge freeze: ${items.length} item, ${urls.size} halaman snapshot`);
+console.log(`knowledge freeze audit: ${items.length} items, ${urls.size} snapshot pages`);
 console.log("");
 
 let hardFail = 0;
@@ -137,14 +139,14 @@ for (const group of groups) {
   const status = group.items.length === 0 ? "PASS" : group.hard ? "FAIL" : "WARN";
   console.log(`${status}  ${group.code}  ${group.label}  (${group.items.length})`);
   for (const line of group.items.slice(0, 40)) console.log(`        ${line}`);
-  if (group.items.length > 40) console.log(`        ... dan ${group.items.length - 40} lainnya`);
+  if (group.items.length > 40) console.log(`        ... and ${group.items.length - 40} more`);
   if (group.hard && group.items.length > 0) hardFail += 1;
 }
 
 console.log("");
 if (hardFail > 0) {
-  console.log(`Belum siap beku: ${hardFail} kriteria wajib gagal.`);
+  console.log(`Not ready for freeze: ${hardFail} hard criteria failed.`);
   process.exitCode = 1;
 } else {
-  console.log("Kriteria wajib lulus. Sisa peringatan ditinjau manusia sebelum beku.");
+  console.log("Hard criteria passed. A human should review remaining warnings before freeze.");
 }

@@ -2,8 +2,8 @@ import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 /**
- * Validasi struktur satu batch kandidat training.
- * Pemakaian: node scripts/validate-training-v1-batch.ts [batch-001]
+ * Validate the structure of one candidate training batch.
+ * Usage: node scripts/validate-training-v1-batch.ts [batch-001]
  */
 
 type PilotLabel =
@@ -63,7 +63,7 @@ const GROUPS: CandidateGroup[] = ["in-scope", "out-of-scope", "hard-negative"];
 const STYLES = new Set(["formal", "semi-formal", "sehari-hari", "telegraphic", "typo", "campur-jawa"]);
 const STATUSES = ["candidate_pending_quality_review", "candidate_quality_reviewed_pending_freeze"];
 
-/** Target komposisi per batch. Batch baru boleh berbeda, ubah di sini. */
+/** Target composition per batch. Change this when a new batch differs. */
 const TARGET = {
   totalItems: 80,
   itemsPerLabel: 10,
@@ -100,7 +100,7 @@ async function main(): Promise<void> {
   try {
     raw = await readFile(DATA_PATH, "utf8");
   } catch {
-    fail(`Data batch tidak ditemukan: ${DATA_PATH}`);
+    fail(`Batch data not found: ${DATA_PATH}`);
   }
 
   const candidate = JSON.parse(raw) as Partial<CandidateDataset>;
@@ -113,25 +113,25 @@ async function main(): Promise<void> {
   }
 
   if (!candidate.meta || candidate.meta.taxonomy_version !== "taxonomy-v1") {
-    fail("Batch harus memiliki meta.taxonomy_version = taxonomy-v1.");
+    fail("The batch must set meta.taxonomy_version to taxonomy-v1.");
   }
   if (!String(candidate.meta.dataset_version).startsWith("training-v1-candidate-")) {
-    fail("meta.dataset_version harus diawali training-v1-candidate-.");
+    fail("meta.dataset_version must start with training-v1-candidate-.");
   }
   if (!STATUSES.includes(candidate.meta.status)) {
-    fail(`Status batch tidak dikenal: ${candidate.meta.status}`);
+    fail(`Unknown batch status: ${candidate.meta.status}`);
   }
   if (typeof candidate.meta.generated_by !== "string" || candidate.meta.generated_by.trim() === "") {
-    fail("Batch harus mencatat meta.generated_by (model pembuat).");
+    fail("The batch must record meta.generated_by (the generating model).");
   }
   if (!Array.isArray(candidate.meta.reviewed_by) || candidate.meta.reviewed_by.length === 0) {
-    fail("Batch harus mencatat meta.reviewed_by minimal satu pemeriksa.");
+    fail("The batch must record at least one meta.reviewed_by reviewer.");
   }
   if (typeof candidate.meta.review_independence !== "string" || candidate.meta.review_independence.trim() === "") {
-    fail("Batch harus mencatat meta.review_independence (jenis pemeriksaan).");
+    fail("The batch must record meta.review_independence (review type).");
   }
   if (!Array.isArray(candidate.items) || candidate.items.length !== TARGET.totalItems) {
-    fail(`Batch ${BATCH} harus memiliki tepat ${TARGET.totalItems} item.`);
+    fail(`Batch ${BATCH} must contain exactly ${TARGET.totalItems} items.`);
   }
 
   const errors: string[] = [];
@@ -147,22 +147,22 @@ async function main(): Promise<void> {
   for (const [index, item] of candidate.items.entries()) {
     const name = item?.id || `item-${index + 1}`;
     if (!item || typeof item !== "object") {
-      errors.push(`${name}: bukan objek`);
+      errors.push(`${name}: expected an object`);
       continue;
     }
-    if (!item.id || ids.has(item.id)) errors.push(`${name}: ID kosong atau duplikat`);
-    if (!item.text || texts.has(item.text)) errors.push(`${name}: teks kosong atau duplikat`);
-    if (externalIds.has(item.id)) errors.push(`${name}: ID bertabrakan dengan pilot/evaluation set atau batch lain`);
-    if (externalTexts.has(item.text)) errors.push(`${name}: teks bertabrakan dengan pilot/evaluation set atau batch lain`);
-    if (!isLabel(item.label)) errors.push(`${name}: label tidak sah`);
-    if (!GROUPS.includes(item.group)) errors.push(`${name}: group tidak sah`);
-    if (!STYLES.has(item.style)) errors.push(`${name}: style tidak sah`);
-    if (!item.source) errors.push(`${name}: source kosong`);
+    if (!item.id || ids.has(item.id)) errors.push(`${name}: empty or duplicate ID`);
+    if (!item.text || texts.has(item.text)) errors.push(`${name}: empty or duplicate text`);
+    if (externalIds.has(item.id)) errors.push(`${name}: ID collides with a pilot, evaluation, or other batch item`);
+    if (externalTexts.has(item.text)) errors.push(`${name}: text collides with a pilot, evaluation, or other batch item`);
+    if (!isLabel(item.label)) errors.push(`${name}: invalid label`);
+    if (!GROUPS.includes(item.group)) errors.push(`${name}: invalid group`);
+    if (!STYLES.has(item.style)) errors.push(`${name}: invalid style`);
+    if (!item.source) errors.push(`${name}: empty source`);
     if (item.group === "hard-negative" && (!isLabel(item.confusable_with) || item.confusable_with === item.label)) {
-      errors.push(`${name}: hard-negative harus memiliki confusable_with yang berbeda dan sah`);
+      errors.push(`${name}: hard-negative must have a different valid confusable_with label`);
     }
     if (item.group !== "hard-negative" && item.confusable_with !== undefined) {
-      errors.push(`${name}: confusable_with hanya boleh pada hard-negative`);
+      errors.push(`${name}: confusable_with is allowed only for hard-negative items`);
     }
     ids.add(item.id);
     texts.add(item.text);
@@ -177,20 +177,20 @@ async function main(): Promise<void> {
 
   for (const label of LABELS) {
     if (counts.get(label) !== TARGET.itemsPerLabel) {
-      errors.push(`${label}: harus ${TARGET.itemsPerLabel} item, ditemukan ${counts.get(label)}`);
+      errors.push(`${label}: expected ${TARGET.itemsPerLabel} items, found ${counts.get(label)}`);
     }
     if (hardNegativeCounts.get(label) !== TARGET.hardNegativePerLabel) {
-      errors.push(`${label}: harus ${TARGET.hardNegativePerLabel} hard-negative, ditemukan ${hardNegativeCounts.get(label)}`);
+      errors.push(`${label}: expected ${TARGET.hardNegativePerLabel} hard-negative items, found ${hardNegativeCounts.get(label)}`);
     }
   }
   if (groups.get("in-scope") !== TARGET.inScope) {
-    errors.push(`in-scope: harus ${TARGET.inScope}, ditemukan ${groups.get("in-scope")}`);
+    errors.push(`in-scope: expected ${TARGET.inScope}, found ${groups.get("in-scope")}`);
   }
   if (groups.get("out-of-scope") !== TARGET.outOfScope) {
-    errors.push(`out-of-scope: harus ${TARGET.outOfScope}, ditemukan ${groups.get("out-of-scope")}`);
+    errors.push(`out-of-scope: expected ${TARGET.outOfScope}, found ${groups.get("out-of-scope")}`);
   }
   if (groups.get("hard-negative") !== TARGET.hardNegative) {
-    errors.push(`hard-negative: harus ${TARGET.hardNegative}, ditemukan ${groups.get("hard-negative")}`);
+    errors.push(`hard-negative: expected ${TARGET.hardNegative}, found ${groups.get("hard-negative")}`);
   }
 
   if (errors.length > 0) {

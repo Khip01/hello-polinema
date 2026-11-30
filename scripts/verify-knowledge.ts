@@ -1,12 +1,12 @@
 /**
- * Pemeriksaan knowledge base (advisory).
+ * Knowledge-base verification (advisory).
  *
- * - Error: field wajib kosong (id, title, topic, routingTopics, tags, content,
- *   source) atau nilai routingTopics tidak dikenal. Exit code 1.
- * - Peringatan: summary kosong. Summary bersifat opsional, tapi sangat
- *   direkomendasikan untuk mengurangi halusinasi follow-up. Exit code 0.
+ * - Error: a required field is empty (id, title, topic, routingTopics, tags,
+ *   content, source), or routingTopics contains an unknown value. Exit code 1.
+ * - Warning: summary is empty. Summary is optional but strongly recommended
+ *   to reduce unsupported follow-up suggestions. Exit code 0.
  *
- * Jalankan: npm run verify:knowledge
+ * Run: npm run verify:knowledge
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -55,12 +55,12 @@ for (const topic of topics) {
     try {
       parsed = JSON.parse(readFileSync(join(topicDir, file), "utf-8"));
     } catch {
-      errors.push(`${rel}: JSON tidak valid`);
+      errors.push(`${rel}: invalid JSON`);
       continue;
     }
 
     if (typeof parsed !== "object" || parsed === null) {
-      errors.push(`${rel}: isi bukan objek JSON`);
+      errors.push(`${rel}: JSON root is not an object`);
       continue;
     }
 
@@ -72,12 +72,12 @@ for (const topic of topics) {
         value === undefined ||
         (typeof value === "string" && value.trim() === "") ||
         (Array.isArray(value) && value.length === 0);
-      if (empty) errors.push(`${rel}: field "${key}" kosong`);
+      if (empty) errors.push(`${rel}: field "${key}" is empty`);
     }
 
     const topicValue = item["topic"];
     if (typeof topicValue !== "string" || topicValue.trim() === "") {
-      errors.push(`${rel}: topic detail harus berupa string`);
+      errors.push(`${rel}: detail topic must be a string`);
     }
 
     const routingTopics = item["routingTopics"];
@@ -86,19 +86,19 @@ for (const topic of topics) {
       routingTopics.length === 0 ||
       routingTopics.some((route) => typeof route !== "string" || !TOPIC_LABELS.includes(route))
     ) {
-      errors.push(`${rel}: routingTopics harus berisi label yang dikenal`);
+      errors.push(`${rel}: routingTopics must contain known labels`);
     }
 
     const summary = item["summary"];
     if (typeof summary !== "string" || summary.trim() === "") {
-      warnings.push(`${rel}: belum ada "summary", generator follow-up memakai judul saja`);
+      warnings.push(`${rel}: missing "summary"; follow-up generation will use the title only`);
     }
 
     if (item["currentInfoWarning"] === true) {
       for (const key of ["retrievedAt", "lastReviewed", "reviewInterval", "freshness"]) {
         const value = item[key];
         if (typeof value !== "string" || value.trim() === "") {
-          errors.push(`${rel}: ${key} wajib diisi saat currentInfoWarning=true`);
+          errors.push(`${rel}: ${key} is required when currentInfoWarning=true`);
         }
       }
     }
@@ -106,19 +106,19 @@ for (const topic of topics) {
 }
 
 console.log(`Knowledge base: ${KNOWLEDGE_DIR}`);
-console.log(`Diperiksa: ${total} file (${topics.length} folder topik)`);
-console.log(`Error: ${errors.length}, peringatan: ${warnings.length}`);
+console.log(`Checked: ${total} files (${topics.length} topic folders)`);
+console.log(`Errors: ${errors.length}, warnings: ${warnings.length}`);
 
 for (const line of errors) console.log(`ERROR   ${line}`);
 for (const line of warnings) console.log(`WARNING ${line}`);
 
 if (errors.length > 0) {
-  console.log("\nKnowledge base TIDAK lolos. Perbaiki error di atas.");
+  console.log("\nKnowledge base verification FAILED. Fix the errors above.");
   process.exit(1);
 }
 
 if (warnings.length > 0) {
-  console.log('\nKnowledge base valid. Tambahkan "summary" pada file di atas untuk hasil follow-up terbaik.');
+  console.log('\nKnowledge base is valid. Add "summary" to the files above for better follow-up generation.');
 } else {
-  console.log("\nKnowledge base lengkap. Semua file punya summary.");
+  console.log("\nKnowledge base is complete. Every file has a summary.");
 }

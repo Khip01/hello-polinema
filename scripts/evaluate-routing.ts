@@ -91,7 +91,7 @@ function printMatrix(method: string, matrix: Matrix): void {
     const total = LABELS.reduce((s, p) => s + (matrix[l]?.[p] ?? 0), 0);
     const correct = matrix[l]?.[l] ?? 0;
     const pct = total > 0 ? ((correct / total) * 100).toFixed(0) : "0";
-    console.log(`  ${l.padEnd(pad)} ${correct}/${total} benar (${pct}%)`);
+    console.log(`  ${l.padEnd(pad)} ${correct}/${total} correct (${pct}%)`);
   }
 }
 
@@ -102,7 +102,7 @@ async function main(): Promise<void> {
   let noulCorrect = 0;
   let choiceCorrect = 0;
 
-  console.log(`Model: ${model} lewat API runlaya`);
+  console.log(`Model: ${model} through the runlaya API`);
   const outputs = await predictBatch(
     cases.map((item) => item.text),
     { ...NOUL_QUESTIONS, topic_choice: CHOICE_QUESTION },
@@ -146,7 +146,7 @@ async function main(): Promise<void> {
   await mkdir(fileURLToPath(new URL("../data/results/", import.meta.url)), { recursive: true });
   await writeFile(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 
-  console.log(`\nDataset: ${cases.length} kalimat`);
+  console.log(`\nDataset: ${cases.length} utterances`);
   console.log(`noul:   ${noulCorrect}/${cases.length} (${(report.summary.noulAccuracy * 100).toFixed(1)}%)`);
   console.log(`choice: ${choiceCorrect}/${cases.length} (${(report.summary.choiceAccuracy * 100).toFixed(1)}%)`);
 
@@ -159,6 +159,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error("GAGAL:", error);
+  console.error("ERROR:", error);
   process.exit(1);
 });

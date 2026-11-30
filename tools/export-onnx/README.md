@@ -1,263 +1,209 @@
-# Ekspor ONNX
+# ONNX export
 
-Mengubah checkpoint Laya menjadi format ONNX yang dibaca `laya-ts` di proyek
-TypeScript. Dijalankan **sekali per checkpoint**, di the export machine, bukan di laptop.
+Convert a Laya checkpoint to ONNX for the TypeScript inference runtime. Run
+this workflow once per checkpoint on the export machine, not on the laptop.
 
-Hasilnya enam berkas di `model-ml/`, hasil ekspor pertama yang terverifikasi:
+The first verified export produces six files in `model-ml/`:
 
-| Berkas | Ukuran | Isi |
-|---|---|---|
-| `encoder.onnx` | 2,6 MB | Graf encoder saja |
-| `encoder.onnx.data` | 1,23 GB | Bobot encoder, external data |
-| `head.onnx` | 233 KB | Graf decision head |
-| `head.onnx.data` | 60 MB | Bobot head |
-| `tokenizer.json` | 34 MB | Tokenizer mmBERT |
-| `rl_agent_config.json` | 472 B | Konfigurasi head dan temperatur |
+| File | Size | Contents |
+|---|---:|---|
+| `encoder.onnx` | 2.6 MB | Encoder graph |
+| `encoder.onnx.data` | 1.23 GB | External encoder weights |
+| `head.onnx` | 233 KB | Decision-head graph |
+| `head.onnx.data` | 60 MB | External head weights |
+| `tokenizer.json` | 34 MB | mmBERT tokenizer |
+| `rl_agent_config.json` | 472 B | Head and temperature configuration |
 
-`torch.onnx.export` memisahkan graf dan bobot: berkas `.onnx` hanya graf,
-bobot ikut berkas `.data` di sebelahnya. `laya-ts` memuat keduanya. Total
-sekitar 1,3 GB.
+`torch.onnx.export` keeps the graph in `.onnx` files and stores the weights in
+adjacent `.data` files. The total export is approximately 1.3 GB.
 
-## Cara pakai
+## Usage
 
-Butuh Python 3.10 sampai 3.13 **di dalam venv**, dan koneksi ke
-`huggingface.co`.
+Use Python 3.10 through 3.13 inside a project-local virtual environment and a
+connection to `huggingface.co`.
 
 ```sh
 cd tools/export-onnx
-./setup.sh    # sekali: uv + Python 3.12 + venv, semua di dalam folder ini
-./run.sh      # tiap ekspor: torch, laya, ekspor, gerbang mutu, lock
+./setup.sh    # once: uv, Python 3.12, and the virtual environment
+./run.sh      # each export: dependencies, export, quality gate, and lock file
 ```
 
-`setup.sh` menyiapkan lingkungan tanpa sudo dan tanpa menyentuh `~`. Python
-sistem dibiarkan apa adanya, karena venv memakai Python 3.12 milik `uv`.
+`setup.sh` prepares the environment without `sudo`, without modifying shell
+startup files, and without writing to the user home directory. The system
+Python installation is not changed.
 
-`run.sh` melanjutkan sisanya: memeriksa versi Python di dalam venv, memasang
-torch CPU, memasang `laya[onnx]`, menjalankan ekspor, memeriksa gerbang mutu,
-dan mengunci versi ke `requirements.lock.txt`.
+`run.sh` checks the virtual-environment Python version, installs CPU-only
+PyTorch, installs `laya[onnx]`, runs the export, verifies the quality gate, and
+writes `requirements.lock.txt`.
 
-### Semua project-scoped
+### Project-scoped environment
 
-Seluruh lingkungan hidup di dalam folder ini, supaya di server bersama tidak
-ada residu di home. Hapus folder ini = bersih semua.
+All temporary files stay in this folder so deleting it removes the complete
+export environment.
 
-| Komponen | Lokasi | Diatur lewat |
+| Component | Location | Controlled by |
 |---|---|---|
-| Binary `uv` | `.local/bin/uv` | `UV_INSTALL_DIR` |
-| Python 3.12 milik uv | `.local/python/` | `UV_PYTHON_INSTALL_DIR` |
-| Cache uv | `.local/cache/` | `UV_CACHE_DIR` |
-| Cache pip | `.local/pip-cache/` | `PIP_CACHE_DIR` di `run.sh` |
-| Cache Hugging Face | `.local/hf/` | `HF_HOME` di `run.sh` |
-| venv | `.venv/` | dibuat `setup.sh` |
+| `uv` binary | `.local/bin/uv` | `UV_INSTALL_DIR` |
+| uv-managed Python 3.12 | `.local/python/` | `UV_PYTHON_INSTALL_DIR` |
+| uv cache | `.local/cache/` | `UV_CACHE_DIR` |
+| pip cache | `.local/pip-cache/` | `PIP_CACHE_DIR` in `run.sh` |
+| Hugging Face cache | `.local/hf/` | `HF_HOME` in `run.sh` |
+| Virtual environment | `.venv/` | Created by `setup.sh` |
 
-Installer `uv` dijalankan dengan `UV_NO_MODIFY_PATH=1`, jadi tidak ada shell rc
-yang ditulis dan PATH tidak diubah. Tanpa pen-scope ini, pip menulis ke
-`~/.cache/pip` dan Hugging Face ke `~/.cache/huggingface`, residu yang tidak
-terhapus walau folder proyek dihapus.
+The `uv` installer uses `UV_NO_MODIFY_PATH=1`, so no shell configuration is
+written and PATH is not changed. Without these scoped paths, pip and Hugging
+Face can leave caches under the user home directory.
 
-### Membongkar: `clear.sh`
+## Cleanup: `clear.sh`
 
 ```sh
-./clear.sh          # menu interaktif, atau langsung: ./clear.sh 1|2|3
+./clear.sh          # interactive menu, or: ./clear.sh 1|2|3
 ```
 
-Tiga level, dari ringan ke total, dengan konfirmasi `[y/N]` (Enter = batal)
-dan tabel efek sebelum setiap penghapusan:
+The script has three levels, from light to complete cleanup. It asks for
+confirmation before deleting anything.
 
-| Level | Menghapus | Ukuran | Setup ulang | Run ulang |
-|---|---|---|---|---|
-| 1 | `model-ml/`, `export.log` | ~1,3 GB | tidak | perlu, ~10 menit |
-| 2 | level 1 + semua cache (`.local/hf`, pip, uv) | ~2,5 GB | tidak | perlu, ~15-20 menit |
-| 3 | level 2 + `.venv`, uv, Python 3.12, `requirements.lock.txt` | ~5 GB | perlu, `./setup.sh` | perlu, ~20-30 menit |
+| Level | Removes | Approximate size | Re-run setup | Re-run export |
+|---|---|---:|---|---|
+| 1 | `model-ml/`, `export.log` | ~1.3 GB | No | Yes, ~10 minutes |
+| 2 | Level 1 plus Hugging Face, pip, and uv caches | ~2.5 GB | No | Yes, ~15-20 minutes |
+| 3 | Level 2 plus `.venv`, uv, Python 3.12, and lock file | ~5 GB | Yes, `./setup.sh` | Yes, ~20-30 minutes |
 
-Proteksi bawaan:
+Safety behavior:
 
-- Menolak jalan kalau ada proses ekspor yang sedang berjalan.
-- Level 3 butuh konfirmasi dua kali, yang kedua mengetik `HAPUS`.
-- Tidak pernah menyentuh file di luar folder ini.
-- `requirements.lock.the export machine.txt` (arsip ekspor pertama) tidak pernah disentuh,
-  karena sudah ter-commit di git. `requirements.lock.txt` yang dihapus di
-  level 3 hanya hasil freeze ekspor terakhir, dan `run.sh` menulisnya lagi.
+- Refuses to run while `export_onnx.py` is active.
+- Level 3 requires two confirmations, with `DELETE` as the final confirmation.
+- Never touches files outside this folder.
+- `requirements.lock.verified.txt` is preserved as the first-export archive.
 
-Tanpa `clear.sh`, membongkar manual: `rm -rf .local .venv`.
+Manual cleanup is possible with `rm -rf .local .venv`, but use `clear.sh` when
+possible.
 
-### Skenario lain
+## Other scenarios
 
-`run.sh` mendeteksi venv yang sudah ada dan memakainya apa adanya. Variabel
-`PYTHON_BIN` hanya dipakai kalau `run.sh` sendiri yang membuat venv, misalnya
-kalau sistem punya `python3.12` tanpa `uv`:
+`run.sh` reuses an existing virtual environment. `PYTHON_BIN` is only used when
+the script creates a new environment:
 
 ```sh
 PYTHON_BIN=python3.12 ./run.sh
 ```
 
-Untuk checkpoint lain, misalnya setelah fine-tune:
+For another checkpoint:
 
 ```sh
 MODEL_SUBFOLDER=typed-decisions OUT_DIR=model-td ./run.sh
 ```
 
-Untuk checkpoint lokal hasil fine-tune, pakai `export_onnx.py` langsung dengan
-`--model-dir <folder-checkpoint>` sebagai ganti `--repo` dan `--subfolder`.
+For a local fine-tuned checkpoint, run `export_onnx.py` directly with
+`--model-dir <checkpoint-directory>` instead of `--repo` and `--subfolder`.
 
-## Gerbang mutu
+## Quality gate
 
-Skrip ekspor membandingkan keluaran PyTorch dan ONNX dan **gagal** kalau
-selisihnya di atas `1e-4`. Verifikasi berjalan di dua panjang sekuens, termasuk
-melewati jendela `local_attention=128`, supaya lapisan sliding-window ikut teruji.
+The export compares PyTorch and ONNX outputs and fails when the difference is
+above `1e-4`. Verification runs at two sequence lengths, including a length
+past `local_attention=128`, so sliding-window behavior is tested.
 
-`run.sh` menghentikan proses kalau keluaran `verify ok ... within 1e-4` tidak
-muncul. Jangan memakai hasil ekspor yang gagal.
+`run.sh` stops unless the export log contains both `verify ok` and `within
+1e-4`. Do not use an export that fails this gate.
 
-## Versi yang dipin
+## Pinned versions
 
-| Paket | Versi | Alasan |
+| Package | Version | Reason |
 |---|---|---|
-| `laya[onnx]` | `0.3.26` | Sama dengan tag submodule `vendor/laya` (`v0.3.26`), jadi sisi Python dan TypeScript satu versi |
-| `torch` | `2.14.0` | Mengikuti `TORCH_VERSION` di Dockerfile resmi `NandhaKishorM/laya`. Ini satu-satunya pin eksplisit di repo resmi |
+| `laya[onnx]` | `0.3.26` | Matches the `vendor/laya` submodule tag `v0.3.26` |
+| `torch` | `2.14.0` | Matches the explicit version used by the official Laya export workflow |
 
-Dependensi lain (`transformers`, `safetensors`, `huggingface_hub`, `numpy`,
-`onnx`, `onnxruntime`, `onnxscript`) tidak dipin, mengikuti kebutuhan `laya`.
-Setelah ekspor berhasil, `requirements.lock.txt` mengunci versi persis yang
-terbukti jalan. Itu catatan reprodusibilitas untuk skripsi.
+Other dependencies follow the Laya requirements. After a successful export,
+`requirements.lock.txt` records the exact versions that worked for
+reproducibility.
 
-Ekspor pertama yang lulus gerbang mutu sudah tercatat di
-`requirements.lock.the export machine.txt` (the export machine, 11 Oktober 2026):
-`transformers 5.19.0`, `onnxruntime 1.31.0`, `torch 2.14.0+cpu`,
-`laya 0.3.26`, dan seluruh dependensinya.
+The first verified export is archived in `requirements.lock.verified.txt` and
+records `transformers 5.19.0`, `onnxruntime 1.31.0`, `torch 2.14.0+cpu`,
+`laya 0.3.26`, and their dependencies.
 
-### Versi onnxruntime ekspor vs konsumsi
+### Export versus consumption runtime
 
-Sisi ekspor memakai `onnxruntime` 1.31.0 (Python), sisi konsumsi memakai
-`onnxruntime-node` 1.30.0 (TypeScript). Versinya berbeda dan itu aman:
-kompatibilitas ONNX dijaga di level opset, bukan versi runtime, dan graf
-dihasilkan dengan `opset 18` yang didukung keduanya. Yang penting versi
-`laya` Python dan `laya-ts` TypeScript tetap satu tag (`v0.3.26`).
+The Python export uses `onnxruntime` 1.31.0. The TypeScript consumer uses
+`onnxruntime-node` 1.30.0. This difference is safe because ONNX compatibility is
+maintained at the opset level. The exported graph uses opset 18, supported by
+both runtimes. The Python Laya package and TypeScript Laya runtime must remain
+on the same `v0.3.26` tag.
 
-## Kenapa Torch CPU, bukan CUDA
+## Why CPU-only PyTorch
 
-Ini pertanyaan yang wajar, jadi alasannya lengkap.
+The export does not use a GPU. It does not call `.cuda()`, `.to("cuda")`, or
+select a GPU device. Verification explicitly uses `CPUExecutionProvider`.
 
-**1. Skrip ekspor tidak pernah menyentuh GPU.** Tidak ada `.cuda()`, tidak ada
-`.to("cuda")`, tidak ada pemilihan device sama sekali. Model ditelusuri di CPU,
-dan verifikasinya memaksa `CPUExecutionProvider`:
+The CPU path also matches the laptop's ONNX execution path and avoids CUDA
+flash-attention tracing issues in ModernBERT. CPU-only PyTorch is smaller and
+does not download NVIDIA packages that the export never uses.
 
-```python
-enc  = ort.InferenceSession(enc_path,  providers=["CPUExecutionProvider"])
-head = ort.InferenceSession(head_path, providers=["CPUExecutionProvider"])
-```
-
-Kalau kode tidak memanggil GPU, punya GPU tidak mempercepat apa pun.
-
-**2. Graf yang diekspor dibuat di jalur CPU, sama dengan jalur pemakaian.**
-Sisi konsumsi (`onnxruntime-node` di laptop) berjalan di CPU. Kalau CUDA
-terpasang, PyTorch memuat kernel GPU yang berbeda, dan `torch.export` bisa
-menghasilkan graf berbeda. Kita mau graf dibuat di jalur yang sama dengan jalur
-eksekusinya.
-
-**3. Menghindari kernel flash-attention CUDA pada ModernBERT.** Perhatian
-ModernBERT di `torch.export` memakai `scaled_dot_product_attention`, yang di
-CUDA memakai kernel flash-attention. Pada beberapa kombinasi PyTorch dan cuDNN,
-kernel itu gagal ditelusuri. Dengan torch CPU, jalur itu tidak pernah ada,
-sehingga masalah ini mustahil muncul.
-
-**4. Ukuran dan kompleksitas.** Torch CPU sekitar 200 MB. Torch CUDA dari PyPI
-menarik paket `nvidia-*` sekitar 2 sampai 3 GB, plus harus cocok dengan driver
-GPU. Lebih banyak yang bisa salah, tanpa manfaat.
-
-### Pengaruh ke kecepatan
-
-| Pertanyaan | Jawaban |
+| Concern | Result |
 |---|---|
-| Komputasi | Tidak ada bedanya. Kode tidak memakai GPU. |
-| Lama training | Tidak relevan. Training di Kaggle 2x T4, mesin lain. Torch di the export machine tidak berhubungan. |
-| Lama ekspor | Sedikit lebih cepat di CPU. Waktu didominasi tracing dan penulisan berkas. CUDA hanya menambah inisialisasi beberapa detik dan overhead transfer CPU-GPU. |
+| Runtime computation | No difference, because the code uses CPU |
+| Training time | Not relevant; training runs on Kaggle 2x T4 |
+| Export time | CPU tracing and file writing are the intended path |
 
-### Kenapa `--index-url`, bukan `--extra-index-url`
+Use `--index-url`, not `--extra-index-url`, for CPU PyTorch. An extra index can
+make pip choose a newer CUDA build from PyPI.
 
-Dengan `--extra-index-url`, pip membandingkan versi dari kedua index dan memilih
-yang tertinggi. Index CPU punya `2.14.0` dan `2.14.1`, sedangkan PyPI punya
-build CUDA `2.14.1`. Hasilnya pip mengambil CUDA. Karena itu `run.sh` memakai
-`--index-url` khusus untuk torch CPU, dan memasangnya **sebelum**
-`requirements.txt`. Saat `laya[onnx]` dipasang, syarat `torch>=2.0.0` sudah
-terpenuhi sehingga pip tidak mengunduh ulang.
+## Resource estimate
 
-## Perkiraan sumber daya
+| Component | Approximate size |
+|---|---:|
+| `.local/` | 150 MB |
+| Virtual environment and dependencies | 2 GB |
+| pip cache | 1 GB temporary |
+| Hugging Face cache | 700 MB |
+| Exported model | 1.3 GB |
+| Total | 5 GB |
 
-| Bagian | Ukuran |
-|---|---|
-| `.local/` (uv, Python 3.12, cache uv) | sekitar 150 MB |
-| venv + torch + dependensi | sekitar 2 GB |
-| Cache pip di dalam `.local/pip-cache/` | sementara sekitar 1 GB |
-| Cache Hugging Face di `.local/hf/` | sekitar 700 MB |
-| Hasil `model-ml/` | sekitar 1,3 GB |
-| Total di dalam folder | sekitar 5 GB |
+All values remain inside this folder. After export, `./clear.sh 2` removes
+caches and the exported model while keeping the virtual environment.
 
-Semua angka di atas masuk ke dalam folder ini, bukan ke `~`. Setelah ekspor
-berhasil, cache bisa dibongkar untuk kembali ruang: `./clear.sh 2` menghapus
-cache dan hasil ekspor tapi menyimpan venv. Bangun ulang dari nol:
-`./clear.sh 3` lalu `./setup.sh` lalu `./run.sh`. Perkiraan waktu: 5 sampai
-15 menit, tergantung kecepatan unduh dan CPU. Ekspor murni CPU dan tidak
-butuh GPU.
+## After export
 
-## Setelah ekspor
-
-Setelah ekspor, kirim hasil ke laptop. Targetnya folder `model/` di dalam
-repo laptop (gitignored, track lewat `.gitkeep`):
+Copy the result to the local `model/` directory used by the runlaya repository.
+The directory is gitignored and must not be committed:
 
 ```sh
-# di laptop, dari root repo:
+# From the local runtime repository root:
 mkdir -p model
 rsync -avP \
   <export-user>@<export-host>:/path/to/export/model-ml/ \
   model/
 ```
 
-Status: **ekspor pertama dan transfer selesai**, 11 Oktober 2026. Ekspor
-kedua dari lingkungan kosong menghasilkan graf byte-per-byte identik
-(ekspor #2, 18:29) dan lulus gerbang mutu dengan selisih logits di bawah
-1e-6. Transfer berjalan 23 menit untuk 1,3 GB lewat tailscale.
+The first export passed the quality gate and the repeated export was byte-for-
+byte identical. Keep the exact environment recorded in
+`requirements.lock.verified.txt`.
 
-## Dependensi
+## Dependencies
 
-Ada dua distribusi berbeda dari proyek Laya, dan penting untuk tidak
-tertukar:
+There are two Laya distributions that must not be confused:
 
-| | `vendor/laya` (submodule git) | paket `laya` (PyPI) |
+| | `vendor/laya` submodule | Python `laya` package |
 |---|---|---|
-| Isi | Folder `laya-ts/`, kode TypeScript | Folder `laya/`, kode Python |
-| Dipakai oleh | `src/` di laptop | folder ini, di the export machine |
-| Cara ambil | `git submodule` | `pip install` |
-| Fungsi | Inference ONNX di API | Ekspor model ke ONNX |
+| Contents | `laya-ts/` TypeScript runtime | `laya/` Python package |
+| Used by | Runtime repository | This export folder |
+| Acquisition | Git submodule | `pip install` |
+| Function | ONNX inference | Model export |
 
-Repo `NandhaKishorM/laya` memuat keduanya sekaligus. `pip install laya`
-mengambil bagian Python-nya saja.
+This folder uses:
 
-Folder ini bergantung pada:
-
-| Sumber | Yang diambil |
+| Source | Imported content |
 |---|---|
-| PyPI | `laya[onnx]==0.3.26`, memberi `laya.common.build_model` yang diimpor `export_onnx.py` |
-| PyPI | `torch==2.14.0` dari index CPU, plus `safetensors`, `huggingface_hub`, `numpy`, `onnxruntime`, `onnxscript` |
-| Hugging Face | checkpoint `convaiinnovations/laya`, subfolder `multilingual` |
-| Repo ini | hanya berkas skrip `export_onnx.py` |
+| PyPI | `laya[onnx]==0.3.26`, including `laya.common.build_model` |
+| PyPI | CPU-only `torch==2.14.0` and export dependencies |
+| Hugging Face | `convaiinnovations/laya`, multilingual subfolder |
+| This repository | `export_onnx.py` and shell wrappers |
 
-Yang **tidak** dipakai: folder `vendor/laya`. the export machine tidak perlu men-clone
-submodule itu untuk menjalankan ekspor. Cukup sparse-checkout folder ini, lalu
-`pip install`.
+The export folder does not need the `vendor/laya` submodule. A sparse checkout
+of this folder is sufficient for the export workflow.
 
-Ini bukan berarti folder ini bebas dependensi. Maksudnya, dependensinya datang
-lewat `pip` dari PyPI, bukan lewat folder git. Karena itu `laya` di PyPI dipin
-di `0.3.26`, sama dengan tag submodule `v0.3.26`. Kalau versinya berbeda, graf
-ONNX atau `laya_config.json` yang dihasilkan bisa tidak dikenali runtime
-TypeScript.
+## Script provenance
 
-## Asal-usul skrip
-
-`export_onnx.py` disalin apa adanya dari
-`NandhaKishorM/laya` pada tag `v0.3.26`, berkas
-`laya-ts/scripts/export_onnx.py`. Disalin ke folder ini supaya the export machine bisa
-sparse-checkout hanya folder ini tanpa ikut menarik submodule `vendor/laya`.
-
-Kalau submodule diperbarui, bandingkan ulang dengan
-`vendor/laya/laya-ts/scripts/export_onnx.py` dan salin lagi kalau ada perubahan.
+`export_onnx.py` is copied from `NandhaKishorM/laya` tag `v0.3.26`, file
+`laya-ts/scripts/export_onnx.py`. It is kept here so the export machine can
+check out only this folder. Compare it with the upstream script whenever the
+submodule is updated.

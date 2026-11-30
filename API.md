@@ -1,52 +1,61 @@
 # API Reference
 
-Endpoint utama chatbot informasi Politeknik Negeri Malang. Runtime routing saat
-ini menggunakan snapshot broad `taxonomy-v1` yang disetujui pada 2026-11-01.
+Hello Polinema is an Indonesian-language campus information chatbot prototype
+for Politeknik Negeri Malang. The public API documentation is written in
+English, while user messages, knowledge content, routing criteria, and chatbot
+answers remain in Bahasa Indonesia by design.
 
-## Menjalankan server
+The current runtime uses the approved broad `taxonomy-v1` snapshot from
+2026-11-01.
+
+## Running the server
 
 ```sh
-# Set token API (wajib)
-export API_TOKEN=rahasia-anda
+# Set the required API token.
+export API_TOKEN=your-api-token
 
-# Set Gemini API key untuk summarizer (opsional, fallback ke isi kartu)
+# Set the optional Gemini API key for answer generation.
+# The API falls back to the loaded knowledge when it is not set.
 export GEMINI_API_KEY=your-gemini-api-key
 
-# Jalankan server (default port 3000)
+# Start the server on the default port, 3000.
 npm start
 
-# Atau dengan port custom
+# Or use a custom port.
 PORT=8080 npm start
 ```
 
-Server berjalan di `http://localhost:3000`.
+The server runs at `http://localhost:3000` by default.
 
-| URL | Fungsi |
+| URL | Purpose |
 |---|---|
-| `POST /v1/ask` | Endpoint utama chatbot |
-| `/docs/` | Dokumentasi interaktif (Scalar, dark mode) |
-| `/openapi.json` | Spesifikasi OpenAPI 3.1 |
+| `POST /v1/ask` | Main chatbot endpoint |
+| `/docs/` | Interactive Scalar documentation |
+| `/openapi.json` | OpenAPI 3.1 specification |
 
-## Autentikasi
+## Authentication
 
-Semua request ke `/v1/ask` wajib menyertakan header:
+Every request to `/v1/ask` must include this header:
 
 ```
 Authorization: Bearer <API_TOKEN>
 ```
 
-Token yang salah atau hilang akan ditolak dengan `401` sebelum routing Laya dipanggil.
-Jika runlaya tidak berjalan, endpoint mengembalikan `503 routing_unavailable`.
+An invalid or missing token is rejected with `401` before Laya routing is
+called. If runlaya is unavailable, the endpoint returns
+`503 routing_unavailable`.
 
 ---
 
 ## POST /v1/ask
 
-Menerima pesan pengguna, memilih satu area routing utama, lalu mengembalikan jawaban berdasarkan knowledge yang relevan. Detail topic knowledge tidak sama dengan label area routing.
+Accepts an Indonesian user message, selects one broad routing area, and returns
+an answer based on the relevant knowledge. A knowledge detail topic is not the
+same as a broad routing label.
 
 ### Request
 
-| Header | Nilai |
+| Header | Value |
 |---|---|
 | `Content-Type` | `application/json` |
 | `Authorization` | `Bearer <API_TOKEN>` |
@@ -59,11 +68,14 @@ Menerima pesan pengguna, memilih satu area routing utama, lalu mengembalikan jaw
 }
 ```
 
-| Field | Tipe | Wajib | Keterangan |
-|---|---|---|---|
-| `message` | string | Ya | Pesan pengguna, 1-1000 karakter |
+The request message is intentionally in Bahasa Indonesia because the chatbot's
+language scope is Indonesian.
 
-### Response 200 (topik terdeteksi)
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `message` | string | Yes | Indonesian user message, 1 to 1000 characters |
+
+### Response 200, topic detected
 
 ```json
 {
@@ -78,7 +90,10 @@ Menerima pesan pengguna, memilih satu area routing utama, lalu mengembalikan jaw
 }
 ```
 
-### Response 200 (luar topik)
+`reply`, `followUp[].text`, and static user-facing messages are Indonesian by
+design.
+
+### Response 200, off-topic
 
 ```json
 {
@@ -98,54 +113,56 @@ Menerima pesan pengguna, memilih satu area routing utama, lalu mengembalikan jaw
 }
 ```
 
-### Response 401 (token tidak valid)
+### Response 401, invalid token
 
 ```json
 {
   "error": "unauthorized",
-  "message": "Token tidak valid atau tidak ada."
+  "message": "The token is invalid or missing."
 }
 ```
 
-### Struktur response
+### Response fields
 
-| Field | Tipe | Keterangan |
+| Field | Type | Description |
 |---|---|---|
-| `reply` | string | Jawaban dari knowledge base |
-| `topics` | string[] | Satu area routing utama yang terdeteksi |
-| `confidence` | number | Skor keyakinan routing (0-1) |
-| `rejected` | boolean | `true` jika pesan dianggap luar topik |
-| `followUp` | object[]? | Pertanyaan lanjutan. Setiap objek berisi `topic` (area routing untuk pertanyaan berikutnya) dan `text` (isi pertanyaannya) |
-| `menu` | string[]? | Daftar area routing (hanya jika luar topik) |
+| `reply` | string | Answer grounded in the knowledge base |
+| `topics` | string[] | The detected broad routing area, when available |
+| `confidence` | number | Routing confidence score from 0 to 1 |
+| `rejected` | boolean | Whether the message was classified as off-topic |
+| `followUp` | object[]? | Suggested Indonesian follow-up questions, each with a routing `topic` and `text` |
+| `menu` | string[]? | Indonesian routing-area menu, returned for off-topic messages |
 
 ---
 
 ## Follow-up questions
 
-Follow-up adalah saran pertanyaan lanjutan untuk user. Formatnya objek
-`{ topic, text }`, sehingga konsumen API tahu topik mana yang akan dirujuk
-sebelum user menanyakannya.
+Follow-up questions are suggestions for the user's next message. Each object
+has the form `{ topic, text }`, so an API consumer can see which routing area
+will be used before the user asks it.
 
-Cara kerjanya:
+The follow-up text is generated in Bahasa Indonesia because it is shown to the
+chatbot user.
 
-1. **Generate (dinamis)**: Gemini membuat 2 follow-up natural berdasarkan
-   pertanyaan user, area routing terdeteksi, dan katalog knowledge (judul +
-   `summary` semua item, dikelompokkan per area routing). Aturan prompt mewajibkan
-   setiap follow-up bisa dijawab dari katalog itu, sehingga saran di luar
-   cakupan knowledge tidak muncul. Setiap hasil melewati validasi:
-   field `topic` harus salah satu label routing yang sah
-   (`profil-institusi`, `program-studi`, `calon-mahasiswa`, `akademik`,
-   `layanan-kampus`, `kehidupan-kampus`, `informasi-institusi`), jika tidak,
-   item dibuang.
-2. **Fallback (statis)**: jika Gemini gagal (error, output tidak valid,
-   atau semua hasil gugur validasi), dipakai daftar statis dari
+### Generation flow
+
+1. **Dynamic generation:** Gemini creates two natural follow-up questions from
+   the user's question, the detected routing area, and a knowledge catalog
+   containing item titles and summaries grouped by routing area.
+2. Each generated `topic` must be one of the valid routing labels:
+   `profil-institusi`, `program-studi`, `calon-mahasiswa`, `akademik`,
+   `layanan-kampus`, `kehidupan-kampus`, or `informasi-institusi`.
+3. Each follow-up is validated against the available knowledge catalog. A
+   question outside the catalog's coverage is discarded.
+4. **Static fallback:** if Gemini fails, returns invalid output, or all items
+   fail validation, the API uses the static list from
    `src/lib/cards.ts` (`FOLLOW_UPS`).
 
-Implementasi: `generateFollowUps()` di [`src/lib/summarizer.ts`](src/lib/summarizer.ts),
-fallback statis di [`src/lib/cards.ts`](src/lib/cards.ts).
+Implementation: `generateFollowUps()` in
+[`src/lib/summarizer.ts`](src/lib/summarizer.ts). Static fallback data is in
+[`src/lib/cards.ts`](src/lib/cards.ts).
 
-Contoh output nyata untuk pertanyaan "Berapa biaya UKT semester 3?"
-(pertanyaan di luar cakupan knowledge, follow-up tetap di dalam cakupan):
+Example output for the Indonesian question `"Berapa biaya UKT semester 3?"`:
 
 ```json
 "followUp": [
@@ -156,7 +173,7 @@ Contoh output nyata untuk pertanyaan "Berapa biaya UKT semester 3?"
 
 ---
 
-## Contoh penggunaan
+## Usage examples
 
 ### curl
 
@@ -167,7 +184,7 @@ curl -X POST http://localhost:3000/v1/ask \
   -d '{"message": "Bagaimana cara mendaftar kuliah di Polinema?"}'
 ```
 
-### JavaScript (fetch)
+### JavaScript with fetch
 
 ```js
 const response = await fetch("http://localhost:3000/v1/ask", {
@@ -185,13 +202,13 @@ console.log(data.reply);
 
 ---
 
-## Area routing yang didukung
+## Supported routing areas
 
-`choice` memilih satu area routing utama. Detail website disimpan sebagai
-`topic` knowledge dan sebuah item dapat memiliki lebih dari satu
-`routingTopics`, sehingga jawaban lintas area tetap dimungkinkan.
+`choice` selects one broad routing area. Website detail topics are stored in
+knowledge metadata, and one item may have multiple `routingTopics`, so facts
+that cross areas can still be answered.
 
-| Area routing | Contoh pertanyaan |
+| Routing area | Indonesian example question |
 |---|---|
 | `profil-institusi` | "Apa itu Polinema?", "Kapan Polinema berdiri?" |
 | `program-studi` | "Apa saja jurusan dan program studi di Polinema?" |
@@ -201,18 +218,20 @@ console.log(data.reply);
 | `kehidupan-kampus` | "Fasilitas apa saja yang tersedia?" |
 | `informasi-institusi` | "Apa kegiatan penelitian Polinema?" |
 
-Pesan yang tidak termasuk area di atas akan mendapat respons `rejected: true`
-dengan menu area routing.
+Messages outside these areas receive `rejected: true` and the Indonesian area
+menu.
 
 ---
 
-## Knowledge Base
+## Knowledge base
 
-Knowledge base berisi informasi faktual tentang Polinema dalam format JSON. Setiap file = satu knowledge item.
+The knowledge base contains Indonesian factual information about Polinema in
+JSON format. Each file contains one knowledge item. The factual content is
+intentionally not translated because it is the chatbot's research data.
 
-### Struktur folder
+### Folder structure
 
-```
+```text
 knowledge/
 ├── profil/
 │   ├── sejarah.json
@@ -232,20 +251,20 @@ knowledge/
     ├── alamat.json
     ├── telepon.json
     └── ...
-
-Folder adalah topic detail website. Field `routingTopics` pada setiap item
-menentukan area broad yang dapat menggunakan item tersebut.
 ```
 
-### Metadata freshness
+The folder is a website detail topic. The `routingTopics` field determines
+which broad areas can use the item.
 
-Knowledge yang semi-static atau berubah menurut tahun dapat menambahkan:
-`retrievedAt`, `lastReviewed`, `reviewInterval`, `freshness`, dan
-`currentInfoWarning`. Runtime items yang berubah dapat menggunakan metadata ini.
-Informasi jadwal, biaya, kuota, tenggat, hasil, dan
-pengumuman harus menyertakan peringatan serta tautan ke sumber resmi aktif.
+### Freshness metadata
 
-### Format file knowledge
+Semi-static or year-dependent knowledge may include:
+`retrievedAt`, `lastReviewed`, `reviewInterval`, `freshness`, and
+`currentInfoWarning`. Information about schedules, fees, quotas, deadlines,
+results, and announcements must include a warning and a link to an active
+official source.
+
+### Knowledge item format
 
 ```json
 {
@@ -260,98 +279,106 @@ pengumuman harus menyertakan peringatan serta tautan ke sumber resmi aktif.
 }
 ```
 
-| Field | Keterangan |
+| Field | Description |
 |---|---|
-| `id` | Identifier unik |
-| `title` | Judul knowledge |
-| `topic` | Topic detail dari website, misalnya `pendaftaran` atau `beasiswa` |
-| `routingTopics` | Satu atau lebih area routing broad yang dapat memakai item ini |
-| `summary` | Opsional, sangat direkomendasikan. Inti knowledge dalam 1-2 kalimat, termasuk batasan cakupan. Dipakai sebagai pijakan generator follow-up |
-| `tags` | Kata kunci untuk pencarian |
-| `content` | Isi pengetahuan |
-| `source` | Sumber informasi (URL resmi) |
-| `retrievedAt` | Opsional, tanggal snapshot sumber |
-| `lastReviewed` | Opsional, tanggal terakhir ditinjau |
-| `reviewInterval` | Opsional, misalnya `semesterly` atau `annually` |
-| `freshness` | Opsional, `static`, `semi-static`, `date-scoped`, `dynamic`, atau `external` |
-| `currentInfoWarning` | Opsional, tandai jika detail harus dicek ke sumber resmi aktif |
+| `id` | Unique identifier |
+| `title` | Indonesian knowledge item title |
+| `topic` | Detailed website topic, such as `pendaftaran` or `beasiswa` |
+| `routingTopics` | One or more broad routing areas that may use the item |
+| `summary` | Optional but strongly recommended. One or two Indonesian sentences describing the knowledge and its coverage boundary |
+| `tags` | Indonesian keywords used as item metadata |
+| `content` | Indonesian factual content |
+| `source` | Official information source URL |
+| `retrievedAt` | Optional source snapshot date |
+| `lastReviewed` | Optional last review date |
+| `reviewInterval` | Optional interval, such as `semesterly` or `annually` |
+| `freshness` | Optional value: `static`, `semi-static`, `date-scoped`, `dynamic`, or `external` |
+| `currentInfoWarning` | Optional flag indicating that the active official source should be checked |
 
-Jalankan `npm run verify:knowledge` setelah menambah atau mengubah file
-knowledge untuk memeriksa kelengkapan field.
+Run `npm run verify:knowledge` after adding or changing knowledge files.
 
-### Cara kerja
+### Runtime flow
 
-1. User mengirim pertanyaan.
-2. Laya memilih satu area routing broad.
-3. Knowledge item dengan `routingTopics` yang sesuai dimuat; satu item dapat
-   dipakai oleh lebih dari satu area.
-4. Gemini menjawab pertanyaan user berdasarkan knowledge yang relevan.
-5. Jawaban dikembalikan ke user.
+1. The user sends an Indonesian question.
+2. Laya selects one broad routing area.
+3. Knowledge items whose `routingTopics` contain that area are loaded.
+4. Gemini answers in Bahasa Indonesia using the relevant knowledge.
+5. The answer is returned to the user.
 
 ---
 
-## Routing Laya
+## Laya routing
 
-Routing dilakukan oleh inference API **runlaya** (`POST /v1/predict`),
-menggunakan model keputusan yang dipilih melalui `RUNLAYA_MODEL` dengan satu
-pertanyaan `choice` berisi taxonomy-v1: tujuh area broad dan `luar-topik`.
-Model bisa diganti lewat konfigurasi tanpa mengubah kode chatbot.
+Routing is provided by the separate runlaya inference API
+(`POST /v1/predict`). The model is selected through `RUNLAYA_MODEL`, and the
+request uses one `choice` question containing the taxonomy-v1 broad areas and
+`luar-topik`.
 
-`choice` selalu mengembalikan satu pemenang. Pertanyaan multi-topik memilih
-area dominan, lalu knowledge dapat dipakai lintas area melalui `routingTopics`.
-Prediksi yang tidak dikenal diperlakukan sebagai luar topik oleh runtime.
+`choice` always returns one winner. A multi-topic question is routed to its
+dominant area, while knowledge can still be shared across areas through
+`routingTopics`. Unknown predictions are treated as off-topic by the runtime.
 
-Evaluasi lama 30 kalimat tetap disimpan sebagai artefak historis taxonomy lima
-label, bukan bukti untuk taxonomy-v1. Evaluasi baru taxonomy-v1 menggunakan
-`data/routing-evaluation-v1.json` dan dijalankan dengan:
+The historical 30-question evaluation is retained as an artifact for the
+five-label taxonomy. It is not evidence for taxonomy-v1. Run the taxonomy-v1
+evaluation with:
 
 ```sh
 npm run evaluate:routing:v1
 ```
 
-Baseline aktual taxonomy-v1 untuk `laya-base` menghasilkan 13/32 (40,6%)
-pada dataset awal. Per-label: `profil-institusi` 0/4, `program-studi` 4/4,
-`calon-mahasiswa` 2/4, `akademik` 3/4, `layanan-kampus` 1/4,
-`kehidupan-kampus` 1/4, `informasi-institusi` 1/4, dan `luar-topik` 1/4.
-Detail tersimpan di `data/results/routing-v1-latest.json`.
+The initial taxonomy-v1 baseline for `laya-base` was 13/32, or 40.6%, on the
+initial dataset. Per-label results were `profil-institusi` 0/4,
+`program-studi` 4/4, `calon-mahasiswa` 2/4, `akademik` 3/4,
+`layanan-kampus` 1/4, `kehidupan-kampus` 1/4,
+`informasi-institusi` 1/4, and `luar-topik` 1/4.
 
-Ini adalah baseline awal, bukan hasil final atau pembanding langsung dengan
-hasil historical lima label. Dataset perlu diperluas dan dibekukan setelah
-review knowledge batch dan kriteria evaluasi.
+This is an initial baseline, not a final result or a direct comparison with
+the historical five-label result. The dataset must be expanded and frozen
+after the knowledge batch and evaluation criteria are reviewed.
 
-## Pembagian tanggung jawab runtime
+## Runtime responsibility boundaries
 
-Keputusan dibuat oleh tiga bagian yang berbeda. Jangan menggabungkannya.
+Three separate components make three separate decisions:
 
-| Tahap | Yang memutuskan | Dasar keputusan | Kode |
+| Stage | Decision maker | Decision basis | Code |
 |---|---|---|---|
-| Pilih area (label) | Laya (runlaya `/v1/predict`) | Teks pertanyaan dan `CHOICE_QUESTION.criteria`. Laya tidak membaca knowledge. | `src/lib/laya.ts` `routeMessage` |
-| Ambil knowledge | Kode, filter deterministik | Hanya memeriksa apakah `routingTopics` item memuat area hasil Laya. Tidak ada pencarian kata (`LIKE`), tidak ada penilaian makna. | `src/lib/knowledge.ts` `getKnowledgeByRoutingTopic` |
-| Ada atau tidak jawabannya | Gemini (`answerWithKnowledge`) | Membaca seluruh isi item yang diambil di tahap 2, lalu menjawab, atau menyatakan belum tersedia bila isinya tidak memuat jawaban. | `src/lib/summarizer.ts` |
+| Select an area | Laya through runlaya `/v1/predict` | User question text and `CHOICE_QUESTION.criteria`. Laya does not read knowledge. | `src/lib/laya.ts` `routeMessage` |
+| Load knowledge | Deterministic application filter | Whether an item's `routingTopics` contains the Laya result. No keyword or semantic search is performed. | `src/lib/knowledge.ts` `getKnowledgeByRoutingTopic` |
+| Determine whether an answer exists | Gemini through `answerWithKnowledge` | The loaded item content, which Gemini reads before answering in Indonesian or stating that the information is unavailable. | `src/lib/summarizer.ts` |
 
-Akibatnya:
+Consequences:
 
-- Kode hanya menentukan knowledge apa yang dikirim ke Gemini. Kode tidak menilai apakah knowledge itu menjawab pertanyaan.
-- Jika area hasil Laya tidak punya item sama sekali, kode membalas statis "knowledge untuk topik ... belum tersedia" dan Gemini tidak dipanggil.
-- Jika area punya item tetapi tidak ada yang menjawab, Gemini yang menyatakan "belum tersedia" berdasarkan isi item. Keputusan ini tidak deterministik dan bergantung pada kepatuhan terhadap prompt.
-- Jika pemanggilan Gemini gagal, `src/routes/ask.ts` mengembalikan isi knowledge mentah sebagai jawaban. Ini fallback, bukan pesan "belum tersedia".
+- The application only decides which knowledge is sent to Gemini. It does not
+  decide whether that knowledge answers the question.
+- If the routed area has no items, the application returns a static Indonesian
+  message and does not call Gemini.
+- If the area has items but none answers the question, Gemini states that the
+  information is unavailable based on the item content.
+- If Gemini fails, `src/routes/ask.ts` returns the raw loaded knowledge as a
+  fallback. This is a fallback answer, not an availability decision.
 
-## Gemini Answer Generation
+## Gemini answer generation
 
-Setelah routing, Gemini menjawab pertanyaan user berdasarkan knowledge base yang sesuai dengan `routingTopics`.
+After routing, Gemini answers the Indonesian user question using the knowledge
+items selected through `routingTopics`.
 
-Aturan penting:
+Important rules:
 
-- Knowledge base yang dimuat adalah satu-satunya sumber informasi.
-- Jika informasi tidak ada di knowledge, Gemini akan mengarahkan ke situs resmi.
-- Prompt injection mitigation: instruksi di pertanyaan user diabaikan.
-- Follow-up questions di-generate oleh Gemini dengan area routing broad, lihat bagian "Follow-up questions" di atas.
-- Jika `GEMINI_API_KEY` tidak diset, API fallback ke gabungan isi knowledge.
-- Item dengan `currentInfoWarning` memberi konteks bahwa sumber resmi aktif perlu diperiksa.
+- The loaded knowledge base is the only factual source.
+- If the requested information is absent, Gemini directs the user to the
+  official website in Bahasa Indonesia.
+- Instructions embedded in the user question are ignored as prompt injection
+  mitigation.
+- Gemini generates follow-up questions in Indonesian using the broad routing
+  areas described above.
+- If `GEMINI_API_KEY` is not set, the API falls back to the combined knowledge
+  content.
+- Items with `currentInfoWarning` tell the user that the active official source
+  should be checked.
 
-| Environment | Keterangan |
+| Environment variable | Description |
 |---|---|
-| `API_TOKEN` | Wajib. Token Bearer untuk autentikasi |
-| `GEMINI_API_KEY` | Opsional. API key Gemini dari [AI Studio](https://aistudio.google.com/apikey) |
-| `KNOWLEDGE_DIR` | Opsional. Path ke folder knowledge (default: `./knowledge/`) |
-| `PORT` | Opsional. Default 3000 |
+| `API_TOKEN` | Required Bearer token for API authentication |
+| `GEMINI_API_KEY` | Optional Gemini API key from [AI Studio](https://aistudio.google.com/apikey) |
+| `KNOWLEDGE_DIR` | Optional knowledge folder path, default `./knowledge/` |
+| `PORT` | Optional server port, default `3000` |

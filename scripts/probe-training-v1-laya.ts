@@ -5,9 +5,9 @@ import { CHOICE_QUESTION } from "../src/lib/laya.ts";
 import { predictBatch, runlayaModel } from "../src/lib/runlaya.ts";
 
 /**
- * Menjalankan Laya basis pada setiap item kandidat satu batch, lalu menyimpan
- * hasilnya sebagai metadata di reviews/. Data training (data.json) tidak diubah.
- * Pemakaian: node scripts/probe-training-v1-laya.ts batch-001
+ * Run the baseline Laya model on every candidate item in one batch, then write
+ * the result as metadata in reviews/. Training data (data.json) is not changed.
+ * Usage: node scripts/probe-training-v1-laya.ts batch-001
  */
 
 const BATCH = process.argv[2] ?? "batch-001";
@@ -54,7 +54,7 @@ const doc = {
   model,
   probed_at: new Date().toISOString(),
   purpose:
-    "Metadata pengukuran Laya basis per item. Tidak masuk training. Dipakai untuk menilai kesulitan item, bukan untuk mengubah label.",
+    "Per-item Laya baseline metadata. Excluded from training. Used to assess item difficulty, not to change labels.",
   summary,
   items: rows,
 };

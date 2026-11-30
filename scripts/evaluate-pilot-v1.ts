@@ -94,14 +94,14 @@ function isLabel(value: unknown): value is PilotLabel {
 function loadDataset(raw: string): PilotDataset {
   const dataset = JSON.parse(raw) as Partial<PilotDataset>;
   if (!dataset.meta || dataset.meta.taxonomy_version !== "taxonomy-v1") {
-    throw new Error("Dataset pilot harus memiliki meta.taxonomy_version = taxonomy-v1.");
+    throw new Error("The pilot dataset must set meta.taxonomy_version to taxonomy-v1.");
   }
   if (!Array.isArray(dataset.items) || dataset.items.length === 0) {
-    throw new Error("Dataset pilot harus memiliki items yang tidak kosong.");
+    throw new Error("The pilot dataset must contain at least one item.");
   }
   for (const item of dataset.items) {
     if (!item || typeof item.id !== "string" || typeof item.text !== "string" || !isLabel(item.label)) {
-      throw new Error("Setiap item pilot harus memiliki id, text, dan label yang sah.");
+      throw new Error("Every pilot item must have a valid id, text, and label.");
     }
   }
   return dataset as PilotDataset;
@@ -126,15 +126,15 @@ async function main(): Promise<void> {
   const groupCounts: Record<string, { correct: number; total: number }> = {};
   let correct = 0;
 
-  console.log(`Model: ${model} lewat API runlaya`);
+  console.log(`Model: ${model} through the runlaya API`);
   console.log(`Taxonomy: ${dataset.meta.taxonomy_version}`);
-  console.log(`Dataset: ${dataset.items.length} kalimat`);
+  console.log(`Dataset: ${dataset.items.length} utterances`);
   console.log(`Label status: provisional gold, human confirmation pending`);
 
   const outputs = await predictBatch(dataset.items.map((item) => item.text), { topic: CHOICE_QUESTION }, model);
   for (const [index, item] of dataset.items.entries()) {
     const output = outputs[index];
-    if (!output) throw new Error(`Prediksi hilang untuk ${item.id}`);
+    if (!output) throw new Error(`Missing prediction for ${item.id}`);
     const answer = output.answers["topic"] as RunlayaAnswer | undefined;
     const predicted = answer?.choice ?? "(missing)";
     const isCorrect = predicted === item.label;
@@ -194,10 +194,10 @@ async function main(): Promise<void> {
       confusion_matrix: matrix,
     },
     limitations: [
-      "Label rujukan belum disahkan manusia.",
-      "Review semantik berasal dari first-pass pada sesi yang sama, bukan reviewer LLM independen.",
-      "Batch ini belum menguji hard-negative dan ambiguous.",
-      "Hasil ini adalah exploratory pilot, bukan evaluasi final atau keputusan fine-tuning.",
+      "Reference labels have not been confirmed by a human.",
+      "Semantic review came from a first pass in the same session, not an independent LLM reviewer.",
+      "This batch does not test hard-negative and ambiguous behavior.",
+      "This is an exploratory pilot, not a final evaluation or fine-tuning decision.",
     ],
   };
 
@@ -216,6 +216,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error(`GAGAL: ${error instanceof Error ? error.message : String(error)}`);
+  console.error(`ERROR: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
 });

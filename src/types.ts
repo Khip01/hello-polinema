@@ -4,36 +4,36 @@ export const AskRequest = Type.Object({
   message: Type.String({
     minLength: 1,
     maxLength: 1000,
-    description: "Pesan pengguna untuk chatbot Polinema.",
+    description: "User message sent to the Hello Polinema chatbot.",
   }),
 });
 export type AskRequest = Static<typeof AskRequest>;
 
 export const AskResponse = Type.Object({
   reply: Type.String({
-    description: "Jawaban berdasarkan knowledge base.",
+    description: "Answer grounded in the knowledge base.",
   }),
   topics: Type.Array(Type.String(), {
-    description: "Satu area routing utama yang terdeteksi.",
+    description: "The detected broad routing area.",
   }),
   confidence: Type.Number({
-    description: "Skor keyakinan routing (0-1).",
+    description: "Routing confidence score from 0 to 1.",
   }),
   rejected: Type.Boolean({
-    description: "True jika pesan dianggap luar topik.",
+    description: "Whether the message was classified as off-topic.",
   }),
   followUp: Type.Optional(Type.Array(Type.Object({
     topic: Type.String({
-      description: "Area routing broad dari pertanyaan lanjutan ini.",
+      description: "Broad routing area for the follow-up question.",
     }),
     text: Type.String({
-      description: "Isi pertanyaan lanjutannya.",
+      description: "Follow-up question text.",
     }),
   }), {
-    description: "Pertanyaan lanjutan yang disarankan, lengkap dengan area routingnya.",
+    description: "Suggested follow-up questions with their routing areas.",
   })),
   menu: Type.Optional(Type.Array(Type.String(), {
-    description: "Daftar area routing. Hanya muncul jika luar topik.",
+    description: "Available routing areas, returned only for off-topic messages.",
   })),
 });
 export type AskResponse = Static<typeof AskResponse>;

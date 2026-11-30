@@ -1,13 +1,13 @@
 /**
- * Verifikasi model lewat API runlaya: cek model terdaftar, kirim contoh
- * taxonomy-v1, dan cetak pilihan area routing beserta probabilitasnya.
+ * Verify a model through the runlaya API: check registration, send taxonomy-v1
+ * examples, and print the routing choice with probabilities.
  *
- * Prasyarat: runlaya berjalan (./run di repo runlaya) dengan model terdaftar.
+ * Prerequisite: runlaya must be running with a registered model.
  *
- * Jalankan: node scripts/verify-model.ts
+ * Run: node scripts/verify-model.ts
  * Typecheck: npm run typecheck
  *
- * Env: RUNLAYA_URL, RUNLAYA_TOKEN, RUNLAYA_MODEL (lihat src/lib/runlaya.ts).
+ * Env: RUNLAYA_URL, RUNLAYA_TOKEN, RUNLAYA_MODEL (see src/lib/runlaya.ts).
  */
 import "dotenv/config";
 import { CHOICE_QUESTION } from "../src/lib/laya.ts";
@@ -57,12 +57,12 @@ async function main(): Promise<void> {
   const info = models.find((m) => m.id === model);
   if (!info) {
     throw new Error(
-      `Model "${model}" tidak terdaftar di runlaya. Terdaftar: ${models.map((m) => m.id).join(", ") || "(tidak ada)"}`,
+      `Model "${model}" is not registered with runlaya. Registered models: ${models.map((m) => m.id).join(", ") || "(none)"}`,
     );
   }
-  console.log(`Status: ready=${info.ready} loaded=${info.loaded}`);
+  console.log(`Model state: ready=${info.ready} loaded=${info.loaded}`);
   if (!info.ready) {
-    throw new Error(`Model belum siap. File hilang: ${info.missingFiles.join(", ")}`);
+    throw new Error(`Model is not ready. Missing files: ${info.missingFiles.join(", ")}`);
   }
 
   for (const testCase of CASES) {
@@ -70,19 +70,19 @@ async function main(): Promise<void> {
     const out = await predict(testCase.text, QUESTIONS, model);
     const ms = Math.round(performance.now() - t1);
     console.log(`\n[${testCase.label}] "${testCase.text}"`);
-    console.log(`  Harapan: ${testCase.expect}`);
+    console.log(`  Expected: ${testCase.expect}`);
     printChoice(out.answers["topic"]);
     const usage = out.usage;
-    const truncation = usage.truncated ? "TRUNCATED" : "utuh";
+    const truncation = usage.truncated ? "TRUNCATED" : "complete";
     console.log(
-      `  latensi ${ms} ms | state_tokens ${usage.state_tokens ?? "?"} | ${truncation}`,
+      `  latency ${ms} ms | state_tokens ${usage.state_tokens ?? "?"} | ${truncation}`,
     );
   }
 
-  console.log("\nVerifikasi selesai. Kriteria lulus ada di output di atas.");
+  console.log("\nVerification complete. Review the output above for pass criteria.");
 }
 
 main().catch((err: unknown) => {
-  console.error("GAGAL:", err);
+  console.error("ERROR:", err);
   process.exit(1);
 });

@@ -1,8 +1,8 @@
 """Export a Laya checkpoint to split ONNX (encoder.onnx + head.onnx).
 
 VENDORED FILE. Unmodified copy of ``laya-ts/scripts/export_onnx.py`` from
-``NandhaKishorM/laya`` at tag ``v0.3.26``, Apache-2.0. Copied here so the export machine
-can sparse-checkout ``tools/export-onnx/`` without cloning the ``vendor/laya``
+``NandhaKishorM/laya`` at tag ``v0.3.26``, Apache-2.0. Copied here so an export
+machine can sparse-checkout ``tools/export-onnx/`` without cloning the ``vendor/laya``
 submodule. Dependencies still come from PyPI (``laya[onnx]==0.3.26``, the
 Python distribution) and from Hugging Face. See README.md in this directory.
 
