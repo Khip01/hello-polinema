@@ -158,6 +158,7 @@ async function switchBatch(batch) {
   state.noteDrafts.clear();
   state.lastUndo = null;
   state.readOnly = false;
+  closeKnowledge(false);
   el("search-input").value = "";
   el("filter-group").value = "";
   el("filter-grounding").value = "";
@@ -387,6 +388,7 @@ function render() {
   ensureCurrent();
 
   const item = currentItem();
+  if (kn.open && item && kn.forId !== item.id) closeKnowledge(false);
   el("loading-state").hidden = true;
   el("empty-state").hidden = state.visible.length > 0;
   el("focus-panel").hidden = !item;
@@ -428,7 +430,7 @@ function renderTop(item) {
   const codes = sourceCodes();
   el("hotkey-hint").innerHTML =
     codes.map((code, index) => `<kbd>${index + 1}</kbd> ${escapeHtml(code)}`).join(" ") +
-    ` pilih dan lanjut &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> yang belum`;
+    ` pilih dan lanjut &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> yang belum &middot; <kbd>C</kbd> cek knowledge`;
   if (item) {
     el("pos-current").textContent = String(state.currentIndex + 1);
     el("pos-total").textContent =
@@ -625,7 +627,12 @@ function renderFocus(item) {
     <button type="button" class="badge ${GROUNDING_CLASS[item.grounding.status] ?? "neutral"}" id="grounding-toggle" aria-expanded="${state.groundingOpen ? "true" : "false"}" title="Detail grounding">
       ${escapeHtml(GROUNDING_LABEL[item.grounding.status] ?? item.grounding.status)}<span class="chev">${state.groundingOpen ? "▾" : "▸"}</span>
     </button>
+    <button type="button" class="badge neutral kn-open-button" id="kn-open" aria-expanded="${kn.open ? "true" : "false"}" aria-controls="knowledge-panel" title="Cari di knowledge tanpa meninggalkan item ini">Cek knowledge</button>
     ${flagHtml}`;
+  el("kn-open")?.addEventListener("click", () => {
+    if (kn.open) closeKnowledge(true);
+    else openKnowledge(item);
+  });
   el("grounding-toggle").addEventListener("click", () => {
     state.groundingOpen = !state.groundingOpen;
     renderFocus(item);
@@ -1106,9 +1113,794 @@ function restorePreferences() {
   else if (narrow?.addListener) narrow.addListener(onNarrowChange);
 }
 
+/* Cek knowledge dari dalam item.
+   Mode ini menggantikan kartu sumber di dalam panggung yang sama: pertanyaan
+   tetap di atas, keputusan tiap sumber turun menjadi strip di kepala panel,
+   daftar hasil di kiri dan pratinjau atau pembanding di kanan. Tutup atau
+   kembali tidak pernah membuang kata kunci dan filter yang sedang dipakai. */
+
+const kn = {
+  open: false,
+  forId: null,
+  keywords: [],
+  scope: "all",
+  routing: new Set(),
+  topic: "",
+  meta: null,
+  result: null,
+  previewId: null,
+  previewDoc: null,
+  compareIds: [],
+  compareOpen: false,
+  activeIndex: -1,
+  seq: 0,
+  hitCache: new Map(),
+  lastEvidence: "",
+  lastFocus: null,
+};
+
+const KN_STOPWORDS = new Set([
+  "ada", "adakah", "adalah", "akan", "aku", "anda", "apa", "apakah", "bagaimana",
+  "bagi", "bahwa", "berbagai", "bisa", "boleh", "buat", "bukan", "cara", "dan",
+  "dari", "dalam", "dapat", "dengan", "di", "ia", "ini", "ingin", "itu", "jadi",
+  "jika", "juga", "kalau", "kamu", "kami", "kapan", "karena", "ke", "kemana",
+  "kenapa", "kepada", "kita", "lagi", "lain", "lalu", "maka", "mana", "masih",
+  "mau", "melalui", "mengapa", "mengenai", "mereka", "minta", "mohon", "nya",
+  "oleh", "pada", "para", "punya", "saat", "saja", "sama", "saya", "sebagai",
+  "sebelum", "sedang", "seperti", "sesuai", "setelah", "siapa", "suatu", "sudah",
+  "supaya", "tahu", "tanya", "tapi", "telah", "tentang", "tidak", "untuk", "ya",
+  "yaitu", "yang", "berapa", "begitu", "belum", "bawah", "dimana", "kek", "kok",
+  "sih", "toko",
+]);
+
+function knKeywordsFor(item) {
+  if (Array.isArray(item.search_keywords) && item.search_keywords.length > 0) {
+    return [...new Set(item.search_keywords.map((value) => String(value).trim().toLowerCase()).filter(Boolean))];
+  }
+  const seen = new Set();
+  const tokens = [];
+  for (const raw of String(item.text).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").split(/\s+/)) {
+    const token = raw.replace(/^-+|-+$/g, "");
+    if (token.length < 3 || KN_STOPWORDS.has(token) || seen.has(token)) continue;
+    seen.add(token);
+    tokens.push(token);
+  }
+  return tokens
+    .map((token, index) => ({ token, index }))
+    .sort((a, b) => b.token.length - a.token.length || a.index - b.index)
+    .slice(0, 6)
+    .map((entry) => entry.token);
+}
+
+function knItem() {
+  return state.payload?.items.find((candidate) => candidate.id === kn.forId) ?? currentItem();
+}
+
+function knUsedIds(item) {
+  return item?.grounding?.knowledge_ids ?? [];
+}
+
+async function knLoadMeta() {
+  if (kn.meta) return;
+  try {
+    const response = await fetch("/v1/knowledge/meta");
+    if (response.ok) kn.meta = await response.json();
+  } catch {
+    kn.meta = null;
+  }
+}
+
+function openKnowledge(item) {
+  if (!item) return;
+  kn.lastFocus = document.activeElement;
+  kn.open = true;
+  kn.forId = item.id;
+  kn.keywords = knKeywordsFor(item);
+  kn.scope = "all";
+  kn.routing = new Set();
+  kn.topic = "";
+  kn.result = null;
+  kn.previewId = null;
+  kn.previewDoc = null;
+  kn.compareIds = [];
+  kn.compareOpen = false;
+  kn.activeIndex = -1;
+  kn.lastEvidence = "";
+  el("knowledge-panel").hidden = false;
+  el("kn-list-pane")?.classList.remove("kn-facets-open");
+  el("kn-facet-toggle")?.setAttribute("aria-expanded", "false");
+  el("focus-panel").classList.add("kn-mode");
+  el("kn-body").classList.remove("kn-show-preview");
+  renderKnDecisions(item);
+  renderKnAll(item);
+  knLoadMeta().then(() => {
+    if (kn.open && kn.forId === item.id && !kn.result) renderKnFacets();
+  });
+  runKnSearch();
+  el("kn-keyword-input").focus({ preventScroll: true });
+}
+
+function closeKnowledge(restoreFocus) {
+  if (!kn.open && el("knowledge-panel")?.hidden) return;
+  kn.open = false;
+  kn.seq += 1;
+  const panel = el("knowledge-panel");
+  if (panel) panel.hidden = true;
+  el("focus-panel")?.classList.remove("kn-mode");
+  el("kn-body")?.classList.remove("kn-show-preview");
+  const opener = el("kn-open");
+  if (restoreFocus && opener) opener.focus({ preventScroll: true });
+  else if (restoreFocus && kn.lastFocus?.focus) kn.lastFocus.focus({ preventScroll: true });
+}
+
+function knBackOneLayer() {
+  if (kn.compareOpen) {
+    kn.compareOpen = false;
+    renderKnPreviewSide();
+    el("kn-body")?.classList.remove("kn-show-preview");
+    knFocusActiveHit();
+    return true;
+  }
+  if (kn.previewId) {
+    kn.previewId = null;
+    kn.previewDoc = null;
+    renderKnPreviewSide();
+    el("kn-body")?.classList.remove("kn-show-preview");
+    knFocusActiveHit();
+    return true;
+  }
+  return false;
+}
+
+function renderKnDecisions(item) {
+  const chosen = chosenOf(item.id);
+  const parts = sourceCodes().map((code) => {
+    let label;
+    if (code === "Gen") {
+      label = `label ${item.label}`;
+    } else {
+      const review = item.reviews[code];
+      const preview = item.previews[code];
+      label = review ? (DECISION_LABEL[review.decision] ?? review.decision) : "tidak memutuskan";
+      if (preview?.final_label && preview.final_label !== item.label) label += `, label ${preview.final_label}`;
+    }
+    return `<span class="kn-decision${chosen === code ? " is-chosen" : ""}"><b>${escapeHtml(code)}</b> ${escapeHtml(label)}${chosen === code ? ", dipilih" : ""}</span>`;
+  });
+  el("kn-decisions").innerHTML = parts.join("");
+}
+
+function knFacets() {
+  return kn.result?.facets ?? kn.meta ?? { routing_topics: [], topics: [] };
+}
+
+function renderKnAll(item) {
+  renderKnChips();
+  renderKnScope(item);
+  renderKnFacets();
+  renderKnPreviewSide();
+  const toggle = el("kn-compare-toggle");
+  toggle.disabled = kn.compareIds.length !== 2;
+  toggle.setAttribute("aria-pressed", kn.compareOpen ? "true" : "false");
+  el("kn-compare-count").textContent = `${kn.compareIds.length}/2`;
+  el("kn-open")?.setAttribute("aria-expanded", kn.open ? "true" : "false");
+}
+
+function renderKnChips() {
+  const wrap = el("kn-chips");
+  const missing = new Set(kn.result?.missing_tokens ?? []);
+  wrap.innerHTML = "";
+  if (kn.keywords.length === 0) {
+    const hint = document.createElement("span");
+    hint.className = "kn-match-note";
+    hint.style.marginLeft = "0";
+    hint.textContent = "Belum ada kata kunci. Ketik di bawah, atau kosongkan untuk melihat semua knowledge.";
+    wrap.appendChild(hint);
+  }
+  for (const keyword of kn.keywords) {
+    const chip = document.createElement("span");
+    chip.className = `kn-kw-chip${missing.has(keyword) ? " is-missing" : ""}`;
+    chip.innerHTML = `<span>${escapeHtml(keyword)}</span>${missing.has(keyword) ? `<span class="kn-match-note" title="Kata ini tidak ada di knowledge mana pun">tidak ada di knowledge</span>` : ""}`;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "x";
+    remove.setAttribute("aria-label", `Hapus kata kunci ${keyword}`);
+    remove.title = `Hapus ${keyword}`;
+    remove.addEventListener("click", () => {
+      kn.keywords = kn.keywords.filter((value) => value !== keyword);
+      runKnSearch();
+    });
+    chip.appendChild(remove);
+    wrap.appendChild(chip);
+  }
+}
+
+function renderKnScope(item) {
+  const used = knUsedIds(item);
+  const total = kn.meta?.total ?? 75;
+  el("kn-scope-all").setAttribute("aria-pressed", kn.scope === "all" ? "true" : "false");
+  el("kn-scope-item").setAttribute("aria-pressed", kn.scope === "item" ? "true" : "false");
+  el("kn-scope-all-count").textContent = String(total);
+  el("kn-scope-item-count").textContent = String(used.length);
+  const note = el("kn-scope-note");
+  if (kn.scope === "item" && used.length === 0) {
+    note.hidden = false;
+    note.textContent = "Item ini tidak memakai knowledge apa pun, jadi cakupan ini kosong. Semua knowledge tetap bisa dicari lewat pilihan Semua knowledge.";
+  } else if (kn.scope === "item") {
+    note.hidden = false;
+    note.textContent = `Hanya ${used.length} knowledge yang dipakai item ini: ${used.join(", ")}.`;
+  } else {
+    note.hidden = true;
+    note.textContent = "";
+  }
+}
+
+function renderKnFacets() {
+  const facets = knFacets();
+  const routingWrap = el("kn-routing-facets");
+  routingWrap.innerHTML = "";
+  for (const facet of facets.routing_topics ?? []) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = `chip${facet.count === 0 ? " is-zero" : ""}`;
+    const selected = kn.routing.has(facet.value);
+    chip.setAttribute("aria-pressed", selected ? "true" : "false");
+    chip.innerHTML = `${escapeHtml(facet.value)}<span class="chip-count">${facet.count}</span>`;
+    chip.addEventListener("click", () => {
+      if (kn.routing.has(facet.value)) kn.routing.delete(facet.value);
+      else kn.routing.add(facet.value);
+      runKnSearch();
+    });
+    routingWrap.appendChild(chip);
+  }
+  const topicWrap = el("kn-topic-facets");
+  topicWrap.innerHTML = "";
+  for (const facet of facets.topics ?? []) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = `chip${facet.count === 0 ? " is-zero" : ""}`;
+    chip.setAttribute("aria-pressed", kn.topic === facet.value ? "true" : "false");
+    chip.innerHTML = `${escapeHtml(facet.value)}<span class="chip-count">${facet.count}</span>`;
+    chip.addEventListener("click", () => {
+      kn.topic = kn.topic === facet.value ? "" : facet.value;
+      runKnSearch();
+    });
+    topicWrap.appendChild(chip);
+  }
+  const active = kn.routing.size + (kn.topic ? 1 : 0);
+  const badge = el("kn-facet-count");
+  if (badge) {
+    badge.hidden = active === 0;
+    badge.textContent = String(active);
+  }
+  renderKnActiveFilters();
+}
+
+/* Filter aktif tetap terlihat sebagai chip yang bisa dilepas saat blok facet terlipat. */
+function renderKnActiveFilters() {
+  const wrap = el("kn-active-filters");
+  if (!wrap) return;
+  const facetsOpen = el("kn-list-pane")?.classList.contains("kn-facets-open");
+  const items = [];
+  for (const value of kn.routing) items.push(["routing", value, `Label ${value}`]);
+  if (kn.topic) items.push(["topic", kn.topic, `Topik ${kn.topic}`]);
+  wrap.hidden = Boolean(facetsOpen) || items.length === 0;
+  wrap.innerHTML = "";
+  for (const [kind, value, label] of items) {
+    const chip = document.createElement("span");
+    chip.className = "active-filter-chip";
+    chip.innerHTML = `${escapeHtml(label)}<button type="button" aria-label="Hapus filter ${escapeHtml(label)}">x</button>`;
+    chip.querySelector("button").addEventListener("click", () => {
+      if (kind === "routing") kn.routing.delete(value);
+      else kn.topic = "";
+      runKnSearch();
+    });
+    wrap.appendChild(chip);
+  }
+}
+
+async function runKnSearch() {
+  if (!kn.open) return;
+  const seq = ++kn.seq;
+  const item = knItem();
+  renderKnChips();
+  renderKnScope(item);
+  el("kn-status").textContent = "Mencari di knowledge...";
+  const params = new URLSearchParams();
+  params.set("q", kn.keywords.join(" "));
+  params.set("limit", "40");
+  if (kn.routing.size > 0) params.set("routing", [...kn.routing].join(","));
+  if (kn.topic) params.set("topic", kn.topic);
+  const usedIds = knUsedIds(item);
+  if (usedIds.length > 0) params.set("pin", usedIds.join(","));
+  if (kn.scope === "item" && usedIds.length > 0) params.set("ids", usedIds.join(","));
+  try {
+    const response = await fetch(`/v1/knowledge/search?${params.toString()}`);
+    if (!response.ok) throw new Error(`Server menjawab ${response.status}`);
+    const data = await response.json();
+    if (seq !== kn.seq || !kn.open) return;
+    kn.result = data;
+    for (const hit of data.hits) kn.hitCache.set(hit.id, hit);
+    for (const hit of data.pinned ?? []) kn.hitCache.set(hit.id, hit);
+    if (kn.activeIndex >= data.hits.length) kn.activeIndex = data.hits.length - 1;
+    renderKnChips();
+    renderKnFacets();
+    renderKnResults(data);
+    renderKnPreviewSide();
+  } catch (error) {
+    if (seq !== kn.seq) return;
+    el("kn-status").textContent = `Gagal mencari knowledge. ${error instanceof Error ? error.message : String(error)}`;
+    el("kn-results")?.querySelectorAll(":scope > .kn-hit").forEach((node) => node.remove());
+    if (el("kn-pinned")) el("kn-pinned").hidden = true;
+    el("kn-empty").hidden = true;
+  }
+}
+
+function knHighlight(text, tokens) {
+  let html = escapeHtml(text);
+  const unique = [...new Set((tokens ?? []).filter(Boolean))].sort((a, b) => b.length - a.length);
+  if (unique.length === 0) return html;
+  for (const token of unique) {
+    const pattern = new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    html = html.replace(pattern, (match) => `<mark>${match}</mark>`);
+  }
+  return html;
+}
+
+function knSlotOf(id) {
+  const index = kn.compareIds.indexOf(id);
+  return index === -1 ? "" : String.fromCharCode(65 + index);
+}
+
+function knHitCard(hit, index, used, isPinned = false) {
+  kn.hitCache.set(hit.id, hit);
+  const slot = knSlotOf(hit.id);
+  const card = document.createElement("div");
+  card.className = `kn-hit${hit.id === kn.previewId || (!isPinned && index === kn.activeIndex) ? " is-active" : ""}`;
+  card.setAttribute("role", "listitem");
+  const matchedCount = hit.matched_tokens?.length ?? 0;
+  const tokenTotal = kn.result?.tokens?.length ?? kn.keywords.length;
+  let matchText = "";
+  if (isPinned) {
+    matchText = kn.keywords.length > 0 && matchedCount === 0
+      ? "tidak cocok dengan kata kunci"
+      : matchedCount > 0 ? `${matchedCount} kata cocok` : "";
+  } else if (kn.keywords.length > 0) {
+    matchText = matchedCount === tokenTotal && tokenTotal > 0
+      ? `semua ${matchedCount} kata cocok`
+      : `${matchedCount} kata cocok`;
+  }
+  card.innerHTML = `
+    <button type="button" class="kn-hit-main" data-kn-open="${escapeHtml(hit.id)}" aria-label="Pratinjau ${escapeHtml(hit.title)}">
+      <span class="kn-hit-title">${escapeHtml(hit.title)}</span>
+      <span class="kn-hit-meta">
+        ${(hit.routing_topics ?? []).map((route) => `<span class="kn-route">${escapeHtml(route)}</span>`).join("")}
+        <span>topik ${escapeHtml(hit.topic)}</span>
+        ${!isPinned && used.has(hit.id) ? `<span class="kn-used">Dipakai item ini</span>` : ""}
+        ${slot ? `<span class="kn-slot-badge">Bandingan ${slot}</span>` : ""}
+      </span>
+      <span class="kn-snippet">${knHighlight(hit.snippet || hit.summary || "", hit.matched_tokens)}</span>
+    </button>
+    <div class="kn-hit-actions">
+      <button type="button" class="top-button" data-kn-compare="${escapeHtml(hit.id)}" aria-pressed="${slot ? "true" : "false"}">${slot ? `Lepas bandingan ${slot}` : "Bandingkan"}</button>
+      ${matchText ? `<span class="kn-match-note">${escapeHtml(matchText)}${hit.matched_tokens?.length ? `: ${escapeHtml(hit.matched_tokens.join(", "))}` : ""}</span>` : ""}
+    </div>`;
+  card.querySelector("[data-kn-open]").addEventListener("click", () => {
+    if (!isPinned && index >= 0) kn.activeIndex = index;
+    openKnPreview(hit.id);
+  });
+  card.querySelector("[data-kn-compare]").addEventListener("click", () => toggleKnCompare(hit));
+  return card;
+}
+
+function renderKnPinned(data) {
+  const section = el("kn-pinned");
+  const list = el("kn-pinned-list");
+  // Pada cakupan item ini isinya identik dengan daftar hasil, jadi tidak dirender terpisah.
+  const pinned = kn.scope === "item" ? [] : (data.pinned ?? []);
+  section.hidden = pinned.length === 0;
+  list.innerHTML = "";
+  if (pinned.length === 0) return;
+  const used = new Set(knUsedIds(knItem()));
+  for (const hit of pinned) list.appendChild(knHitCard(hit, -1, used, true));
+}
+
+function renderKnResults(data) {
+  const wrap = el("kn-results");
+  const empty = el("kn-empty");
+  const alertBox = el("kn-alert");
+  const item = knItem();
+  const used = new Set(knUsedIds(item));
+  const totalCorpus = kn.meta?.total ?? 75;
+  const tokens = data.tokens ?? kn.keywords;
+  const scopeText = kn.scope === "item" ? `dari ${used.size} knowledge item ini` : `dari ${totalCorpus} knowledge`;
+
+  const filterText = [
+    kn.routing.size ? `label ${[...kn.routing].join(", ")}` : "",
+    kn.topic ? `topik ${kn.topic}` : "",
+  ].filter(Boolean).join(", ");
+
+  el("kn-status").textContent = kn.keywords.length === 0
+    ? `${data.total} knowledge${kn.scope === "item" ? " milik item ini" : ""} ditampilkan${filterText ? `, filter ${filterText}` : ""}. Urut judul.`
+    : `${data.total} hasil ${scopeText} untuk kata ${tokens.join(", ") || kn.keywords.join(", ")}${filterText ? `, filter ${filterText}` : ""}.`;
+
+  const alerts = [];
+  if (data.hits.length > 0 && (data.missing_tokens ?? []).length > 0) {
+    alerts.push(`<b>Kata yang tidak ada di ${totalCorpus} knowledge mana pun:</b> ${data.missing_tokens.map((token) => `<b>"${escapeHtml(token)}"</b>`).join(", ")}. Hasil di bawah hanya dari kata lain.`);
+  }
+  if (data.relaxed) {
+    alerts.push(`<b>Pencarian dilonggarkan.</b> Tidak ada knowledge yang memuat semua kata sekaligus. Ini hasil paling dekat, hanya sebagian kata yang cocok.`);
+  }
+  alertBox.hidden = alerts.length === 0;
+  alertBox.innerHTML = alerts.join("<br>");
+
+  const pinnedSection = el("kn-pinned");
+  wrap.innerHTML = "";
+  if (pinnedSection) wrap.appendChild(pinnedSection);
+  renderKnPinned(data);
+
+  data.hits.forEach((hit, index) => {
+    wrap.appendChild(knHitCard(hit, index, used, false));
+  });
+
+  if (data.hits.length === 0) {
+    empty.hidden = false;
+    const missing = data.missing_tokens ?? [];
+    let heading = "Tidak ada knowledge yang cocok";
+    let detail;
+    if (kn.scope === "item" && used.size === 0) {
+      heading = "Item ini tidak memakai knowledge";
+      detail = "Tidak ada knowledge yang terpetakan ke item ini, jadi cakupan ini pasti kosong. Pindah ke Semua knowledge untuk memeriksa apakah ada knowledge lain yang memuat kata kunci ini.";
+    } else if (missing.length > 0 && missing.length === tokens.length) {
+      detail = `Kata ${missing.map((token) => `"${token}"`).join(", ")} tidak ditemukan di satu pun dari ${totalCorpus} knowledge. Ini bukan daftar yang gagal dimuat. Kata itu memang tidak ada di korpus.`;
+    } else if (filterText) {
+      detail = `Tidak ada hasil untuk kata kunci ini dengan filter ${filterText}. Longgarkan filter, atau hapus satu kata kunci dari chip di atas.`;
+    } else {
+      detail = "Tidak ada knowledge yang memuat kata kunci ini. Hapus satu kata kunci dari chip, atau tambahkan kata lain yang lebih mungkin ada di knowledge.";
+    }
+    empty.innerHTML = `
+      <h3>${escapeHtml(heading)}</h3>
+      <p>${escapeHtml(detail)}</p>
+      <button type="button" class="top-button" id="kn-empty-action">${kn.scope === "item" && used.size === 0 ? "Ke semua knowledge" : "Hapus filter label dan topik"}</button>`;
+    el("kn-empty-action").addEventListener("click", () => {
+      if (kn.scope === "item" && used.size === 0) {
+        kn.scope = "all";
+      } else {
+        kn.routing.clear();
+        kn.topic = "";
+      }
+      runKnSearch();
+    });
+  } else {
+    empty.hidden = true;
+    empty.innerHTML = "";
+  }
+}
+
+async function fetchKnDoc(id) {
+  const response = await fetch(`/v1/knowledge/${encodeURIComponent(id)}`);
+  if (!response.ok) throw new Error(`Knowledge ${id} menjawab ${response.status}`);
+  return response.json();
+}
+
+async function openKnPreview(id) {
+  kn.previewId = id;
+  kn.compareOpen = false;
+  el("kn-body").classList.add("kn-show-preview");
+  renderKnPreviewSide();
+  if (kn.result) renderKnResults(kn.result);
+  try {
+    kn.previewDoc = await fetchKnDoc(id);
+  } catch {
+    kn.previewDoc = kn.hitCache.get(id) ?? null;
+  }
+  if (kn.previewId !== id) return;
+  renderKnPreviewSide();
+  const back = el("kn-preview")?.querySelector(".kn-back");
+  if (back) back.focus({ preventScroll: true });
+}
+
+function toggleKnCompare(hit) {
+  const id = hit.id ?? hit;
+  const cached = typeof hit === "object" ? hit : kn.hitCache.get(id);
+  if (cached) {
+    const previous = kn.hitCache.get(id);
+    kn.hitCache.set(id, {
+      ...previous,
+      ...cached,
+      matched_tokens: cached.matched_tokens?.length ? cached.matched_tokens : (previous?.matched_tokens ?? []),
+    });
+  }
+  const at = kn.compareIds.indexOf(id);
+  if (at !== -1) {
+    kn.compareIds.splice(at, 1);
+  } else if (kn.compareIds.length < 2) {
+    kn.compareIds.push(id);
+  } else {
+    showToast("Pembanding penuh. Lepas salah satu bandingan lebih dulu.");
+    return;
+  }
+  kn.lastEvidence = "";
+  renderKnAll(knItem());
+  if (kn.result) renderKnResults(kn.result);
+  if (kn.compareIds.length === 2 && !kn.compareOpen) {
+    // Tetap di daftar sampai owner menekan Bandandingkan. Slot sudah terisi.
+  }
+}
+
+async function openKnCompare() {
+  if (kn.compareIds.length !== 2) return;
+  kn.compareOpen = true;
+  kn.previewId = null;
+  el("kn-body").classList.add("kn-show-preview");
+  renderKnPreviewSide();
+  const docs = await Promise.all(kn.compareIds.map(async (id) => {
+    const cached = kn.hitCache.get(id);
+    try {
+      const doc = await fetchKnDoc(id);
+      // Dokumen penuh dari server tidak membawa token yang cocok, ambil dari hit pencarian.
+      return { ...doc, matched_tokens: doc.matched_tokens?.length ? doc.matched_tokens : (cached?.matched_tokens ?? []) };
+    } catch {
+      return cached ?? null;
+    }
+  }));
+  kn.compareDocs = docs;
+  if (!kn.compareOpen) return;
+  renderKnPreviewSide();
+  el("kn-compare-toggle").setAttribute("aria-pressed", "true");
+  const back = el("kn-compare")?.querySelector(".kn-back");
+  if (back) back.focus({ preventScroll: true });
+}
+
+function knDocMetaHtml(doc, item) {
+  const used = new Set(knUsedIds(item));
+  return `<div class="kn-doc-meta">
+    ${(doc.routing_topics ?? []).map((route) => `<span class="kn-route">${escapeHtml(route)}</span>`).join("")}
+    <span class="meta-chip">topik ${escapeHtml(doc.topic)}</span>
+    ${used.has(doc.id) ? `<span class="kn-used">Dipakai item ini</span>` : ""}
+    ${knSlotOf(doc.id) ? `<span class="kn-slot-badge">Bandingan ${knSlotOf(doc.id)}</span>` : ""}
+    ${doc.freshness ? `<span class="meta-chip">${escapeHtml(doc.freshness)}</span>` : ""}
+  </div>`;
+}
+
+function knDocBodyHtml(doc) {
+  const content = doc.content || doc.summary || doc.snippet || "";
+  const tokens = doc.matched_tokens?.length ? doc.matched_tokens : (kn.hitCache.get(doc.id)?.matched_tokens ?? []);
+  const paragraphs = String(content).split(/\n{1,}/).filter((part) => part.trim());
+  return paragraphs.map((part) => `<p>${knHighlight(part.trim(), tokens)}</p>`).join("") || `<p>${knHighlight(content, tokens)}</p>`;
+}
+
+function renderKnPreviewSide() {
+  const placeholder = el("kn-placeholder");
+  const preview = el("kn-preview");
+  const compare = el("kn-compare");
+  const item = knItem();
+  if (!placeholder || !preview || !compare) return;
+
+  if (kn.compareOpen) {
+    placeholder.hidden = true;
+    preview.hidden = true;
+    compare.hidden = false;
+    const docs = kn.compareDocs ?? kn.compareIds.map((id) => kn.hitCache.get(id)).filter(Boolean);
+    if (docs.length < 2) {
+      compare.innerHTML = `<div class="kn-pane-head"><button type="button" class="top-button kn-back" id="kn-compare-back">&larr; Kembali ke hasil</button></div><p>Memuat dua knowledge untuk dibandingkan...</p>`;
+    } else {
+      const [a, b] = docs;
+      const shared = (a.matched_tokens ?? []).filter((token) => (b.matched_tokens ?? []).includes(token));
+      const overlap = shared.length > 0
+        ? `Kedua knowledge sama-sama cocok dengan kata ${shared.map((token) => `"${escapeHtml(token)}"`).join(", ")} dari pencarian ini. Bacalah isi keduanya, label routing yang berbeda pada isi yang sama adalah yang sedang dicurigai.`
+        : `Tidak ada kata pencarian yang cocok di kedua knowledge ini. Perbandingan ini memeriksa apakah isinya tumpang tindih di luar kata pencarian.`;
+      compare.innerHTML = `
+        <div class="kn-pane-head">
+          <button type="button" class="top-button kn-back" id="kn-compare-back">&larr; Kembali ke hasil</button>
+          <button type="button" class="top-button" id="kn-copy-compare">Salin bukti kedua knowledge</button>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:18px;">Dua knowledge berdampingan</h2>
+        <p class="kn-overlap">${overlap}</p>
+        <div class="kn-compare-grid">
+          ${docs.map((doc, index) => `
+            <article class="kn-compare-doc">
+              <h3>${escapeHtml(doc.title)}</h3>
+              ${knDocMetaHtml(doc, item)}
+              ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
+              ${doc.summary ? `<p class="kn-doc-summary">${escapeHtml(doc.summary)}</p>` : ""}
+              <div class="kn-doc-text">${knDocBodyHtml(doc)}</div>
+              <div class="kn-doc-foot"><span>Id ${escapeHtml(doc.id)}${index === 0 ? " (bandingan A)" : " (bandingan B)"}</span>${doc.source ? `<span>Sumber: <a href="${escapeHtml(doc.source)}" target="_blank" rel="noreferrer">${escapeHtml(doc.source)}</a></span>` : ""}</div>
+            </article>`).join("")}
+        </div>
+        <details class="kn-evidence" id="kn-evidence-box" hidden>
+          <summary>Teks bukti yang tersalin</summary>
+          <textarea id="kn-evidence-text" readonly aria-label="Teks bukti"></textarea>
+        </details>`;
+      el("kn-compare-back")?.addEventListener("click", () => knBackOneLayer());
+      el("kn-copy-compare")?.addEventListener("click", () => copyKnEvidence(docs));
+    }
+    if (!docs || docs.length < 2) {
+      el("kn-compare-back")?.addEventListener("click", () => knBackOneLayer());
+    }
+    return;
+  }
+
+  compare.hidden = true;
+  compare.innerHTML = "";
+
+  if (!kn.previewId) {
+    preview.hidden = true;
+    preview.innerHTML = "";
+    placeholder.hidden = false;
+    const slotLine = el("kn-slot-line");
+    if (kn.compareIds.length === 0) {
+      slotLine.innerHTML = `<div class="kn-slot-row">Belum ada bandingan. Pilih Bandingkan pada dua hasil untuk membandingkan isinya.</div>`;
+    } else {
+      slotLine.innerHTML = kn.compareIds.map((id, index) => {
+        const hit = kn.hitCache.get(id);
+        return `<div class="kn-slot-row"><span class="kn-slot-badge">${String.fromCharCode(65 + index)}</span><span>${escapeHtml(hit?.title ?? id)}</span></div>`;
+      }).join("") + (kn.compareIds.length === 1 ? `<div class="kn-slot-row">Pilih satu hasil lagi untuk mengisi bandingan B.</div>` : "");
+    }
+    return;
+  }
+
+  placeholder.hidden = true;
+  preview.hidden = false;
+  const doc = kn.previewDoc ?? kn.hitCache.get(kn.previewId);
+  if (!doc) {
+    preview.innerHTML = `<div class="kn-pane-head"><button type="button" class="top-button kn-back" id="kn-preview-back">&larr; Kembali ke hasil</button></div><p>Memuat knowledge...</p>`;
+    el("kn-preview-back")?.addEventListener("click", () => knBackOneLayer());
+    return;
+  }
+  const hit = kn.hitCache.get(doc.id);
+  preview.innerHTML = `
+    <div class="kn-pane-head">
+      <button type="button" class="top-button kn-back" id="kn-preview-back">&larr; Kembali ke hasil</button>
+      <button type="button" class="top-button" id="kn-preview-compare" aria-pressed="${knSlotOf(doc.id) ? "true" : "false"}">${knSlotOf(doc.id) ? `Lepas bandingan ${knSlotOf(doc.id)}` : "Bandingkan"}</button>
+      <button type="button" class="primary-button" id="kn-copy-one" style="height:36px;">Salin bukti</button>
+    </div>
+    <h2>${escapeHtml(doc.title)}</h2>
+    ${knDocMetaHtml(doc, item)}
+    ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
+    ${doc.summary ? `<p class="kn-doc-summary">${escapeHtml(doc.summary)}</p>` : (hit?.snippet ? `<p class="kn-doc-summary">${knHighlight(hit.snippet, hit.matched_tokens)}</p>` : "")}
+    <div class="kn-doc-text">${knDocBodyHtml(doc)}</div>
+    <div class="kn-doc-foot">
+      <span>Id ${escapeHtml(doc.id)}</span>
+      ${doc.last_reviewed ? `<span>Terakhir ditinjau ${escapeHtml(doc.last_reviewed)}</span>` : ""}
+      ${doc.source ? `<span>Sumber: <a href="${escapeHtml(doc.source)}" target="_blank" rel="noreferrer">${escapeHtml(doc.source)}</a></span>` : ""}
+    </div>
+    <details class="kn-evidence" id="kn-evidence-box" hidden>
+      <summary>Teks bukti yang tersalin</summary>
+      <textarea id="kn-evidence-text" readonly aria-label="Teks bukti"></textarea>
+    </details>`;
+  el("kn-preview-back")?.addEventListener("click", () => knBackOneLayer());
+  el("kn-preview-compare")?.addEventListener("click", () => {
+    toggleKnCompare(doc);
+    renderKnPreviewSide();
+  });
+  el("kn-copy-one")?.addEventListener("click", () => copyKnEvidence([doc]));
+}
+
+function knEvidenceFor(docs) {
+  const item = knItem();
+  if (!item) return "";
+  const lines = [];
+  lines.push("Bukti review knowledge");
+  lines.push(`Item: ${item.id}, label ${item.label}, group ${item.group}`);
+  lines.push(`Pertanyaan: ${item.text}`);
+  lines.push(`Kata kunci dicari: ${kn.keywords.join(", ") || "(semua knowledge)"}`);
+  const chosen = chosenOf(item.id);
+  lines.push(chosen ? `Dipilih peneliti: ${chosen}` : "Dipilih peneliti: belum");
+  lines.push("Keputusan tiap sumber:");
+  for (const code of sourceCodes()) {
+    if (code === "Gen") {
+      lines.push(`- Gen: data saat ini, label ${item.label}`);
+    } else {
+      const review = item.reviews[code];
+      const preview = item.previews[code];
+      const reviewer = state.payload.reviewers.find((candidate) => candidate.code === code);
+      if (!review) {
+        lines.push(`- ${code} (${reviewer?.reviewer ?? code}): tidak memutuskan item ini`);
+      } else {
+        lines.push(`- ${code} (${reviewer?.reviewer ?? code}): ${DECISION_LABEL[review.decision] ?? review.decision}, label akhir ${preview?.final_label ?? item.label}${review.reason ? `. Alasan: ${review.reason}` : ""}`);
+      }
+    }
+  }
+  if (docs.length > 1) {
+    lines.push("Dua knowledge dibandingkan karena dicurigai memuat informasi yang sama:");
+  }
+  for (const doc of docs) {
+    const hit = kn.hitCache.get(doc.id);
+    const excerpt = doc.content
+      ? String(doc.content).replace(/\s+/g, " ").trim().slice(0, 700)
+      : (hit?.snippet ?? doc.summary ?? "");
+    lines.push(`Knowledge: ${doc.id}, "${doc.title}"`);
+    lines.push(`Label routing: ${(doc.routing_topics ?? []).join(", ") || "-"}, topik folder: ${doc.topic}`);
+    if (hit?.matched_tokens?.length) lines.push(`Kata yang cocok dari pencarian: ${hit.matched_tokens.join(", ")}`);
+    lines.push(`Kutipan: ${excerpt}`);
+  }
+  lines.push("Pertanyaan untuk agen: apakah label item ini didukung knowledge di atas, dan adakah dua knowledge yang isinya tumpang tindih? ");
+  return lines.join("\n");
+}
+
+async function copyKnEvidence(docs) {
+  const text = knEvidenceFor(docs);
+  kn.lastEvidence = text;
+  const box = el("kn-evidence-box");
+  const area = el("kn-evidence-text");
+  if (area) area.value = text;
+  if (box) box.hidden = false;
+  let copied = false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch {
+    copied = false;
+  }
+  if (!copied && area) {
+    try {
+      area.hidden = false;
+      area.focus();
+      area.select();
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+  }
+  showToast(copied ? "Bukti tersalin. Tempelkan ke agen LLM untuk ditanyakan." : "Teks bukti ditampilkan di bawah dokumen. Salin manual dari situ.");
+  if (box) box.open = true;
+}
+
+function knFocusActiveHit() {
+  const target = el("kn-results")?.querySelectorAll("[data-kn-open]")[Math.max(0, kn.activeIndex)];
+  if (target) target.focus({ preventScroll: true });
+}
+
+function knMoveActive(delta) {
+  const buttons = [...(el("kn-results")?.querySelectorAll("[data-kn-open]") ?? [])];
+  if (buttons.length === 0) return;
+  kn.activeIndex = Math.max(0, Math.min(buttons.length - 1, (kn.activeIndex < 0 ? 0 : kn.activeIndex) + delta));
+  buttons.forEach((button, index) => {
+    button.closest(".kn-hit")?.classList.toggle("is-active", index === kn.activeIndex);
+  });
+  buttons[kn.activeIndex].focus({ preventScroll: true });
+  buttons[kn.activeIndex].scrollIntoView({ block: "nearest" });
+}
+
+function wireKnowledge() {
+  el("kn-facet-toggle")?.addEventListener("click", () => {
+    const left = el("kn-list-pane");
+    const open = left.classList.toggle("kn-facets-open");
+    el("kn-facet-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+    renderKnActiveFilters();
+  });
+  el("kn-close")?.addEventListener("click", () => closeKnowledge(true));
+  el("kn-compare-toggle")?.addEventListener("click", () => {
+    if (kn.compareOpen) knBackOneLayer();
+    else openKnCompare();
+  });
+  el("kn-scope-all")?.addEventListener("click", () => {
+    if (kn.scope !== "all") { kn.scope = "all"; runKnSearch(); }
+  });
+  el("kn-scope-item")?.addEventListener("click", () => {
+    if (kn.scope !== "item") { kn.scope = "item"; runKnSearch(); }
+  });
+  el("kn-add-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = el("kn-keyword-input");
+    const value = input.value.trim().toLowerCase();
+    if (!value) return;
+    for (const part of value.split(/\s+/)) {
+      const token = part.replace(/[^\p{L}\p{N}-]/gu, "");
+      if (token && !kn.keywords.includes(token)) kn.keywords.push(token);
+    }
+    input.value = "";
+    runKnSearch();
+    input.focus({ preventScroll: true });
+  });
+}
+
 /* Peristiwa */
 
 function wireEvents() {
+  wireKnowledge();
   let searchTimer = null;
   el("search-input").addEventListener("input", (event) => {
     if (searchTimer) clearTimeout(searchTimer);
@@ -1207,6 +1999,11 @@ function wireEvents() {
       (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT");
 
     if (event.key === "Escape") {
+      if (kn.open) {
+        if (knBackOneLayer()) return;
+        closeKnowledge(true);
+        return;
+      }
       hideToast();
       const wasFilterOpen = !el("filter-panel").hidden;
       setFilterPanel(false);
@@ -1216,6 +2013,37 @@ function wireEvents() {
       if (window.matchMedia?.("(max-width: 900px)").matches) {
         document.body.classList.add("queue-collapsed");
       }
+      return;
+    }
+    if (kn.open) {
+      if (event.ctrlKey || event.metaKey) {
+        if (event.key.toLowerCase() === "k") { event.preventDefault(); closeKnowledge(true); }
+        return;
+      }
+      if (typing) {
+        if (event.key === "/" && target.id !== "kn-keyword-input") return;
+        return;
+      }
+      if (event.key === "/") {
+        event.preventDefault();
+        el("kn-keyword-input")?.focus();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        knMoveActive(1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        knMoveActive(-1);
+      } else if (event.key.toLowerCase() === "c") {
+        event.preventDefault();
+        closeKnowledge(true);
+      }
+      return;
+    }
+
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      const itemNow = currentItem();
+      if (itemNow) openKnowledge(itemNow);
       return;
     }
     if (typing) return;
@@ -1251,6 +2079,9 @@ function wireEvents() {
       nextUndecided("prev");
     } else if (key === "u") {
       undo();
+    } else if (key === "c") {
+      event.preventDefault();
+      if (item) openKnowledge(item);
     }
   });
 }

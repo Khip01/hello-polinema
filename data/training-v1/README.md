@@ -51,6 +51,31 @@ berbeda.
 Server board hanya mendengarkan di `127.0.0.1` dan hanya menulis ke folder
 `reviews/`. `data.json` tidak pernah disentuh oleh aplikasi ini.
 
+Board web juga bisa mencari langsung ke korpus knowledge, supaya label bisa
+diperiksa tanpa berpindah alat. Pencariannya membaca `knowledge/` dan bersifat
+baca saja:
+
+```sh
+GET /v1/knowledge/meta                    # jumlah dokumen dan pilihan filter
+GET /v1/knowledge/search?q=&routing=&topic=&ids=&pin=
+GET /v1/knowledge/:id                     # dokumen penuh untuk pratinjau
+```
+
+Pencarian memakai kata kunci yang diambil dari pertanyaan item, lalu pengguna
+bisa menghapus atau menambah kata kunci itu sendiri. Endpoint ini melaporkan
+kata yang tidak ditemukan di korpus mana pun, jadi hasil kosong tetap jujur
+dan bukan sekadar daftar kosong.
+
+Dua parameter yang perlu dipahami:
+
+- `pin=` berisi id knowledge dari `grounding.knowledge_ids` item. Dokumen itu
+  selalu dikembalikan di array `pinned`, cocok atau tidak cocok dengan kata
+  kunci. Alasannya: pengguna membuka panel untuk memeriksa dokumen yang
+  dipakai mesin, dan dokumen itu sering tidak memuat kata kunci pertanyaan.
+- `facets` berisi seluruh nilai filter dalam cakupan, dengan angka dari hasil
+  pencarian. Angka itu menjawab "berapa hasil kalau saya pilih ini", jadi
+  nilainya selalu cocok dengan jumlah hasil setelah filter dipasang.
+
 `collect` hanya mencetak apa yang akan berubah. `data.json` tidak diubah
 skrip mana pun tanpa persetujuan peneliti per item.
 

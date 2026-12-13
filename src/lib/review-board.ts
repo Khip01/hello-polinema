@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { LABELS, type Label } from "./board-format.ts";
 import { previewDecision, sourcesDisagree, type EffectivePreview } from "./board-preview.ts";
 import { loadHumanDecisions } from "./human-decisions.ts";
+import { keywordsFromQuestion } from "./knowledge-search.ts";
 import {
   checkGrounding,
   loadCoverage,
@@ -65,6 +66,8 @@ export type BoardItem = {
   flags: { code: string; label: string }[];
   /** True when the reviewers do not reach the same outcome. */
   disagreement: boolean;
+  /** Suggested knowledge search terms, taken from the question. */
+  search_keywords: string[];
 };
 
 export type BoardPayload = {
@@ -282,6 +285,9 @@ export async function loadBoard(context: BoardContext): Promise<BoardPayload> {
       previews,
       flags,
       disagreement,
+      // Starting points for the knowledge search, so the researcher does not
+      // have to retype the question by hand.
+      search_keywords: keywordsFromQuestion(item.text),
     };
   });
 

@@ -15,6 +15,7 @@ import { join } from "node:path";
 import Fastify from "fastify";
 
 import { reviewBoardRoutes } from "./routes/review-board.ts";
+import { knowledgeRoutes } from "./routes/knowledge.ts";
 
 const PORT = parseInt(process.env["REVIEW_BOARD_PORT"] ?? "4310", 10);
 const HOST = "127.0.0.1";
@@ -41,6 +42,7 @@ async function main(): Promise<void> {
   app.get("/api/health", async () => ({ ok: true }));
 
   await app.register(reviewBoardRoutes);
+  await app.register(knowledgeRoutes);
 
   try {
     await app.listen({ port: PORT, host: HOST });

@@ -330,6 +330,30 @@ Rules for the web app:
 - A `flag_outlier` decision never changes a field on its own. It asks for a
   researcher decision, so applying it would decide what the reviewer asked the
   researcher to decide.
+- The board exposes read-only knowledge endpoints so the researcher can check a
+  label against the corpus without leaving the item. They never write anything:
+  `GET /v1/knowledge/meta`, `GET /v1/knowledge/search`, `GET /v1/knowledge/:id`.
+- A batch with `validated_by_human: true` is read only in the web app. Its
+  recorded decisions are shown, never rewritten.
+
+### UI design knowledge
+
+Design decisions, the research behind them, and the mistakes already paid for
+live in [`docs/ui-design-playbook.md`](docs/ui-design-playbook.md). Read it
+before changing the board UI. Do not repeat the patterns listed there as
+failures.
+
+The short version:
+
+- One item focus per screen. The item is the interface, not the chrome.
+- The page never scrolls. Only the queue and the focus panel may scroll
+  internally.
+- Keyboard is a first class path, and every shortcut has a visible twin.
+- No sentence that only restates the state. If a label needs an explanation,
+  rename the label.
+- Never force a panel to fill the viewport when its content is short. Empty
+  space inside a card reads as broken; empty space outside a panel reads as
+  layout.
 
 ### One rule for effective outcomes
 

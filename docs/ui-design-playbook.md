@@ -1,0 +1,357 @@
+# Playbook Desain UI untuk Alat Review Data
+
+Dokumen ini menyimpan pengetahuan desain yang dipakai untuk membangun
+review board dataset. Tujuannya agar keputusan dan alasannya tidak hilang
+saat konteks percakapan terpangkas. Setiap kali ada eksplorasi desain baru,
+tambahkan temuannya di sini.
+
+Ditulis untuk agen berikutnya, bukan untuk pengguna akhir.
+
+## Masalah yang harus dijawab
+
+Owner adalah peneliti skripsi, bukan developer. Ia menilai dari screenshot,
+bukan dari kode. Kritiknya yang membentuk seluruh arah desain:
+
+1. Isi item yang sedang direview harus jadi fokus, bukan metadata atau panel.
+2. Delapan puluh item tidak boleh dikerjakan dengan menggulir halaman panjang.
+3. Perpindahan antar item harus jelas, dengan konteks posisi.
+4. Panel samping yang ikut menggulir adalah beban, bukan bantuan.
+5. Navigasi dan panel tidak boleh memakan ruang yang dipakai item.
+6. Layar lebar harus terpakai, bukan menyisakan kolom sempit.
+7. Tidak boleh ada kalimat yang hanya mengulang keadaan.
+
+## Prinsip yang terbukti
+
+### Satu item fokus, satu keputusan per layar
+
+Ini pola labeling stream dari Label Studio. Satu pertanyaan mengisi layar,
+pilihan sumber di bawahnya, satu aksi memindahkan ke item berikutnya. Tidak
+ada daftar kartu bertumpuk yang memaksa mata memilih.
+
+Yang membuatnya bekerja bukan hanya satu item per layar, tapi kombinasi:
+
+- Posisi selalu terlihat, misalnya `13 / 80 113`, angka besar dulu baru
+  total, dengan id item di sebelahnya.
+- Pilihan sumber langsung memindahkan ke item berikutnya yang belum
+  diputuskan. Satu klik menyelesaikan dua hal.
+- Undo tersedia sesaat sesudahnya, jadi keputusan cepat tidak terasa final.
+
+### Keyboard sebagai jalur utama, bukan tambahan
+
+Pola dari hotkeys Label Studio: angka memilih opsi. Di sini `1` `2` `3`
+memilih Gen, R1, R2 lalu lanjut. Panah kiri kanan pindah item. `N` melompat
+ke item yang belum diputuskan.
+
+Alasannya bukan sekadar kecepatan. Review 80 item dengan mouse berarti 80
+kali menggeser tangan ke target yang berbeda. Dengan angka, tangan tetap di
+posisi yang sama.
+
+Penting: pintasan harus punya padanan visual. Tooltip dan baris bantuan di
+bawah menjelaskan, dan setiap kartu punya nomor kecil di sudut. Jangan
+sembunyikan satu-satunya cara memakai tombol.
+
+### Antrean sebagai peta, bukan daftar isi
+
+Antrean di kiri memakai pola file list GitHub PR review. Isinya hanya nomor,
+id pendek, potongan teks, dan penanda pilihan. Tidak ada metadata lain.
+
+Kuncinya: baris antrean harus terasa seperti peta posisi, bukan tempat
+membaca. Kalau satu baris butuh dua baris teks, antrean akan berubah jadi
+tabel dan kembali ke masalah awal.
+
+Strip titik di bawah berfungsi sebagai peta yang lebih padat untuk lompat
+jauh. Di layar sempit strip ini dibuang, karena 80 titik tidak terbaca dan
+posisi sudah diwakili angka di bar atas.
+
+### Kepadatan informasi harus berbeda antar lapisan
+
+Ini pelajaran mahal. Percobaan pertama memakai satu tabel lebar HTML dengan
+semua kolom sekaligus. Hasilnya kolom sempit dan mata harus melompat.
+
+Yang benar adalah tiga lapisan dengan kepadatan berbeda:
+
+| Lapisan | Isi | Kepadatan |
+|---|---|---|
+| Bar atas | posisi, batch, progres, tombol alat | sangat rendah, 44px |
+| Panggung | satu pertanyaan, pilihan sumber, catatan | tinggi, teks besar |
+| Antrean | nomor, id, potongan teks, penanda | sedang, satu baris |
+
+Kalau lapisan atas ikut padat, ruang item habis. Kalau lapisan antrean ikut
+padat, ia berhenti jadi peta.
+
+### Mode ringkas saat semua sumber sepakat
+
+Sebagian besar item punya hasil yang sama di semua reviewer. Menampilkan
+tiga kartu besar berisi hal yang sama adalah pemborosan.
+
+Yang dipakai: deteksi bahwa semua sumber menghasilkan data identik, lalu
+turunkan tampilan ke satu baris pilihan yang ringkas dengan satu kalimat
+pengantar. Pertanyaan tetap besar, karena itu yang dibaca.
+
+Peringatan penting: jangan pakai mode ringkas kalau ada reviewer yang
+meminta keputusan peneliti. Kasus ini pernah lolos dan menghasilkan banner
+"semua sumber sama" di item yang justru butuh perhatian. Deteksi kesamaan
+harus memeriksa keputusan, bukan hanya nilai field.
+
+### Jangan tampilkan kalimat yang mengulang kepala kartu
+
+Contoh yang dibuang:
+
+- "Tidak ada perubahan dari data saat ini" saat kepala kartu sudah menulis
+  "Terima".
+- "Tetap seperti sekarang." pada kartu data saat ini.
+- "Tanpa usulan reviewer" pada kartu data saat ini.
+- "Klik untuk melompat ke item" pada tombol yang sudah bernama lompat.
+
+Aturan praktis: kalau informasi yang sama sudah ada di tempat lain pada
+layar yang sama, hapus. Kalau sebuah label butuh penjelasan panjang, ganti
+labelnya, jangan tambah penjelasan.
+
+### Ruang kosong di dalam kartu lebih buruk daripada ruang kosong di luar
+
+Dua percobaan gagal:
+
+1. Panel dipaksa setinggi layar, kartu diregang mengikuti. Hasilnya kartu
+   berisi satu baris teks dengan lubang besar di bawahnya.
+2. Panel dibuat setinggi konten lalu dipusatkan. Hasilnya rapi, tapi separuh
+   layar jadi latar kosong.
+
+Yang dipakai: panel setinggi panggung, isi dikelompokkan rapat sebagai satu
+kesatuan, dan blok yang tinggal sedikit tidak dipaksa meregang. Ruang sisa
+dibiarkan di luar panel. Mata membaca panel sebagai satu objek, bukan
+sebagai wadah yang bocor.
+
+### Lebar kartu dibatasi, bukan dibiarkan penuh
+
+Di layar 1920, kartu selebar layar membuat baris teks terlalu panjang untuk
+dibaca. Batas 1600px dengan pemusatan horizontal membuat lebar baris wajar
+tanpa mengorbankan kesan lapang.
+
+## Temuan riset dan sumbernya
+
+| Pola | Sumber | Yang diambil |
+|---|---|---|
+| Labeling stream | https://labelstud.io/guide/labeling/ | satu task fokus, submit lalu lanjut, panel bisa dilipat, draf tersimpan otomatis |
+| Hotkeys | https://labelstud.io/guide/hotkeys | penomoran opsi, satu tombol per label |
+| PR review | https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request | daftar berkas di kiri, detail di kanan, navigasi cepat |
+| Infinite scroll | https://www.nngroup.com/articles/infinite-scrolling-tips/ | untuk dataset besar, daftar tervirtualisasi atau paginasi lebih baik dari halaman panjang |
+| Highlight kata kunci | https://alistapart.com/article/searchhighlight/ | sorot kata yang dicari agar mata tidak membaca seluruh teks |
+| Modal vs nonmodal | https://www.nngroup.com/articles/modal-nonmodal-dialog/ | dialog memblokir, panel samping tidak; pilih sesuai kebutuhan konteks |
+| Drawer | https://mobbin.com/glossary/drawer | drawer nonmodal memungkinkan interaksi dengan latar |
+| Facet filter | https://www.nngroup.com/articles/filter-categories-values/ | kategori filter harus dapat diprediksi, tanpa jargon, dan diberi urutan |
+| Empty state | https://www.nngroup.com/articles/empty-state-interface-design/ | sebutkan apa yang kosong, kenapa, dan apa langkah berikutnya |
+| Visual hierarchy | https://www.nngroup.com/articles/visual-hierarchy-ux-definition/ | jarak antar kelompok membantu mata membaca struktur |
+
+Catatan dari komentar A List Apart yang penting: highlight pada kata yang
+sangat umum justru mengganggu bacaan. Karena itu sorotan harus halus,
+terbatas pada potongan teks hasil pencarian, dan tidak diterapkan pada
+seluruh dokumen panjang.
+
+## Kesalahan yang sudah terbukti dan harus dihindari
+
+1. Tabel lebar untuk 80 item. Kolom jadi sempit, mata melompat.
+2. Panel samping permanen yang ikut menggulir bersama halaman.
+3. Navbar tinggi yang memakan sepertiga layar untuk kontrol yang jarang
+   dipakai.
+4. Checkbox untuk pilihan yang harus tepat satu. Radio lebih jujur, dan
+   visualnya bisa menandai kolom terpilih.
+5. Tombol aksi massal seperti "terima semua". Itu mengundang rubber stamp.
+6. Kalimat penjelas di setiap label.
+7. Regenerasi dokumen dari markdown. JSON harus jadi sumber kebenaran,
+   markdown turunannya.
+8. Membaca hanya satu format berkas keputusan. Batch lama memakai format
+   berbeda, dan hasilnya tampak seperti belum pernah direview.
+9. Mengubah data keputusan saat menggulir. Penyimpanan harus atomik dan
+   menyimpan cadangan.
+10. Menyimpulkan "semua sama" dari nilai field saja, tanpa memeriksa apakah
+    ada reviewer yang meminta keputusan.
+
+## Cara bekerja dengan agen desain
+
+Desainer dijalankan sebagai sesi terpisah dengan model yang punya
+kemampuan vision. Pola yang terbukti:
+
+1. Beri brief berisi kritik pengguna dalam kalimat aslinya. Jangan
+   diterjemahkan menjadi istilah desain, karena nuansanya hilang.
+2. Wajibkan minimal empat putaran: implementasi, screenshot, baca screenshot
+   dengan vision, perbaiki, ulangi.
+3. Setiap putaran memakai profil browser baru. Tema tersimpan di profil, dan
+   profil yang dipakai ulang menghasilkan screenshot dengan tema berbeda
+   dari yang diminta.
+4. Wajibkan `--virtual-time-budget` yang cukup agar fetch selesai sebelum
+   tangkapan layar.
+5. Minta laporan yang memetakan setiap kritik pengguna ke solusinya. Ini
+   memaksa desainer menjawab kritik, bukan hanya mempercantik.
+6. Verifikasi sendiri setelah desainer selesai. Jangan percaya laporan tanpa
+   memeriksa screenshot dan menjalankan uji interaksi.
+
+## Verifikasi yang wajib
+
+- Uji interaksi lewat protokol DevTools, bukan hanya melihat screenshot.
+  Klik, pilih, simpan, filter, ganti batch, dan pastikan status tersimpan.
+- Cek nol error di konsol.
+- Cek tidak ada scroll horizontal di lebar mana pun.
+- Cek mode terang dan gelap.
+- Cek `data.json` tidak berubah.
+- Jalankan typecheck.
+- Pastikan tidak ada karakter em dash dan tidak ada emoji.
+
+## Format bukti untuk bertanya ke agen
+
+Owner sering ingin bertanya ke agen LLM tentang kecurigaannya, misalnya
+"dua label ini memuat informasi yang sama, kenapa kedua reviewer setuju".
+Aplikasi tidak memanggil LLM sendiri. Yang disediakan adalah tombol yang
+menghasilkan teks ringkas dan bisa disalin.
+
+Bentuk yang terbukti berguna, karena agen bisa menilai tanpa perlu membuka
+berkas lain:
+
+```
+# Bukti review
+
+Item: <id>
+Pertanyaan: <teks pertanyaan>
+Label: <label> | group: <group> | gaya: <style>
+Grounding: <status> (<detail>)
+Knowledge dipakai: <id, id>
+
+## Keputusan reviewer
+- R1 <identitas model> (<jenis review>): <keputusan>. <alasan>
+- R2 <identitas model> (<jenis review>): <keputusan>. <alasan>
+
+## Pencarian: <kata, kata, kata>
+Hasil: <ringkasan jumlah, kata yang tidak ditemukan>
+
+### <judul knowledge> (<label routing>)
+<kutipan yang sedang dibuka>
+```
+
+Aturan isi:
+
+- Sertakan identitas model reviewer, bukan hanya kodenya. Tanpa itu agen
+  tidak bisa menilai apakah review itu self-check.
+- Sertakan kata kunci yang dipakai. Tanpa itu agen tidak tahu apa yang
+  sudah dicari dan bisa menyarankan hal yang sudah dilakukan.
+- Nyatakan kata yang tidak ditemukan secara eksplisit. Itu sering justru
+  inti kecurigaannya.
+- Jangan sertakan seluruh isi knowledge. Cukup kutipan yang relevan dan id
+  dokumennya.
+
+## Mencari bukti di dalam item
+
+Fitur pencarian knowledge punya pelajaran sendiri, karena tujuannya bukan
+menemukan dokumen, tapi memverifikasi keputusan mesin.
+
+### Ganti area, jangan tutupi panggung
+
+Tiga arah dicoba dan dinilai:
+
+| Arah | Hasil |
+|---|---|
+| Drawer kanan nonmodal | ditolak, menimpa kartu sumber di 1024 dan menyisakan kolom sempit untuk master detail |
+| Overlay penuh layar | ditolak, memotong konteks pertanyaan, terasa seperti aplikasi kedua |
+| Mode di dalam panggung | dipakai, pertanyaan tetap di atas, kartu sumber menyusut jadi strip keputusan, sisanya untuk daftar dan pratinjau |
+
+Kuncinya: konteks yang dibutuhkan saat memeriksa bukti bukan hanya dokumen,
+tapi pertanyaan dan keputusan reviewer. Jadi yang dipertahankan adalah
+pertanyaan dan strip keputusan, bukan kartu sumber yang penuh.
+
+### Bukti mesin bukan hasil pencarian
+
+Dokumen yang dipakai mesin untuk menetapkan label harus selalu terlihat,
+walaupun kata kunci pencarian tidak cocok dengannya.
+
+Kasus nyata: pertanyaan "Polinema dipimpin oleh siapa" memakai knowledge
+`profil-pimpinan`. Dokumen itu memuat "polinema" tetapi tidak memuat
+"dipimpin", jadi pencarian ketat tidak pernah menemukannya dan pengguna
+malah melihat dokumen yang salah. Tanpa bagian bukti terpisah, fitur ini
+gagal pada tujuan utamanya.
+
+Ukurannya di batch-002: dari 70 item yang punya knowledge, 8 item (11 persen)
+tidak menemukan knowledge-nya lewat kata kunci otomatis. Angka itu diukur
+dengan menjalankan pencarian memakai `search_keywords` tiap item dan
+memeriksa apakah `grounding.knowledge_ids` muncul di hasil. Artinya sekitar
+satu dari sembilan item akan menyesatkan tanpa bagian pinned.
+
+Yang lebih penting: lima dari delapan item itu berstatus `grounded`, artinya
+mesin menyatakan labelnya didukung knowledge, tetapi pencarian kata kunci
+tidak menemukan dokumen pendukungnya. Kalau peneliti hanya mengandalkan
+pencarian kata kunci, ia akan salah menyimpulkan bahwa lima item yang
+sebenarnya terdukung justru tidak terdukung. Ini alasan kuat mengapa bukti
+mesin harus dipisahkan dari hasil pencarian, bukan hanya diurutkan di atasnya.
+
+Karena itu API mengembalikan `pinned` terpisah dari `hits`, dan antarmuka
+menampilkannya sebagai bagian sendiri di atas hasil.
+
+### Angka facet harus menjawab pertanyaan yang benar
+
+Angka pada pilihan filter harus berarti "berapa hasil kalau saya pilih ini",
+bukan "berapa dokumen di korpus dengan label ini". Yang kedua terlihat mirip
+tapi menyesatkan begitu ada kata kunci.
+
+Implementasi: urutkan dulu berdasarkan kata kunci, hitung facet dari hasil
+itu, baru terapkan filter facet ke daftar akhir. Dengan begitu angka dan
+hasil selalu cocok.
+
+Satu jebakan: kalau daftar pilihan facet diambil dari hasil pencarian, daftar
+itu ikut menyusut dan pengguna kehilangan kemampuan memilih label lain. Jadi
+daftar nilai tetap harus lengkap dari cakupan, sementara angkanya dari hasil
+pencarian. Nilai berangka nol tetap ditampilkan, tapi gayanya harus berbeda
+supaya pengguna tahu itu akan menghasilkan daftar kosong. Menyembunyikannya
+adalah kesalahan, karena justru itu informasinya.
+
+### Wadah geser horizontal tanpa penanda terlihat rusak
+
+Chip filter yang dipotong di tengah kata pada tepi wadah terbaca sebagai
+teks rusak, bukan sebagai isyarat bahwa area bisa digeser. Kalau memakai
+geser horizontal, harus ada penanda yang jelas. Kalau tidak ada, bungkus ke
+baris berikutnya atau lipat di balik tombol.
+
+### Hasil pencarian tidak boleh di bawah lipatan
+
+Memblok filter yang tinggi di atas daftar hasil membuat hasil pertama tidak
+terlihat, terutama di 1024 dan 760. Pengguna membuka panel untuk melihat
+hasil. Filter boleh dilipat, hasil tidak.
+
+### Tinggi viewport adalah batasan utama, bukan lebar
+
+Pelajaran yang berulang di fitur ini. Semua masalah tata letak muncul dari
+tinggi, bukan lebar:
+
+- Di 1280x800 dan 1440x720, lebar cukup tetapi kolom daftar hanya tersisa
+  180 sampai 260px, sehingga satu kartu pun tidak utuh.
+- Di 1024x800 yang lebarnya lebih kecil, hasilnya justru lebih baik karena
+  aturan lebar sudah aktif lebih dulu.
+
+Akibatnya media query yang hanya memakai `max-width` tidak cukup. Yang
+bekerja adalah kombinasi: `max-width` untuk tata letak kolom, dan
+`max-height` untuk kerapatan vertikal. Ukur tinggi jendela browser nyata,
+bukan tinggi layar, karena bilah browser dan sistem memakan 100 sampai 150px.
+
+Angka yang terukur di sini, sebagai acuan awal:
+
+| Tinggi viewport | Yang masih utuh |
+|---|---|
+| 900 dan lebih | pinned, dua kartu hasil |
+| 800 | pinned, satu kartu hasil |
+| 768 | pinned, satu kartu hasil setelah pemadatan |
+| 720 | perlu pemadatan agresif |
+
+### Lipat filter, tampilkan yang aktif
+
+Filter lengkap berguna sesaat, hasil berguna sepanjang waktu. Jadi blok
+filter terlipat secara bawaan di semua ukuran, dan filter yang sedang aktif
+ditampilkan sebagai chip yang bisa dilepas di atas daftar hasil. Konteks
+tidak hilang, ruang tidak termakan.
+
+Saat filter dibuka, beri tinggi maksimum dan gulir sendiri, supaya membuka
+filter tidak mendorong seluruh hasil keluar layar.
+
+## Batasan yang tidak boleh dilanggar
+
+- Server hanya mendengarkan di `127.0.0.1`.
+- Aplikasi hanya menulis di dalam folder `reviews/`, tidak pernah ke
+  `data.json`.
+- Batch yang sudah divalidasi manusia bersifat baca saja.
+- Tidak ada aksi massal yang menyetujui banyak item sekaligus.
+- Setiap keputusan manusia dapat dilacak ke item, sumber, dan catatan.
