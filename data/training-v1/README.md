@@ -10,16 +10,49 @@ data/training-v1/
 │   ├── data.json         item data (mesin)
 │   ├── README.md         status batch ini
 │   └── reviews/          semua hasil review, bukan data training
-│       ├── human.md      lembar review manusia
-│       ├── human.json    keputusan manusia (mesin)
-│       ├── llm-sol.md    lembar review LLM (nama mengikuti reviewer)
-│       └── llm-sol.json  keputusan LLM (mesin)
+│       ├── board.md       board review multi-reviewer, tempat humans memilih
+│       ├── llm-sol.md     lembar review LLM (nama mengikuti reviewer)
+│       └── llm-sol.json   keputusan LLM (mesin)
 └── frozen/               dataset yang sudah dibekukan
 ```
 
-Nama berkas review LLM mengikuti siapa yang mereview, misalnya `llm-sol.md`
-pada batch-001 dan `llm-deepseek.md` pada batch-002. Hanya ada satu pasang
-berkas review LLM per batch, apa pun nama reviewer-nya.
+Nama berkas review LLM mengikuti siapa yang mereview, misalnya `llm-sol.md` pada
+batch-001 dan `llm-xkiro-deepseek-v4.1-flash.md` pada batch-002. Satu reviewer
+satu pasang berkas, dan sebuah batch boleh punya beberapa reviewer.
+
+## Board review
+
+Setiap batch punya satu `reviews/board.md`. Di dalamnya ada satu tabel per
+label, satu kolom per reviewer LLM, dan kolom pilihan untuk manusia.
+
+| Kolom | Isi |
+|---|---|
+| `Dukungan knowledge` | Dihitung mesin: apakah label item ada pada `routingTopics` knowledge yang menjawab |
+| Kolom tiap reviewer | Usulan reviewer: keputusan, usulan label, usulan teks, alasan singkat |
+| `Dipilih` | Tepat satu centang per item: `Gen` untuk data apa adanya, atau salah satu reviewer |
+| `Catatan` | Opsional, diisi bebas oleh peneliti |
+
+Reviewer boleh berbeda pendapat dan boleh menyangkal reviewer lain. Yang tetap
+wajib: setiap reviewer menyebut identitas modelnya, mencatat apakah dia adalah
+generator, dan menyebutkan review mana yang dia baca.
+
+```sh
+npm run build:training:board -- <batch>   # bangun ulang board.md
+npm run collect:training:board -- <batch>  # baca centang, tulis board-decisions.json
+npm run review:board                       # board web lokal di 127.0.0.1:4310
+```
+
+Board web-nya adalah board yang sama, hanya tampilan leganya yang berbeda.
+Pertanyaan dan alasan reviewer terbaca normal, checkbox benar-benar bisa diklik,
+dan setiap pilihan langsung tersimpan ke `reviews/board-decisions.json`.
+`reviews/board.md` lalu dibuat ulang dari file itu, jadi keduanya tidak mungkin
+berbeda.
+
+Server board hanya mendengarkan di `127.0.0.1` dan hanya menulis ke folder
+`reviews/`. `data.json` tidak pernah disentuh oleh aplikasi ini.
+
+`collect` hanya mencetak apa yang akan berubah. `data.json` tidak diubah
+skrip mana pun tanpa persetujuan peneliti per item.
 
 ## Aturan baca
 
@@ -43,6 +76,8 @@ Hanya status `frozen` yang boleh dipakai training.
 ```bash
 npm run validate:training:batch1     # struktur, label, distribusi, bentrok
 npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
+npm run build:training:board -- <batch>   # bangun board.md dari data + review
+npm run collect:training:board -- <batch>  # baca centang, tulis board-decisions.json
 ```
 
 ## Batas penting
@@ -58,8 +93,8 @@ npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
   Model tersebut hanya boleh membuat usulan ber-ID setelah melaporkan bukti dan
   meminta persetujuan manusia per item.
 - Persetujuan terhadap self-check tidak boleh disimpulkan untuk seluruh batch.
-  `human.md` dan `human.json` harus mencatat keputusan final per item sebelum
-  status batch naik menjadi reviewed.
+  `board.md` dan `board-decisions.json` harus mencatat keputusan final per item
+  sebelum status batch naik menjadi reviewed.
 
 ## Pengukuran Laya basis
 

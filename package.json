@@ -20,9 +20,12 @@
     "validate:training:batch": "node scripts/validate-training-v1-batch.ts",
     "validate:training:batch1": "node scripts/validate-training-v1-batch.ts batch-001",
     "check:training:similarity": "node scripts/check-training-v1-similarity.ts",
+    "build:training:board": "node scripts/build-training-v1-board.ts",
+    "collect:training:board": "node scripts/collect-training-v1-board.ts",
     "evaluate:routing": "node scripts/evaluate-routing.ts",
     "evaluate:routing:v1": "node scripts/evaluate-routing-v1.ts",
-    "start": "node src/server.ts"
+    "start": "node src/server.ts",
+    "review:board": "node src/review-board-server.ts"
   },
   "dependencies": {
     "@fastify/swagger": "^9.9.2",

@@ -1,20 +1,60 @@
 {
   "dataset_version": "training-v1-candidate-batch-002",
-  "reviewer": "openagentic/deepseek-v4.1-flash-free",
-  "reviewed_at": "2026-11-18",
-  "review_type": "same-model self-check",
-  "reviewer_independence": "Generator and reviewer are the same model. This is not a cross-variant or independent review.",
+  "reviewer": "xkiro/deepseek/deepseek-v4.1-flash",
+  "reviewed_at": "2026-12-07",
+  "review_type": "cross-provider same-base-model review",
+  "generator": "openagentic/deepseek-v4.1-flash-free",
+  "reviewer_independence": "Different provider and model ID from the generator, but the same base model family. Not a same-model self-check, not a fully independent review.",
   "human_final_decision_required": true,
   "source": "batch-002/data.json",
+  "supersedes": "llm-deepseek.json reviewed 2026-11-18 by openagentic/deepseek-v4.1-flash-free",
+  "prior_review_assessment": {
+    "candidate-102": "accepted, rewrite already applied",
+    "candidate-116": "accepted, rewrite already applied",
+    "candidate-109": "rejected, prior note used replaced text; kontak-alamat supports profil-institusi",
+    "candidate-130": "rejected, prior note used replaced text; pendaftaran-beasiswa supports calon-mahasiswa",
+    "candidate-142": "rejected, prior note used replaced text; layanan-bak-bantuan supports layanan-kampus"
+  },
+  "rule_note": "confusable_with is a distractor label and is not required to appear in routingTopics. Batch-001, accepted by human review, has 10 of 12 hard-negative items with ungrounded confusable_with.",
   "summary": {
     "total_items": 80,
-    "accept": 78,
-    "rewrite": 2,
+    "accept": 74,
+    "rewrite": 3,
+    "change_label": 1,
     "change_group": 0,
-    "change_label": 0,
     "delete": 0,
-    "flag_outlier": 0,
-    "borderline_flagged": 3
+    "flag_outlier": 2,
+    "borderline_flagged": 2
+  },
+  "findings": {
+    "T1_reversed_label_and_confusable": [
+      "120"
+    ],
+    "T2_same_question_different_label": [
+      [
+        "114",
+        "125"
+      ]
+    ],
+    "T3_duplicate_meaning_same_label": [
+      [
+        "142",
+        "145"
+      ],
+      [
+        "144",
+        "148"
+      ]
+    ],
+    "T4_label_not_in_knowledge_routing": [
+      "113",
+      "126"
+    ],
+    "T5_coverage_note_uses_filename": [
+      "156",
+      "158"
+    ],
+    "distribution_constraint": "validator requires exactly 10 items per label and 2 hard-negative per label; relabelling 120 requires a paired adjustment"
   },
   "decisions": [
     {
@@ -22,11 +62,12 @@
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "telegraphic",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -34,23 +75,25 @@
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
-      "decision": "rewrite",
+      "current_confusable_with": null,
+      "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
-      "suggested_text": "Nilai apa yang dipegang Polinema sebagai kampus vokasi?",
-      "reason": "Frasa \"nilai yang dipegang\" kurang lazim; bentuk \"nilai apa\" lebih wajar tanpa mengubah maksud.",
-      "severity": "low"
+      "suggested_text": null,
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
+      "severity": "none"
     },
     {
       "item_id": "training-v1-candidate-103",
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -58,11 +101,12 @@
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -70,11 +114,12 @@
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -82,11 +127,12 @@
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -94,11 +140,12 @@
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -106,11 +153,12 @@
       "current_label": "profil-institusi",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -118,23 +166,25 @@
       "current_label": "profil-institusi",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "kehidupan-kampus",
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Batas label tipis: \"letak gedung rektorat\" bisa dibaca sebagai fasilitas (kehidupan-kampus), bukan profil institusi. Perlu konfirmasi manusia.",
-      "severity": "low"
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
+      "severity": "none"
     },
     {
       "item_id": "training-v1-candidate-110",
       "current_label": "profil-institusi",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "program-studi",
       "decision": "accept",
       "final_label_recommendation": "profil-institusi",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -142,11 +192,12 @@
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -154,11 +205,12 @@
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "sehari-hari",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -166,23 +218,26 @@
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "semi-formal",
-      "decision": "accept",
-      "final_label_recommendation": "program-studi",
+      "current_confusable_with": null,
+      "decision": "flag_outlier",
+      "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
-      "severity": "none"
+      "proposed_confusable_with": null,
+      "reason": "Item partial. Label program-studi tidak didukung knowledge akademik-jalur-program. Perlu keputusan: ubah label atau perluas routing knowledge.",
+      "severity": "low"
     },
     {
       "item_id": "training-v1-candidate-114",
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -190,11 +245,12 @@
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -202,23 +258,25 @@
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "telegraphic",
-      "decision": "rewrite",
+      "current_confusable_with": null,
+      "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
-      "suggested_text": "Prodi apa saja di Jurusan Teknologi Informasi Polinema?",
-      "reason": "Pertanyaan \"Prodi sistem informasi Polinema ada?\" berisiko menyebut prodi yang belum tentu ada. Diganti ke rumpun jurusan yang pasti ada.",
-      "severity": "medium"
+      "suggested_text": null,
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
+      "severity": "none"
     },
     {
       "item_id": "training-v1-candidate-117",
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "sehari-hari",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -226,11 +284,12 @@
       "current_label": "program-studi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -238,11 +297,12 @@
       "current_label": "program-studi",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "calon-mahasiswa",
       "decision": "accept",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -250,23 +310,26 @@
       "current_label": "program-studi",
       "current_group": "hard-negative",
       "current_style": "formal",
-      "decision": "accept",
-      "final_label_recommendation": "program-studi",
+      "current_confusable_with": "calon-mahasiswa",
+      "decision": "change_label",
+      "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
-      "severity": "none"
+      "proposed_confusable_with": "program-studi",
+      "reason": "Jadwal pendaftaran dijawab knowledge calon-mahasiswa; label dan pengalih terbalik.",
+      "severity": "high"
     },
     {
       "item_id": "training-v1-candidate-121",
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -274,11 +337,12 @@
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -286,11 +350,12 @@
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -298,11 +363,12 @@
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -310,35 +376,40 @@
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "formal",
-      "decision": "accept",
+      "current_confusable_with": null,
+      "decision": "rewrite",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "in-scope",
-      "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
-      "severity": "none"
+      "suggested_text": "Bagaimana cara mendaftar Jalur Mandiri Polinema?",
+      "proposed_confusable_with": null,
+      "reason": "Sama makna dengan 114 yang berlabel program-studi; knowledge menjawab ber-routing program-studi, bukan calon-mahasiswa.",
+      "severity": "high"
     },
     {
       "item_id": "training-v1-candidate-126",
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "sehari-hari",
-      "decision": "accept",
-      "final_label_recommendation": "calon-mahasiswa",
+      "current_confusable_with": null,
+      "decision": "flag_outlier",
+      "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
-      "severity": "none"
+      "proposed_confusable_with": null,
+      "reason": "Label calon-mahasiswa tidak ada di routingTopics knowledge program-studi-diploma-tiga yang menjawab. Perlu keputusan: ubah label atau perluas routing knowledge.",
+      "severity": "medium"
     },
     {
       "item_id": "training-v1-candidate-127",
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "typo",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -346,11 +417,12 @@
       "current_label": "calon-mahasiswa",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -358,11 +430,12 @@
       "current_label": "calon-mahasiswa",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "kehidupan-kampus",
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -370,23 +443,25 @@
       "current_label": "calon-mahasiswa",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "layanan-kampus",
       "decision": "accept",
       "final_label_recommendation": "calon-mahasiswa",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Pengalih lemah: KIP Kuliah adalah beasiswa (calon-mahasiswa), sedangkan kata \"mengurus\" menarik ke layanan-kampus. Perlu konfirmasi manusia.",
-      "severity": "low"
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
+      "severity": "none"
     },
     {
       "item_id": "training-v1-candidate-131",
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -394,11 +469,12 @@
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -406,11 +482,12 @@
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -418,11 +495,12 @@
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -430,11 +508,12 @@
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -442,11 +521,12 @@
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -454,11 +534,12 @@
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "typo",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -466,11 +547,12 @@
       "current_label": "akademik",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -478,11 +560,12 @@
       "current_label": "akademik",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "layanan-kampus",
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -490,11 +573,12 @@
       "current_label": "akademik",
       "current_group": "hard-negative",
       "current_style": "sehari-hari",
+      "current_confusable_with": "layanan-kampus",
       "decision": "accept",
       "final_label_recommendation": "akademik",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -502,11 +586,12 @@
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -514,23 +599,25 @@
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Batas label tipis: melaporkan kehilangan barang menyentuh keamanan kampus (kehidupan-kampus), bukan hanya layanan administrasi.",
-      "severity": "low"
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
+      "severity": "none"
     },
     {
       "item_id": "training-v1-candidate-143",
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -538,11 +625,12 @@
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -550,23 +638,26 @@
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
-      "decision": "accept",
+      "current_confusable_with": null,
+      "decision": "rewrite",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
-      "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
-      "severity": "none"
+      "suggested_text": "Bagaimana cara mengurus Surat Keterangan Lunas Administrasi?",
+      "proposed_confusable_with": null,
+      "reason": "Duplikat makna dengan 142; layanan lain di knowledge layanan-bak-bantuan tetap tersedia.",
+      "severity": "medium"
     },
     {
       "item_id": "training-v1-candidate-146",
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "sehari-hari",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -574,11 +665,12 @@
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "telegraphic",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -586,23 +678,26 @@
       "current_label": "layanan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
-      "decision": "accept",
+      "current_confusable_with": null,
+      "decision": "rewrite",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "in-scope",
-      "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
-      "severity": "none"
+      "suggested_text": "Bagaimana cara mengubah data mahasiswa melalui SIAKAD?",
+      "proposed_confusable_with": null,
+      "reason": "Duplikat makna dengan 144; layanan lain di knowledge layanan-bak-akademik tetap tersedia.",
+      "severity": "medium"
     },
     {
       "item_id": "training-v1-candidate-149",
       "current_label": "layanan-kampus",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "akademik",
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -610,11 +705,12 @@
       "current_label": "layanan-kampus",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "kehidupan-kampus",
       "decision": "accept",
       "final_label_recommendation": "layanan-kampus",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -622,11 +718,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -634,11 +731,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -646,11 +744,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -658,11 +757,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -670,11 +770,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -682,11 +783,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -694,11 +796,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "campur-jawa",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -706,11 +809,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "in-scope",
       "current_style": "semi-formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -718,11 +822,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "hard-negative",
       "current_style": "telegraphic",
+      "current_confusable_with": "calon-mahasiswa",
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -730,11 +835,12 @@
       "current_label": "kehidupan-kampus",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "akademik",
       "decision": "accept",
       "final_label_recommendation": "kehidupan-kampus",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -742,11 +848,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -754,11 +861,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -766,11 +874,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -778,11 +887,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -790,11 +900,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -802,11 +913,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -814,11 +926,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -826,11 +939,12 @@
       "current_label": "informasi-institusi",
       "current_group": "in-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "in-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -838,11 +952,12 @@
       "current_label": "informasi-institusi",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "program-studi",
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -850,11 +965,12 @@
       "current_label": "informasi-institusi",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "akademik",
       "decision": "accept",
       "final_label_recommendation": "informasi-institusi",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -862,11 +978,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -874,11 +991,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -886,11 +1004,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -898,11 +1017,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "campur-jawa",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -910,11 +1030,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "sehari-hari",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -922,11 +1043,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -934,11 +1056,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -946,11 +1069,12 @@
       "current_label": "luar-topik",
       "current_group": "out-of-scope",
       "current_style": "formal",
+      "current_confusable_with": null,
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "out-of-scope",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -958,11 +1082,12 @@
       "current_label": "luar-topik",
       "current_group": "hard-negative",
       "current_style": "formal",
+      "current_confusable_with": "layanan-kampus",
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     },
     {
@@ -970,19 +1095,25 @@
       "current_label": "luar-topik",
       "current_group": "hard-negative",
       "current_style": "semi-formal",
+      "current_confusable_with": "akademik",
       "decision": "accept",
       "final_label_recommendation": "luar-topik",
       "final_group_recommendation": "hard-negative",
       "suggested_text": null,
-      "reason": "Label, group, dan gaya sesuai definisi.",
+      "reason": "Label, group, dan gaya sesuai definisi serta didukung knowledge.",
       "severity": "none"
     }
   ],
   "limitations": [
-    "Reviewer sama dengan generator, sehingga kesalahan sistematis yang sama tidak terdeteksi.",
-    "Hasil ini bukan pemeriksaan silang antarvarian dan bukan validasi independen.",
-    "Kemiripan makna antaritem tidak diuji, hanya kemiripan leksikal.",
-    "Keputusan akhir tetap berada pada manusia."
+    "Reviewer differs from the generator by provider and model ID but shares the same base model family.",
+    "The official similarity check uses Jaccard >= 0.7 and does not catch the 114/125 duplicate meaning.",
+    "The 142/145 and 144/148 duplicate judgements are reviewer judgement, not script output.",
+    "Final decision remains with the human researcher."
   ],
-  "human_review_source": "batch-002/reviews/human.md"
+  "human_review_source": "batch-002/reviews/board.md",
+  "generator_is_reviewer": false,
+  "prior_reviews_read": [
+    "openagentic/deepseek-v4.1-flash-free (same-model self-check, 2026-11-18)"
+  ],
+  "bias_declaration": "Reviewer berbeda provider dan model ID dari generator, tetapi satu keluarga model (deepseek-v4.1-flash). Review bukan self-check, tetapi juga bukan validasi independen penuh, karena kesalahan sistematis pada keluarga model yang sama tidak dapat dideteksi. Review self-check 2026-11-18 dibaca sebagai bahan pembanding, bukan sebagai dasar kesimpulan. Semua item dinilai ulang dari data.json dan knowledge/, dan review ini boleh menyangkal review sebelumnya. Tiga penandaan batas tipis dari review sebelumnya dicabut karena teksnya sudah diganti."
 }

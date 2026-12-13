@@ -192,16 +192,161 @@ old value, proposed value, evidence, and canonical model identity. Apply the
 change only after explicit human approval.
 
 Self-check by the same model is not independent review. Human decisions must
-be recorded per item in the human review files before a batch status is raised.
-Do not describe a proposal as approved or applied until the target file changes
-and its diff has been inspected.
+be recorded per item in `reviews/board.md` and collected into
+`reviews/board-decisions.json` before a batch status is raised. Do not describe
+a proposal as approved or applied until the target file changes and its diff
+has been inspected.
+
+### Model identity before any review
+
+Before reviewing, validating, or judging a batch, an agent must know its own
+identity. State it explicitly at the start of the work.
+
+- Read the session model name and canonical ID, then write it as
+  `<provider_id>/<model_id>`.
+- Compare it with the batch `meta.generated_by` and `meta.reviewed_by`.
+- If the identity matches the generator, the result is a same-model self-check.
+  It is not independent, and the artifact must say so.
+- If the identity differs from the generator, the result is a cross-variant
+  LLM review. Record it as such, together with the generator identity.
+- If the provider differs but the base model family is the same, say so
+  explicitly, for example `cross-provider same-base-model review`. Do not
+  present such a review as fully independent.
+- If the identity cannot be determined, stop and ask the researcher. Do not
+  guess a model name, and do not sign a review with an unknown author.
+
+Every review artifact must record:
+
+| Field | Content |
+|---|---|
+| `reviewer` | canonical `<provider_id>/<model_id>` of the reviewer |
+| `review_type` | `same-model self-check`, `cross-variant LLM review`, or `cross-provider same-base-model review` |
+| `generator` | canonical identity from `meta.generated_by` |
+| `generator_is_reviewer` | `true` when the reviewer is the generator |
+| `reviewed_at` | date in `YYYY-MM-DD` |
+| `reviewer_independence` | one sentence stating what the review can and cannot claim |
+| `bias_declaration` | what this reviewer cannot detect, and what it must not be used for |
+| `prior_reviews_read` | the earlier reviews this reviewer read, empty when none |
+
+### Multi-reviewer board
+
+A batch can be reviewed by more than one LLM. Each reviewer gets its own
+review pair, named after the reviewer, and each one becomes a column in one
+board file.
+
+| Artefact | Purpose |
+|---|---|
+| `reviews/board.md` | The board: one table per label, one column per reviewer, and the human choice cell |
+| `reviews/llm-<model>.md` | One reviewer sheet, named after the reviewer identity |
+| `reviews/llm-<model>.json` | The same review in machine form |
+| `reviews/board-decisions.json` | Output of `collect:training:board`, the human decisions per item |
+
+File names are derived from the canonical reviewer identity, so two reviewers
+never share a file. The name is a label, not an authorisation: the reviewer
+identity inside the file is what counts.
+
+The board replaces the old human review sheet. It holds the objective checks,
+every reviewer opinion, and the human decision in one place.
+
+Rules for the board:
+
+- One column per reviewer. A reviewer may disagree with another reviewer and
+  may reject an earlier proposal.
+- The choice cell holds one checkbox per source: `Gen` for the generated item
+  as it is, plus one per reviewer.
+- Exactly one checkbox per item. No tick means undecided. Two ticks on one row
+  is an error, not an ambiguous choice.
+- A reviewer that changes text, label, group, or distractor label must state
+  the item id, the old value, the proposed value, and the evidence.
+- The human note column is optional and free text.
+
+Rules for a reviewer:
+
+- Read the earlier reviews if they exist, and record which ones were read in
+  `prior_reviews_read`.
+- Do not anchor on an earlier verdict. Every item is judged again from
+  `data.json` and `knowledge/`.
+- Record `generator_is_reviewer` truthfully. A self-check must say it is one.
+- State the bias in `bias_declaration`: what the reviewer cannot detect, and
+  what it must not be used for.
+
+### Objective checks are computed, not claimed
+
+The objective conditions are mechanical and are computed by the script, so they
+are not left to reviewer opinion:
+
+| Check | How it is computed |
+|---|---|
+| Knowledge support | The knowledge ids named in `reviews/knowledge-coverage.json` are resolved, and the item label is looked up in their `routingTopics` |
+| Coverage mapping | A note that names a file such as `fasilitas.json` is resolved to its knowledge id |
+
+A reviewer must not write that an item is grounded. It must report the evidence
+it used, and the script decides the status. An item whose label is not in the
+routing of the knowledge that answers it shows as `label di luar routing
+knowledge` in the board.
+
+The reviewer still owns the judgement: whether the question is ambiguous,
+whether two items ask the same thing, and whether the wording is natural.
 
 Run validation with:
 
 ```sh
 npm run validate:training:batch <batch>
 npm run check:training:similarity <batch>
+npm run build:training:board <batch>
+npm run collect:training:board <batch>
 ```
+
+`build:training:board` regenerates `reviews/board.md` from `data.json` and the
+reviewer files. It overwrites the board, so any manual edits to the board are
+lost. Put the human notes in the note column before rebuilding, or collect the
+decisions first.
+
+`collect:training:board` reads the ticks, writes `reviews/board-decisions.json`,
+and prints what would change in `data.json`. It never edits `data.json`.
+Applying a change needs explicit human approval per item.
+
+### The review board web app
+
+The board can also be used through a local web app. It is the same board, but
+the questions and reasons are readable instead of squeezed into table cells.
+
+```sh
+npm run review:board     # http://127.0.0.1:4310
+```
+
+Rules for the web app:
+
+- It binds to `127.0.0.1` only. It is a private tool for this machine.
+- It writes only inside `reviews/`. It must never write `data.json`.
+- `reviews/board-decisions.json` is the source of truth for the human choices.
+  `reviews/board.md` is regenerated from it after every save, so the two cannot
+  drift apart.
+- Every write is atomic and keeps a timestamped backup before overwriting.
+- The effective outcome of a source is computed by one shared function in
+  `src/lib/board-preview.ts`. The web app, the collect script, and the board
+  builder must all use it, so the preview cannot promise something that collect
+  does not apply.
+- A `flag_outlier` decision never changes a field on its own. It asks for a
+  researcher decision, so applying it would decide what the reviewer asked the
+  researcher to decide.
+
+### One rule for effective outcomes
+
+The preview and the collect script share the same rule:
+
+| Decision | What changes |
+|---|---|
+| `accept` | Nothing |
+| `rewrite` | The text, when the proposed text differs from the current text |
+| `change_label` | The label |
+| `change_group` | The group, and the distractor label is cleared |
+| `delete` | The item is marked for removal |
+| `flag_outlier` | Nothing. The item is flagged for the researcher |
+
+A rewrite whose proposed text equals the current text changes nothing. The
+board shows a warning for that case, because a badge that says "rewrite" with
+no actual difference is misleading.
 
 ### Knowledge before labels
 
