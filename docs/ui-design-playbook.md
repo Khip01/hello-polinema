@@ -256,6 +256,11 @@ Kuncinya: konteks yang dibutuhkan saat memeriksa bukti bukan hanya dokumen,
 tapi pertanyaan dan keputusan reviewer. Jadi yang dipertahankan adalah
 pertanyaan dan strip keputusan, bukan kartu sumber yang penuh.
 
+Revisi kedua tidak mengubah arah ini, hanya memperbaiki proporsi. Semua
+kontrol dipindah ke toolbar penuh lebar, daftar hasil mendapat seluruh sisa
+tinggi, dan filter jadi popover. Pertanyaan dan strip keputusan tetap di
+tempatnya.
+
 ### Bukti mesin bukan hasil pencarian
 
 Dokumen yang dipakai mesin untuk menetapkan label harus selalu terlihat,
@@ -346,6 +351,204 @@ tidak hilang, ruang tidak termakan.
 
 Saat filter dibuka, beri tinggi maksimum dan gulir sendiri, supaya membuka
 filter tidak mendorong seluruh hasil keluar layar.
+
+## Pelajaran dari revisi panel knowledge
+
+Pengguna melaporkan masalah nyata pada versi pertama: "area yang bisa
+di-scroll cuma segini, sedangkan tinggi satu card di list tidak sampai
+setinggi tampilan kotak scroll". Pengukuran mengonfirmasi: di 1280x720 area
+hasil hanya 232px, sedangkan satu kartu 81px. Di 1366x768 dengan filter
+terbuka, area hasil turun ke 138px, lebih pendek dari satu kartu. Jadi user
+melihat kartu terpotong dan tidak tahu apa isinya.
+
+### Diagnosis: chrome menumpuk di satu kolom
+
+Semua kontrol (kata kunci, cakupan, filter, status) menumpuk vertikal di
+kolom kiri, sementara daftar hasil berbagi ruang sisa dengan kendalanya.
+Saat filter dibuka atau peringatan muncul, daftar menyusut lagi.
+
+Prinsip yang berlaku: chrome yang dipakai sepanjang waktu dan chrome yang
+dipakai sesaat tidak boleh berbagi tempat. Yang dipakai sepanjang waktu
+adalah daftar hasil.
+
+### Pemisahan toolbar dan daftar
+
+Solusinya memindahkan semua kontrol ke toolbar penuh lebar di atas kedua
+kolom, bukan menumpuknya di kolom kiri. Konsekuensinya:
+
+| Keadaan | Sebelum | Sesudah |
+|---|---|---|
+| 1366x768, filter tertutup | 280px | 401px |
+| 1280x720, filter tertutup | 232px | 327px |
+| 1366x768, filter terbuka | 138px | 376px |
+| 1280x720, filter terbuka | 115px | 328px |
+
+Jumlah kartu utuh di viewport terpendek naik dari satu menjadi tiga sampai
+empat.
+
+Toolbar ini tetap satu baris: chip kata kunci digulir mendatar satu baris,
+cakupan jadi tombol sejajar, dan filter jadi popover. Baris tambahan hanya
+muncul kalau ada isi, yaitu peringatan, filter aktif, atau catatan cakupan.
+
+### Aturan minimum pane size dari guideline resmi
+
+Telerik Splitter: "Use minimum pane size settings and collapsible split
+bars. This preserves text readability and allows users to adjust the
+layout." Apple HIG Split views: "Set reasonable defaults for minimum and
+maximum pane sizes."
+
+Diterapkan sebagai pemisah yang bisa digeser antara daftar dan pratinjau,
+dengan batas 300px sampai 560px. Lebar disimpan di localStorage. Fokus
+daftar adalah jalan keluar lain: pratinjau disembunyikan supaya daftar
+mendapat seluruh lebar. Panah kiri dan kanan mengubah lebar 16px, Shift 48px,
+klik dua kali kembali ke 400px.
+
+Yang dijaga minimum bukan lebar daftar, tapi tinggi daftar. Lebar yang kecil
+masih terbaca kalau tinggi, tapi daftar yang pendek tidak bisa dipindai sama
+sekali.
+
+### Filter sebagai popover, bukan baris
+
+Membuka filter tidak boleh menambah tinggi apa pun. Filter jadi popover yang
+melayang di sisi kanan toolbar, di atas area pratinjau. Daftar hasil ada di
+kiri dan tidak pernah tertutup.
+
+Tradeoff ini disengaja: filter dipakai sesaat, daftar dipakai sepanjang
+waktu, dan pratinjau bisa ditutup kapan saja. Popover filter menutupi
+pratinjau, bukan daftar.
+
+### Kartu hasil harus bisa dibaca utuh
+
+Kartu pertama yang terpotong adalah tanda paling jelas bahwa area hasil
+terlalu kecil. Empat aturan yang dipakai:
+
+- Judul satu baris dengan ellipsis, ruang kanan dikurangi oleh lebar tombol
+  Banding.
+- Metadata satu baris: label routing dan topik.
+- Cuplikan dua baris di layar tinggi, hilang di layar pendek. Isi penuh
+  selalu ada di pratinjau, jadi memotong cuplikan bukan kehilangan informasi.
+- Tombol Bandingkan melayang di kanan atas, bukan baris sendiri. Dulu tombol
+  ini menambah satu baris 23px per kartu.
+
+Tinggi kartu turun dari 89px menjadi 52px di mode rapat.
+
+### Penanda isi di bawah tanpa menambah tinggi
+
+IxDF: "Make the means of scrolling clearly apparent but unobtrusive when using
+a scrolling list design pattern."
+
+Dipakai gradien 30px di tepi bawah area hasil, muncul hanya kalau masih ada
+isi. Diimplementasikan dengan atribut data-more yang dihitung dari
+scrollHeight dan clientHeight, bukan dari menghitung posisi scroll. Gradien
+tidak memakai mask-image pada elemen yang digulir, karena itu ikut memudarkan
+scrollbar dan ring fokus.
+
+### Cara scroll harus terlihat, bukan cuma diperkirakan
+
+Dua penanda bekerja bersama: peek card berikutnya, dan gradien tepi bawah.
+Card keempat yang terlihat separuh sudah memberi tahu ada isi di bawah.
+
+### Kritik yang tidak berlaku ke desain ini
+
+Satu kritik awal adalah "dua scrollbar bersusun". Setelah pengukuran,
+ternyata hanya satu: yang di atas adalah scrollbar daftar, yang di bawah
+adalah scrollbar pratinjau, keduanya di kolom berbeda. Yang membuat-il
+terbaca rusak adalah filter yang memblokir daftar, dan itu sudah diperbaiki
+dengan popover.
+
+### Bug yang ditemukan saat verifikasi
+
+Peringatan "kata yang tidak ada di korpus" sebelumnya disembunyikan saat
+tidak ada hasil. Padahal itu justru saat paling dibutuhkan, karena
+sepenuhnya itu penjelasan kenapa daftarnya kosong. Alert sekarang
+ditampilkan selalu, dengan kalimat yang berbeda antara "ada hasil sebagian"
+dan "daftar kosong karena tidak ada kata lain".
+
+Jumlah hasil yang ditampilkan juga harus jujur. Server pernah membatasi 40
+hasil sementara status menyebut 61. Sekarang server diminta 200 hasil, dan
+status menyebut jumlah yang benar plus jumlah yang tidak ditampilkan kalau
+memang dipotong.
+
+### Angka yang harus dijaga
+
+Pengukuran otomatis pada build nyata, bukan perkiraan CSS:
+
+| Syarat | Ambang |
+|---|---|
+| Area hasil pada semua viewport sampai 600px tinggi | minimal 240px |
+| Area hasil di 1280x720 dan 1366x768 tanpa peringatan | minimal 320px |
+| Kartu utuh terlihat di 720px | minimal 3 |
+| Scroll halaman dan scroll horizontal | nol |
+| Filter terbuka mengubah tinggi area hasil | nol piksel |
+
+## Pelajaran dari laporan pengguna kedua
+
+Pengguna melaporkan dua hal: "highlight nya ada dua", dan placeholder kolom
+cari yang terpotong.
+
+### Dua kartu menyala itu bukan dua dokumen
+
+Kartu yang dipratinjau dan kartu yang sedang difokus keyboard selalu punya
+gaya yang sama: border accent. Dua sumber penanda berjalan berdampingan tanpa
+saling tahu, jadi dua kartu bisa menyala bersamaan.
+
+Yang lebih mengelirukan: dokumen yang sama bisa muncul di dua tempat, yaitu
+di bagian pinned "Dipakai untuk label ini" dan di daftar hasil pencarian.
+Kalau yang dipratinjau ada di pinned, keduanya menyala. User lalu mengira
+kartu itu dua dokumen berbeda yang saling terkait.
+
+Perbaikannya: satu sumber penanda. Hanya dokumen yang sedang dipratinjau
+yang menyala, dan hanya di satu tempat. Kalau dokumen itu ada di pinned,
+kartu pinned yang menyala, karena di situ letaknya ikatan ke label item
+ini. Kalau tidak, kartu di daftar hasil yang menyala.
+
+Fokus keyboard dipisah ke gaya sendiri: garis bawah pada judul, bukan border
+accent. Jadi keyboard dan pratinjau tidak pernah memakai tanda yang sama.
+
+Pelajaran umumnya: satu keadaan, satu tanda. Kalau dua hal punya gaya yang
+sama, user akan menyimpulkan keduanya terkait. Kalau memang terkait,
+sebutkan hubungannya secara eksplisit, misalnya lewat badge.
+
+### Placeholder bukan tempat memuat instruksi
+
+Placeholder "Tambah kata kunci, lalu Enter" terpotong jadi "Tambah kata
+kunci, lalu E" karena kolomnya cuma 150px. Placeholder yang panjang selalu
+akan terpotong di kolom sempit, dan teks terpotong terbaca sebagai rusak.
+
+Tiga aturan yang dipakai:
+
+- Placeholder pendek. "Kata kunci" muat penuh di 198px kolom, teks aslinya
+  butuh 61px.
+- Instruksi cara pakai pindah ke atribut title atau ke petunjuk terpisah.
+  Yang paling sering dipakai ("Tekan Enter untuk menambah kata kunci")
+  muncul saat input difokus, bukan sepanjang waktu.
+- Lebar input dihitung dari teks placeholder, bukan dari tebakan. Diuji
+  dengan membuat elemen probe memakai font yang sama lalu membandingkan
+  lebarnya.
+
+### Petunjuk harus punya tempat sendiri
+
+Awalnya petunjuk "Tanpa kata kunci, semua knowledge ditampilkan" diletakkan
+di area chip kata kunci. Area itu sempit, jadi teksnya terpotong dan
+menggulir sendiri.
+
+Akhirnya dipakai dua area terpisah: area chip untuk chip, area status di
+kanan toolbar untuk jumlah hasil dan petunjuk. Keduanya berbagi satu baris,
+dan yang boleh menyusut adalah jumlah hasil, bukan petunjuk. Jumlah hasil
+disembunyikan sementara selama petunjuk tampil, karena keduanya menjelaskan
+hal yang sama.
+
+### Baris toolbar tidak boleh membungkus diam-diam
+
+Setelah ditambah petunjuk, baris utama toolbar membungkus menjadi dua
+baris tanpa terlihat jelas. Tinggi toolbar naik dari 57px ke 99px, dan area
+hasil di 1280x720 turun dari 342px ke 305px.
+
+Aturannya: baris utama toolbar tidak boleh wrap. Kalau tidak muat, elemen
+yang boleh menyusut yang menyusut, chip kata kunci dapat ruang lebih dulu
+karena isinya tidak boleh terpotong, lalu input kata kunci, lalu tombol
+cakupan. Elemen yang perkecilannya selalu Ellipsis adalah yang paling
+kurang penting.
 
 ## Batasan yang tidak boleh dilanggar
 

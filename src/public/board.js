@@ -1137,6 +1137,8 @@ const kn = {
   hitCache: new Map(),
   lastEvidence: "",
   lastFocus: null,
+  facetsOpen: false,
+  focusList: false,
 };
 
 const KN_STOPWORDS = new Set([
@@ -1207,8 +1209,7 @@ function openKnowledge(item) {
   kn.activeIndex = -1;
   kn.lastEvidence = "";
   el("knowledge-panel").hidden = false;
-  el("kn-list-pane")?.classList.remove("kn-facets-open");
-  el("kn-facet-toggle")?.setAttribute("aria-expanded", "false");
+  setKnFacetsOpen(false);
   el("focus-panel").classList.add("kn-mode");
   el("kn-body").classList.remove("kn-show-preview");
   renderKnDecisions(item);
@@ -1290,11 +1291,22 @@ function renderKnChips() {
   const missing = new Set(kn.result?.missing_tokens ?? []);
   wrap.innerHTML = "";
   if (kn.keywords.length === 0) {
-    const hint = document.createElement("span");
-    hint.className = "kn-match-note";
-    hint.style.marginLeft = "0";
-    hint.textContent = "Belum ada kata kunci. Ketik di bawah, atau kosongkan untuk melihat semua knowledge.";
-    wrap.appendChild(hint);
+    // Petunjuk ini diletakkan di area status, bukan di area chip, karena
+    // area chip sempit dan teksnya akan terpotong. Jumlah hasil disembunyikan
+    // selama petunjuk tampil, karena keduanya menjelaskan hal yang sama.
+    const hint = el("kn-empty-hint");
+    if (hint) {
+      hint.hidden = false;
+      hint.textContent = "Tanpa kata kunci, semua knowledge ditampilkan";
+      hint.title = "Ketik kata kunci untuk mempersempit hasil.";
+    }
+    const statusBox = el("kn-status");
+    if (statusBox) statusBox.hidden = true;
+  } else {
+    const hint = el("kn-empty-hint");
+    if (hint) hint.hidden = true;
+    const statusBox = el("kn-status");
+    if (statusBox) statusBox.hidden = false;
   }
   for (const keyword of kn.keywords) {
     const chip = document.createElement("span");
@@ -1312,6 +1324,31 @@ function renderKnChips() {
     chip.appendChild(remove);
     wrap.appendChild(chip);
   }
+}
+
+/* Status diringkas jadi jumlah hasil supaya tetap satu tinggi. Kalimat
+   lengkapnya tetap ada di title dan untuk pembaca layar, jadi tidak ada
+   informasi yang hilang. */
+function knStatusText(data) {
+  const item = knItem();
+  const used = knUsedIds(item);
+  const totalCorpus = kn.meta?.total ?? 75;
+  const tokens = data.tokens ?? kn.keywords;
+  const scopeText = kn.scope === "item" ? `dari ${used.size} knowledge item ini` : `dari ${totalCorpus} knowledge`;
+  const filterText = [
+    kn.routing.size ? `label ${[...kn.routing].join(", ")}` : "",
+    kn.topic ? `topik ${kn.topic}` : "",
+  ].filter(Boolean).join(", ");
+  const shown = data.hits.length;
+  const total = data.total;
+  const cut = shown < total ? `, ${total - shown} lagi tidak ditampilkan` : "";
+  const short = kn.keywords.length === 0
+    ? `${shown} knowledge${kn.scope === "item" ? " item ini" : ""}${cut}`
+    : `${shown} hasil${cut}`;
+  const long = kn.keywords.length === 0
+    ? `${shown} knowledge${kn.scope === "item" ? " milik item ini" : ""} ditampilkan${filterText ? `, filter ${filterText}` : ""}. Urut judul.`
+    : `${shown} hasil ${scopeText} untuk kata ${tokens.join(", ") || kn.keywords.join(", ")}${filterText ? `, filter ${filterText}` : ""}.`;
+  return { short, long };
 }
 
 function renderKnScope(item) {
@@ -1375,15 +1412,16 @@ function renderKnFacets() {
   renderKnActiveFilters();
 }
 
-/* Filter aktif tetap terlihat sebagai chip yang bisa dilepas saat blok facet terlipat. */
+/* Filter aktif tetap terlihat sebagai chip yang bisa dilepas. Letaknya di
+   baris tambahan toolbar, bukan di dalam daftar, jadi tidak memakan area
+   hasil dan chipnya tetap kelihatan saat panel filter ditutup. */
 function renderKnActiveFilters() {
   const wrap = el("kn-active-filters");
   if (!wrap) return;
-  const facetsOpen = el("kn-list-pane")?.classList.contains("kn-facets-open");
   const items = [];
   for (const value of kn.routing) items.push(["routing", value, `Label ${value}`]);
   if (kn.topic) items.push(["topic", kn.topic, `Topik ${kn.topic}`]);
-  wrap.hidden = Boolean(facetsOpen) || items.length === 0;
+  wrap.hidden = items.length === 0;
   wrap.innerHTML = "";
   for (const [kind, value, label] of items) {
     const chip = document.createElement("span");
@@ -1396,6 +1434,22 @@ function renderKnActiveFilters() {
     });
     wrap.appendChild(chip);
   }
+  renderKnToolbarExtra();
+}
+
+/* Baris tambahan toolbar hanya muncul kalau ada isi: peringatan, filter
+   aktif, atau catatan cakupan. Kalau tidak ada, baris ini hilang supaya
+   tinggi toolbar tetap satu baris. */
+function renderKnToolbarExtra() {
+  const extra = el("kn-toolbar-extra");
+  if (!extra) return;
+  const alertBox = el("kn-alert");
+  const filters = el("kn-active-filters");
+  const scopeNote = el("kn-scope-note");
+  const hasAlert = alertBox && !alertBox.hidden && alertBox.textContent.trim().length > 0;
+  const hasFilters = filters && !filters.hidden && filters.childElementCount > 0;
+  const hasNote = scopeNote && !scopeNote.hidden && scopeNote.textContent.trim().length > 0;
+  extra.hidden = !(hasAlert || hasFilters || hasNote);
 }
 
 async function runKnSearch() {
@@ -1404,10 +1458,13 @@ async function runKnSearch() {
   const item = knItem();
   renderKnChips();
   renderKnScope(item);
+  el("kn-status").hidden = false;
   el("kn-status").textContent = "Mencari di knowledge...";
   const params = new URLSearchParams();
   params.set("q", kn.keywords.join(" "));
-  params.set("limit", "40");
+  // Minta seluruh korpus. Daftar digulir di dalam panel, jadi tidak ada
+  // alasan memotong hasil di server.
+  params.set("limit", "200");
   if (kn.routing.size > 0) params.set("routing", [...kn.routing].join(","));
   if (kn.topic) params.set("topic", kn.topic);
   const usedIds = knUsedIds(item);
@@ -1428,10 +1485,14 @@ async function runKnSearch() {
     renderKnPreviewSide();
   } catch (error) {
     if (seq !== kn.seq) return;
-    el("kn-status").textContent = `Gagal mencari knowledge. ${error instanceof Error ? error.message : String(error)}`;
-    el("kn-results")?.querySelectorAll(":scope > .kn-hit").forEach((node) => node.remove());
+    const statusBox = el("kn-status");
+    const message = `Gagal mencari knowledge. ${error instanceof Error ? error.message : String(error)}`;
+    statusBox.textContent = message;
+    statusBox.title = message;
+    el("kn-hits")?.querySelectorAll(".kn-hit").forEach((node) => node.remove());
     if (el("kn-pinned")) el("kn-pinned").hidden = true;
     el("kn-empty").hidden = true;
+    renderKnToolbarExtra();
   }
 }
 
@@ -1451,11 +1512,24 @@ function knSlotOf(id) {
   return index === -1 ? "" : String.fromCharCode(65 + index);
 }
 
+/* Id knowledge yang sedang ditampilkan di bagian pinned. dipakai untuk
+   memastikan hanya satu kartu menyala kalau dokumen yang sama ada di
+   pinned dan di daftar hasil. */
+function knPinnedIds() {
+  return new Set((kn.result?.pinned ?? []).map((hit) => hit.id));
+}
+
 function knHitCard(hit, index, used, isPinned = false) {
   kn.hitCache.set(hit.id, hit);
   const slot = knSlotOf(hit.id);
   const card = document.createElement("div");
-  card.className = `kn-hit${hit.id === kn.previewId || (!isPinned && index === kn.activeIndex) ? " is-active" : ""}`;
+  // Hanya satu kartu yang boleh menyala, yaitu dokumen yang sedang
+  // dipratinjau. Kalau dokumen yang sama ada di bagian pinned dan di daftar
+  // hasil, kartu pinned yang menyala, karena di situ letaknya ikatan ke
+  // label item ini. Dua kartu menyala akan membuat user mengira itu dua
+  // dokumen berbeda, padahal isinya sama persis.
+  const isShown = hit.id === kn.previewId && !(isPinned ? false : knPinnedIds().has(hit.id));
+  card.className = `kn-hit${isShown ? " is-active" : ""}`;
   card.setAttribute("role", "listitem");
   const matchedCount = hit.matched_tokens?.length ?? 0;
   const tokenTotal = kn.result?.tokens?.length ?? kn.keywords.length;
@@ -1470,21 +1544,28 @@ function knHitCard(hit, index, used, isPinned = false) {
       : `${matchedCount} kata cocok`;
   }
   card.innerHTML = `
-    <button type="button" class="kn-hit-main" data-kn-open="${escapeHtml(hit.id)}" aria-label="Pratinjau ${escapeHtml(hit.title)}">
+    <div class="kn-hit-main">
       <span class="kn-hit-title">${escapeHtml(hit.title)}</span>
       <span class="kn-hit-meta">
-        ${(hit.routing_topics ?? []).map((route) => `<span class="kn-route">${escapeHtml(route)}</span>`).join("")}
-        <span>topik ${escapeHtml(hit.topic)}</span>
+        ${isPinned
+          ? `<span class="kn-route">${escapeHtml((hit.routing_topics ?? []).join(", ") || hit.topic)}</span>`
+          : `${(hit.routing_topics ?? []).map((route) => `<span class="kn-route">${escapeHtml(route)}</span>`).join("")}<span>topik ${escapeHtml(hit.topic)}</span>`}
         ${!isPinned && used.has(hit.id) ? `<span class="kn-used">Dipakai item ini</span>` : ""}
         ${slot ? `<span class="kn-slot-badge">Bandingan ${slot}</span>` : ""}
+        ${!isPinned && matchText ? `<span class="kn-match-note" title="${escapeHtml(`${matchText}${hit.matched_tokens?.length ? `: ${hit.matched_tokens.join(", ")}` : ""}`)}">${escapeHtml(matchText)}</span>` : ""}
       </span>
       <span class="kn-snippet">${knHighlight(hit.snippet || hit.summary || "", hit.matched_tokens)}</span>
-    </button>
-    <div class="kn-hit-actions">
-      <button type="button" class="top-button" data-kn-compare="${escapeHtml(hit.id)}" aria-pressed="${slot ? "true" : "false"}">${slot ? `Lepas bandingan ${slot}` : "Bandingkan"}</button>
-      ${matchText ? `<span class="kn-match-note">${escapeHtml(matchText)}${hit.matched_tokens?.length ? `: ${escapeHtml(hit.matched_tokens.join(", "))}` : ""}</span>` : ""}
-    </div>`;
+      ${isPinned && matchText ? `<span class="kn-pinned-note">${escapeHtml(matchText)}</span>` : ""}
+    </div>
+    <div class="kn-hit-foot">
+      <button type="button" class="top-button kn-compare-btn" data-kn-compare="${escapeHtml(hit.id)}" aria-pressed="${slot ? "true" : "false"}" aria-label="${slot ? `Lepas bandingan ${slot}` : `Bandingkan ${escapeHtml(hit.title)}`}">${slot ? `Lepas ${slot}` : "Banding"}</button>
+    </div>
+    <button type="button" class="kn-hit-open" data-kn-open="${escapeHtml(hit.id)}" aria-label="Pratinjau ${escapeHtml(hit.title)}"></button>`;
+  // Tombol Bandingkan melayang di kanan atas kartu. Ditempatkan di dalam
+  // kartu, bukan sebagai elemen terpisah, supaya tidak menambah tinggi.
   card.querySelector("[data-kn-open]").addEventListener("click", () => {
+    // Klik kartu berarti memilih dokumen itu untuk dipratinjau. Indeks
+    // fokus keyboard dibersihkan supaya hanya satu tanda menyala.
     if (!isPinned && index >= 0) kn.activeIndex = index;
     openKnPreview(hit.id);
   });
@@ -1501,31 +1582,45 @@ function renderKnPinned(data) {
   list.innerHTML = "";
   if (pinned.length === 0) return;
   const used = new Set(knUsedIds(knItem()));
-  for (const hit of pinned) list.appendChild(knHitCard(hit, -1, used, true));
+  for (const hit of pinned) {
+    const item = document.createElement("li");
+    item.appendChild(knHitCard(hit, -1, used, true));
+    list.appendChild(item);
+  }
 }
 
 function renderKnResults(data) {
-  const wrap = el("kn-results");
+  const wrap = el("kn-hits");
   const empty = el("kn-empty");
   const alertBox = el("kn-alert");
   const item = knItem();
   const used = new Set(knUsedIds(item));
   const totalCorpus = kn.meta?.total ?? 75;
   const tokens = data.tokens ?? kn.keywords;
-  const scopeText = kn.scope === "item" ? `dari ${used.size} knowledge item ini` : `dari ${totalCorpus} knowledge`;
 
   const filterText = [
     kn.routing.size ? `label ${[...kn.routing].join(", ")}` : "",
     kn.topic ? `topik ${kn.topic}` : "",
   ].filter(Boolean).join(", ");
 
-  el("kn-status").textContent = kn.keywords.length === 0
-    ? `${data.total} knowledge${kn.scope === "item" ? " milik item ini" : ""} ditampilkan${filterText ? `, filter ${filterText}` : ""}. Urut judul.`
-    : `${data.total} hasil ${scopeText} untuk kata ${tokens.join(", ") || kn.keywords.join(", ")}${filterText ? `, filter ${filterText}` : ""}.`;
-
+  const status = knStatusText(data);
+  const statusBox = el("kn-status");
+  statusBox.textContent = status.short;
+  statusBox.title = status.long;
+  statusBox.setAttribute("aria-label", status.long);
+  // Kalau petunjuk "tanpa kata kunci" sedang tampil, jumlah hasil tidak
+  // perlu diulang karena keduanya menjalankan tempat yang sama.
+  statusBox.hidden = kn.keywords.length === 0;
   const alerts = [];
-  if (data.hits.length > 0 && (data.missing_tokens ?? []).length > 0) {
-    alerts.push(`<b>Kata yang tidak ada di ${totalCorpus} knowledge mana pun:</b> ${data.missing_tokens.map((token) => `<b>"${escapeHtml(token)}"</b>`).join(", ")}. Hasil di bawah hanya dari kata lain.`);
+  // Kata yang absen dari korpus harus dilaporkan selalu, termasuk saat
+  // tidak ada hasil sama sekali. Kalau alert ini ikut disembunyikan saat
+  // nol hasil, user kehilangan satu-satunya penjelasan kenapa daftarnya
+  // kosong.
+  if ((data.missing_tokens ?? []).length > 0) {
+    const tail = data.hits.length > 0
+      ? "Hasil di bawah hanya dari kata lain."
+      : "Karena tidak ada kata lain yang dipakai, daftar ini kosong.";
+    alerts.push(`<b>Kata yang tidak ada di ${totalCorpus} knowledge mana pun:</b> ${data.missing_tokens.map((token) => `<b>"${escapeHtml(token)}"</b>`).join(", ")}. ${tail}`);
   }
   if (data.relaxed) {
     alerts.push(`<b>Pencarian dilonggarkan.</b> Tidak ada knowledge yang memuat semua kata sekaligus. Ini hasil paling dekat, hanya sebagian kata yang cocok.`);
@@ -1533,13 +1628,13 @@ function renderKnResults(data) {
   alertBox.hidden = alerts.length === 0;
   alertBox.innerHTML = alerts.join("<br>");
 
-  const pinnedSection = el("kn-pinned");
-  wrap.innerHTML = "";
-  if (pinnedSection) wrap.appendChild(pinnedSection);
   renderKnPinned(data);
 
+  wrap.innerHTML = "";
   data.hits.forEach((hit, index) => {
-    wrap.appendChild(knHitCard(hit, index, used, false));
+    const item = document.createElement("li");
+    item.appendChild(knHitCard(hit, index, used, false));
+    wrap.appendChild(item);
   });
 
   if (data.hits.length === 0) {
@@ -1574,6 +1669,19 @@ function renderKnResults(data) {
     empty.hidden = true;
     empty.innerHTML = "";
   }
+
+  renderKnToolbarExtra();
+  updateKnScrollFade();
+}
+
+/* Gradien di tepi bawah muncul kalau masih ada isi di bawah. Ini penanda
+   bahwa daftar bisa digulir, tanpa menambah tinggi apa pun. */
+function updateKnScrollFade() {
+  const wrap = el("kn-results");
+  const holder = el("kn-results-wrap");
+  if (!wrap || !holder) return;
+  const more = wrap.scrollHeight - wrap.clientHeight - wrap.scrollTop > 4;
+  holder.dataset.more = more ? "true" : "false";
 }
 
 async function fetchKnDoc(id) {
@@ -1849,28 +1957,122 @@ async function copyKnEvidence(docs) {
 }
 
 function knFocusActiveHit() {
-  const target = el("kn-results")?.querySelectorAll("[data-kn-open]")[Math.max(0, kn.activeIndex)];
+  const target = el("kn-hits")?.querySelectorAll("[data-kn-open]")[Math.max(0, kn.activeIndex)];
   if (target) target.focus({ preventScroll: true });
 }
 
 function knMoveActive(delta) {
-  const buttons = [...(el("kn-results")?.querySelectorAll("[data-kn-open]") ?? [])];
+  const buttons = [...(el("kn-hits")?.querySelectorAll("[data-kn-open]") ?? [])];
   if (buttons.length === 0) return;
   kn.activeIndex = Math.max(0, Math.min(buttons.length - 1, (kn.activeIndex < 0 ? 0 : kn.activeIndex) + delta));
+  // Fokus keyboard ditandai terpisah dari dokumen yang dipratinjau, supaya
+  // tidak ada dua tanda menyala sekaligus di daftar.
   buttons.forEach((button, index) => {
-    button.closest(".kn-hit")?.classList.toggle("is-active", index === kn.activeIndex);
+    button.closest(".kn-hit")?.classList.toggle("is-focused", index === kn.activeIndex);
   });
   buttons[kn.activeIndex].focus({ preventScroll: true });
-  buttons[kn.activeIndex].scrollIntoView({ block: "nearest" });
+  // Gulung ke tengah supaya kartu aktif tidak tertutup gradien tepi bawah.
+  buttons[kn.activeIndex].scrollIntoView({ block: "center", behavior: "auto" });
+  updateKnScrollFade();
+}
+
+/* Panel filter jadi popover. Membukanya tidak menambah tinggi area
+   hasil, karena panelnya melayang di atas daftar. */
+function setKnFacetsOpen(open) {
+  const facets = el("kn-facets");
+  const toggle = el("kn-facet-toggle");
+  if (!facets || !toggle) return;
+  facets.hidden = !open;
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  kn.facetsOpen = open;
+}
+
+/* Mode fokus daftar: pratinjau disembunyikan supaya daftar mendapat
+   seluruh lebar. Ini jalan keluar ketika user mau memindai banyak hasil
+   tanpa gangguan pratinjau. */
+function setKnFocusList(on) {
+  const body = el("kn-body");
+  const toggle = el("kn-collapse");
+  if (!body) return;
+  body.classList.toggle("kn-focus-list", on);
+  if (toggle) {
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.textContent = on ? "Tampilkan pratinjau" : "Fokus daftar";
+  }
+  kn.focusList = on;
+}
+
+/* Pemisah yang bisa digeser. Lebar daftar disimpan supaya pilihan user
+   bertahan antar item dan antar muat ulang. */
+const KN_SPLIT_MIN = 300;
+const KN_SPLIT_MAX = 560;
+const KN_SPLIT_DEFAULT = 400;
+
+function knSplitValue() {
+  const raw = Number(localStorage.getItem("board-kn-split"));
+  if (!Number.isFinite(raw)) return KN_SPLIT_DEFAULT;
+  return Math.min(KN_SPLIT_MAX, Math.max(KN_SPLIT_MIN, raw));
+}
+
+function setKnSplit(px) {
+  const value = Math.min(KN_SPLIT_MAX, Math.max(KN_SPLIT_MIN, Math.round(px)));
+  el("kn-body")?.style.setProperty("--kn-split", `${value}px`);
+  localStorage.setItem("board-kn-split", String(value));
+  el("kn-splitter")?.setAttribute("aria-valuenow", String(value));
+}
+
+function wireKnSplitter() {
+  const splitter = el("kn-splitter");
+  const body = el("kn-body");
+  if (!splitter || !body) return;
+  splitter.setAttribute("aria-valuemin", String(KN_SPLIT_MIN));
+  splitter.setAttribute("aria-valuemax", String(KN_SPLIT_MAX));
+  setKnSplit(knSplitValue());
+
+  let dragging = false;
+  splitter.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    splitter.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  splitter.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const box = body.getBoundingClientRect();
+    setKnSplit(event.clientX - box.left);
+  });
+  const stop = (event) => {
+    if (!dragging) return;
+    dragging = false;
+    splitter.releasePointerCapture?.(event.pointerId);
+  };
+  splitter.addEventListener("pointerup", stop);
+  splitter.addEventListener("pointercancel", stop);
+  splitter.addEventListener("dblclick", () => setKnSplit(KN_SPLIT_DEFAULT));
+
+  splitter.addEventListener("keydown", (event) => {
+    const step = event.shiftKey ? 48 : 16;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setKnSplit(knSplitValue() - step);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setKnSplit(knSplitValue() + step);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setKnFocusList(!kn.focusList);
+    }
+  });
 }
 
 function wireKnowledge() {
   el("kn-facet-toggle")?.addEventListener("click", () => {
-    const left = el("kn-list-pane");
-    const open = left.classList.toggle("kn-facets-open");
-    el("kn-facet-toggle").setAttribute("aria-expanded", open ? "true" : "false");
-    renderKnActiveFilters();
+    setKnFacetsOpen(!kn.facetsOpen);
   });
+  el("kn-facet-close")?.addEventListener("click", () => {
+    setKnFacetsOpen(false);
+    el("kn-facet-toggle")?.focus({ preventScroll: true });
+  });
+  el("kn-collapse")?.addEventListener("click", () => setKnFocusList(!kn.focusList));
   el("kn-close")?.addEventListener("click", () => closeKnowledge(true));
   el("kn-compare-toggle")?.addEventListener("click", () => {
     if (kn.compareOpen) knBackOneLayer();
@@ -1895,6 +2097,15 @@ function wireKnowledge() {
     runKnSearch();
     input.focus({ preventScroll: true });
   });
+  el("kn-results")?.addEventListener("scroll", updateKnScrollFade, { passive: true });
+  document.addEventListener("click", (event) => {
+    if (!kn.facetsOpen) return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (el("kn-facets")?.contains(target) || el("kn-facet-toggle")?.contains(target)) return;
+    setKnFacetsOpen(false);
+  });
+  wireKnSplitter();
 }
 
 /* Peristiwa */
@@ -2000,6 +2211,12 @@ function wireEvents() {
 
     if (event.key === "Escape") {
       if (kn.open) {
+        // Escape berlaku berlapis: popover filter, lalu pratinjau, lalu panel.
+        if (kn.facetsOpen) {
+          setKnFacetsOpen(false);
+          el("kn-facet-toggle")?.focus({ preventScroll: true });
+          return;
+        }
         if (knBackOneLayer()) return;
         closeKnowledge(true);
         return;

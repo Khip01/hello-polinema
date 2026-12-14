@@ -1289,15 +1289,73 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
 .kn-head-actions .top-button { height: 34px; }
 .kn-head-actions .top-button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-.kn-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(350px, 440px) minmax(0, 1fr); }
-.kn-left { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; background: var(--surface); border-right: 1px solid var(--border); }
-.kn-right { min-height: 0; min-width: 0; overflow-y: auto; background: var(--surface); scrollbar-width: thin; }
+/* Toolbar berada di atas kedua kolom, bukan di dalam kolom daftar.
+   Dulu semua kontrol ini menumpuk vertikal di kolom kiri dan memakan
+   tinggi viewport, sehingga area hasil tinggal sedikit dan kartu pertama
+   terpotong. Sekarang kontrol berbagi satu baris penuh lebar, daftar
+   mendapat seluruh sisa tinggi, dan panel filter jadi popover yang
+   tidak menambah tinggi sama sekali. */
+.kn-toolbar {
+  flex: 0 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.kn-toolbar-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* Baris utama tidak boleh membungkus ke bawah. Kalau tidak muat, elemen
+   yang boleh menyusut (chip kata kunci) yang menyusut, bukan baris baru.
+   Baris tambahan hanya untuk peringatan dan filter aktif. */
+.kn-toolbar-row:first-child { flex-wrap: nowrap; }
+.kn-toolbar-extra { align-items: flex-start; flex-wrap: wrap; }
+.kn-toolbar-extra[hidden] { display: none; }
 
-.kn-search { flex: 0 0 auto; padding: 10px 12px 4px; display: flex; flex-direction: column; gap: 8px; }
-.kn-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 0 1 auto; min-height: 0; max-height: 104px; overflow-y: auto; scrollbar-width: thin; padding: 1px; }
-.kn-add { flex: 0 0 auto; }
+/* Dua kolom dengan pemisah yang bisa digeser. Aturan minimum pane size
+   dari Telerik dan Apple: pane yang boleh digeser wajib punya batas
+   minimum supaya teks tetap terbaca. Yang dijaga minimum di sini adalah
+   tinggi daftar hasil, karena itu yang terus dipakai user. */
+.kn-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--kn-split, 400px) 8px minmax(320px, 1fr);
+}
+.kn-left { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; background: var(--surface); }
+.kn-right { min-height: 0; min-width: 0; overflow-y: auto; background: var(--surface); scrollbar-width: thin; }
+/* Pemisah yang bisa digeser. Tipis dan menyatu dengan kolom, jadi tidak
+   terlihat seperti celah kosong di tengah panel. */
+.kn-splitter {
+  background: var(--border); cursor: col-resize; border: 0; padding: 0; width: 8px;
+  position: relative;
+}
+.kn-splitter::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 2px; height: 28px; margin-left: -1px; margin-top: -14px;
+  border-radius: 2px; background: var(--border-strong); opacity: .55;
+}
+.kn-splitter:hover, .kn-splitter:focus-visible { background: var(--accent-soft); outline: none; }
+.kn-splitter:hover::after, .kn-splitter:focus-visible::after { background: var(--accent); opacity: 1; }
+.kn-body.kn-focus-list { grid-template-columns: minmax(0, 1fr); }
+.kn-body.kn-focus-list .kn-splitter,
+.kn-body.kn-focus-list .kn-right { display: none; }
+
+/* Chip kata kunci satu baris, digulir mendatar bila banyak. Dengan begitu
+   mereka tidak pernah menambah tinggi toolbar. */
+/* Chip kata kunci mendapat ruang lebih dulu karena isinya tidak boleh
+   terpotong. Input kata kunci yang menyusut lebih dulu, karena isinya
+   cuma satu kata pendek. */
+.kn-chips {
+  display: flex; flex-wrap: nowrap; gap: 6px; align-items: center;
+  flex: 2 1 200px; min-width: 90px; max-width: 100%; height: 34px;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding: 1px;
+}
+.kn-chips > .kn-match-note { white-space: nowrap; font-size: 12px; }
+.kn-add { flex: 1 1 170px; min-width: 118px; display: flex; gap: 7px; }
 .kn-kw-chip {
-  display: inline-flex; align-items: center; gap: 2px;
+  display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto;
   border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text);
   border-radius: 999px; padding: 2px 4px 2px 11px; font-size: 12.5px; font-weight: 650;
 }
@@ -1307,45 +1365,74 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
 }
 .kn-kw-chip button:hover { background: var(--surface); color: var(--danger-text); }
 .kn-kw-chip.is-missing { border-color: var(--warn-border); background: var(--warn-bg); }
-.kn-add { display: flex; gap: 7px; }
-.kn-add input[type="text"] { flex: 1 1 auto; height: 36px; }
-.kn-add .top-button { height: 36px; flex: 0 0 auto; }
+.kn-add input[type="text"] { flex: 1 1 auto; min-width: 0; height: 34px; }
+.kn-add .top-button { height: 34px; flex: 0 0 auto; }
+/* Petunjuk cara pakai muncul hanya saat input difokus, jadi tidak menambah
+   tinggi toolbar saat tidak dipakai. */
+.kn-add-hint { display: none; flex: 0 0 auto; font-size: 11.5px; color: var(--text-3); }
+.kn-add:focus-within ~ .kn-add-hint { display: block; }
 
-.kn-scope { flex: 0 0 auto; display: flex; gap: 6px; padding: 8px 12px 0; }
+.kn-scope { flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; }
 .kn-scope button {
-  flex: 1; font: inherit; font-size: 12.5px; font-weight: 650; height: 33px; padding: 0 10px;
+  flex: 0 1 auto; min-width: 0; font: inherit; font-size: 12.5px; font-weight: 650; height: 34px; padding: 0 10px;
   border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
 }
 .kn-scope button:hover { background: var(--surface-2); }
 .kn-scope button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 html[data-theme="dark"] .kn-scope button[aria-pressed="true"] { color: #0a1119; }
 .kn-scope button[aria-pressed="true"] .count-badge { background: rgba(255,255,255,0.22); border-color: transparent; color: inherit; }
-.kn-scope-note { flex: 0 0 auto; margin: 6px 12px 0; font-size: 12px; color: var(--warn-text); }
+.kn-scope-note { flex: 0 0 auto; font-size: 12px; color: var(--warn-text); }
 
-.kn-facets { flex: 0 1 auto; min-height: 0; max-height: 210px; overflow-y: auto; scrollbar-width: thin; padding: 8px 12px 2px; display: none; flex-direction: column; gap: 6px; }
-.kn-left.kn-facets-open .kn-facets { display: flex; }
-.kn-active-filters { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 12px 0; }
-.kn-active-filters .active-filter-chip { min-height: 30px; align-items: center; }
-.kn-active-filters .active-filter-chip button { min-width: 30px; min-height: 30px; display: inline-flex; align-items: center; justify-content: center; }
+/* Panel filter jadi popover yang menempel di bawah tombolnya. Filter tidak
+   lagi menambah tinggi daftar, jadi membuka filter tidak lagi memaksa
+   area hasil menyempit ke bawah. Popover menempel di sisi kiri supaya tidak
+   menutupi pratinjau yang sedang dibaca. */
 .kn-facet-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  flex: 0 0 auto; margin: 8px 12px 0; height: 36px; padding: 0 12px;
+  flex: 0 0 auto; height: 34px; padding: 0 12px;
   font: inherit; font-size: 12.5px; font-weight: 650;
   border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
   background: var(--surface); color: var(--text-2); cursor: pointer;
+  white-space: nowrap;
 }
 .kn-facet-toggle:hover { background: var(--surface-2); }
 .kn-facet-toggle[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.kn-pinned { flex: 0 0 auto; margin: 2px 0 8px; border: 1.5px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft); padding: 7px 8px 8px; }
-.kn-pinned-title { margin: 0 0 2px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
-.kn-pinned-list { display: flex; flex-direction: column; gap: 7px; }
-.kn-pinned .kn-hit { background: var(--surface); }
-.kn-pinned .kn-hit-main { padding: 8px 10px 5px; }
-.kn-pinned .kn-hit-title { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+/* Popover filter melayang di sisi kanan toolbar, di atas area pratinjau.
+   Daftar hasil ada di kiri, jadi filter tidak pernah menutupi apa yang
+   sedang dipindai. Panel tidak menambah tinggi apa pun. */
+.kn-facets {
+  position: absolute; top: calc(100% - 1px); right: 12px; z-index: 30;
+  width: min(400px, calc(100% - 24px)); max-height: 320px; overflow-y: auto; scrollbar-width: thin;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow);
+}
+.kn-facets[hidden] { display: none; }
+.kn-facet-close { align-self: flex-start; height: 30px; font-size: 12px; }
+.kn-active-filters { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.kn-active-filters .active-filter-chip { min-height: 28px; align-items: center; }
+.kn-active-filters .active-filter-chip button { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+
+.kn-pinned { flex: 0 0 auto; margin: 0 0 2px; border: 1.5px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft); padding: 7px 8px 8px; }
+.kn-pinned-title { margin: 0 0 3px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.kn-pinned-list { display: flex; flex-direction: column; gap: 7px; list-style: none; margin: 0; padding: 0; }
+/* Pinned diringkas jadi satu baris: judul, label routing, tombol. Isi
+   penuhnya ada di pratinjau, jadi di sini yang penting hanya info bahwa
+   dokumen ini dipakai item ini. */
+.kn-pinned .kn-hit { background: var(--surface); display: flex; align-items: center; }
+.kn-pinned .kn-hit-main { flex: 1 1 auto; min-width: 0; padding: 4px 4px 4px 9px; }
+.kn-pinned .kn-hit-title { font-size: 12.5px; -webkit-line-clamp: 2; padding-right: 0; }
+.kn-pinned .kn-hit-meta { margin-top: 0; font-size: 10.5px; }
 .kn-pinned .kn-snippet { display: none; }
-.kn-pinned .kn-hit-actions { padding: 0 10px 7px; }
-.kn-pinned .kn-hit-actions .top-button { height: 27px; }
+.kn-pinned .kn-hit-foot { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); flex: 0 0 auto; }
+.kn-pinned .kn-hit-meta .kn-match-note { padding-right: 0; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Catatan kecocokan pinned butuh ruang sendiri supaya tidak tertutup
+   tombol Banding yang melayang di kanan. */
+.kn-pinned .kn-hit-title { padding-right: 0; }
+.kn-pinned .kn-pinned-note { display: block; font-size: 10.5px; color: var(--warn-text); margin-top: 2px; padding-right: 84px; }
+.kn-pinned-list { display: flex; flex-direction: column; gap: 5px; }
 .kn-snippet {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
@@ -1372,36 +1459,96 @@ html[data-theme="dark"] .kn-scope button[aria-pressed="true"] { color: #0a1119; 
   background: var(--accent-soft);
 }
 
-.kn-status { flex: 0 0 auto; margin: 6px 12px 0; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.kn-alert { flex: 0 0 auto; margin: 8px 12px 0; font-size: 12.5px; line-height: 1.5; border-radius: var(--radius-sm); padding: 8px 11px; border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+/* Status ringkas: jumlah hasil dan filter aktif. Kalimat lengkap dengan
+   daftar kata ada di atribut title, jadi tidak ada informasi yang hilang
+   tapi baris ini tetap satu tinggi. */
+/* Ekor toolbar: jumlah hasil dan petunjuk "tanpa kata kunci" berbagi
+   satu tempat di kanan baris. Keduanya tidak boleh membungkus ke baris
+   baru, karena menambah tinggi toolbar dan memperkecil area hasil. */
+.kn-toolbar-tail {
+  flex: 0 1 auto; min-width: 0; margin-left: auto;
+  display: flex; align-items: center; gap: 10px;
+}
+.kn-status {
+  flex: 0 1 auto; min-width: 0;
+  font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.kn-status[hidden] { display: none; }
+/* Petunjuk "tanpa kata kunci"taruh di area status, bukan di area chip
+   yang sempit, supaya teksnya tidak terpotong. Petunjuk ini yang diprioritaskan
+   karena menjelaskan keadaan saat ini, jumlah hasil bisa menyusut. */
+.kn-empty-hint { flex: 0 0 auto; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kn-empty-hint[hidden] { display: none; }
+.kn-alert { flex: 0 0 auto; font-size: 12.5px; line-height: 1.5; border-radius: var(--radius-sm); padding: 6px 10px; border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+.kn-alert[hidden] { display: none; }
 .kn-alert b { color: var(--text); }
 .kn-alert .text-button { color: var(--warn-text); font-weight: 700; }
 
-.kn-results { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 7px 12px 10px; display: flex; flex-direction: column; gap: 7px; scrollbar-width: thin; }
-.kn-hit { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; flex: 0 0 auto; }
-.kn-hit.is-active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.kn-hit-main {
-  display: block; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer;
-  border: 0; background: transparent; padding: 8px 11px 6px;
+/* Area hasil. Wadah di dalamnya memakai flex supaya daftar bisa bergulir
+   sendiri, dan gradien di tepi bawah menandai bahwa masih ada isi. */
+.kn-results-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
+.kn-results-wrap[hidden] { display: none; }
+.kn-results {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px;
+  scrollbar-width: thin; scrollbar-gutter: stable; scroll-padding: 10px 0 30px;
 }
-.kn-hit-main:hover { background: var(--surface-2); }
-.kn-hit-title { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
-.kn-hit-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 5px; font-size: 11px; color: var(--text-3); }
+.kn-hits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.kn-scroll-fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 30px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  opacity: 0; transition: opacity .15s ease;
+}
+.kn-results-wrap[data-more="true"] .kn-scroll-fade { opacity: 1; }
+
+/* Kartu hasil. Seluruh kartu bisa diklik lewat tombol yang membentang di
+   atas isinya, tombol Bandingkan tetap terpisah di baris kaki supaya
+   tidak ada tombol di dalam tombol dan judul tidak tertutup. */
+.kn-hit { position: relative; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.kn-hit:hover { background: var(--surface-2); }
+/* Kartu yang isinya sedang tampil di pratinjau._border tebal dan warna
+   accent supaya jelas Bedanya dari kartu lain. */
+.kn-hit.is-active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: var(--accent-soft);
+}
+.kn-hit.is-active .kn-hit-title { color: var(--text); }
+/* Fokus keyboard ditandai dengan garis di sisi kiri, bukan border yang sama
+   dengan dokumen yang dipratinjau. Dua tanda itu tidak boleh bercampur,
+   karena user mengira kartu yang menyala itu sama dengan yang dipratinjau. */
+.kn-hit.is-focused { border-color: var(--border-strong); }
+.kn-hit.is-focused .kn-hit-title { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+.kn-hit-open { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; border-radius: inherit; }
+.kn-hit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.kn-hit-main { position: relative; z-index: 0; display: block; padding: 6px 10px 0; pointer-events: none; }
+.kn-hit-title { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; padding-right: 66px; }
+.kn-hit-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 2px; font-size: 11px; color: var(--text-3); }
+/* Baris kaki kartu: catatan jumlah kata cocok di kiri, tombol Bandingkan
+   di kanan. */
+/* Tombol Bandingkan melayang di kanan atas kartu. Elemennya ada di dalam
+   kartu, bukan di luar, jadi tidak menambah tinggi kartu. Judul diberi
+   ruang kanan supaya tidak pernah tertutup. */
+.kn-hit-foot { position: absolute; top: 4px; right: 6px; z-index: 2; display: flex; align-items: center; gap: 6px; }
+.kn-hit-meta .kn-match-note { margin-left: auto; font-size: 10.5px; white-space: nowrap; padding-right: 78px; }
+.kn-compare-btn { height: 21px; font-size: 10.5px; padding: 0 7px; flex: 0 0 auto; background: var(--surface); }
 .kn-route { font-family: var(--mono); font-size: 10.5px; font-weight: 650; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 8px; }
 .kn-used { font-size: 10.5px; font-weight: 750; color: var(--ok-text); background: var(--ok-bg); border-radius: 999px; padding: 1px 8px; }
 .kn-slot-badge { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 4px; padding: 1px 6px; }
 html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
-.kn-snippet { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+.kn-snippet { margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
 .kn-snippet mark, .kn-doc-text mark {
   background: var(--warn-bg); color: var(--warn-text); font-weight: 750;
   border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -1px 0 var(--warn-border);
 }
-.kn-hit-actions { display: flex; gap: 6px; padding: 0 11px 7px; align-items: center; }
-.kn-hit-actions .top-button { height: 28px; font-size: 12px; }
+.kn-hit-actions { position: absolute; top: 6px; right: 7px; z-index: 2; display: flex; gap: 6px; align-items: center; }
+.kn-hit-actions .top-button { height: 26px; font-size: 11.5px; padding: 0 9px; background: var(--surface); }
 .kn-hit-actions .top-button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.kn-match-note { font-size: 11.5px; color: var(--text-3); margin-left: auto; font-variant-numeric: tabular-nums; }
+.kn-match-note { font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 
-.kn-empty { flex: 0 0 auto; margin: 4px 12px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 16px 14px; text-align: center; background: var(--surface-2); }
+.kn-empty { flex: 1 1 auto; margin: 8px 12px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 16px 14px; text-align: center; background: var(--surface-2); }
+.kn-empty[hidden] { display: none; }
 .kn-empty h3 { margin: 0 0 6px; font-size: 14px; }
 .kn-empty p { margin: 0 0 10px; font-size: 12.5px; color: var(--text-2); line-height: 1.55; }
 .kn-empty .top-button { height: 36px; }
@@ -1441,105 +1588,70 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
 }
 
 @media (max-width: 1120px) {
-  .kn-body { grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); }
-  .kn-pinned { margin-top: 6px; }
+  .kn-body { grid-template-columns: minmax(300px, 340px) 8px minmax(280px, 1fr); }
   .kn-snippet { -webkit-line-clamp: 1; }
-  .kn-hit-meta { margin-top: 3px; }
-  .kn-hit-actions { padding-bottom: 5px; }
-  .kn-add input[type="text"], .kn-add .top-button { height: 33px; }
-  .kn-scope button { height: 30px; }
-  .kn-facet-toggle { margin-top: 6px; }
-  .kn-status { margin-top: 4px; }
-  .kn-results { padding-top: 5px; }
+  .kn-add input[type="text"], .kn-add .top-button { height: 32px; }
+  .kn-scope button { height: 32px; }
+  .kn-facet-toggle { height: 32px; }
+  .kn-toolbar { padding: 7px 10px; }
   .focus-panel.kn-mode .item-text { font-size: clamp(20px, 2vw, 24px); }
   .focus-panel.kn-mode { gap: 9px; }
   .kn-head { padding: 7px 10px; }
-  .kn-search { padding-top: 8px; }
-  .kn-facet-toggle { display: inline-flex; }
-  .kn-facets { display: none; }
-  .kn-left.kn-facets-open .kn-facets { display: flex; }
 }
 
+/* Layar pendek: cuplikan satu baris dan rapat, supaya lebih banyak kartu
+   utuh di dalam area hasil yang tinggi. */
 @media (min-width: 1121px) and (max-height: 860px) {
-  .kn-facet-toggle { display: inline-flex; }
-  .kn-facets { display: none; }
-  .kn-left.kn-facets-open .kn-facets { display: flex; }
-  .kn-pinned { margin-top: 5px; }
-  /* Layar pendek: cuplikan satu baris supaya kartu hasil pertama tetap
-     utuh di dalam wadah, bukan terpotong di tepi bawah. */
   .kn-snippet { -webkit-line-clamp: 1; }
-  .kn-hit-meta { margin-top: 3px; }
-  .kn-hit-actions { padding-bottom: 5px; }
   .focus-panel.kn-mode { gap: 9px; }
   .focus-panel.kn-mode .item-text { font-size: clamp(20px, 2vw, 24px); }
   .kn-head { padding: 7px 10px; }
-  .kn-search { padding-top: 5px; gap: 6px; }
-  .kn-scope { padding-top: 6px; }
-  .kn-facet-toggle { margin-top: 6px; }
-  .kn-status { margin-top: 4px; }
-  .kn-results { padding-top: 3px; }
+  .kn-toolbar { padding: 6px 10px; gap: 5px; }
 }
 
 /* Mode rapat untuk jendela pendek (sering hanya 650-750px setelah bilah
-   browser). Tujuan tunggal: pinned dan kartu hasil pertama terlihat penuh
-   tanpa menggulir. Pinned jadi satu baris sejajar (judul, label, tombol
-   sebaris), cuplikan kartu hasil disembunyikan (isi penuh ada di pratinjau),
-   dan jarak vertikal di atas daftar dirapatkan. Blok 900px sesudah ini
-   tetap menang pada lebar sentuh, jadi target sentuh tidak turun. */
+   browser). Tujuan tunggal: area hasil harus tetap memuat beberapa kartu
+   utuh tanpa menggulir, dan pinned tetap terbaca. */
 @media (max-height: 819px) {
   .focus-panel.kn-mode { gap: 7px; padding: 14px 20px 10px; }
   .focus-panel.kn-mode .item-text { font-size: clamp(18px, 1.8vw, 22px); }
   .focus-panel.kn-mode .focus-top { gap: 6px; }
   .kn-head { padding: 6px 10px; }
   .kn-decisions { font-size: 11px; }
-  .kn-search { padding-top: 4px; gap: 5px; }
+  .kn-toolbar { padding: 5px 10px; gap: 5px; }
   .kn-chips { gap: 4px; }
   .kn-kw-chip button { width: 22px; height: 22px; }
-  .kn-add input[type="text"] { height: 30px; }
-  .kn-add .top-button { height: 30px; }
-  .kn-scope { padding-top: 5px; }
-  .kn-scope button { height: 28px; }
-  .kn-facet-toggle { height: 30px; margin-top: 5px; }
-  .kn-status { margin-top: 3px; font-size: 11.5px; }
-  .kn-alert { margin-top: 6px; padding: 6px 9px; font-size: 12px; }
-  .kn-active-filters { margin-top: 6px; }
-  .kn-results { padding-top: 3px; gap: 6px; }
-  .kn-hit-main { padding: 6px 10px 4px; }
+  .kn-add input[type="text"] { height: 29px; }
+  .kn-add .top-button { height: 29px; }
+  .kn-scope button { height: 29px; font-size: 12px; }
+  .kn-facet-toggle { height: 29px; font-size: 12px; }
+  .kn-status { font-size: 11.5px; }
+  .kn-alert { padding: 5px 9px; font-size: 12px; }
+  .kn-results { padding-top: 4px; gap: 6px; }
+  .kn-hit-main { padding: 6px 10px; }
   .kn-hit .kn-snippet { display: none; }
-  .kn-hit-actions { padding: 0 10px 5px; }
-  .kn-hit-actions .top-button { height: 24px; font-size: 11.5px; }
-  .kn-pinned { margin: 1px 0 6px; padding: 5px 6px 6px; }
-  .kn-pinned-title { font-size: 10px; margin-bottom: 1px; }
+  .kn-hit-foot { margin-top: 4px; }
+  .kn-compare-btn { height: 22px; font-size: 11px; padding: 0 8px; }
+  .kn-pinned { margin: 0 0 4px; padding: 5px 6px 6px; }
+  .kn-pinned-title { font-size: 10px; margin-bottom: 2px; }
   .kn-pinned-list { gap: 5px; }
-  .kn-pinned .kn-hit { display: flex; align-items: center; }
-  .kn-pinned .kn-hit-main { flex: 1 1 auto; min-width: 0; padding: 5px 4px 5px 9px; }
   .kn-pinned .kn-hit-title { -webkit-line-clamp: 2; }
   .kn-pinned .kn-hit-meta { margin-top: 2px; }
-  .kn-pinned .kn-hit-actions { flex: 0 0 auto; padding: 0 8px 0 6px; }
-  .kn-pinned .kn-hit-actions .top-button { height: 24px; }
 }
 
+/* Lebar sentuh: satu kolom, daftar dan pratinjau bergantian. */
 @media (max-width: 900px) {
-  .kn-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-  .kn-left { border-right: 0; }
+  .kn-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .kn-splitter { display: none; }
   .kn-right { border-top: 1px solid var(--border); }
   .kn-body.kn-show-preview .kn-left { display: none; }
   .kn-body:not(.kn-show-preview) .kn-right { display: none; }
-  .kn-body { overflow: hidden; }
+  .kn-body.kn-focus-list { grid-template-columns: minmax(0, 1fr); }
+  .kn-body.kn-focus-list .kn-left { display: flex; }
   .kn-right { overflow-y: auto; }
-  .kn-left { overflow-y: auto; }
-  .kn-facets { flex: none; }
-  .kn-results { flex: 0 0 auto; overflow: visible; }
   .kn-foot { display: none; }
   .kn-active-filters .active-filter-chip button { min-width: 40px; min-height: 40px; }
-  .kn-search { padding-top: 6px; gap: 6px; }
-  .kn-scope { padding-top: 6px; }
-  .kn-facet-toggle { margin-top: 6px; }
-  .kn-status { margin-top: 4px; }
-  .kn-pinned { margin-top: 4px; }
-  .kn-results { padding-top: 5px; }
-  .kn-chips { max-height: none; overflow: visible; }
-  #kn-routing-facets { flex-wrap: wrap; overflow-x: visible; }
+  .kn-toolbar { padding-top: 6px; gap: 6px; }
   .kn-scope button { height: 40px; }
   .kn-facet-toggle { min-height: 40px; }
   .kn-add input[type="text"] { height: 44px; font-size: 16px; }
@@ -1547,10 +1659,12 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
   .kn-kw-chip button { width: 40px; height: 40px; }
   .kn-kw-chip { padding: 2px 2px 2px 12px; min-height: 40px; align-items: center; }
   .kn-hit-main { padding: 12px; }
+  .kn-compare-btn { min-height: 40px; }
   .kn-facet-group .chip { height: 40px; }
   .kn-compare-grid { grid-template-columns: minmax(0, 1fr); }
   .kn-placeholder { padding: 24px 18px; }
   .kn-preview, .kn-compare { padding: 14px 16px 18px; }
+  .kn-facets { width: calc(100% - 20px); left: 10px; max-height: 60vh; }
 }
 
 @media (max-width: 480px) {

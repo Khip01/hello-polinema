@@ -141,46 +141,64 @@
             </div>
             <div class="kn-head-actions">
               <button type="button" class="top-button" id="kn-compare-toggle" disabled>Bandingkan <span class="count-badge" id="kn-compare-count">0/2</span></button>
+              <button type="button" class="top-button" id="kn-collapse" aria-pressed="false">Fokus daftar</button>
               <button type="button" class="top-button" id="kn-close">Kembali ke sumber</button>
+            </div>
+          </div>
+
+          <div class="kn-toolbar" id="kn-toolbar">
+            <div class="kn-toolbar-row">
+              <div class="kn-chips" id="kn-chips" role="group" aria-label="Kata kunci pencarian"></div>
+              <form class="kn-add" id="kn-add-form">
+                <input type="text" id="kn-keyword-input" placeholder="Kata kunci" aria-label="Tambah kata kunci pencarian, lalu tekan Enter" autocomplete="off">
+                <button type="submit" class="top-button" id="kn-add-keyword" title="Tambahkan kata kunci ini ke pencarian">Tambah</button>
+              </form>
+              <p class="kn-add-hint" id="kn-add-hint">Tekan Enter untuk menambah kata kunci</p>
+              <div class="kn-scope" role="group" aria-label="Cakupan knowledge">
+                <button type="button" id="kn-scope-all" aria-pressed="true">Semua knowledge <span class="count-badge" id="kn-scope-all-count"></span></button>
+                <button type="button" id="kn-scope-item" aria-pressed="false">Dipakai item ini <span class="count-badge" id="kn-scope-item-count"></span></button>
+              </div>
+              <button type="button" class="kn-facet-toggle" id="kn-facet-toggle" aria-expanded="false" aria-controls="kn-facets">Filter label dan topik <span class="count-badge" id="kn-facet-count" hidden>0</span></button>
+              <span class="kn-toolbar-tail">
+                <span class="kn-empty-hint" id="kn-empty-hint" hidden>Tanpa kata kunci, semua knowledge ditampilkan</span>
+                <span class="kn-status" id="kn-status" role="status" aria-live="polite">Belum mencari.</span>
+              </span>
+            </div>
+            <div class="kn-toolbar-row kn-toolbar-extra" id="kn-toolbar-extra" hidden>
+              <p class="kn-alert" id="kn-alert" hidden></p>
+              <div class="kn-active-filters" id="kn-active-filters" role="group" aria-label="Filter knowledge aktif" hidden></div>
+              <p class="kn-scope-note" id="kn-scope-note" hidden></p>
+            </div>
+            <div class="kn-facets" id="kn-facets" hidden>
+              <div class="kn-facet-group">
+                <span class="kn-facet-title" id="kn-routing-title">Label routing</span>
+                <div class="chip-set" id="kn-routing-facets" role="group" aria-labelledby="kn-routing-title"></div>
+              </div>
+              <div class="kn-facet-group">
+                <span class="kn-facet-title" id="kn-topic-title">Topik folder</span>
+                <div class="chip-set kn-topic-row" id="kn-topic-facets" role="group" aria-labelledby="kn-topic-title"></div>
+              </div>
+              <button type="button" class="top-button kn-facet-close" id="kn-facet-close">Tutup filter</button>
             </div>
           </div>
 
           <div class="kn-body" id="kn-body">
             <div class="kn-left" id="kn-list-pane">
-              <div class="kn-search">
-                <div class="kn-chips" id="kn-chips" role="group" aria-label="Kata kunci pencarian"></div>
-                <form class="kn-add" id="kn-add-form">
-                  <input type="text" id="kn-keyword-input" placeholder="Tambah kata kunci, lalu Enter" aria-label="Tambah kata kunci" autocomplete="off">
-                  <button type="submit" class="top-button" id="kn-add-keyword">Tambah</button>
-                </form>
-              </div>
-              <div class="kn-scope" role="group" aria-label="Cakupan knowledge">
-                <button type="button" id="kn-scope-all" aria-pressed="true">Semua knowledge <span class="count-badge" id="kn-scope-all-count"></span></button>
-                <button type="button" id="kn-scope-item" aria-pressed="false">Dipakai item ini <span class="count-badge" id="kn-scope-item-count"></span></button>
-              </div>
-              <p class="kn-scope-note" id="kn-scope-note" hidden></p>
-              <button type="button" class="kn-facet-toggle" id="kn-facet-toggle" aria-expanded="false" aria-controls="kn-facets">Filter label dan topik <span class="count-badge" id="kn-facet-count" hidden>0</span></button>
-              <div class="kn-facets" id="kn-facets">
-                <div class="kn-facet-group">
-                  <span class="kn-facet-title" id="kn-routing-title">Label routing</span>
-                  <div class="chip-set" id="kn-routing-facets" role="group" aria-labelledby="kn-routing-title"></div>
+              <div class="kn-results-wrap" id="kn-results-wrap" data-more="false">
+                <div class="kn-results" id="kn-results">
+                  <section class="kn-pinned" id="kn-pinned" hidden aria-label="Knowledge yang dipakai untuk label item ini">
+                    <h3 class="kn-pinned-title">Dipakai untuk label ini</h3>
+                    <ul class="kn-pinned-list" id="kn-pinned-list"></ul>
+                  </section>
+                  <ul class="kn-hits" id="kn-hits" aria-label="Hasil pencarian knowledge"></ul>
                 </div>
-                <div class="kn-facet-group">
-                  <span class="kn-facet-title" id="kn-topic-title">Topik folder</span>
-                  <div class="chip-set kn-topic-row" id="kn-topic-facets" role="group" aria-labelledby="kn-topic-title"></div>
-                </div>
-              </div>
-              <p class="kn-status" id="kn-status" role="status" aria-live="polite">Belum mencari.</p>
-              <div class="kn-alert" id="kn-alert" hidden></div>
-              <div class="kn-active-filters" id="kn-active-filters" role="group" aria-label="Filter knowledge aktif" hidden></div>
-              <div class="kn-results" id="kn-results" role="list" aria-label="Hasil pencarian knowledge">
-                <section class="kn-pinned" id="kn-pinned" hidden aria-label="Knowledge yang dipakai untuk label item ini">
-                  <h3 class="kn-pinned-title">Dipakai untuk label ini</h3>
-                  <div class="kn-pinned-list" id="kn-pinned-list"></div>
-                </section>
+                <div class="kn-scroll-fade" aria-hidden="true"></div>
               </div>
               <div class="kn-empty" id="kn-empty" hidden></div>
             </div>
+
+            <div class="kn-splitter" id="kn-splitter" role="separator" aria-orientation="vertical" tabindex="0"
+                 aria-label="Lebar daftar hasil. Panah kiri dan kanan mengubah lebar, Enter menyembunyikan pratinjau."></div>
 
             <div class="kn-right" id="kn-preview-pane">
               <div class="kn-placeholder" id="kn-placeholder">

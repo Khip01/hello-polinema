@@ -57,7 +57,7 @@ baca saja:
 
 ```sh
 GET /v1/knowledge/meta                    # jumlah dokumen dan pilihan filter
-GET /v1/knowledge/search?q=&routing=&topic=&ids=&pin=
+GET /v1/knowledge/search?q=&routing=&topic=&ids=&pin=&limit=
 GET /v1/knowledge/:id                     # dokumen penuh untuk pratinjau
 ```
 
@@ -65,6 +65,9 @@ Pencarian memakai kata kunci yang diambil dari pertanyaan item, lalu pengguna
 bisa menghapus atau menambah kata kunci itu sendiri. Endpoint ini melaporkan
 kata yang tidak ditemukan di korpus mana pun, jadi hasil kosong tetap jujur
 dan bukan sekadar daftar kosong.
+
+Parameter `limit=` bersama dengan `q=`. Tanpa kata kunci, `limit=` membatasi
+jumlah dokumen yang dikembalikan. Default 40, maksimum 200.
 
 Dua parameter yang perlu dipahami:
 
@@ -75,6 +78,24 @@ Dua parameter yang perlu dipahami:
 - `facets` berisi seluruh nilai filter dalam cakupan, dengan angka dari hasil
   pencarian. Angka itu menjawab "berapa hasil kalau saya pilih ini", jadi
   nilainya selalu cocok dengan jumlah hasil setelah filter dipasang.
+
+Tampilan panel knowledge:
+
+- Semua kontrol ada di toolbar penuh lebar di atas daftar dan pratinjau, bukan
+  menumpuk di kolom daftar. Daftar hasil mendapat seluruh sisa tinggi.
+- Filter label dan topik adalah popover. Membukanya tidak menambah tinggi
+  area hasil dan tidak menutupi daftar.
+- Pemisah antara daftar dan pratinjau bisa digeser, dengan lebar 300 sampai
+  560px yang disimpan di browser. Tombol "Fokus daftar" menyembunyikan
+  pratinjau supaya daftar mendapat seluruh lebar.
+- Jumlah hasil yang ditampilkan dan jumlah yang tidak ditampilkan disebut
+  terpisah, jadi angka di layar selalu sama dengan isi daftar.
+- Hanya satu kartu yang menyala, yaitu dokumen yang sedang dipratinjau.
+  Kalau dokumen itu juga ada di bagian "Dipakai untuk label ini", kartu
+  pinned yang menyala, bukan keduanya. Fokus keyboard ditandai terpisah
+  dengan garis bawah pada judul.
+- Placeholder kolom kata kunci sengaja pendek. Instruksi cara pakai
+  ("Tekan Enter untuk menambah kata kunci") muncul saat input difokus.
 
 `collect` hanya mencetak apa yang akan berubah. `data.json` tidak diubah
 skrip mana pun tanpa persetujuan peneliti per item.
