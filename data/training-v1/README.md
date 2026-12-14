@@ -90,12 +90,12 @@ Tampilan panel knowledge:
   pratinjau supaya daftar mendapat seluruh lebar.
 - Jumlah hasil yang ditampilkan dan jumlah yang tidak ditampilkan disebut
   terpisah, jadi angka di layar selalu sama dengan isi daftar.
-- Hanya satu kartu yang menyala, yaitu dokumen yang sedang dipratinjau.
-  Kalau dokumen itu juga ada di bagian "Dipakai untuk label ini", kartu
-  pinned yang menyala, bukan keduanya. Fokus keyboard ditandai terpisah
-  dengan garis bawah pada judul.
-- Placeholder kolom kata kunci sengaja pendek. Instruksi cara pakai
-  ("Tekan Enter untuk menambah kata kunci") muncul saat input difokus.
+- Tanda menyala berarti dokumen itu yang sedang dipratinjau. Kalau dokumen
+  yang sama muncul di bagian "Dipakai untuk label ini" dan di daftar hasil,
+  kedua kartu menyala, karena keduanya menunjuk isi yang sama. Fokus
+  keyboard ditandai terpisah dengan garis bawah pada judul.
+- Placeholder kolom kata kunci sengaja pendek ("Kata kunci"). Instruksi
+  cara pakai ada di atribut title, bukan di dalam kolom.
 
 `collect` hanya mencetak apa yang akan berubah. `data.json` tidak diubah
 skrip mana pun tanpa persetujuan peneliti per item.

@@ -1290,24 +1290,6 @@ function renderKnChips() {
   const wrap = el("kn-chips");
   const missing = new Set(kn.result?.missing_tokens ?? []);
   wrap.innerHTML = "";
-  if (kn.keywords.length === 0) {
-    // Petunjuk ini diletakkan di area status, bukan di area chip, karena
-    // area chip sempit dan teksnya akan terpotong. Jumlah hasil disembunyikan
-    // selama petunjuk tampil, karena keduanya menjelaskan hal yang sama.
-    const hint = el("kn-empty-hint");
-    if (hint) {
-      hint.hidden = false;
-      hint.textContent = "Tanpa kata kunci, semua knowledge ditampilkan";
-      hint.title = "Ketik kata kunci untuk mempersempit hasil.";
-    }
-    const statusBox = el("kn-status");
-    if (statusBox) statusBox.hidden = true;
-  } else {
-    const hint = el("kn-empty-hint");
-    if (hint) hint.hidden = true;
-    const statusBox = el("kn-status");
-    if (statusBox) statusBox.hidden = false;
-  }
   for (const keyword of kn.keywords) {
     const chip = document.createElement("span");
     chip.className = `kn-kw-chip${missing.has(keyword) ? " is-missing" : ""}`;
@@ -1512,23 +1494,17 @@ function knSlotOf(id) {
   return index === -1 ? "" : String.fromCharCode(65 + index);
 }
 
-/* Id knowledge yang sedang ditampilkan di bagian pinned. dipakai untuk
-   memastikan hanya satu kartu menyala kalau dokumen yang sama ada di
-   pinned dan di daftar hasil. */
-function knPinnedIds() {
-  return new Set((kn.result?.pinned ?? []).map((hit) => hit.id));
-}
+
 
 function knHitCard(hit, index, used, isPinned = false) {
   kn.hitCache.set(hit.id, hit);
   const slot = knSlotOf(hit.id);
   const card = document.createElement("div");
-  // Hanya satu kartu yang boleh menyala, yaitu dokumen yang sedang
-  // dipratinjau. Kalau dokumen yang sama ada di bagian pinned dan di daftar
-  // hasil, kartu pinned yang menyala, karena di situ letaknya ikatan ke
-  // label item ini. Dua kartu menyala akan membuat user mengira itu dua
-  // dokumen berbeda, padahal isinya sama persis.
-  const isShown = hit.id === kn.previewId && !(isPinned ? false : knPinnedIds().has(hit.id));
+  // Tanda menyala berarti "dokumen ini yang sedang dipratinjau". Kalau
+  // dokumen yang sama muncul di bagian pinned dan di daftar hasil, keduanya
+  // menyala, karena itu satu dokumen yang sama, bukan dua dokumen berbeda.
+  // Yang/User harus bisa lihat adalah bahwa mereka menunjuk isi yang sama.
+  const isShown = hit.id === kn.previewId;
   card.className = `kn-hit${isShown ? " is-active" : ""}`;
   card.setAttribute("role", "listitem");
   const matchedCount = hit.matched_tokens?.length ?? 0;
@@ -1608,9 +1584,7 @@ function renderKnResults(data) {
   statusBox.textContent = status.short;
   statusBox.title = status.long;
   statusBox.setAttribute("aria-label", status.long);
-  // Kalau petunjuk "tanpa kata kunci" sedang tampil, jumlah hasil tidak
-  // perlu diulang karena keduanya menjalankan tempat yang sama.
-  statusBox.hidden = kn.keywords.length === 0;
+  statusBox.hidden = false;
   const alerts = [];
   // Kata yang absen dari korpus harus dilaporkan selalu, termasuk saat
   // tidak ada hasil sama sekali. Kalau alert ini ikut disembunyikan saat

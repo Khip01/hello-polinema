@@ -150,17 +150,15 @@
             <div class="kn-toolbar-row">
               <div class="kn-chips" id="kn-chips" role="group" aria-label="Kata kunci pencarian"></div>
               <form class="kn-add" id="kn-add-form">
-                <input type="text" id="kn-keyword-input" placeholder="Kata kunci" aria-label="Tambah kata kunci pencarian, lalu tekan Enter" autocomplete="off">
+                <input type="text" id="kn-keyword-input" placeholder="Kata kunci" title="Ketik kata kunci, lalu tekan Enter untuk menambahkan" aria-label="Tambah kata kunci pencarian, lalu tekan Enter" autocomplete="off">
                 <button type="submit" class="top-button" id="kn-add-keyword" title="Tambahkan kata kunci ini ke pencarian">Tambah</button>
               </form>
-              <p class="kn-add-hint" id="kn-add-hint">Tekan Enter untuk menambah kata kunci</p>
               <div class="kn-scope" role="group" aria-label="Cakupan knowledge">
-                <button type="button" id="kn-scope-all" aria-pressed="true">Semua knowledge <span class="count-badge" id="kn-scope-all-count"></span></button>
-                <button type="button" id="kn-scope-item" aria-pressed="false">Dipakai item ini <span class="count-badge" id="kn-scope-item-count"></span></button>
+                <button type="button" id="kn-scope-all" aria-pressed="true" aria-label="Semua knowledge" title="Semua knowledge">Semua <span class="count-badge" id="kn-scope-all-count"></span></button>
+                <button type="button" id="kn-scope-item" aria-pressed="false" aria-label="Knowledge yang dipakai item ini" title="Knowledge yang dipakai item ini">Dipakai <span class="count-badge" id="kn-scope-item-count"></span></button>
               </div>
-              <button type="button" class="kn-facet-toggle" id="kn-facet-toggle" aria-expanded="false" aria-controls="kn-facets">Filter label dan topik <span class="count-badge" id="kn-facet-count" hidden>0</span></button>
+              <button type="button" class="kn-facet-toggle" id="kn-facet-toggle" aria-expanded="false" aria-controls="kn-facets" title="Filter label dan topik">Filter <span class="count-badge" id="kn-facet-count" hidden>0</span></button>
               <span class="kn-toolbar-tail">
-                <span class="kn-empty-hint" id="kn-empty-hint" hidden>Tanpa kata kunci, semua knowledge ditampilkan</span>
                 <span class="kn-status" id="kn-status" role="status" aria-live="polite">Belum mencari.</span>
               </span>
             </div>

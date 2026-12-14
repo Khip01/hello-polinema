@@ -1344,16 +1344,17 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
 
 /* Chip kata kunci satu baris, digulir mendatar bila banyak. Dengan begitu
    mereka tidak pernah menambah tinggi toolbar. */
-/* Chip kata kunci mendapat ruang lebih dulu karena isinya tidak boleh
-   terpotong. Input kata kunci yang menyusut lebih dulu, karena isinya
-   cuma satu kata pendek. */
+/* Chip kata kunci selebar isinya dan boleh menyusut (menggulir mendatar)
+   kalau kata kunci banyak. Kolom kata kunci punya lebar tetap yang cukup
+   untuk placeholder-nya. Tombol cakupan, filter, dan jumlah hasil tidak
+   pernah menyusut, supaya labelnya tidak terpotong. */
 .kn-chips {
   display: flex; flex-wrap: nowrap; gap: 6px; align-items: center;
-  flex: 2 1 200px; min-width: 90px; max-width: 100%; height: 34px;
+  flex: 0 1 auto; min-width: 60px; max-width: 100%; height: 34px;
   overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding: 1px;
 }
 .kn-chips > .kn-match-note { white-space: nowrap; font-size: 12px; }
-.kn-add { flex: 1 1 170px; min-width: 118px; display: flex; gap: 7px; }
+.kn-add { flex: 0 0 220px; min-width: 0; display: flex; gap: 7px; }
 .kn-kw-chip {
   display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto;
   border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text);
@@ -1365,19 +1366,14 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
 }
 .kn-kw-chip button:hover { background: var(--surface); color: var(--danger-text); }
 .kn-kw-chip.is-missing { border-color: var(--warn-border); background: var(--warn-bg); }
-.kn-add input[type="text"] { flex: 1 1 auto; min-width: 0; height: 34px; }
+.kn-add input[type="text"] { flex: 1 1 auto; min-width: 96px; height: 34px; }
 .kn-add .top-button { height: 34px; flex: 0 0 auto; }
-/* Petunjuk cara pakai muncul hanya saat input difokus, jadi tidak menambah
-   tinggi toolbar saat tidak dipakai. */
-.kn-add-hint { display: none; flex: 0 0 auto; font-size: 11.5px; color: var(--text-3); }
-.kn-add:focus-within ~ .kn-add-hint { display: block; }
 
-.kn-scope { flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; }
+.kn-scope { flex: 0 0 auto; display: flex; gap: 6px; }
 .kn-scope button {
-  flex: 0 1 auto; min-width: 0; font: inherit; font-size: 12.5px; font-weight: 650; height: 34px; padding: 0 10px;
+  flex: 0 0 auto; font: inherit; font-size: 12.5px; font-weight: 650; height: 34px; padding: 0 10px;
   border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
 }
 .kn-scope button:hover { background: var(--surface-2); }
 .kn-scope button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -1466,20 +1462,15 @@ html[data-theme="dark"] .kn-scope button[aria-pressed="true"] { color: #0a1119; 
    satu tempat di kanan baris. Keduanya tidak boleh membungkus ke baris
    baru, karena menambah tinggi toolbar dan memperkecil area hasil. */
 .kn-toolbar-tail {
-  flex: 0 1 auto; min-width: 0; margin-left: auto;
+  flex: 0 0 auto; margin-left: auto;
   display: flex; align-items: center; gap: 10px;
 }
 .kn-status {
-  flex: 0 1 auto; min-width: 0;
+  flex: 0 0 auto;
   font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .kn-status[hidden] { display: none; }
-/* Petunjuk "tanpa kata kunci"taruh di area status, bukan di area chip
-   yang sempit, supaya teksnya tidak terpotong. Petunjuk ini yang diprioritaskan
-   karena menjelaskan keadaan saat ini, jumlah hasil bisa menyusut. */
-.kn-empty-hint { flex: 0 0 auto; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kn-empty-hint[hidden] { display: none; }
 .kn-alert { flex: 0 0 auto; font-size: 12.5px; line-height: 1.5; border-radius: var(--radius-sm); padding: 6px 10px; border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
 .kn-alert[hidden] { display: none; }
 .kn-alert b { color: var(--text); }
@@ -1508,7 +1499,10 @@ html[data-theme="dark"] .kn-scope button[aria-pressed="true"] { color: #0a1119; 
 .kn-hit { position: relative; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
 .kn-hit:hover { background: var(--surface-2); }
 /* Kartu yang isinya sedang tampil di pratinjau._border tebal dan warna
-   accent supaya jelas Bedanya dari kartu lain. */
+   accent supaya jelas Bedanya dari kartu lain. Kalau dokumen yang sama
+   muncul di pinned dan di daftar hasil, keduanya menyala dan keduanya
+   memakai badge yang sama, supaya user tahu itu satu isi yang di dua
+   tempat, bukan dua dokumen berbeda. */
 .kn-hit.is-active {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 2px var(--accent);
@@ -1654,7 +1648,7 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
   .kn-toolbar { padding-top: 6px; gap: 6px; }
   .kn-scope button { height: 40px; }
   .kn-facet-toggle { min-height: 40px; }
-  .kn-add input[type="text"] { height: 44px; font-size: 16px; }
+  .kn-add input[type="text"] { height: 44px; font-size: 16px; min-width: 106px; }
   .kn-add .top-button, .kn-head-actions .top-button, .kn-hit-actions .top-button { min-height: 40px; }
   .kn-kw-chip button { width: 40px; height: 40px; }
   .kn-kw-chip { padding: 2px 2px 2px 12px; min-height: 40px; align-items: center; }

@@ -486,28 +486,40 @@ Pengukuran otomatis pada build nyata, bukan perkiraan CSS:
 Pengguna melaporkan dua hal: "highlight nya ada dua", dan placeholder kolom
 cari yang terpotong.
 
-### Dua kartu menyala itu bukan dua dokumen
+### Tanda menyala berarti "dokumen ini yang sedang dipratinjau"
 
-Kartu yang dipratinjau dan kartu yang sedang difokus keyboard selalu punya
-gaya yang sama: border accent. Dua sumber penanda berjalan berdampingan tanpa
-saling tahu, jadi dua kartu bisa menyala bersamaan.
+Dokumen yang sama bisa muncul di dua tempat: di bagian pinned "Dipakai untuk
+label ini" dan di daftar hasil pencarian. Awalnya ada dua sumber penanda yang
+berjalan berdampingan tanpa saling tahu, yaitu dokumen yang dipratinjau dan
+kartu yang sedang difokus keyboard. Keduanya memakai gaya yang sama, jadi dua
+kartu bisa menyala bersamaan meski bukan karena hal yang sama.
 
-Yang lebih mengelirukan: dokumen yang sama bisa muncul di dua tempat, yaitu
-di bagian pinned "Dipakai untuk label ini" dan di daftar hasil pencarian.
-Kalau yang dipratinjau ada di pinned, keduanya menyala. User lalu mengira
-kartu itu dua dokumen berbeda yang saling terkait.
+Percobaan pertama salah arah: penanda ditekan supaya hanya muncul di satu
+tempat. Akibatnya, saat user mengklik kartu di daftar hasil yang dokumennya
+sama dengan kartu pinned, tidak ada yang menyala sama sekali. User lalu
+melaporkan bahwa kartu yang seharusnya terkait justru tidak menyala.
 
-Perbaikannya: satu sumber penanda. Hanya dokumen yang sedang dipratinjau
-yang menyala, dan hanya di satu tempat. Kalau dokumen itu ada di pinned,
-kartu pinned yang menyala, karena di situ letaknya ikatan ke label item
-ini. Kalau tidak, kartu di daftar hasil yang menyala.
+Aturan yang benar: tanda menyala berarti "dokumen ini yang sedang dipratinjau".
+Kalau dokumen yang sama muncul di pinned dan di daftar hasil, kedua kartu
+menyala, karena keduanya menunjuk isi yang sama. User bisa melihat sendiri
+bahwa keduanya satu dokumen, dan badge "Dipakai item ini" di kartu hasil
+memperkuat hubungan itu.
 
-Fokus keyboard dipisah ke gaya sendiri: garis bawah pada judul, bukan border
-accent. Jadi keyboard dan pratinjau tidak pernah memakai tanda yang sama.
+Yang harus dipisahkan justru fokus keyboard. Fokus keyboard memakai garis
+bawah pada judul, bukan border accent, karena artinya berbeda: "kartu ini
+akan dibuka kalau Enter ditekan", bukan "kartu ini sedang dibaca".
 
-Pelajaran umumnya: satu keadaan, satu tanda. Kalau dua hal punya gaya yang
-sama, user akan menyimpulkan keduanya terkait. Kalau memang terkait,
-sebutkan hubungannya secara eksplisit, misalnya lewat badge.
+Pelajaran umumnya: satu keadaan boleh punya beberapa penanda kalau penanda
+itu memang menunjuk keadaan yang sama. Yang berbahaya adalah dua keadaan
+berbeda memakai penanda yang sama.
+
+### Jangan menekan penanda sampai hilang
+
+Saat memperbaiki bug, mudah tergoda mematikan salah satu penanda supaya
+"hanya satu yang menyala". Itu terlihat rapi di kode, tetapi menghilangkan
+informasi yang dibutuhkan user. Yang harus diperiksa bukan "apakah tinggal
+satu penanda", melainkan "apakah setiap penanda masih menyampaikan hal yang
+benar".
 
 ### Placeholder bukan tempat memuat instruksi
 
@@ -517,38 +529,49 @@ akan terpotong di kolom sempit, dan teks terpotong terbaca sebagai rusak.
 
 Tiga aturan yang dipakai:
 
-- Placeholder pendek. "Kata kunci" muat penuh di 198px kolom, teks aslinya
-  butuh 61px.
-- Instruksi cara pakai pindah ke atribut title atau ke petunjuk terpisah.
-  Yang paling sering dipakai ("Tekan Enter untuk menambah kata kunci")
-  muncul saat input difokus, bukan sepanjang waktu.
+- Placeholder pendek. "Kata kunci" butuh 61px, jadi kolom tidak perlu lebar.
+- Instruksi cara pakai pindah ke atribut title. "Ketik kata kunci, lalu
+  tekan Enter" ada di title kolom, bukan di dalam kolom.
 - Lebar input dihitung dari teks placeholder, bukan dari tebakan. Diuji
   dengan membuat elemen probe memakai font yang sama lalu membandingkan
-  lebarnya.
+  lebarnya. Di 760px font naik ke 16px, jadi lebar minimumnya juga naik.
 
-### Petunjuk harus punya tempat sendiri
+### Petunjuk tambahan yang berebut tempat harus dibuang
 
-Awalnya petunjuk "Tanpa kata kunci, semua knowledge ditampilkan" diletakkan
-di area chip kata kunci. Area itu sempit, jadi teksnya terpotong dan
-menggulir sendiri.
+Petunjuk "Tanpa kata kunci, semua knowledge ditampilkan" sempat dicoba di
+tiga tempat: di area chip, di area status, lalu muncul saat input difokus.
+Semuanya bermasalah. Di area chip teksnya terpotong, di area status ia
+mendesak jumlah hasil sampai terpotong, dan saat muncul ia menambah satu
+elemen di baris yang sudah penuh.
 
-Akhirnya dipakai dua area terpisah: area chip untuk chip, area status di
-kanan toolbar untuk jumlah hasil dan petunjuk. Keduanya berbagi satu baris,
-dan yang boleh menyusut adalah jumlah hasil, bukan petunjuk. Jumlah hasil
-disembunyikan sementara selama petunjuk tampil, karena keduanya menjelaskan
-hal yang sama.
+Akhirnya petunjuk itu dibuang seluruhnya. Jumlah hasil dan tombol cakupan
+sudah menyampaikan hal yang sama: "75 knowledge" dan "Semua 75". Menambah
+satu kalimat lagi hanya mengulang.
+
+Pelajaran: sebelum menambah elemen untuk menjelaskan sesuatu, periksa apakah
+elemen yang sudah ada sudah menjelaskannya. Petunjuk yang mengulang adalah
+biaya ruang tanpa tambahan informasi.
 
 ### Baris toolbar tidak boleh membungkus diam-diam
 
-Setelah ditambah petunjuk, baris utama toolbar membungkus menjadi dua
-baris tanpa terlihat jelas. Tinggi toolbar naik dari 57px ke 99px, dan area
-hasil di 1280x720 turun dari 342px ke 305px.
+Baris utama toolbar pernah membungkus menjadi dua baris tanpa terlihat
+jelas. Tinggi toolbar naik dari 57px ke 99px, dan area hasil di 1280x720
+turun dari 342px ke 305px.
 
-Aturannya: baris utama toolbar tidak boleh wrap. Kalau tidak muat, elemen
-yang boleh menyusut yang menyusut, chip kata kunci dapat ruang lebih dulu
-karena isinya tidak boleh terpotong, lalu input kata kunci, lalu tombol
-cakupan. Elemen yang perkecilannya selalu Ellipsis adalah yang paling
-kurang penting.
+Aturannya: baris utama toolbar tidak boleh wrap. Yang boleh menyusut hanya
+chip kata kunci, karena isinya memang bisa digulir mendatar. Tombol cakupan,
+filter, jumlah hasil, dan kolom kata kunci memakai lebar tetap supaya
+labelnya tidak pernah terpotong.
+
+Semua angka itu diukur, bukan diperkirakan:
+
+| Viewport | Tinggi toolbar | Area hasil |
+|---|---|---|
+| 1920x1080 | 51px | 661px |
+| 1366x768 | 45px | 397px |
+| 1280x720 | 45px | 349px |
+| 1024x768 | 45px | 369px |
+| 760x768 | 56px | 319px |
 
 ## Batasan yang tidak boleh dilanggar
 
