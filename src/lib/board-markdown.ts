@@ -74,7 +74,7 @@ export function groundingCell(status: Grounding["status"]): string {
     case "no_knowledge_match":
       return "catatan coverage tidak terpetakan";
     case "label_not_in_routing":
-      return "label di luar routing knowledge";
+      return "bukti dari label lain";
   }
 }
 

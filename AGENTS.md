@@ -281,9 +281,11 @@ are not left to reviewer opinion:
 | Coverage mapping | A note that names a file such as `fasilitas.json` is resolved to its knowledge id |
 
 A reviewer must not write that an item is grounded. It must report the evidence
-it used, and the script decides the status. An item whose label is not in the
-routing of the knowledge that answers it shows as `label di luar routing
-knowledge` in the board.
+it used, and the script decides the status. An item whose label is not among the
+labels declared by the knowledge that answers it shows as `Bukti dari label lain`
+in the board. That is information, not a verdict: a question about study programs
+can legitimately come from a prospective student, so the label and the evidence
+may differ without either being wrong.
 
 The reviewer still owns the judgement: whether the question is ambiguous,
 whether two items ask the same thing, and whether the wording is natural.
@@ -397,6 +399,27 @@ correct area. A `gap` item has no evidence for a label and must not be trained.
 The website material in `exploration/polinema-site/` was collected through
 targeted, conservative retrieval. Respect the source site's `robots.txt` and
 do not turn this repository into a general crawler.
+
+## Review progress is user data
+
+The review board writes human decisions to `reviews/board-decisions.json` and
+`reviews/board.md`, and keeps rolling backups in `reviews/backups/`. The
+researcher fills these in by hand over time. Treat them as irreplaceable.
+
+Hard rules:
+
+- Never delete, truncate, or reset `reviews/board-decisions.json`,
+  `reviews/board.md`, or `reviews/backups/`. Not for tests, not to get a
+  clean state, not for any reason.
+- Before running any script that clicks source cards, capture a copy of those
+  three paths to a directory outside the repository and compare checksums
+  afterwards. A click on a source card writes a decision.
+- Prefer read-only checks: opening the knowledge panel and expanding the
+  grounding detail write nothing.
+- If a test must write decisions, run it against a copy of the batch outside
+  the repository, or restore the exact prior bytes afterwards and verify with
+  a checksum.
+- When a reset seems necessary, stop and ask the researcher first.
 
 ## Recorded research status
 

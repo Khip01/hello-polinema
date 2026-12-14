@@ -28,7 +28,7 @@ const state = {
 
 const GROUNDING_LABEL = {
   grounded: "Terdukung",
-  label_not_in_routing: "Label di luar routing",
+  label_not_in_routing: "Bukti dari label lain",
   no_knowledge_match: "Knowledge tidak terpetakan",
   by_design: "Tanpa knowledge, memang",
 };
@@ -646,7 +646,7 @@ function renderFocus(item) {
     detail.innerHTML = `
       ${escapeHtml(item.grounding.detail)}
       ${item.grounding.knowledge_ids.length > 0 ? `<div>Knowledge: <code>${escapeHtml(item.grounding.knowledge_ids.join(", "))}</code></div>` : ""}
-      ${item.grounding.routing_topics.length > 0 ? `<div>Routing: <code>${escapeHtml(item.grounding.routing_topics.join(", "))}</code></div>` : ""}`;
+      ${item.grounding.routing_topics.length > 0 ? `<div>Label yang dilayani knowledge ini: <code>${escapeHtml(item.grounding.routing_topics.join(", "))}</code></div>` : ""}`;
   }
 
   // Kalau semua reviewer menghasilkan data yang sama dan tidak ada yang

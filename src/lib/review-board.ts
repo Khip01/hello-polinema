@@ -241,7 +241,7 @@ export async function loadBoard(context: BoardContext): Promise<BoardPayload> {
 
     const flags: { code: string; label: string }[] = [];
     if (grounding.status === "label_not_in_routing") {
-      flags.push({ code: "grounding", label: "Label di luar routing knowledge" });
+      flags.push({ code: "grounding", label: "Bukti dari label lain" });
     }
     if (grounding.status === "no_knowledge_match") {
       flags.push({ code: "grounding_unmapped", label: "Catatan coverage tidak terpetakan" });

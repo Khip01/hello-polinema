@@ -125,7 +125,7 @@ export function checkGrounding(
       knowledge_ids: ids,
       routing_topics: routing,
       status: "grounded",
-      detail: `Knowledge ${ids.join(", ")} ber-routing ${routing.join(", ")}.`,
+      detail: `Knowledge ${ids.join(", ")} dipakai untuk label ${routing.join(", ")}. Label item ini termasuk di dalamnya.`,
     };
   }
 
@@ -137,9 +137,13 @@ export function checkGrounding(
     routing_topics: routing,
     status: "label_not_in_routing",
     detail:
-      `Label "${item.label}" tidak ada pada routingTopics knowledge ` +
-      `${ids.join(", ")} (${routing.join(", ") || "kosong"}).` +
-      (coverageStatus ? ` Status coverage: ${coverageStatus}.` : ""),
+      `Knowledge ${ids.join(", ")} dipakai untuk label ${routing.join(", ") || "kosong"}. ` +
+      `Label item ini ${item.label}, jadi beda. ` +
+      "Ini boleh saja: orang yang bertanya soal program studi bisa jadi calon mahasiswa. " +
+      "Kalau buktinya terasa kurang pas, cari knowledge yang memang untuk label item ini." +
+      (coverageStatus === "covered"
+        ? ` Label ${item.label} sendiri sudah punya knowledge di batch ini, jadi cakupannya bukan masalah.`
+        : ""),
   };
 }
 
