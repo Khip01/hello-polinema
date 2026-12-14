@@ -19,6 +19,7 @@ import {
   backupStamp,
   pruneBackups,
   readJsonIfExists,
+  writeBoardUnlocked,
   writeFileAtomic,
   type BoardDecisionsFile,
   type BoardItemDecision,
@@ -90,6 +91,47 @@ export async function reviewBoardRoutes(app: FastifyInstance): Promise<void> {
   });
 
   /**
+   * Lock state of a batch. A batch that the researcher already validated is
+   * locked by default; the researcher can unlock it explicitly to keep working.
+   */
+  app.get<{ Params: { batch: string } }>(
+    "/v1/review-board/:batch/access",
+    async (request, reply) => {
+      const { batch } = request.params;
+      if (!isSafeBatch(batch)) {
+        return reply.code(400).send({ error: "invalid_batch", message: "Nama batch tidak valid." });
+      }
+      const payload = await loadBoard(contextFor(batch));
+      return {
+        batch,
+        validated_by_human: payload.human_review.validated_by_human,
+        unlocked: payload.human_review.unlocked,
+        editable: !payload.human_review.validated_by_human || payload.human_review.unlocked,
+      };
+    },
+  );
+
+  app.post<{
+    Params: { batch: string };
+    Body: { unlocked?: boolean };
+  }>("/v1/review-board/:batch/access", async (request, reply) => {
+    const { batch } = request.params;
+    if (!isSafeBatch(batch)) {
+      return reply.code(400).send({ error: "invalid_batch", message: "Nama batch tidak valid." });
+    }
+    const unlocked = request.body?.unlocked === true;
+    const reviewsDir = join(REPO_ROOT, "data", "training-v1", batch, "reviews");
+    await writeBoardUnlocked(reviewsDir, unlocked);
+    const payload = await loadBoard(contextFor(batch));
+    return {
+      batch,
+      validated_by_human: payload.human_review.validated_by_human,
+      unlocked: payload.human_review.unlocked,
+      editable: !payload.human_review.validated_by_human || payload.human_review.unlocked,
+    };
+  });
+
+  /**
    * Save one human decision. The write is atomic and a backup is kept, so a
    * failed request cannot lose earlier work.
    */
@@ -121,13 +163,15 @@ export async function reviewBoardRoutes(app: FastifyInstance): Promise<void> {
       return reply.code(404).send({ error: "not_found", message: "Item tidak ditemukan." });
     }
 
-    // A batch the researcher already finished keeps its recorded decisions.
-    // The web app must not overwrite that history with a new format.
-    if (payload.human_review.validated_by_human) {
+    // A batch the researcher already validated stays locked so its recorded
+    // history is not overwritten by accident. The researcher can unlock it
+    // explicitly from the board, and that choice lives in `reviews/`, not in
+    // `data.json`.
+    if (payload.human_review.validated_by_human && !payload.human_review.unlocked) {
       return reply.code(409).send({
-        error: "batch_already_reviewed",
+        error: "batch_locked",
         message:
-          "Batch ini sudah selesai direview manusia. Keputusan yang tercatat tidak diubah dari sini.",
+          "Batch ini sudah selesai direview manusia dan sedang dikunci. Buka kuncinya dulu kalau memang ingin mengubah keputusan.",
       });
     }
 

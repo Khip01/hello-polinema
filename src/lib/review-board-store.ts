@@ -94,3 +94,28 @@ export async function readJsonIfExists<T>(path: string): Promise<T | null> {
 export function backupStamp(): string {
   return new Date().toISOString().replace(/[:.]/g, "-");
 }
+
+/**
+ * A batch that the researcher already validated is locked by default so the
+ * recorded history is not overwritten by accident. The researcher can unlock
+ * it explicitly; that choice is stored next to the decisions, not in
+ * `data.json`, so the dataset metadata is never rewritten by the app.
+ */
+export type BoardAccessFile = {
+  unlocked: boolean;
+  updated_at: string;
+};
+
+export async function readBoardUnlocked(reviewsDir: string): Promise<boolean> {
+  const data = await readJsonIfExists<BoardAccessFile>(join(reviewsDir, "board-access.json"));
+  return data?.unlocked === true;
+}
+
+export async function writeBoardUnlocked(reviewsDir: string, unlocked: boolean): Promise<void> {
+  const path = join(reviewsDir, "board-access.json");
+  await backupFile(path, backupStamp());
+  await writeFileAtomic(
+    path,
+    `${JSON.stringify({ unlocked, updated_at: new Date().toISOString() }, null, 2)}\n`,
+  );
+}

@@ -96,6 +96,15 @@ Tampilan panel knowledge:
   keyboard ditandai terpisah dengan garis bawah pada judul.
 - Placeholder kolom kata kunci sengaja pendek ("Kata kunci"). Instruksi
   cara pakai ada di atribut title, bukan di dalam kolom.
+- Batch yang sudah divalidasi manusia terkunci secara bawaan. Tombol
+  "Buka kunci" di header membukanya untuk sementara, dengan konfirmasi.
+  Pilihan itu disimpan di `reviews/board-access.json`, bukan di `data.json`.
+  Selama terkunci, server menolak perubahan dengan status 409 dan tidak
+  menulis file apa pun.
+- Batch yang punya keputusan format lama (`human.md` dan `human.json`) tetap
+  memakai keputusan itu. Kalau batch seperti itu mulai diubah dari board,
+  kedua format digabung: keputusan baru menang per item, keputusan lama
+  mengisi sisanya. Keputusan lama tidak pernah hilang.
 
 `collect` hanya mencetak apa yang akan berubah. `data.json` tidak diubah
 skrip mana pun tanpa persetujuan peneliti per item.

@@ -245,6 +245,14 @@ kbd {
   color: var(--accent);
 }
 .top-help { width: 30px; padding: 0; justify-content: center; font-weight: 700; }
+/* Tombol kunci batch. Saat terbuka, tombolnya ditandai supaya jelas batch
+   yang sudah divalidasi sedang boleh diubah. */
+.top-lock { font-size: 12px; }
+.top-lock.is-open {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
 
 .primary-button {
   background: var(--accent);
@@ -1009,6 +1017,7 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
   z-index: 80;
   max-width: calc(100vw - 32px);
 }
+.toast button[hidden] { display: none; }
 .toast button {
   font: inherit;
   font-size: 12.5px;

@@ -20,6 +20,7 @@ import {
   type Grounding,
   type GroundingStatus,
 } from "./board-grounding.ts";
+import { readBoardUnlocked } from "./review-board-store.ts";
 
 export type BoardReviewer = {
   code: string;
@@ -85,6 +86,8 @@ export type BoardPayload = {
     pending_item_ids: string[];
     batch_status: string;
     validated_by_human: boolean;
+    /** True when the researcher explicitly unlocked a validated batch. */
+    unlocked: boolean;
   };
   summary: {
     total: number;
@@ -326,6 +329,7 @@ export async function loadBoard(context: BoardContext): Promise<BoardPayload> {
       pending_item_ids: human.pending,
       batch_status: dataset.meta.status ?? "",
       validated_by_human: dataset.meta.validated_by_human === true,
+      unlocked: await readBoardUnlocked(paths.reviewsDir),
     },
     summary: {
       total: items.length,

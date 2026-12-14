@@ -97,6 +97,17 @@ function isValidated() {
   return Boolean(state.payload?.human_review?.validated_by_human);
 }
 
+/* Batch yang sudah divalidasi terkunci secara bawaan. Peneliti bisa membuka
+   kuncinya sendiri, dan pilihan itu disimpan di folder reviews, bukan di
+   data.json. */
+function isUnlocked() {
+  return Boolean(state.payload?.human_review?.unlocked);
+}
+
+function isLocked() {
+  return isValidated() && !isUnlocked();
+}
+
 /* Memuat data */
 
 async function load() {
@@ -110,12 +121,8 @@ async function load() {
     buildSourceFilter();
     render();
     // A batch the researcher already finished keeps its recorded decisions.
-    // The web app shows them but does not offer to change them.
-    if (state.payload.human_review?.validated_by_human) {
-      state.readOnly = true;
-    } else {
-      state.readOnly = false;
-    }
+    // It stays locked until the researcher explicitly unlocks it.
+    state.readOnly = isLocked();
     setSaveStatus("", "");
   } catch (error) {
     el("loading-state").hidden = true;
@@ -427,6 +434,16 @@ function counts() {
 function renderTop(item) {
   const c = counts();
   el("batch-done-badge").hidden = !isValidated();
+  const lock = el("batch-lock");
+  if (lock) {
+    lock.hidden = !isValidated();
+    lock.textContent = isUnlocked() ? "Kunci lagi" : "Buka kunci";
+    lock.setAttribute("aria-pressed", isUnlocked() ? "true" : "false");
+    lock.classList.toggle("is-open", isUnlocked());
+    lock.title = isUnlocked()
+      ? "Batch ini sedang terbuka. Tutup lagi setelah selesai mengubah."
+      : "Batch ini terkunci karena sudah divalidasi. Buka untuk mengubah.";
+  }
   const codes = sourceCodes();
   el("hotkey-hint").innerHTML =
     codes.map((code, index) => `<kbd>${index + 1}</kbd> ${escapeHtml(code)}`).join(" ") +
@@ -676,13 +693,13 @@ function renderFocus(item) {
   wireSourceCards(item);
 
   const noteInput = el("note-input");
-  noteInput.disabled = isValidated();
-  noteInput.placeholder = isValidated() ? "Batch sudah direview" : "Catatan opsional, tersimpan otomatis";
+  noteInput.disabled = isLocked();
+  noteInput.placeholder = isLocked() ? "Batch terkunci, buka kunci untuk mengubah" : "Catatan opsional, tersimpan otomatis";
   const noteValue = state.noteDrafts.has(item.id)
     ? state.noteDrafts.get(item.id)
     : (state.payload.decisions[item.id]?.human_note ?? "");
   if (document.activeElement !== noteInput) noteInput.value = noteValue;
-  el("clear-choice").hidden = !chosen || isValidated();
+  el("clear-choice").hidden = !chosen || isLocked();
 }
 
 function outcomeSignature(item, code) {
@@ -883,7 +900,7 @@ function noteFor(itemId) {
 
 async function saveDecision(itemId, code, note) {
   if (state.readOnly) {
-    throw new Error("Batch ini sudah selesai direview manusia.");
+    throw new Error("Batch ini terkunci.");
   }
   const response = await fetch(`/v1/review-board/${encodeURIComponent(state.batch)}/decision`, {
     method: "POST",
@@ -905,8 +922,8 @@ async function saveDecision(itemId, code, note) {
 }
 
 async function chooseSource(itemId, code, options = {}) {
-  if (isValidated() || state.readOnly) {
-    showToast("Batch ini sudah selesai direview manusia.");
+  if (isLocked() || state.readOnly) {
+    showToast("Batch ini terkunci. Buka kuncinya dulu kalau ingin mengubah.");
     return;
   }
   if (state.saving) return;
@@ -922,7 +939,7 @@ async function chooseSource(itemId, code, options = {}) {
     setSaveStatus("saved", "Tersimpan");
     state.lastUndo = { itemId, previous: previous || null };
     if (!options.fromUndo) {
-      showToast(code ? `Item ${shortId(itemId)}: dipilih ${code}.` : `Item ${shortId(itemId)}: pilihan dikosongkan.`);
+      showToast(code ? `Item ${shortId(itemId)}: dipilih ${code}.` : `Item ${shortId(itemId)}: pilihan dikosongkan.`, { undo: true });
     }
     state.saving = false;
 
@@ -954,11 +971,11 @@ async function chooseSource(itemId, code, options = {}) {
     render();
   } catch (error) {
     state.saving = false;
-    if (error?.status === 409 || isValidated()) {
+    if (error?.status === 409) {
       state.readOnly = true;
-      if (state.payload?.human_review) state.payload.human_review.validated_by_human = true;
+      if (state.payload?.human_review) state.payload.human_review.unlocked = false;
       setSaveStatus("", "");
-      showToast("Batch ini sudah selesai direview manusia.");
+      showToast("Batch ini terkunci. Buka kuncinya dulu kalau ingin mengubah.");
       render();
       return;
     }
@@ -1029,8 +1046,10 @@ function setSaveStatus(stateName, text) {
 
 let toastTimer = null;
 
-function showToast(message) {
+function showToast(message, options = {}) {
   el("toast-text").textContent = message;
+  // Tombol urungkan hanya muncul kalau memang ada perubahan yang bisa dibatalkan.
+  el("toast-undo").hidden = options.undo !== true;
   el("toast").hidden = false;
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, 6000);
@@ -2175,6 +2194,33 @@ function wireEvents() {
 
   el("batch-select").addEventListener("change", (event) => {
     switchBatch(event.target.value);
+  });
+
+  el("batch-lock").addEventListener("click", async () => {
+    const unlock = !isUnlocked();
+    const message = unlock
+      ? "Batch ini sudah divalidasi manusia. Membuka kunci berarti keputusan yang tercatat boleh diubah lagi.\n\nBuka kunci?"
+      : "Tutup kunci batch ini? Setelah terkunci, keputusan tidak bisa diubah dari sini sampai dibuka lagi.";
+    if (!window.confirm(message)) return;
+
+    const button = el("batch-lock");
+    button.disabled = true;
+    try {
+      const response = await fetch(`/v1/review-board/${encodeURIComponent(state.batch)}/access`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ unlocked: unlock }),
+      });
+      if (!response.ok) throw new Error(`Server menjawab ${response.status}`);
+      if (state.payload?.human_review) state.payload.human_review.unlocked = unlock;
+      state.readOnly = isLocked();
+      render();
+      showToast(unlock ? "Kunci dibuka. Keputusan bisa diubah." : "Batch dikunci lagi.");
+    } catch (error) {
+      showToast(`Gagal mengubah kunci. ${error instanceof Error ? error.message : String(error)}`);
+    } finally {
+      button.disabled = false;
+    }
   });
 
   document.addEventListener("keydown", (event) => {

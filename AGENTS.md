@@ -402,24 +402,42 @@ do not turn this repository into a general crawler.
 
 ## Review progress is user data
 
-The review board writes human decisions to `reviews/board-decisions.json` and
-`reviews/board.md`, and keeps rolling backups in `reviews/backups/`. The
-researcher fills these in by hand over time. Treat them as irreplaceable.
+The researcher fills the review board by hand over time. Every choice, note, and
+reordering is work that cannot be regenerated. Treat all of it as irreplaceable
+and never overwrite it silently.
+
+Files that hold that work:
+
+- `reviews/board-decisions.json` and `reviews/board.md` for batches reviewed
+  from the board.
+- `reviews/human.json` and `reviews/human.md` for batch-001, which predates the
+  board format.
+- `reviews/backups/`, the rolling safety copies the app writes before each save.
+- `reviews/board-access.json`, which records whether a validated batch was
+  unlocked by the researcher.
 
 Hard rules:
 
-- Never delete, truncate, or reset `reviews/board-decisions.json`,
-  `reviews/board.md`, or `reviews/backups/`. Not for tests, not to get a
-  clean state, not for any reason.
-- Before running any script that clicks source cards, capture a copy of those
-  three paths to a directory outside the repository and compare checksums
-  afterwards. A click on a source card writes a decision.
-- Prefer read-only checks: opening the knowledge panel and expanding the
-  grounding detail write nothing.
-- If a test must write decisions, run it against a copy of the batch outside
-  the repository, or restore the exact prior bytes afterwards and verify with
-  a checksum.
-- When a reset seems necessary, stop and ask the researcher first.
+- Never delete, truncate, reset, regenerate, or "clean up" any of those files,
+  in any batch, for any reason. Not for tests, not to get a clean state, not
+  because a run produced output you did not expect.
+- Never replace a batch's review files with an empty or partial file. A missing
+  file is a lost review; a partial file is worse because it looks complete.
+- Before running any script that clicks source cards or saves a note, capture a
+  copy of the batch's `reviews/` folder outside the repository and compare
+  checksums afterwards. A click writes a decision.
+- Prefer read-only verification: opening the knowledge panel, expanding the
+  grounding detail, and switching batches write nothing.
+- If a check must write, run it against a copy of the batch outside the
+  repository, then confirm the real files are byte-identical with `md5sum -c`.
+- When a reset seems necessary, stop and ask the researcher first. The answer
+  may be no, and that is a valid outcome.
+- When work is done, leave the tree exactly as the researcher left it, except
+  for the specific files the task approved.
+
+The board encodes this in two ways: a validated batch is locked, and unlocking
+it is an explicit action by the researcher stored in `board-access.json`. The
+app never rewrites `data.json` to change that state.
 
 ## Recorded research status
 

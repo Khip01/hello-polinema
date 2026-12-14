@@ -25,6 +25,8 @@ export type HumanDecisionSet = {
   source: "board" | "human-json" | "human-md" | "none";
   /** Items that are still waiting for the researcher. */
   pending: string[];
+  /** Notes recorded without a chosen source, keyed by item id. */
+  notes: Map<string, string>;
   note: string;
 };
 
@@ -55,9 +57,11 @@ async function readBoardDecisions(reviewsDir: string): Promise<HumanDecisionSet 
 
   const choices = new Map<string, HumanChoice>();
   const pending: string[] = [];
+  const notes = new Map<string, string>();
   for (const decision of parsed.decisions ?? []) {
     if (!decision.chosen_source) {
       pending.push(decision.item_id);
+      if (decision.human_note) notes.set(decision.item_id, decision.human_note);
       continue;
     }
     choices.set(decision.item_id, {
@@ -68,7 +72,7 @@ async function readBoardDecisions(reviewsDir: string): Promise<HumanDecisionSet 
       final_group: decision.final_group ?? null,
     });
   }
-  return { choices, source: "board", pending, note: "" };
+  return { choices, source: "board", pending, notes, note: "" };
 }
 
 /** Decisions stored in the older human.json format. */
@@ -114,6 +118,7 @@ async function readHumanJson(reviewsDir: string): Promise<HumanDecisionSet | nul
     choices,
     source: "human-json",
     pending,
+    notes: new Map(),
     note: pending.length > 0
       ? `Batch ini sudah direview manusia pada ${parsed.current_reconciliation?.status === "pending" ? "rekonsiliasi masih tertunda" : "sebelumnya"}. ${pending.length} item menunggu rekonsiliasi.`
       : "Keputusan manusia sudah tercatat.",
@@ -174,17 +179,13 @@ async function readHumanMarkdown(
     choices,
     source: "human-md",
     pending,
+    notes: new Map(),
     note: "Keputusan diambil dari lembar review manusia.",
   };
 }
 
-/**
- * Load the human decisions for a batch, trying the newer format first.
- */
-export async function loadHumanDecisions(reviewsDir: string): Promise<HumanDecisionSet> {
-  const board = await readBoardDecisions(reviewsDir);
-  if (board) return board;
-
+/** Decisions from the pre-board formats: human.json first, then human.md. */
+async function readLegacyDecisions(reviewsDir: string): Promise<HumanDecisionSet | null> {
   const humanJson = await readHumanJson(reviewsDir);
   if (humanJson) {
     const fromSheet = await readHumanMarkdown(reviewsDir, humanJson.choices);
@@ -193,14 +194,59 @@ export async function loadHumanDecisions(reviewsDir: string): Promise<HumanDecis
         choices: fromSheet.choices,
         source: "human-json",
         pending: [...new Set([...humanJson.pending, ...fromSheet.pending])],
+        notes: new Map(),
         note: humanJson.note,
       };
     }
     return humanJson;
   }
 
-  const fromSheet = await readHumanMarkdown(reviewsDir, new Map());
-  if (fromSheet) return fromSheet;
+  return readHumanMarkdown(reviewsDir, new Map());
+}
 
-  return { choices: new Map(), source: "none", pending: [], note: "" };
+/**
+ * Load the human decisions for a batch.
+ *
+ * Batch-001 keeps its decisions in `human.md` plus `human.json`. As soon as the
+ * researcher edits that batch from the board, a `board-decisions.json` also
+ * exists. Both are merged instead of one replacing the other, otherwise the
+ * older recorded decisions would disappear from the screen. The board file wins
+ * per item, the legacy record fills the rest.
+ */
+export async function loadHumanDecisions(reviewsDir: string): Promise<HumanDecisionSet> {
+  const board = await readBoardDecisions(reviewsDir);
+  const legacy = await readLegacyDecisions(reviewsDir);
+
+  if (board && legacy) {
+    const choices = new Map(legacy.choices);
+    for (const [id, choice] of board.choices) choices.set(id, choice);
+    // A note saved without a chosen source still belongs to the item.
+    for (const [id, itemNote] of board.notes) {
+      const existing = choices.get(id);
+      if (existing) choices.set(id, { ...existing, human_note: itemNote });
+    }
+    const decided = new Set(choices.keys());
+    const pending = [...new Set([...legacy.pending, ...board.pending])].filter(
+      (id) => !decided.has(id),
+    );
+    return {
+      choices,
+      source: "board",
+      pending,
+      notes: board.notes,
+      note: legacy.note || board.note,
+    };
+  }
+
+  if (board) return board;
+  if (legacy) {
+    // Some reconciliation ids may already be decided in the sheet, so the
+    // pending list is filtered against the real decisions.
+    return {
+      ...legacy,
+      pending: legacy.pending.filter((id) => !legacy.choices.has(id)),
+    };
+  }
+
+  return { choices: new Map(), source: "none", pending: [], notes: new Map(), note: "" };
 }
