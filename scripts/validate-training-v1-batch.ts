@@ -63,15 +63,63 @@ const GROUPS: CandidateGroup[] = ["in-scope", "out-of-scope", "hard-negative"];
 const STYLES = new Set(["formal", "semi-formal", "sehari-hari", "telegraphic", "typo", "campur-jawa"]);
 const STATUSES = ["candidate_pending_quality_review", "candidate_quality_reviewed_pending_freeze"];
 
-/** Target composition per batch. Change this when a new batch differs. */
-const TARGET = {
-  totalItems: 80,
-  itemsPerLabel: 10,
-  inScope: 56,
-  outOfScope: 8,
-  hardNegative: 16,
-  hardNegativePerLabel: 2,
+type CompositionTarget = {
+  totalItems: number;
+  itemsPerLabel: Record<PilotLabel, number>;
+  inScope: number;
+  outOfScope: number;
+  hardNegative: number;
+  hardNegativePerLabel: Record<PilotLabel, number>;
 };
+
+function uniformTarget(): CompositionTarget {
+  return {
+    totalItems: 80,
+    itemsPerLabel: Object.fromEntries(LABELS.map((label) => [label, 10])) as Record<PilotLabel, number>,
+    inScope: 56,
+    outOfScope: 8,
+    hardNegative: 16,
+    hardNegativePerLabel: Object.fromEntries(LABELS.map((label) => [label, 2])) as Record<PilotLabel, number>,
+  };
+}
+
+/**
+ * Expected composition is fixed per batch. batch-002 changed after human
+ * review: three items moved label because the knowledge that answers them
+ * belongs to another area. The reviewed composition is pinned here so an
+ * accidental edit still fails validation.
+ */
+const TARGETS: Record<string, CompositionTarget> = {
+  "batch-001": uniformTarget(),
+  "batch-002": {
+    totalItems: 80,
+    itemsPerLabel: {
+      "profil-institusi": 9,
+      "program-studi": 8,
+      "calon-mahasiswa": 11,
+      "akademik": 11,
+      "layanan-kampus": 11,
+      "kehidupan-kampus": 10,
+      "informasi-institusi": 10,
+      "luar-topik": 10,
+    },
+    inScope: 56,
+    outOfScope: 8,
+    hardNegative: 16,
+    hardNegativePerLabel: {
+      "profil-institusi": 1,
+      "program-studi": 1,
+      "calon-mahasiswa": 3,
+      "akademik": 2,
+      "layanan-kampus": 3,
+      "kehidupan-kampus": 2,
+      "informasi-institusi": 2,
+      "luar-topik": 2,
+    },
+  },
+};
+
+const TARGET = TARGETS[BATCH] ?? uniformTarget();
 
 function isLabel(value: unknown): value is PilotLabel {
   return typeof value === "string" && LABELS.includes(value as PilotLabel);
@@ -176,11 +224,11 @@ async function main(): Promise<void> {
   }
 
   for (const label of LABELS) {
-    if (counts.get(label) !== TARGET.itemsPerLabel) {
-      errors.push(`${label}: expected ${TARGET.itemsPerLabel} items, found ${counts.get(label)}`);
+    if (counts.get(label) !== TARGET.itemsPerLabel[label]) {
+      errors.push(`${label}: expected ${TARGET.itemsPerLabel[label]} items, found ${counts.get(label)}`);
     }
-    if (hardNegativeCounts.get(label) !== TARGET.hardNegativePerLabel) {
-      errors.push(`${label}: expected ${TARGET.hardNegativePerLabel} hard-negative items, found ${hardNegativeCounts.get(label)}`);
+    if (hardNegativeCounts.get(label) !== TARGET.hardNegativePerLabel[label]) {
+      errors.push(`${label}: expected ${TARGET.hardNegativePerLabel[label]} hard-negative items, found ${hardNegativeCounts.get(label)}`);
     }
   }
   if (groups.get("in-scope") !== TARGET.inScope) {

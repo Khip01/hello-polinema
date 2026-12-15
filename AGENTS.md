@@ -7,6 +7,16 @@ prototype, not an official institutional service.
 Do not change the research architecture, add RAG, add an agent framework, add
 user login, or add a chatbot UI without explicit researcher approval.
 
+## Read first
+
+- `docs/working-state.md`: current branch, commits, review data state,
+  verification commands, backups, and open items. Start here after a context
+  compaction.
+- `docs/ui-design-playbook.md`: design principles, research sources, measured
+  failures, and layout rationale for the review board.
+- `data/training-v1/README.md`: board endpoints, knowledge search behavior,
+  lock and unlock, and the legacy review format merge.
+
 ## Language policy
 
 The chatbot serves users in Bahasa Indonesia. Preserve Indonesian in:
@@ -192,16 +202,190 @@ old value, proposed value, evidence, and canonical model identity. Apply the
 change only after explicit human approval.
 
 Self-check by the same model is not independent review. Human decisions must
-be recorded per item in the human review files before a batch status is raised.
-Do not describe a proposal as approved or applied until the target file changes
-and its diff has been inspected.
+be recorded per item in `reviews/board.md` and collected into
+`reviews/board-decisions.json` before a batch status is raised. Do not describe
+a proposal as approved or applied until the target file changes and its diff
+has been inspected.
+
+### Model identity before any review
+
+Before reviewing, validating, or judging a batch, an agent must know its own
+identity. State it explicitly at the start of the work.
+
+- Read the session model name and canonical ID, then write it as
+  `<provider_id>/<model_id>`.
+- Compare it with the batch `meta.generated_by` and `meta.reviewed_by`.
+- If the identity matches the generator, the result is a same-model self-check.
+  It is not independent, and the artifact must say so.
+- If the identity differs from the generator, the result is a cross-variant
+  LLM review. Record it as such, together with the generator identity.
+- If the provider differs but the base model family is the same, say so
+  explicitly, for example `cross-provider same-base-model review`. Do not
+  present such a review as fully independent.
+- If the identity cannot be determined, stop and ask the researcher. Do not
+  guess a model name, and do not sign a review with an unknown author.
+
+Every review artifact must record:
+
+| Field | Content |
+|---|---|
+| `reviewer` | canonical `<provider_id>/<model_id>` of the reviewer |
+| `review_type` | `same-model self-check`, `cross-variant LLM review`, or `cross-provider same-base-model review` |
+| `generator` | canonical identity from `meta.generated_by` |
+| `generator_is_reviewer` | `true` when the reviewer is the generator |
+| `reviewed_at` | date in `YYYY-MM-DD` |
+| `reviewer_independence` | one sentence stating what the review can and cannot claim |
+| `bias_declaration` | what this reviewer cannot detect, and what it must not be used for |
+| `prior_reviews_read` | the earlier reviews this reviewer read, empty when none |
+
+### Multi-reviewer board
+
+A batch can be reviewed by more than one LLM. Each reviewer gets its own
+review pair, named after the reviewer, and each one becomes a column in one
+board file.
+
+| Artefact | Purpose |
+|---|---|
+| `reviews/board.md` | The board: one table per label, one column per reviewer, and the human choice cell |
+| `reviews/llm-<model>.md` | One reviewer sheet, named after the reviewer identity |
+| `reviews/llm-<model>.json` | The same review in machine form |
+| `reviews/board-decisions.json` | Output of `collect:training:board`, the human decisions per item |
+
+File names are derived from the canonical reviewer identity, so two reviewers
+never share a file. The name is a label, not an authorisation: the reviewer
+identity inside the file is what counts.
+
+The board replaces the old human review sheet. It holds the objective checks,
+every reviewer opinion, and the human decision in one place.
+
+Rules for the board:
+
+- One column per reviewer. A reviewer may disagree with another reviewer and
+  may reject an earlier proposal.
+- The choice cell holds one checkbox per source: `Gen` for the generated item
+  as it is, plus one per reviewer.
+- Exactly one checkbox per item. No tick means undecided. Two ticks on one row
+  is an error, not an ambiguous choice.
+- A reviewer that changes text, label, group, or distractor label must state
+  the item id, the old value, the proposed value, and the evidence.
+- The human note column is optional and free text.
+
+Rules for a reviewer:
+
+- Read the earlier reviews if they exist, and record which ones were read in
+  `prior_reviews_read`.
+- Do not anchor on an earlier verdict. Every item is judged again from
+  `data.json` and `knowledge/`.
+- Record `generator_is_reviewer` truthfully. A self-check must say it is one.
+- State the bias in `bias_declaration`: what the reviewer cannot detect, and
+  what it must not be used for.
+
+### Objective checks are computed, not claimed
+
+The objective conditions are mechanical and are computed by the script, so they
+are not left to reviewer opinion:
+
+| Check | How it is computed |
+|---|---|
+| Knowledge support | The knowledge ids named in `reviews/knowledge-coverage.json` are resolved, and the item label is looked up in their `routingTopics` |
+| Coverage mapping | A note that names a file such as `fasilitas.json` is resolved to its knowledge id |
+
+A reviewer must not write that an item is grounded. It must report the evidence
+it used, and the script decides the status. An item whose label is not among the
+labels declared by the knowledge that answers it shows as `Bukti dari label lain`
+in the board. That is information, not a verdict: a question about study programs
+can legitimately come from a prospective student, so the label and the evidence
+may differ without either being wrong.
+
+The reviewer still owns the judgement: whether the question is ambiguous,
+whether two items ask the same thing, and whether the wording is natural.
 
 Run validation with:
 
 ```sh
 npm run validate:training:batch <batch>
 npm run check:training:similarity <batch>
+npm run build:training:board <batch>
+npm run collect:training:board <batch>
 ```
+
+`build:training:board` regenerates `reviews/board.md` from `data.json` and the
+reviewer files. It overwrites the board, so any manual edits to the board are
+lost. Put the human notes in the note column before rebuilding, or collect the
+decisions first.
+
+`collect:training:board` reads the ticks, writes `reviews/board-decisions.json`,
+and prints what would change in `data.json`. It never edits `data.json`.
+Applying a change needs explicit human approval per item.
+
+### The review board web app
+
+The board can also be used through a local web app. It is the same board, but
+the questions and reasons are readable instead of squeezed into table cells.
+
+```sh
+npm run review:board     # http://127.0.0.1:4310
+```
+
+Rules for the web app:
+
+- It binds to `127.0.0.1` only. It is a private tool for this machine.
+- It writes only inside `reviews/`. It must never write `data.json`.
+- `reviews/board-decisions.json` is the source of truth for the human choices.
+  `reviews/board.md` is regenerated from it after every save, so the two cannot
+  drift apart.
+- Every write is atomic and keeps a timestamped backup before overwriting.
+- The effective outcome of a source is computed by one shared function in
+  `src/lib/board-preview.ts`. The web app, the collect script, and the board
+  builder must all use it, so the preview cannot promise something that collect
+  does not apply.
+- A `flag_outlier` decision never changes a field on its own. It asks for a
+  researcher decision, so applying it would decide what the reviewer asked the
+  researcher to decide.
+- The board exposes read-only knowledge endpoints so the researcher can check a
+  label against the corpus without leaving the item. They never write anything:
+  `GET /v1/knowledge/meta`, `GET /v1/knowledge/search`, `GET /v1/knowledge/:id`.
+- A batch with `validated_by_human: true` is locked by default in the web app.
+  Its recorded decisions are shown and protected. The researcher can unlock it
+  explicitly from the board with a confirmation; that choice is stored in
+  `reviews/board-access.json`, never in `data.json`. When a locked batch is
+  edited, the app refuses with 409 and writes nothing.
+
+### UI design knowledge
+
+Design decisions, the research behind them, and the mistakes already paid for
+live in [`docs/ui-design-playbook.md`](docs/ui-design-playbook.md). Read it
+before changing the board UI. Do not repeat the patterns listed there as
+failures.
+
+The short version:
+
+- One item focus per screen. The item is the interface, not the chrome.
+- The page never scrolls. Only the queue and the focus panel may scroll
+  internally.
+- Keyboard is a first class path, and every shortcut has a visible twin.
+- No sentence that only restates the state. If a label needs an explanation,
+  rename the label.
+- Never force a panel to fill the viewport when its content is short. Empty
+  space inside a card reads as broken; empty space outside a panel reads as
+  layout.
+
+### One rule for effective outcomes
+
+The preview and the collect script share the same rule:
+
+| Decision | What changes |
+|---|---|
+| `accept` | Nothing |
+| `rewrite` | The text, when the proposed text differs from the current text |
+| `change_label` | The label |
+| `change_group` | The group, and the distractor label is cleared |
+| `delete` | The item is marked for removal |
+| `flag_outlier` | Nothing. The item is flagged for the researcher |
+
+A rewrite whose proposed text equals the current text changes nothing. The
+board shows a warning for that case, because a badge that says "rewrite" with
+no actual difference is misleading.
 
 ### Knowledge before labels
 
@@ -229,6 +413,45 @@ The website material in `exploration/polinema-site/` was collected through
 targeted, conservative retrieval. Respect the source site's `robots.txt` and
 do not turn this repository into a general crawler.
 
+## Review progress is user data
+
+The researcher fills the review board by hand over time. Every choice, note, and
+reordering is work that cannot be regenerated. Treat all of it as irreplaceable
+and never overwrite it silently.
+
+Files that hold that work:
+
+- `reviews/board-decisions.json` and `reviews/board.md` for batches reviewed
+  from the board.
+- `reviews/human.json` and `reviews/human.md` for batch-001, which predates the
+  board format.
+- `reviews/backups/`, the rolling safety copies the app writes before each save.
+- `reviews/board-access.json`, which records whether a validated batch was
+  unlocked by the researcher.
+
+Hard rules:
+
+- Never delete, truncate, reset, regenerate, or "clean up" any of those files,
+  in any batch, for any reason. Not for tests, not to get a clean state, not
+  because a run produced output you did not expect.
+- Never replace a batch's review files with an empty or partial file. A missing
+  file is a lost review; a partial file is worse because it looks complete.
+- Before running any script that clicks source cards or saves a note, capture a
+  copy of the batch's `reviews/` folder outside the repository and compare
+  checksums afterwards. A click writes a decision.
+- Prefer read-only verification: opening the knowledge panel, expanding the
+  grounding detail, and switching batches write nothing.
+- If a check must write, run it against a copy of the batch outside the
+  repository, then confirm the real files are byte-identical with `md5sum -c`.
+- When a reset seems necessary, stop and ask the researcher first. The answer
+  may be no, and that is a valid outcome.
+- When work is done, leave the tree exactly as the researcher left it, except
+  for the specific files the task approved.
+
+The board encodes this in two ways: a validated batch is locked, and unlocking
+it is an explicit action by the researcher stored in `board-access.json`. The
+app never rewrites `data.json` to change that state.
+
 ## Recorded research status
 
 The following numbers are exploratory records, not final claims:
@@ -237,8 +460,9 @@ The following numbers are exploratory records, not final claims:
   passes, but formal freezing still requires researcher approval.
 - Batch-001 coverage was recorded as 58 `covered`, 12 `partial`, and 0 `gap`,
   with 10 by-design off-topic items.
-- Batch-002 coverage was recorded as 56 `covered`, 14 `partial`, and 0 `gap`,
-  with 10 by-design off-topic items.
+- Batch-002 coverage was recorded as 57 `covered`, 13 `partial`, and 0 `gap`,
+  with 10 by-design off-topic items, after the researcher decisions of
+  2026-12-15 were applied to `data.json`.
 - Baseline Laya probes recorded 43/80 for batch-001 and 28/80 for batch-002.
 - The initial taxonomy-v1 baseline recorded 13/32, or 40.6%, for `laya-base`.
 - The first pilot batch recorded 8/16 in an exploratory evaluation.
@@ -252,10 +476,17 @@ the initial taxonomy-v1 baseline directly with the historical five-label
 result. Expand and review the dataset, freeze the taxonomy and criteria, and
 use an independent test set before making a final claim.
 
-No training dataset is frozen. Batch-001 needs reconciliation of changed
-review rows and per-item provenance. Batch-002 still needs human review and
-independent review. Training and threshold selection are not approved
-decisions.
+No training dataset is frozen. Both batches are fully decided by the
+researcher, but per-item provenance is still missing on all 160 candidate
+items, and batch-002 has no independent cross-family review. Training and
+threshold selection are not approved decisions.
+
+The researcher plans seven more generation rounds after batch-002, aiming for
+about 720 candidate items in total. That is a plan, not a fixed composition:
+label counts may differ per batch when the review decisions and the knowledge
+routing require it, and the combined pool is what has to stay reasonably even.
+Do not force a batch back to an even per-label split by relabeling items that
+are already correct.
 
 ## ONNX export and dependency rules
 

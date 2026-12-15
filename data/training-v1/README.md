@@ -10,16 +10,104 @@ data/training-v1/
 │   ├── data.json         item data (mesin)
 │   ├── README.md         status batch ini
 │   └── reviews/          semua hasil review, bukan data training
-│       ├── human.md      lembar review manusia
-│       ├── human.json    keputusan manusia (mesin)
-│       ├── llm-sol.md    lembar review LLM (nama mengikuti reviewer)
-│       └── llm-sol.json  keputusan LLM (mesin)
+│       ├── board.md       board review multi-reviewer, tempat humans memilih
+│       ├── llm-sol.md     lembar review LLM (nama mengikuti reviewer)
+│       └── llm-sol.json   keputusan LLM (mesin)
 └── frozen/               dataset yang sudah dibekukan
 ```
 
-Nama berkas review LLM mengikuti siapa yang mereview, misalnya `llm-sol.md`
-pada batch-001 dan `llm-deepseek.md` pada batch-002. Hanya ada satu pasang
-berkas review LLM per batch, apa pun nama reviewer-nya.
+Nama berkas review LLM mengikuti siapa yang mereview, misalnya `llm-sol.md` pada
+batch-001 dan `llm-xkiro-deepseek-v4.1-flash.md` pada batch-002. Satu reviewer
+satu pasang berkas, dan sebuah batch boleh punya beberapa reviewer.
+
+## Board review
+
+Setiap batch punya satu `reviews/board.md`. Di dalamnya ada satu tabel per
+label, satu kolom per reviewer LLM, dan kolom pilihan untuk manusia.
+
+| Kolom | Isi |
+|---|---|
+| `Dukungan knowledge` | Dihitung mesin: apakah label item ada pada `routingTopics` knowledge yang menjawab |
+| Kolom tiap reviewer | Usulan reviewer: keputusan, usulan label, usulan teks, alasan singkat |
+| `Dipilih` | Tepat satu centang per item: `Gen` untuk data apa adanya, atau salah satu reviewer |
+| `Catatan` | Opsional, diisi bebas oleh peneliti |
+
+Reviewer boleh berbeda pendapat dan boleh menyangkal reviewer lain. Yang tetap
+wajib: setiap reviewer menyebut identitas modelnya, mencatat apakah dia adalah
+generator, dan menyebutkan review mana yang dia baca.
+
+```sh
+npm run build:training:board -- <batch>   # bangun ulang board.md
+npm run collect:training:board -- <batch>  # baca centang, tulis board-decisions.json
+npm run review:board                       # board web lokal di 127.0.0.1:4310
+```
+
+Board web-nya adalah board yang sama, hanya tampilan leganya yang berbeda.
+Pertanyaan dan alasan reviewer terbaca normal, checkbox benar-benar bisa diklik,
+dan setiap pilihan langsung tersimpan ke `reviews/board-decisions.json`.
+`reviews/board.md` lalu dibuat ulang dari file itu, jadi keduanya tidak mungkin
+berbeda.
+
+Server board hanya mendengarkan di `127.0.0.1` dan hanya menulis ke folder
+`reviews/`. `data.json` tidak pernah disentuh oleh aplikasi ini.
+
+Board web juga bisa mencari langsung ke korpus knowledge, supaya label bisa
+diperiksa tanpa berpindah alat. Pencariannya membaca `knowledge/` dan bersifat
+baca saja:
+
+```sh
+GET /v1/knowledge/meta                    # jumlah dokumen dan pilihan filter
+GET /v1/knowledge/search?q=&routing=&topic=&ids=&pin=&limit=
+GET /v1/knowledge/:id                     # dokumen penuh untuk pratinjau
+```
+
+Pencarian memakai kata kunci yang diambil dari pertanyaan item, lalu pengguna
+bisa menghapus atau menambah kata kunci itu sendiri. Endpoint ini melaporkan
+kata yang tidak ditemukan di korpus mana pun, jadi hasil kosong tetap jujur
+dan bukan sekadar daftar kosong.
+
+Parameter `limit=` bersama dengan `q=`. Tanpa kata kunci, `limit=` membatasi
+jumlah dokumen yang dikembalikan. Default 40, maksimum 200.
+
+Dua parameter yang perlu dipahami:
+
+- `pin=` berisi id knowledge dari `grounding.knowledge_ids` item. Dokumen itu
+  selalu dikembalikan di array `pinned`, cocok atau tidak cocok dengan kata
+  kunci. Alasannya: pengguna membuka panel untuk memeriksa dokumen yang
+  dipakai mesin, dan dokumen itu sering tidak memuat kata kunci pertanyaan.
+- `facets` berisi seluruh nilai filter dalam cakupan, dengan angka dari hasil
+  pencarian. Angka itu menjawab "berapa hasil kalau saya pilih ini", jadi
+  nilainya selalu cocok dengan jumlah hasil setelah filter dipasang.
+
+Tampilan panel knowledge:
+
+- Semua kontrol ada di toolbar penuh lebar di atas daftar dan pratinjau, bukan
+  menumpuk di kolom daftar. Daftar hasil mendapat seluruh sisa tinggi.
+- Filter label dan topik adalah popover. Membukanya tidak menambah tinggi
+  area hasil dan tidak menutupi daftar.
+- Pemisah antara daftar dan pratinjau bisa digeser, dengan lebar 300 sampai
+  560px yang disimpan di browser. Tombol "Fokus daftar" menyembunyikan
+  pratinjau supaya daftar mendapat seluruh lebar.
+- Jumlah hasil yang ditampilkan dan jumlah yang tidak ditampilkan disebut
+  terpisah, jadi angka di layar selalu sama dengan isi daftar.
+- Tanda menyala berarti dokumen itu yang sedang dipratinjau. Kalau dokumen
+  yang sama muncul di bagian "Dipakai untuk label ini" dan di daftar hasil,
+  kedua kartu menyala, karena keduanya menunjuk isi yang sama. Fokus
+  keyboard ditandai terpisah dengan garis bawah pada judul.
+- Placeholder kolom kata kunci sengaja pendek ("Kata kunci"). Instruksi
+  cara pakai ada di atribut title, bukan di dalam kolom.
+- Batch yang sudah divalidasi manusia terkunci secara bawaan. Tombol
+  "Buka kunci" di header membukanya untuk sementara, dengan konfirmasi.
+  Pilihan itu disimpan di `reviews/board-access.json`, bukan di `data.json`.
+  Selama terkunci, server menolak perubahan dengan status 409 dan tidak
+  menulis file apa pun.
+- Batch yang punya keputusan format lama (`human.md` dan `human.json`) tetap
+  memakai keputusan itu. Kalau batch seperti itu mulai diubah dari board,
+  kedua format digabung: keputusan baru menang per item, keputusan lama
+  mengisi sisanya. Keputusan lama tidak pernah hilang.
+
+`collect` hanya mencetak apa yang akan berubah. `data.json` tidak diubah
+skrip mana pun tanpa persetujuan peneliti per item.
 
 ## Aturan baca
 
@@ -43,6 +131,8 @@ Hanya status `frozen` yang boleh dipakai training.
 ```bash
 npm run validate:training:batch1     # struktur, label, distribusi, bentrok
 npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
+npm run build:training:board -- <batch>   # bangun board.md dari data + review
+npm run collect:training:board -- <batch>  # baca centang, tulis board-decisions.json
 ```
 
 ## Batas penting
@@ -58,8 +148,8 @@ npm run check:training:similarity    # kemiripan dalam batch dan ke pilot/eval
   Model tersebut hanya boleh membuat usulan ber-ID setelah melaporkan bukti dan
   meminta persetujuan manusia per item.
 - Persetujuan terhadap self-check tidak boleh disimpulkan untuk seluruh batch.
-  `human.md` dan `human.json` harus mencatat keputusan final per item sebelum
-  status batch naik menjadi reviewed.
+  `board.md` dan `board-decisions.json` harus mencatat keputusan final per item
+  sebelum status batch naik menjadi reviewed.
 
 ## Pengukuran Laya basis
 

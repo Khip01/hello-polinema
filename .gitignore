@@ -36,3 +36,8 @@ tools/export-onnx/.local/
 # Evaluation outputs
 logs/
 data/results/
+
+# Review board backups, safety copies only
+data/training-v1/*/reviews/backups/
+# Board lock state is a local preference, not research data
+data/training-v1/*/reviews/board-access.json

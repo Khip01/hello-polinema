@@ -1,16 +1,30 @@
-# Self-check LLM, Batch 002
+# Review LLM openagentic/deepseek-v4.1-flash-free, Batch 002
 
 > Reviewer: `openagentic/deepseek-v4.1-flash-free`
 >
-> Tanggal: 2026-11-18
+> Tanggal review: 2026-11-18
 >
-> Jenis: `same-model self-check`, bukan review silang
+> Jenis: `same-model self-check`, ini adalah generator batch-002
+>
+> Status: rekomendasi reviewer LLM, keputusan manusia tetap diperlukan
 
-> **Catatan rekonsiliasi 2026-11-20:** Self-check ini mempertahankan teks yang
-> diperiksa pada saat dijalankan. Sebanyak 26 item kemudian diganti dalam uji
-> knowledge, sehingga usulan dan catatan batas pada item yang berubah tidak
-> otomatis berlaku untuk teks aktual. Review manusia harus membaca teks aktual
-> di `data.json`; dokumen ini hanya rekaman historis self-check.
+> **Catatan rekonsiliasi 2026-11-20:** Review ini adalah rekaman historis atas
+> teks sebelum 26 item diganti dalam uji knowledge. Untuk item tersebut, isi
+> dan rekomendasi di sini tidak otomatis berlaku pada teks aktual di
+> `batch-002/data.json`. Review manusia ulang diperlukan per ID.
+
+## Deklarasi bias
+
+Reviewer ini adalah model yang membuat 80 pertanyaan dan label di
+`batch-002/data.json`. Semua kesalahan sistematis yang menempel pada
+generator tidak akan terdeteksi oleh review ini.
+
+- `generator_is_reviewer`: true
+- Tidak ada review lain yang dibaca.
+- Review ini hanya menguji konsistensi internal, bukan silang antarvarian.
+- Review ini tidak boleh dipakai sebagai satu-satunya dasar keputusan.
+- Syarat objektif tetap berlaku: pertanyaan harus punya knowledge yang bisa
+  menjawab, dan label harus ada pada `routingTopics` knowledge tersebut.
 
 ## Batas pemeriksaan
 
@@ -75,3 +89,8 @@ tipis tidak diubah dan tetap menunggu keputusan manusia.
 - Reviewer sama dengan generator, sehingga korelasi kesalahan tinggi.
 - Kemiripan makna tidak diuji, hanya kemiripan leksikal.
 - Keputusan akhir tetap manusia.
+
+## Berkas terkait
+
+- Review board dan keputusan manusia: `batch-002/reviews/board.md`.
+- Bentuk mesin: `batch-002/reviews/llm-openagentic-deepseek-v4.1-flash-free.json`.

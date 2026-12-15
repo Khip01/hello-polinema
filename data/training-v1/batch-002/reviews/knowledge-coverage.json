@@ -11,37 +11,44 @@
   },
   "knowledge_snapshot": "75 item, knowledge/ per 2026-11-18",
   "summary": {
-    "covered": 56,
-    "partial": 14,
+    "covered": 57,
+    "partial": 13,
+    "gap": 0,
     "by-design": 10
   },
   "per_label": {
     "profil-institusi": {
-      "covered": 9,
-      "partial": 1
+      "covered": 8,
+      "partial": 1,
+      "by-design": 0
     },
     "program-studi": {
       "covered": 8,
-      "partial": 2
+      "by-design": 0
     },
     "calon-mahasiswa": {
       "covered": 8,
-      "partial": 2
+      "partial": 3,
+      "by-design": 0
     },
     "akademik": {
-      "covered": 6,
-      "partial": 4
+      "covered": 7,
+      "partial": 4,
+      "by-design": 0
     },
     "layanan-kampus": {
-      "covered": 10
+      "covered": 11,
+      "by-design": 0
     },
     "kehidupan-kampus": {
       "covered": 8,
-      "partial": 2
+      "partial": 2,
+      "by-design": 0
     },
     "informasi-institusi": {
       "covered": 7,
-      "partial": 3
+      "partial": 3,
+      "by-design": 0
     },
     "luar-topik": {
       "by-design": 10
@@ -115,7 +122,7 @@
     {
       "item_id": "training-v1-candidate-109",
       "text": "Di gedung mana Unit Layanan Akademik Polinema berada?",
-      "label": "profil-institusi",
+      "label": "layanan-kampus",
       "group": "hard-negative",
       "status": "covered",
       "note": "layanan-bak-akademik memuat Unit Layanan Akademik di Gedung AW lantai 1 dan 2."
@@ -146,11 +153,11 @@
     },
     {
       "item_id": "training-v1-candidate-113",
-      "text": "Apakah ada program studi yang bisa diikuti sambil bekerja?",
-      "label": "program-studi",
+      "text": "Apakah pengalaman kerja bisa diakui sebagai capaian pembelajaran lewat RPL di Polinema?",
+      "label": "akademik",
       "group": "in-scope",
-      "status": "partial",
-      "note": "akademik-jalur-program memuat RPL untuk pengalaman kerja, tetapi tidak menyatakan ada prodi khusus kelas karyawan."
+      "status": "covered",
+      "note": "akademik-jalur-program memuat RPL sebagai pengakuan capaian pembelajaran dari pengalaman kerja."
     },
     {
       "item_id": "training-v1-candidate-114",
@@ -203,7 +210,7 @@
     {
       "item_id": "training-v1-candidate-120",
       "text": "Kapan jadwal pendaftaran prodi D4 dibuka?",
-      "label": "program-studi",
+      "label": "calon-mahasiswa",
       "group": "hard-negative",
       "status": "partial",
       "note": "pendaftaran-tautan-resmi memberi laman resmi, bukan tanggal."
@@ -402,11 +409,11 @@
     },
     {
       "item_id": "training-v1-candidate-145",
-      "text": "Di mana mengurus bebas tanggungan?",
+      "text": "Bagaimana cara mengurus Surat Keterangan Lunas Administrasi?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "status": "covered",
-      "note": "layanan-bak-bantuan memuat Surat Bebas Tanggungan melalui helpakademik."
+      "note": "layanan-bak-bantuan memuat Surat Keterangan Lunas Administrasi melalui helpakademik."
     },
     {
       "item_id": "training-v1-candidate-146",
@@ -426,11 +433,11 @@
     },
     {
       "item_id": "training-v1-candidate-148",
-      "text": "Di mana saya bisa meminta Surat Keterangan Kuliah?",
+      "text": "Bagaimana cara mengubah data mahasiswa melalui SIAKAD?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "status": "covered",
-      "note": "layanan-bak-akademik memuat Surat Keterangan Kuliah melalui siakad."
+      "note": "layanan-bak-akademik memuat Perubahan Data Mahasiswa melalui siakad."
     },
     {
       "item_id": "training-v1-candidate-149",

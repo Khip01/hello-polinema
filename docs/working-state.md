@@ -1,0 +1,243 @@
+# Working state and handoff
+
+Read this first after a context compaction. It records what was built, what the
+review data looks like now, and which rules must not be broken.
+
+Last updated: 2026-12-15.
+
+## Where the work lives
+
+- Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
+- Branch: `feat/training-review-board-ui`
+- Working tree: clean at the time of writing.
+- Commits are not pushed to `origin/main` yet. Run
+  `git log --oneline origin/main..HEAD` for the current list. At the time of
+  writing the unpushed series started with:
+
+```
+9bf75bb docs: simpan keputusan review batch-001 dan batch-002 di git
+e9ede7f feat: batch tervalidasi bisa dibuka kuncinya oleh peneliti
+cd82a01 fix: jelaskan tanda bukti beda label dengan bahasa sederhana
+e7d3126 fix: kartu duplikat di pinned dan hasil harus menyala bersama
+e4226bd fix: dua kartu menyala dan placeholder terpotong di panel knowledge
+c898ab8 feat: pencarian knowledge di dalam board review
+cb963f3 feat: web app board review dataset dengan multi-reviewer LLM
+```
+
+Pushing needs its own explicit approval from the researcher. A commit approval
+does not carry over to a push.
+
+## Review data state
+
+Both batches are fully decided by the researcher. Treat this data as
+irreplaceable. See "Hard rules" below.
+
+| Batch | Decided | By source | Validated | Locked | Grounding | Needs attention |
+|---|---|---|---|---|---|---|
+| batch-001 | 80/80 | Gen 71, R1 9 | yes | yes (default) | grounded 67, no_knowledge_match 3, by_design 10 | 12 |
+| batch-002 | 80/80 | Gen 76, R2 4 | no | no | grounded 70, by_design 10 | 10 |
+
+Notes:
+
+- `batch-001` keeps its older decisions in `reviews/human.json` and
+  `reviews/human.md`. The 8 items that were pending were filled from the board
+  into `reviews/board-decisions.json`. At read time the two sources are merged,
+  so the board shows 80/80. Opening `board-decisions.json` alone shows only the
+  8 newer decisions; that is expected, not data loss.
+- `batch-002` stores everything in `reviews/board-decisions.json` plus the
+  readable `reviews/board.md`.
+- On 2026-12-15 the researcher's decisions for batch-002 were applied to
+  `data.json`: 109 moved to `layanan-kampus`, 113 was rewritten as an RPL
+  question under `akademik`, 120 moved to `calon-mahasiswa` with confusable
+  `program-studi`, and 145 and 148 were rewritten. All 70 non-out-of-scope
+  items are now grounded; no `label_not_in_routing` items remain.
+- The reviewed label composition of batch-002 is pinned per batch in
+  `scripts/validate-training-v1-batch.ts`: profil-institusi 9, program-studi
+  8, calon-mahasiswa 11, akademik 11, layanan-kampus 11, kehidupan-kampus 10,
+  informasi-institusi 10, luar-topik 10. Global groups remain 56 in-scope,
+  8 out-of-scope, and 16 hard-negative.
+- `reviews/board-decisions.json` reflects the final applied fields for 109 and
+  113, and keeps the researcher's notes intact. `reviews/knowledge-coverage.*`
+  and `reviews/board.md` were refreshed to match the applied data.
+- Lock state for a validated batch lives in `reviews/board-access.json`, which
+  is gitignored. No file means locked.
+
+## What was built in this session
+
+`src/public/board.*` is a local review board at `http://127.0.0.1:4310`:
+
+- Labeling stream: one focused item, queue on the left, keyboard shortcuts,
+  folded filters, batch selector, progress and per-source counts.
+- Knowledge explorer inside the item stage (not a drawer or overlay): the
+  question and reviewer verdicts stay visible; the source cards collapse into a
+  verdict strip.
+- Knowledge search endpoints, read-only: `GET /v1/knowledge/meta`,
+  `GET /v1/knowledge/search`, `GET /v1/knowledge/:id`.
+- Strict search requires all tokens; when nothing matches strictly the search
+  relaxes and says so. Absent tokens are reported honestly, including when the
+  result is empty.
+- `pin=` returns the knowledge the item was grounded with in a separate
+  `pinned` array, even when keywords do not match it. This matters: 8 of the 70
+  items with knowledge in batch-002 are not found by automatic keywords, and 7
+  of those 8 are `grounded`.
+- Master-detail with preview, two-document compare, and "Salin bukti" that
+  copies item, reviewer verdicts, knowledge, matched tokens, and quotes.
+- Resizable split between list and preview (300 to 560 px, saved in
+  localStorage), plus "Fokus daftar" to hide the preview.
+- Width-responsive: below 900 px it becomes a single column with list/preview
+  tabs.
+
+### Fixes made after the first version
+
+- Toolbar was moved full width above both columns. Before that, chrome stacked
+  in the left column and left the results list shorter than one card at
+  1280x720 and 1366x768. The filter became a popover so opening it adds no
+  height and does not cover the list.
+- Highlight means "this document is the one shown in the preview". When the
+  same document appears in both the pinned section and the results list, both
+  cards highlight, because they are the same document. Keyboard focus uses a
+  separate underline style.
+- Placeholder is short ("Kata kunci") and measured to fit at all tested
+  viewports. Instructions live in the title attribute.
+- The grounding status wording was made plain: "Bukti dari label lain", with a
+  detail that says differing labels are allowed. No raw field names in the UI.
+- Validated batches are locked by default, with an explicit "Buka kunci" button
+  and confirmation. Unlocking writes `reviews/board-access.json`. While locked,
+  the server returns 409 and writes nothing.
+- `loadHumanDecisions` merges the legacy files with `board-decisions.json`
+  instead of picking one, so older decisions never disappear once a batch
+  starts writing from the board.
+
+### Knowledge corpus changes
+
+`calon-mahasiswa` was added to `routingTopics` of:
+
+- `knowledge/program-studi/program-sarjana-terapan.json`
+- `knowledge/program-studi/program-diploma-tiga.json`
+
+Reason: a question about study programs can legitimately come from a
+prospective student. This resolved items 122, 125, and 126 in batch-002 and
+lowered `needs_attention` from 12 to 11.
+
+Current corpus: 75 documents, 9 topic folders, 7 routing labels. Routing label
+counts after the change: layanan-kampus 21, akademik 15, program-studi 15,
+calon-mahasiswa 13, informasi-institusi 12, profil-institusi 12,
+kehidupan-kampus 10.
+
+Note: the RPL question in item 113 is grounded with label `akademik` through
+`akademik-jalur-program`; that knowledge is routed to `akademik` and
+`calon-mahasiswa`.
+
+### Review decisions applied (2026-12-15)
+
+After the researcher finished the board notes, the decisions were applied to
+`data/training-v1/batch-002/data.json`:
+
+- 109: label `profil-institusi` -> `layanan-kampus`.
+- 113: text rewritten to "Apakah pengalaman kerja bisa diakui sebagai capaian
+  pembelajaran lewat RPL di Polinema?" and label `program-studi` -> `akademik`.
+  The answer is in `knowledge/akademik/jalur-program.json`, whose
+  `routingTopics` include `akademik`.
+- 120: label `program-studi` -> `calon-mahasiswa`, confusable `calon-mahasiswa`
+  -> `program-studi`.
+- 145 and 148: text rewritten according to reviewer R2 (SKLA and PDM via
+  SIAKAD), both still answered by their existing knowledge.
+
+`data.json` now records the applied changes under `meta.human_review_applied`
+and the stale review metadata (`reviewed_by`, `llm_review_type`,
+`llm_review_artifacts`, `review_note`) was corrected. Coverage became 57
+covered, 13 partial, 0 gap, 10 by-design. A pre-apply snapshot lives at
+`~/.local/share/hello-polinema-backups/apply-batch2-20261215-150532`.
+
+## Where the knowledge is written down
+
+- `AGENTS.md`: architecture, language policy, grounding rules, the hard rule
+  about never losing review data, and the routing wording rule.
+- `docs/ui-design-playbook.md`: design principles, research sources, measured
+  failures, the knowledge explorer layout rationale, the highlight rule, the
+  toolbar and placeholder lessons.
+- `data/training-v1/README.md`: board endpoints, knowledge search behavior,
+  lock/unlock, legacy merge, placeholder and highlight notes.
+- `docs/working-state.md`: this file, the session handoff.
+
+## How to run and verify
+
+Start the board:
+
+```sh
+cd "/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema"
+npm run review:board
+# http://127.0.0.1:4310
+```
+
+Checks that must pass:
+
+```sh
+npm run typecheck
+node --check src/public/board.js
+node scripts/verify-knowledge.ts        # 75 files, 0 errors, 0 warnings
+node scripts/audit-knowledge-freeze.ts  # hard criteria pass
+node scripts/validate-training-v1-batch.ts batch-001   # PASS, 80 items
+node scripts/validate-training-v1-batch.ts batch-002   # PASS, 80 items
+```
+
+Read-only UI checks that are safe at any time: switching batches, opening the
+knowledge panel, expanding the grounding detail, keyboard navigation, opening
+filters. They write nothing.
+
+Do **not** run scripts that click source cards against real batch data. Those
+clicks write decisions. Earlier temporary test scripts in `/tmp/opencode` did
+that, which is how review progress was once lost; those scripts may not exist
+anymore and should not be recreated against real data.
+
+## Hard rules
+
+These come from the researcher and from `AGENTS.md`:
+
+- Never delete, truncate, reset, or regenerate any file under
+  `data/training-v1/*/reviews/`, including `board-decisions.json`, `board.md`,
+  `human.json`, `human.md`, `backups/`, and `board-access.json`.
+- Before any script that can write a decision: copy the batch `reviews/` folder
+  outside the repository, and verify with `md5sum -c` afterwards that the real
+  files are byte-identical.
+- Do not edit `data.json` or `knowledge/` without explicit approval for that
+  change. `knowledge/` was edited once with approval (routingTopics above).
+- Every commit must be GPG-signed. Before every commit: show the proposed
+  message and diff, then ask with the question tool whether the user is ready
+  to type the passphrase, and wait for an explicit yes. One approval is one
+  commit. Push, tag, and release each need their own approval.
+- No em dash and no emoji anywhere, including commit messages and docs.
+- Batch that is `validated_by_human` stays locked unless the researcher unlocks
+  it from the UI.
+
+## Backups and safety copies
+
+- `~/.local/share/hello-polinema-backups/` holds durable copies taken at the
+  end of the review sessions.
+- `~/.local/share/hello-polinema-backups/apply-batch2-20261215-150532` holds
+  batch-002 `data.json` and `reviews/` before applying the review decisions.
+- `reviews/backups/` inside each batch holds rolling backups the app writes
+  before each save.
+- `/tmp/opencode/safety/` may hold older snapshots but `/tmp` can be cleared.
+
+## Open items
+
+- Push the unpushed commits: needs separate approval.
+- Batch-002 in `data.json` is still `candidate_pending_quality_review` with
+  `validated_by_human: false`. The researcher has completed all 80 decisions,
+  but per-item provenance is not filled and the batch is not marked reviewed
+  yet.
+- No official ULT Polinema knowledge source yet.
+- No independent cross-family review yet. batch-001 has a cross-variant GPT
+  reviewer from the generator's own GPT family. batch-002 has a same-model
+  self-check and a cross-provider reviewer from the same `deepseek-v4.1-flash`
+  family. Neither is independent cross-family validation.
+- Evaluation set not frozen, fine-tuning not run.
+
+## Small technical notes
+
+- `board.md` and `board-decisions.json` are generated by the app; `board.md` is
+  the readable copy and the JSON is the source of truth for board-written
+  decisions.
+- `reviews/board-access.json` and `reviews/backups/` are gitignored.
+- The board server never writes `data.json`.

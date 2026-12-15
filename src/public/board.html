@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Dataset, batch-002</title>
+<link rel="stylesheet" href="/board.css">
+</head>
+<body>
+<a class="skip-link" href="#stage">Lewati ke item yang sedang direview</a>
+
+<header class="topbar">
+  <div class="top-left">
+    <span class="brand">Review dataset</span>
+    <select id="batch-select" aria-label="Batch" disabled>
+      <option>Memuat...</option>
+    </select>
+    <span class="badge ok" id="batch-done-badge" hidden>Sudah direview</span>
+    <button type="button" class="top-button top-lock" id="batch-lock" hidden>Buka kunci</button>
+  </div>
+  <div class="position" aria-live="polite">
+    <strong id="pos-current">-</strong><span class="pos-total" id="pos-total">/ 0</span>
+    <span class="pos-id" id="pos-id"></span>
+    <span class="pos-label" id="pos-label"></span>
+  </div>
+  <div class="top-right">
+    <span class="dist-text" id="dist-text" title="Pilihan tersimpan per sumber"></span>
+    <div class="mini-progress" title="Item yang sudah diputuskan dari seluruh batch">
+      <div class="mini-track"><div class="mini-fill" id="progress-fill"></div></div>
+      <span id="progress-text">0/0</span>
+    </div>
+    <span class="save-status" id="save-status" role="status" aria-live="polite">Memuat...</span>
+    <button type="button" class="top-button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filter <span class="count-badge" id="filter-count" hidden>0</span></button>
+    <button type="button" class="top-button" id="reviewers-button">Reviewer</button>
+    <button type="button" class="top-button" id="theme-toggle" aria-pressed="false">Gelap</button>
+    <button type="button" class="top-button top-help" id="help-button" aria-label="Bantuan dan pintasan papan tik">?</button>
+  </div>
+</header>
+
+<button type="button" class="panel-scrim" id="filter-scrim" aria-label="Tutup filter"></button>
+
+<div class="filter-panel" id="filter-panel" hidden>
+  <div class="filter-head">
+    <span class="filter-title">Filter</span>
+    <button type="button" class="top-button filter-close" id="filter-close" aria-label="Tutup filter">Tutup</button>
+  </div>
+  <div class="filter-grid">
+    <div class="field search-field">
+      <label for="search-input">Cari teks atau ID</label>
+      <input type="search" id="search-input" placeholder="Kata kunci..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="filter-group">Group</label>
+      <select id="filter-group">
+        <option value="">Semua group</option>
+        <option value="in-scope">in-scope</option>
+        <option value="hard-negative">hard-negative</option>
+        <option value="out-of-scope">out-of-scope</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-grounding">Dukungan knowledge</label>
+      <select id="filter-grounding">
+        <option value="">Semua status</option>
+        <option value="grounded">Terdukung</option>
+        <option value="label_not_in_routing">Bukti dari label lain</option>
+        <option value="no_knowledge_match">Knowledge tidak terpetakan</option>
+        <option value="by_design">Tanpa knowledge, memang</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-source">Sumber dipilih</label>
+      <select id="filter-source">
+        <option value="">Semua sumber</option>
+        <option value="__undecided__">Belum diputuskan</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort-select">Urutan antrean</label>
+      <select id="sort-select">
+        <option value="batch">Urutan batch</option>
+        <option value="undecided">Belum diputuskan dulu</option>
+        <option value="attention">Perlu perhatian dulu</option>
+        <option value="id">ID terendah</option>
+      </select>
+    </div>
+    <div class="field checkbox-field">
+      <input type="checkbox" id="filter-attention">
+      <label for="filter-attention">Hanya perlu perhatian <span class="count-badge" id="attention-count">0</span></label>
+    </div>
+  </div>
+  <div class="filter-row2">
+    <div class="chip-set" id="label-chips" role="group" aria-label="Filter per label"></div>
+    <span class="result-count" id="result-count" role="status" aria-live="polite"></span>
+    <button type="button" class="text-button" id="clear-filters">Hapus semua filter</button>
+  </div>
+  <div class="active-filters" id="active-filters" hidden></div>
+</div>
+
+<main class="shell">
+  <aside class="queue" id="queue" aria-label="Antrean item">
+    <div class="queue-head">
+      <span class="queue-title">Antrean <span class="queue-count" id="queue-count"></span></span>
+      <button type="button" class="icon-button" id="queue-collapse" aria-label="Sembunyikan antrean" title="Sembunyikan antrean">&laquo;</button>
+    </div>
+    <div class="queue-tabs" id="queue-tabs" role="group" aria-label="Saring antrean">
+      <button type="button" data-tab="all">Semua</button>
+      <button type="button" data-tab="undecided">Belum <span id="tab-undecided-count"></span></button>
+      <button type="button" data-tab="attention">Perhatian <span id="tab-attention-count"></span></button>
+    </div>
+    <ol class="queue-list" id="queue-list"></ol>
+    <div class="queue-foot" id="queue-foot"></div>
+  </aside>
+  <button type="button" class="queue-scrim" id="queue-scrim" aria-label="Tutup antrean"></button>
+  <button type="button" class="queue-reopen" id="queue-reopen" aria-label="Tampilkan antrean" title="Tampilkan antrean">&raquo; Antrean</button>
+
+  <section class="stage" id="stage" aria-label="Item yang sedang direview">
+    <div class="stage-scroll">
+      <div class="loading-state" id="loading-state">
+        <p>Memuat item...</p>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>
+        <h2>Tidak ada item yang cocok</h2>
+        <p id="empty-detail">Longgarkan filter atau hapus kata kunci pencarian.</p>
+        <button type="button" class="primary-button" id="empty-clear">Hapus semua filter</button>
+      </div>
+
+      <article class="focus-panel" id="focus-panel" hidden>
+        <div class="focus-top">
+          <div class="meta-line" id="meta-line"></div>
+          <p class="item-text" id="item-text" tabindex="-1"></p>
+          <div class="grounding-detail" id="grounding-detail" hidden></div>
+        </div>
+
+        <section class="kn-panel" id="knowledge-panel" hidden aria-label="Cek knowledge untuk item ini">
+          <div class="kn-head">
+            <div class="kn-head-main">
+              <span class="kn-title">Cek knowledge</span>
+              <span class="kn-decisions" id="kn-decisions"></span>
+            </div>
+            <div class="kn-head-actions">
+              <button type="button" class="top-button" id="kn-compare-toggle" disabled>Bandingkan <span class="count-badge" id="kn-compare-count">0/2</span></button>
+              <button type="button" class="top-button" id="kn-collapse" aria-pressed="false">Fokus daftar</button>
+              <button type="button" class="top-button" id="kn-close">Kembali ke sumber</button>
+            </div>
+          </div>
+
+          <div class="kn-toolbar" id="kn-toolbar">
+            <div class="kn-toolbar-row">
+              <div class="kn-chips" id="kn-chips" role="group" aria-label="Kata kunci pencarian"></div>
+              <form class="kn-add" id="kn-add-form">
+                <input type="text" id="kn-keyword-input" placeholder="Kata kunci" title="Ketik kata kunci, lalu tekan Enter untuk menambahkan" aria-label="Tambah kata kunci pencarian, lalu tekan Enter" autocomplete="off">
+                <button type="submit" class="top-button" id="kn-add-keyword" title="Tambahkan kata kunci ini ke pencarian">Tambah</button>
+              </form>
+              <div class="kn-scope" role="group" aria-label="Cakupan knowledge">
+                <button type="button" id="kn-scope-all" aria-pressed="true" aria-label="Semua knowledge" title="Semua knowledge">Semua <span class="count-badge" id="kn-scope-all-count"></span></button>
+                <button type="button" id="kn-scope-item" aria-pressed="false" aria-label="Knowledge yang dipakai item ini" title="Knowledge yang dipakai item ini">Dipakai <span class="count-badge" id="kn-scope-item-count"></span></button>
+              </div>
+              <button type="button" class="kn-facet-toggle" id="kn-facet-toggle" aria-expanded="false" aria-controls="kn-facets" title="Filter label dan topik">Filter <span class="count-badge" id="kn-facet-count" hidden>0</span></button>
+              <span class="kn-toolbar-tail">
+                <span class="kn-status" id="kn-status" role="status" aria-live="polite">Belum mencari.</span>
+              </span>
+            </div>
+            <div class="kn-toolbar-row kn-toolbar-extra" id="kn-toolbar-extra" hidden>
+              <p class="kn-alert" id="kn-alert" hidden></p>
+              <div class="kn-active-filters" id="kn-active-filters" role="group" aria-label="Filter knowledge aktif" hidden></div>
+              <p class="kn-scope-note" id="kn-scope-note" hidden></p>
+            </div>
+            <div class="kn-facets" id="kn-facets" hidden>
+              <div class="kn-facet-group">
+                <span class="kn-facet-title" id="kn-routing-title">Label routing</span>
+                <div class="chip-set" id="kn-routing-facets" role="group" aria-labelledby="kn-routing-title"></div>
+              </div>
+              <div class="kn-facet-group">
+                <span class="kn-facet-title" id="kn-topic-title">Topik folder</span>
+                <div class="chip-set kn-topic-row" id="kn-topic-facets" role="group" aria-labelledby="kn-topic-title"></div>
+              </div>
+              <button type="button" class="top-button kn-facet-close" id="kn-facet-close">Tutup filter</button>
+            </div>
+          </div>
+
+          <div class="kn-body" id="kn-body">
+            <div class="kn-left" id="kn-list-pane">
+              <div class="kn-results-wrap" id="kn-results-wrap" data-more="false">
+                <div class="kn-results" id="kn-results">
+                  <section class="kn-pinned" id="kn-pinned" hidden aria-label="Knowledge yang dipakai untuk label item ini">
+                    <h3 class="kn-pinned-title">Dipakai untuk label ini</h3>
+                    <ul class="kn-pinned-list" id="kn-pinned-list"></ul>
+                  </section>
+                  <ul class="kn-hits" id="kn-hits" aria-label="Hasil pencarian knowledge"></ul>
+                </div>
+                <div class="kn-scroll-fade" aria-hidden="true"></div>
+              </div>
+              <div class="kn-empty" id="kn-empty" hidden></div>
+            </div>
+
+            <div class="kn-splitter" id="kn-splitter" role="separator" aria-orientation="vertical" tabindex="0"
+                 aria-label="Lebar daftar hasil. Panah kiri dan kanan mengubah lebar, Enter menyembunyikan pratinjau."></div>
+
+            <div class="kn-right" id="kn-preview-pane">
+              <div class="kn-placeholder" id="kn-placeholder">
+                <h3>Pilih hasil untuk melihat isinya</h3>
+                <p>Daftar pencarian tetap di sini. Pratinjau dibuka di sisi ini, dan dari sini dua knowledge bisa dibandingkan berdampingan.</p>
+                <div class="kn-slot-line" id="kn-slot-line"></div>
+              </div>
+              <div class="kn-preview" id="kn-preview" hidden></div>
+              <div class="kn-compare" id="kn-compare" hidden></div>
+            </div>
+          </div>
+
+          <div class="kn-foot">
+            <span><kbd>Esc</kbd> kembali atau tutup</span>
+            <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> pindah hasil</span>
+            <span><kbd>Enter</kbd> pratinjau</span>
+            <span><kbd>/</kbd> tambah kata kunci</span>
+          </div>
+        </section>
+
+        <div class="same-outcome" id="same-outcome" hidden></div>
+        <div class="source-grid" id="source-grid" role="radiogroup" aria-label="Pilih satu sumber untuk item ini"></div>
+        <div class="note-row">
+          <input type="text" id="note-input" placeholder="Catatan opsional, tersimpan otomatis" aria-label="Catatan peneliti" autocomplete="off">
+          <span class="note-status" id="note-status"></span>
+          <button type="button" class="text-button" id="clear-choice" hidden>Kosongkan pilihan</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="stage-foot" id="stage-foot" hidden>
+      <div class="segments" id="segments" role="navigation" aria-label="Posisi dalam antrean"></div>
+      <div class="action-row">
+        <button type="button" class="nav-button" id="prev-btn">&larr; Sebelumnya</button>
+        <span class="hint" id="hotkey-hint"><kbd>1</kbd> Gen <kbd>2</kbd> R1 <kbd>3</kbd> R2 pilih dan lanjut &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> yang belum</span>
+        <button type="button" class="nav-button" id="next-btn">Berikutnya &rarr;</button>
+        <button type="button" class="primary-button" id="next-undecided-btn">Lanjut yang belum &rarr;</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-text"></span>
+  <button type="button" id="toast-undo">Urungkan</button>
+</div>
+
+<dialog id="reviewer-dialog" class="dialog">
+  <div id="reviewer-dialog-body"></div>
+  <button type="button" class="primary-button" id="reviewer-dialog-close">Tutup</button>
+</dialog>
+
+<dialog id="help-dialog" class="dialog">
+  <h2>Cara memakai board ini</h2>
+  <p>Satu item ditampilkan penuh. Memilih sumber pada item yang belum diputuskan langsung menyimpan pilihan itu lalu pindah ke item berikutnya yang belum diputuskan. Urungkan tersedia sesaat sesudahnya.</p>
+  <h3>Pintasan papan tik</h3>
+  <ul class="shortcut-list">
+    <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pilih Gen, R1, R2 lalu lanjut</li>
+    <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> atau <kbd>J</kbd> <kbd>K</kbd> pindah item</li>
+    <li><kbd>N</kbd> item belum diputuskan berikutnya, <kbd>P</kbd> sebelumnya</li>
+    <li><kbd>/</kbd> buka filter dan pencarian, <kbd>?</kbd> bantuan ini, <kbd>Esc</kbd> tutup</li>
+    <li><kbd>C</kbd> cek knowledge untuk item ini, <kbd>Esc</kbd> kembali dari pratinjau lalu tutup</li>
+  </ul>
+  <h3>Aturan review</h3>
+  <ul>
+    <li>Pilih satu sumber per item. Gen berarti data saat ini, tanpa perubahan reviewer.</li>
+    <li>Periksa baris perubahan efektif dan alasan reviewer sebelum memilih. Alasan yang hanya mengulang keputusan tidak ditampilkan.</li>
+    <li>Pilihan dan catatan tersimpan otomatis ke folder <code>reviews/</code>. <code>data.json</code> tidak diubah.</li>
+  </ul>
+  <button type="button" class="primary-button" id="help-dialog-close">Tutup</button>
+</dialog>
+
+<script type="module" src="/board.js"></script>
+</body>
+</html>
