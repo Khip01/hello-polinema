@@ -149,13 +149,45 @@ and the stale review metadata (`reviewed_by`, `llm_review_type`,
 covered, 13 partial, 0 gap, 10 by-design. A pre-apply snapshot lives at
 `~/.local/share/hello-polinema-backups/apply-batch2-20261215-150532`.
 
+## Two board modes
+
+The board has two modes, switched with the segmented control in the top bar or
+the `M` key:
+
+| Mode | Purpose | Can write |
+|---|---|---|
+| `Review` | Compare reviewer proposals, pick one source, keep notes | Yes |
+| `Data` | Read the final `data.json` content of a decided batch | No |
+
+`Data` mode shows the question, label, group, style, confusable label, item id,
+and the knowledge that answers the item, with a full knowledge preview on the
+right. There are no source cards, no note field, and no save button in it.
+
+Mode differences are signalled three ways, not by color alone: the accent
+color changes across the app, a band under the top bar states the mode in
+words, and the browser tab title changes.
+
+A batch only appears in `Data` mode when every item has a recorded decision
+and no decision disagrees with `data.json`. Right now `batch-002` qualifies
+and `batch-001` does not, because item 059 still differs between
+`reviews/human.json` and `data.json`. The mode button is disabled for that
+batch and the band explains why.
+
+Read-only endpoints: `GET /v1/final-batches` and `GET /v1/final-batch/:batch`.
+Neither writes anything.
+
+Design research and rationale: `docs/board-two-modes-design.md`.
+
 ## Where the knowledge is written down
 
 - `AGENTS.md`: architecture, language policy, grounding rules, the hard rule
   about never losing review data, and the routing wording rule.
 - `docs/ui-design-playbook.md`: design principles, research sources, measured
   failures, the knowledge explorer layout rationale, the highlight rule, the
-  toolbar and placeholder lessons.
+  toolbar and placeholder lessons, and the two-mode lessons.
+- `docs/board-two-modes-design.md`: design research for the review and data
+  modes, the mode naming choice, the batch readiness rule, and the tests
+  that still have to pass.
 - `data/training-v1/README.md`: board endpoints, knowledge search behavior,
   lock/unlock, legacy merge, placeholder and highlight notes.
 - `docs/working-state.md`: this file, the session handoff.

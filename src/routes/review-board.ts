@@ -12,6 +12,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { loadBoard, type BoardContext } from "../lib/review-board.ts";
+import { loadBatchReadiness, loadFinalBatch } from "../lib/final-batch.ts";
 import { previewDecision } from "../lib/board-preview.ts";
 import { renderBoardMarkdown, type BoardGrounding, type BoardRow } from "../lib/board-markdown.ts";
 import {
@@ -73,6 +74,40 @@ export async function reviewBoardRoutes(app: FastifyInstance): Promise<void> {
     const payload = await loadBoard(contextFor(batch));
     return reply.send(payload);
   });
+
+  /**
+   * Readiness of every batch, for the data mode.
+   *
+   * The data mode only shows batches whose decisions are complete and already
+   * applied to `data.json`. This endpoint tells the client which batches
+   * qualify and why the others do not.
+   */
+  app.get("/v1/final-batches", async (_request, reply) => {
+    const batches = await loadBatchReadiness(REPO_ROOT);
+    return reply.send({ batches });
+  });
+
+  /**
+   * The final content of one batch, read only.
+   *
+   * This endpoint never writes anything. It answers what the approved
+   * `data.json` says, so the researcher can read the result without the
+   * review noise.
+   */
+  app.get<{ Params: { batch: string } }>(
+    "/v1/final-batch/:batch",
+    async (request, reply) => {
+      const { batch } = request.params;
+      if (!isSafeBatch(batch)) {
+        return reply.code(400).send({ error: "invalid_batch", message: "Nama batch tidak valid." });
+      }
+      const payload = await loadFinalBatch(REPO_ROOT, batch);
+      if (!payload) {
+        return reply.code(404).send({ error: "not_found", message: "Batch tidak ditemukan." });
+      }
+      return reply.send(payload);
+    },
+  );
 
   app.get<{ Params: { batch: string; file: string } }>(
     "/v1/review-board/:batch/reviewer/:file",

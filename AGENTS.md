@@ -345,6 +345,18 @@ Rules for the web app:
 - The board exposes read-only knowledge endpoints so the researcher can check a
   label against the corpus without leaving the item. They never write anything:
   `GET /v1/knowledge/meta`, `GET /v1/knowledge/search`, `GET /v1/knowledge/:id`.
+- The board has two modes. `Review` shows reviewer proposals and lets the
+  researcher choose a source and write notes. `Data` shows the final
+  `data.json` content of a decided batch and never writes anything: it has no
+  source cards, no note field, and no save button. The mode is signalled by the
+  accent color, a text band under the top bar, and the browser tab title, so
+  color is never the only signal.
+- A batch may only appear in `Data` mode when every item has a recorded
+  decision and no recorded decision disagrees with `data.json`. Otherwise the
+  mode would present unreviewed raw data as the approved result. The mode
+  button is disabled for such a batch and the band states the reason.
+- The data mode endpoints are read only: `GET /v1/final-batches` and
+  `GET /v1/final-batch/:batch`. Neither writes anything.
 - A batch with `validated_by_human: true` is locked by default in the web app.
   Its recorded decisions are shown and protected. The researcher can unlock it
   explicitly from the board with a confirmation; that choice is stored in

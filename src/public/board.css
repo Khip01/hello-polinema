@@ -1,6 +1,10 @@
 /* Review dataset. Satu item fokus per layar, tanpa scroll halaman.
    Tinggi aplikasi dikunci ke viewport, antrean dan panggung item
-   mengisi sisa ruang. */
+   mengisi sisa ruang.
+
+   Dua mode tampilan: Review untuk memutuskan, Data untuk membaca hasil
+   akhir. Aksen warna dan pita mode membedakan keduanya, karena warna
+   saja tidak boleh jadi satu-satunya penanda. */
 
 :root {
   --bg: #e8edf2;
@@ -13,6 +17,10 @@
   --text-3: #647b8f;
   --accent: #0b5fa5;
   --accent-soft: #e3eff9;
+  --mode-accent: #0b5fa5;
+  --mode-accent-soft: #e3eff9;
+  --mode-band-bg: #e3eff9;
+  --mode-band-text: #0b4a80;
   --gen: #5b7186;
   --r1: #1d5fd6;
   --r2: #7434c9;
@@ -42,6 +50,10 @@ html[data-theme="dark"] {
   --text-3: #8fa5b9;
   --accent: #6fb2e7;
   --accent-soft: #173a57;
+  --mode-accent: #6fb2e7;
+  --mode-accent-soft: #173a57;
+  --mode-band-bg: #143049;
+  --mode-band-text: #a8d3f5;
   --gen: #9db4c8;
   --r1: #7cb3ff;
   --r2: #bd9dff;
@@ -54,6 +66,22 @@ html[data-theme="dark"] {
   --danger-bg: #3a1715;
   --neutral-bg: #1b2733;
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Mode data memakai aksen hijau. Hijau sudah dipakai di board untuk
+   "terdukung" dan "dipilih", jadi maknanya tidak bentrok dengan isi. */
+html[data-mode="data"] {
+  --mode-accent: #14663e;
+  --mode-accent-soft: #dff2e6;
+  --mode-band-bg: #dff2e6;
+  --mode-band-text: #0e4c2d;
+}
+
+html[data-theme="dark"][data-mode="data"] {
+  --mode-accent: #7bd7a6;
+  --mode-accent-soft: #143325;
+  --mode-band-bg: #143325;
+  --mode-band-text: #9fe3c4;
 }
 
 * { box-sizing: border-box; }
@@ -187,6 +215,80 @@ kbd {
   align-items: center;
   gap: 8px;
   min-width: 0;
+}
+
+/* Kontrol mode: segmented button untuk dua pilihan. Label ditulis, bukan
+   ikon saja, supaya mode aktif selalu terbaca. */
+.mode-switch {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 2px;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  flex: 0 0 auto;
+}
+
+.mode-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0 11px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mode-button:hover { color: var(--text); }
+
+.mode-button[aria-checked="true"] {
+  background: var(--surface);
+  color: var(--mode-accent);
+  box-shadow: 0 1px 3px rgba(19, 30, 41, 0.16);
+}
+
+.mode-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+/* Pita mode: penanda kedua, selain warna aksen. Dinyatakan dalam teks
+   supaya tidak bergantung pada perception warna saja. */
+.mode-band {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  height: 30px;
+  background: var(--mode-band-bg);
+  color: var(--mode-band-text);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.mode-band__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mode-accent);
+  flex: 0 0 auto;
+}
+
+.mode-band__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dist-text {
@@ -451,7 +553,7 @@ body.queue-collapsed .queue-reopen { display: inline-flex; align-items: center; 
   padding: 4px 10px 8px;
 }
 .queue-tabs button {
-  flex: 1;
+  flex: 1 1 auto;
   font: inherit;
   font-size: 11.5px;
   height: 27px;
@@ -655,16 +757,20 @@ html[data-theme="dark"] .q-choice-label { color: #0a1119; }
    panel yang jauh dari konteks. */
 .focus-panel.is-compact .note-row { margin-top: 0; }
 
-/* Blok atas berisi pertanyaan dan konteks. Ia mengisi sisa ruang supaya
-   pertanyaan, bagian yang paling sering dibaca, berada di tengah. */
+/* Blok atas berisi pertanyaan dan konteks. Isinya mengisi ruang supaya
+   pertanyaan, bagian yang paling sering dibaca, berada di tengah.
+   Alignment memakai margin otomatis pada anak pertama, bukan
+   justify-content: center, karena saat ruangnya mepet isi bisa keluar dari
+   atas panel dan baris metanya terpotong. */
 .focus-top {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 13px;
   min-height: 0;
 }
+.focus-top > .meta-line:first-child { margin-top: auto; }
 /* Pertanyaan mengisi lebar dan diketik besar, itu yang paling sering dibaca. */
 .item-text {
   max-width: 22ch;
@@ -1191,11 +1297,16 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
      penghitung posisi yang sudah ada di topbar. */
   .segments { display: none; }
   /* Panel mengisi tinggi panggung. Isi dipusatkan supaya ruang kosong
-     terbagi rata, bukan menumpuk jadi satu rongga besar. */
+     terbagi rata, bukan menumpuk jadi satu rongga besar.
+     Pusatan memakai margin otomatis pada anak pertama, karena
+     justify-content: center membuat isi keluar dari atas panel saat
+     ruangnya mepet dan baris metanya jadi terpotong. */
   .focus-panel.is-compact {
     flex: 1 1 auto;
-    justify-content: center;
+    justify-content: flex-start;
   }
+  .focus-panel.is-compact > *:first-child { margin-top: auto; }
+  .focus-panel.is-compact > *:last-child { margin-bottom: auto; }
   .focus-panel.is-compact .focus-top { flex: 0 0 auto; }
   .focus-panel.is-compact .source-grid { flex: 0 0 auto; }
   .focus-panel.is-compact .note-row { margin-top: 12px; }
@@ -1680,4 +1791,309 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* Mode data: baca isi final data.json. Bentuknya berbeda dari mode review,
+   bukan hanya isinya. Kartu sumber dan kolom catatan tidak ada di sini,
+   jadi tidak ada tombol yang bisa keliru dipakai. */
+.data-panel {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.data-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 18px 16px;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.data-head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data-head .item-text { margin: 0; }
+
+.data-facts {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 7px 14px;
+  align-items: baseline;
+  padding: 12px 14px;
+  background: var(--mode-accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.data-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.data-toolbar input[type="search"] {
+  flex: 1 1 190px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.data-toolbar select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  max-width: 190px;
+}
+
+.data-toolbar .result-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.data-fact-label {
+  color: var(--text-3);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.data-fact-value {
+  color: var(--text);
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.data-fact-value code {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.data-knowledge {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data-knowledge-title {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  margin: 0;
+}
+
+.data-kn-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data-kn-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.data-kn-item.is-active {
+  border-color: var(--mode-accent);
+  background: var(--mode-accent-soft);
+}
+
+.data-kn-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.data-kn-title {
+  font-weight: 650;
+  font-size: 13.5px;
+  color: var(--text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.data-kn-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.data-kn-summary {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.data-kn-open {
+  align-self: flex-start;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  min-height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.data-kn-open:hover {
+  border-color: var(--mode-accent);
+  color: var(--mode-accent);
+}
+
+.data-kn-open:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.data-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface-2);
+  overflow-y: auto;
+}
+
+.data-placeholder {
+  margin: auto;
+  padding: 26px 22px;
+  max-width: 460px;
+  text-align: center;
+}
+
+.data-placeholder h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.data-placeholder p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.data-preview {
+  padding: 16px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.data-preview-title {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.data-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.data-preview-body {
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--text-2);
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.data-preview-source {
+  font-size: 12px;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.data-preview-source a { color: var(--mode-accent); }
+
+/* Mode data pada lebar sentuh: satu kolom, daftar dan pratinjau bergantian.
+   Knowledge yang menjawab adalah isi utama mode ini, jadi pratinjau tidak
+   disembunyikan di layar sempit. Yang disembunyikan hanya daftar antrean. */
+@media (max-width: 900px) {
+  .data-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .data-right { border-left: 0; border-top: 1px solid var(--border); }
+  .data-kn-open { min-height: 40px; }
+}
+
+@media (max-width: 900px) {
+  /* Kolom kiri jadi satu kolom penuh, pratinjau mengikuti di bawahnya. */
+  .data-panel { display: flex; flex-direction: column; }
+  .data-left { flex: 0 0 auto; max-height: 58%; overflow-y: auto; }
+  .data-right { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .data-placeholder { display: none; }
+}
+
+@media (max-width: 760px) {
+  .mode-button { height: 34px; padding: 0 12px; font-size: 13px; }
+  .mode-switch { padding: 3px; }
+  .mode-band { height: 34px; padding: 0 10px; font-size: 12px; }
+  .data-left { padding: 14px 13px 12px; }
+  .data-facts { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .data-fact-label { margin-top: 6px; }
+  .data-fact-label:first-child { margin-top: 0; }
+}
+
+@media (max-width: 480px) {
+  .mode-button { padding: 0 9px; font-size: 12px; }
 }

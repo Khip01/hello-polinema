@@ -15,8 +15,10 @@ export type HumanChoice = {
   human_note: string;
   /** The decision as recorded by the researcher, if any. */
   decision: string;
+  final_text: string | null;
   final_label: string | null;
   final_group: string | null;
+  final_confusable_with: string | null;
 };
 
 export type HumanDecisionSet = {
@@ -45,8 +47,10 @@ async function readBoardDecisions(reviewsDir: string): Promise<HumanDecisionSet 
       chosen_source?: string;
       human_note?: string;
       decision?: string;
+      final_text?: string;
       final_label?: string;
       final_group?: string;
+      final_confusable_with?: string | null;
     }[];
   };
   try {
@@ -68,8 +72,10 @@ async function readBoardDecisions(reviewsDir: string): Promise<HumanDecisionSet 
       chosen_source: decision.chosen_source,
       human_note: decision.human_note ?? "",
       decision: decision.decision ?? "accept",
+      final_text: decision.final_text ?? null,
       final_label: decision.final_label ?? null,
       final_group: decision.final_group ?? null,
+      final_confusable_with: decision.final_confusable_with ?? null,
     });
   }
   return { choices, source: "board", pending, notes, note: "" };
@@ -89,8 +95,10 @@ async function readHumanJson(reviewsDir: string): Promise<HumanDecisionSet | nul
       item_id: string;
       human_decision?: string;
       sol_decision?: string;
+      final_text?: string;
       final_label?: string;
       final_group?: string;
+      final_confusable_with?: string | null;
       reason?: string;
     }[];
     current_reconciliation?: { pending_item_ids?: string[]; status?: string };
@@ -108,8 +116,10 @@ async function readHumanJson(reviewsDir: string): Promise<HumanDecisionSet | nul
       chosen_source: "R1",
       human_note: decision.reason ?? "",
       decision: decision.sol_decision ?? "accept",
+      final_text: decision.final_text ?? null,
       final_label: decision.final_label ?? null,
       final_group: decision.final_group ?? null,
+      final_confusable_with: decision.final_confusable_with ?? null,
     });
   }
 
@@ -151,6 +161,7 @@ async function readHumanMarkdown(
     const decision = (cells[6] ?? "").replace(/`/g, "");
     const finalLabel = (cells[7] ?? "").replace(/`/g, "");
     const finalGroup = (cells[8] ?? "").replace(/`/g, "");
+    const finalConfusable = (cells[5] ?? "").replace(/`/g, "");
     const note = (cells[9] ?? "").trim();
     if (!itemId) continue;
 
@@ -170,8 +181,10 @@ async function readHumanMarkdown(
       chosen_source: "Gen",
       human_note: note,
       decision,
+      final_text: null,
       final_label: finalLabel || null,
       final_group: finalGroup || null,
+      final_confusable_with: finalConfusable && finalConfusable !== "-" ? finalConfusable : null,
     });
   }
 

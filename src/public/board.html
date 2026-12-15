@@ -12,6 +12,10 @@
 <header class="topbar">
   <div class="top-left">
     <span class="brand">Review dataset</span>
+    <div class="mode-switch" role="radiogroup" aria-label="Mode tampilan">
+      <button type="button" class="mode-button" id="mode-review" role="radio" aria-checked="true" title="Mode review: bandingkan usulan reviewer dan pilih satu sumber">Review</button>
+      <button type="button" class="mode-button" id="mode-data" role="radio" aria-checked="false" title="Mode data: baca hasil akhir yang sudah diputuskan, tanpa bisa mengubah">Data</button>
+    </div>
     <select id="batch-select" aria-label="Batch" disabled>
       <option>Memuat...</option>
     </select>
@@ -38,6 +42,11 @@
 </header>
 
 <button type="button" class="panel-scrim" id="filter-scrim" aria-label="Tutup filter"></button>
+
+<div class="mode-band" id="mode-band" role="status" aria-live="polite">
+  <span class="mode-band__dot" aria-hidden="true"></span>
+  <span class="mode-band__text" id="mode-band-text"></span>
+</div>
 
 <div class="filter-panel" id="filter-panel" hidden>
   <div class="filter-head">
@@ -226,6 +235,31 @@
           <button type="button" class="text-button" id="clear-choice" hidden>Kosongkan pilihan</button>
         </div>
       </article>
+
+      <article class="data-panel" id="data-panel" hidden aria-label="Isi final data.json">
+        <div class="data-left">
+          <div class="data-head">
+            <div class="meta-line" id="data-meta"></div>
+            <p class="item-text" id="data-text" tabindex="-1"></p>
+          </div>
+          <div class="data-toolbar">
+            <input type="search" id="data-search" placeholder="Cari teks atau ID" aria-label="Cari teks atau ID di data final" autocomplete="off">
+            <select id="data-label" aria-label="Saring per label">
+              <option value="">Semua label</option>
+            </select>
+            <span class="result-count" id="data-result-count" role="status" aria-live="polite"></span>
+          </div>
+          <div class="data-facts" id="data-facts"></div>
+          <div class="data-knowledge" id="data-knowledge"></div>
+        </div>
+        <div class="data-right" id="data-right">
+          <div class="data-preview" id="data-preview" hidden></div>
+          <div class="data-placeholder" id="data-placeholder">
+            <h3>Pilih knowledge untuk melihat isinya</h3>
+            <p>Knowledge yang menjawab item ini ada di kolom kiri. Pratinjau lengkapnya tampil di sini, dan dua knowledge bisa dibandingkan berdampingan.</p>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="stage-foot" id="stage-foot" hidden>
@@ -252,12 +286,14 @@
 
 <dialog id="help-dialog" class="dialog">
   <h2>Cara memakai board ini</h2>
-  <p>Satu item ditampilkan penuh. Memilih sumber pada item yang belum diputuskan langsung menyimpan pilihan itu lalu pindah ke item berikutnya yang belum diputuskan. Urungkan tersedia sesaat sesudahnya.</p>
+  <p>Board punya dua mode. Mode <strong>Review</strong> dipakai untuk memutuskan: bandingkan usulan tiap reviewer lalu pilih satu sumber. Mode <strong>Data</strong> dipakai untuk membaca: menampilkan isi akhir yang sudah diputuskan, dan tidak ada yang bisa diubah di sana.</p>
+  <p>Mode data hanya tersedia untuk batch yang keputusannya sudah lengkap dan sudah sama dengan <code>data.json</code>. Kalau sebuah batch belum siap, tombolnya mati dan alasannya tertulis di pita mode.</p>
   <h3>Pintasan papan tik</h3>
   <ul class="shortcut-list">
-    <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pilih Gen, R1, R2 lalu lanjut</li>
+    <li><kbd>M</kbd> pindah antara mode review dan mode data</li>
+    <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pilih Gen, R1, R2 lalu lanjut, hanya di mode review</li>
     <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> atau <kbd>J</kbd> <kbd>K</kbd> pindah item</li>
-    <li><kbd>N</kbd> item belum diputuskan berikutnya, <kbd>P</kbd> sebelumnya</li>
+    <li><kbd>N</kbd> item belum diputuskan berikutnya, <kbd>P</kbd> sebelumnya, hanya di mode review</li>
     <li><kbd>/</kbd> buka filter dan pencarian, <kbd>?</kbd> bantuan ini, <kbd>Esc</kbd> tutup</li>
     <li><kbd>C</kbd> cek knowledge untuk item ini, <kbd>Esc</kbd> kembali dari pratinjau lalu tutup</li>
   </ul>

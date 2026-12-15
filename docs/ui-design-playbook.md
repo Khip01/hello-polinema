@@ -599,6 +599,69 @@ tidak boleh dihapus, dipotong, atau direset, termasuk untuk tes. Sebelum skrip
 yang bisa menulis, snapshot dulu ke luar repo dan bandingkan checksum
 sesudahnya. Kalau reset terasa perlu, tanya dulu.
 
+## Pelajaran dari dua mode board
+
+Board punya dua mode tampilan: `Review` untuk memutuskan, `Data` untuk
+membaca hasil akhir yang sudah diputuskan. Mode `Data` baru, dan riset desainnya
+tercatat di `docs/board-two-modes-design.md`.
+
+Yang bisa diambil dari riset tersebut:
+
+**Mode switch wajib punya dua penanda visual.** Nielsen Norman Group
+membedakan mode dari sekadar "tampilan berbeda": mode switch bisa
+menimbulkan mode slip, yaitu user salah paham mode mana yang aktif. Rekomendasi
+mereka: minimal dua penanda sekaligus. Di board dipakai tiga: warna aksen
+seluruh aplikasi, pita mode berisi teks, dan judul tab browser.
+
+**Warna saja tidak boleh jadi penanda.** WCAG 2.1 SC 1.4.1 melarang warna
+sebagai satu-satunya pembawa informasi. Pita mode karena itu selalu punya teks,
+dan tombol mode punya label tertulis bukan ikon saja.
+
+**Komponen mode harus dibedakan bentuknya, bukan dinonaktifkan.** Kalau kartu
+sumber hanya muncul di mode review dan mode data punya panel lain, user
+tidak mungkin salah klik ke kontrol yang tidak ada. Menonaktifkan tombol
+saja masih menyisakan tombol yang keliru.
+
+**Mode data read-only harus dibuktikan, bukan dijanjikan.** Pengujian dengan
+klik agresif di seluruh panel mode data, termasuk tombol dan pintasan yang
+tidak berlaku, menghasilkan `md5sum -c` yang tetap cocok untuk
+`board-decisions.json`, `board.md`, dan `data.json`.
+
+**Istilah mode harus jujur.** "Final" dipakai untuk knowledge yang sudah
+dibekukan. Batch-002 masih berstatus `candidate_pending_quality_review`, jadi
+isbannya "Data", bukan "Final". Nama mode `Review` dan `Data` dipilih karena
+satu kata, satu bahasa, dan tidak menyiratkan hierarki.
+
+**Mode data hanya menampilkan batch yang siap.** Syaratnya dua: semua item
+punya keputusan, dan tidak ada selisih antara keputusan final dengan
+`data.json`. Saat batch-001 diuji, item 059 masih berbeda antara
+`human.json` dan `data.json`, jadi batch itu belum tampil di mode data. Tombol
+mode dimatikan dan alasannya ditulis di pita mode.
+
+**Rasio kolom harus diukur, bukan dikira.** Versi pertama memakai kolom
+1.15fr untuk 1fr, tapi kolom knowledge masih terpotong di 760px. Perbaikan
+memakai susunan flex dengan batas tinggi 58 persen untuk kolom kiri.
+
+**Layout sempit tidak boleh menyembunyikan isi utama.** Di 900px ke bawah,
+panel knowledge yang lama menyembunyikan pratinjau. Untuk mode data itu
+salah, karena knowledge yang menjawab adalah isi utamanya. Di mode data
+antrean yang disembunyikan, bukan pratinjau.
+
+**Pergantian mode harus mengembalikan semua kontrol.** Versi pertama hanya
+menyembunyikan panel yang aktif, jadi setelah pindah ke mode data lalu
+kembali ke mode review, dua panel tampil bersamaan. Dua mode bukan dua
+tampilan, tapi dua bentuk panggung yang berbeda. Ada satu fungsi yang
+mengembalikan bentuk panggung ke mode aktif, dan setiap render memanggil
+fungsi itu. Kontrol yang disembunyikan di satu mode, misalnya tombol Filter
+dan tombol Reviewer, juga harus dikembalikan.
+
+**Pusat penataan yang meluber harus diukur, bukan dikira.**
+`justify-content: center` pada panel yang isinya lebih tinggi dari ruangnya
+membuat baris paling atas keluar dari panel dan terpotong. Di 760px baris
+metadata item Review terpotong jadi hanya setengah terbaca. Pusatan diganti
+margin otomatis pada anak pertama, yang aman saat ruangnya mepet. Ini
+tidak terlihat di 1280px, jadi harus diuji di lebar terkecil.
+
 ## Batasan yang tidak boleh dilanggar
 
 - Server hanya mendengarkan di `127.0.0.1`.

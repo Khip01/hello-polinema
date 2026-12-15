@@ -24,7 +24,18 @@ const state = {
   saving: false,
   lastUndo: null,
   readOnly: false,
+  mode: "review",
+  finalPayload: null,
+  finalVisible: [],
+  finalIndex: -1,
+  finalId: null,
+  readiness: [],
+  dataPreviewId: null,
+  dataPreviewDoc: null,
 };
+
+/** Mode yang diminta setelah reload, dicek lagi setelah readiness dimuat. */
+let pendingMode = null;
 
 const GROUNDING_LABEL = {
   grounded: "Terdukung",
@@ -119,6 +130,7 @@ async function load() {
     el("loading-state").hidden = true;
     buildLabelChips();
     buildSourceFilter();
+    renderModeBand();
     render();
     // A batch the researcher already finished keeps its recorded decisions.
     // It stays locked until the researcher explicitly unlocks it.
@@ -158,6 +170,10 @@ async function loadBatchList() {
 
 async function switchBatch(batch) {
   if (batch === state.batch && state.payload) return;
+  if (state.mode === "data" && !readyBatches().includes(batch)) {
+    showToast("Batch ini belum siap untuk mode data. Kembali ke mode review dulu.");
+    await setMode("review");
+  }
   state.batch = batch;
   state.currentId = null;
   state.currentIndex = -1;
@@ -173,10 +189,16 @@ async function switchBatch(batch) {
   el("filter-attention").checked = false;
   el("focus-panel").hidden = true;
   el("stage-foot").hidden = true;
+  el("data-panel").hidden = true;
   el("loading-state").hidden = false;
   el("empty-state").hidden = true;
   setSaveStatus("", "");
   await load();
+  if (state.mode === "data") {
+    await loadFinalBatch(state.batch);
+    renderModeBand();
+    render();
+  }
 }
 
 function buildLabelChips() {
@@ -389,8 +411,43 @@ function nextUndecided(direction) {
 
 /* Render utama */
 
+/**
+ * Bentuk panggung sesuai mode aktif.
+ *
+ * Dua mode memakai panggung yang berbeda, jadi perpindahan mode harus
+ * mengembalikan semua kontrol ke bentuknya. Kalau tidak, panel lama
+ * tetap tampil bersama panel baru dan layar jadi dua mode sekaligus.
+ */
+function applyModeShape() {
+  const inData = isDataMode();
+
+  // Hanya satu panel isi yang boleh tampil pada satu waktu.
+  el("focus-panel").hidden = inData;
+  el("stage-foot").hidden = inData;
+  el("data-panel").hidden = !inData;
+
+  // Kontrol ini milik mode review. Di mode data disembunyikan supaya
+  // tidak ada tombol yang keliru diklik.
+  el("filter-toggle").hidden = inData;
+  el("reviewers-button").hidden = inData;
+}
+
 function render() {
   if (!state.payload) return;
+
+  if (isDataMode()) {
+    applyModeShape();
+    renderDataPanel();
+    renderDataTop();
+    renderDataQueue();
+    el("empty-state").hidden = state.finalVisible.length > 0;
+    if (state.finalVisible.length === 0) {
+      el("empty-detail").textContent = "Tidak ada item yang cocok dengan filter di mode data.";
+    }
+    return;
+  }
+
+  applyModeShape();
   state.visible = visibleItems();
   ensureCurrent();
 
@@ -408,6 +465,109 @@ function render() {
   el("prev-btn").disabled = state.currentIndex <= 0;
   el("next-btn").disabled = state.currentIndex >= state.visible.length - 1;
   el("next-undecided-btn").disabled = !state.visible.some((candidate) => !isDecided(candidate.id));
+}
+
+/** Top bar in data mode: no review counters, only position and batch facts. */
+function renderDataTop() {
+  const item = currentFinalItem();
+  el("batch-done-badge").hidden = true;
+  el("batch-lock").hidden = true;
+  el("dist-text").textContent = "";
+  el("queue-foot").textContent = "";
+  el("progress-text").textContent = "";
+  el("progress-fill").style.width = "0";
+  el("tab-undecided-count").textContent = "";
+  el("tab-attention-count").textContent = "";
+  el("attention-count").textContent = "";
+  setSaveStatus("", "");
+  el("hotkey-hint").innerHTML =
+    `<kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>M</kbd> mode review &middot; <kbd>?</kbd> bantuan`;
+  // Progress review tidak punya arti di mode data, jadi bar kosongnya
+  // disembunyikan supaya topbar tidak terlihat setengah jadi.
+  const miniProgress = el("progress-fill")?.closest(".mini-progress");
+  if (miniProgress) miniProgress.hidden = true;
+  if (item) {
+    el("pos-current").textContent = String(state.finalIndex + 1);
+    el("pos-total").textContent =
+      state.finalVisible.length === state.finalPayload.total
+        ? `/ ${state.finalPayload.total}`
+        : `/ ${state.finalVisible.length} tampil dari ${state.finalPayload.total}`;
+    el("pos-id").textContent = shortId(item.id);
+    el("pos-label").textContent = item.label;
+    el("pos-label").hidden = false;
+  } else {
+    el("pos-current").textContent = "-";
+    el("pos-total").textContent = `/ ${state.finalPayload?.total ?? 0}`;
+    el("pos-id").textContent = "";
+    el("pos-label").hidden = true;
+  }
+}
+
+/** Queue in data mode: same list, without the choice marker. */
+function renderDataQueue() {
+  const list = el("queue-list");
+  list.innerHTML = "";
+  el("queue-count").textContent = `${state.finalVisible.length} tampil`;
+
+  // Tab "Belum" dan "Perhatian" adalah fitur review. Di mode data keduanya
+  // tidak ada artinya, jadi disembunyikan supaya tidak ada tombol yang
+  // keliru dipakai.
+  const tabs = el("queue-tabs");
+  if (tabs) {
+    for (const button of tabs.querySelectorAll("[data-tab]")) {
+      button.hidden = button.dataset.tab !== "all";
+    }
+  }
+
+  // Filter label memakai pilihan yang sama untuk semua batch, jadi isinya
+  // dibangun ulang setiap kali batch berganti.
+  const labelSelect = el("data-label");
+  if (labelSelect) {
+    const labels = [...new Set((state.finalPayload?.items ?? []).map((item) => item.label))].sort();
+    labelSelect.innerHTML = `<option value="">Semua label</option>`;
+    for (const label of labels) {
+      const option = document.createElement("option");
+      option.value = label;
+      option.textContent = label;
+      labelSelect.appendChild(option);
+    }
+    labelSelect.value = data.label;
+  }
+
+  el("data-result-count").textContent = state.finalPayload
+    ? `${state.finalVisible.length} dari ${state.finalPayload.total} item`
+    : "";
+
+  let lastLabel = null;
+  state.finalVisible.forEach((item, index) => {
+    if (item.label !== lastLabel) {
+      lastLabel = item.label;
+      const groupItems = state.finalVisible.filter((candidate) => candidate.label === item.label);
+      const li = document.createElement("li");
+      li.className = "queue-group";
+      li.innerHTML = `<span>${escapeHtml(item.label)}</span><span>${groupItems.length}</span>`;
+      list.appendChild(li);
+    }
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `queue-row${item.id === state.finalId ? " is-current" : ""}`;
+    button.dataset.itemId = item.id;
+    button.setAttribute("aria-current", item.id === state.finalId ? "true" : "false");
+    button.innerHTML = `
+      <span class="q-index">${index + 1}</span>
+      <span class="q-text">${escapeHtml(item.text)}</span>`;
+    button.addEventListener("click", () => {
+      state.finalIndex = index;
+      state.finalId = item.id;
+      state.dataPreviewId = null;
+      state.dataPreviewDoc = null;
+      render();
+      showFirstKnowledge(item);
+    });
+    li.appendChild(button);
+    list.appendChild(li);
+  });
 }
 
 function counts() {
@@ -448,6 +608,9 @@ function renderTop(item) {
   el("hotkey-hint").innerHTML =
     codes.map((code, index) => `<kbd>${index + 1}</kbd> ${escapeHtml(code)}`).join(" ") +
     ` pilih dan lanjut &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> yang belum &middot; <kbd>C</kbd> cek knowledge`;
+  // Kembali ke mode review, bar progres harus muncul lagi.
+  const miniProgress = el("progress-fill")?.closest(".mini-progress");
+  if (miniProgress) miniProgress.hidden = false;
   if (item) {
     el("pos-current").textContent = String(state.currentIndex + 1);
     el("pos-total").textContent =
@@ -484,6 +647,15 @@ function renderTop(item) {
 function renderQueue() {
   const list = el("queue-list");
   list.innerHTML = "";
+
+  // Kembali ke mode review, tab review harus muncul lagi.
+  const tabs = el("queue-tabs");
+  if (tabs) {
+    for (const button of tabs.querySelectorAll("[data-tab]")) {
+      button.hidden = false;
+    }
+  }
+
   el("queue-count").textContent = `${state.visible.length} tampil`;
 
   let lastLabel = null;
@@ -1118,6 +1290,19 @@ function restorePreferences() {
   } else {
     applyTheme("light");
   }
+
+  // Mode default selalu review, karena mode review satu-satunya yang bisa
+  // mengubah data. Mode disimpan supaya prefs tetap sama setelah reload,
+  // tapi mode data hanya dipakai kalau batch-nya memang siap.
+  const savedMode = localStorage.getItem("board-mode");
+  document.documentElement.dataset.mode = "review";
+  state.mode = "review";
+  el("mode-review").setAttribute("aria-checked", "true");
+  el("mode-data").setAttribute("aria-checked", "false");
+  if (savedMode === "data") {
+    pendingMode = "data";
+  }
+
   // Di lebar sempit antrean adalah overlay, jadi tertutup secara default
   // dan dibuka lewat tombol Antrean. Berlaku untuk pointer halus juga,
   // misalnya jendela desktop yang dipersempit.
@@ -2196,6 +2381,12 @@ function wireEvents() {
     switchBatch(event.target.value);
   });
 
+  el("mode-review").addEventListener("click", () => setMode("review"));
+  el("mode-data").addEventListener("click", () => setMode("data"));
+
+  el("data-search").addEventListener("input", (event) => setFinalSearch(event.target.value));
+  el("data-label").addEventListener("change", (event) => setFinalLabel(event.target.value));
+
   el("batch-lock").addEventListener("click", async () => {
     const unlock = !isUnlocked();
     const message = unlock
@@ -2286,6 +2477,27 @@ function wireEvents() {
     if (typing) return;
     if (event.ctrlKey || event.metaKey || event.altKey) return;
 
+    // Mode data punya pintasan sendiri. Memilih sumber atau berpindah ke
+    // item "yang belum" tidak ada artinya di sana, jadi pintasan itu tidak
+    // dijalankan, dan tidak ada yang keliru terjadi.
+    if (isDataMode()) {
+      const keyData = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      if (event.key === "?" ) {
+        event.preventDefault();
+        showDialog(el("help-dialog"));
+      } else if (event.key === "m") {
+        event.preventDefault();
+        setMode("review");
+      } else if (event.key === "ArrowRight" || event.key === "ArrowDown" || keyData === "j") {
+        event.preventDefault();
+        goFinalRelative(1);
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || keyData === "k") {
+        event.preventDefault();
+        goFinalRelative(-1);
+      }
+      return;
+    }
+
     const item = currentItem();
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     if (event.key === "/") {
@@ -2295,6 +2507,9 @@ function wireEvents() {
     } else if (event.key === "?") {
       event.preventDefault();
       showDialog(el("help-dialog"));
+    } else if (key === "m") {
+      event.preventDefault();
+      setMode("data");
     } else if (event.key === "1" || event.key === "2" || event.key === "3") {
       const codes = sourceCodes();
       const code = codes[Number(event.key) - 1];
@@ -2323,9 +2538,307 @@ function wireEvents() {
   });
 }
 
+/* Mode data: baca isi final data.json.
+   Mode ini read-only. Tidak ada kartu sumber, tidak ada kolom catatan, dan
+   tidak ada tombol yang menulis apa pun. Batch hanya ditampilkan kalau
+   keputusannya sudah lengkap dan sudah sama dengan data.json. */
+
+const data = {
+  search: "",
+  label: "",
+};
+
+function isDataMode() {
+  return state.mode === "data";
+}
+
+/** Batch yang sudah siap ditampilkan di mode data. */
+function readyBatches() {
+  return state.readiness.filter((entry) => entry.ready).map((entry) => entry.batch);
+}
+
+function currentFinalItem() {
+  if (state.finalIndex < 0 || state.finalIndex >= state.finalVisible.length) return null;
+  return state.finalVisible[state.finalIndex];
+}
+
+function finalVisibleItems() {
+  if (!state.finalPayload) return [];
+  let items = state.finalPayload.items;
+  if (data.search) {
+    const needle = data.search.toLowerCase();
+    items = items.filter(
+      (item) =>
+        item.text.toLowerCase().includes(needle) ||
+        item.label.toLowerCase().includes(needle) ||
+        item.id.toLowerCase().includes(needle),
+    );
+  }
+  if (data.label) items = items.filter((item) => item.label === data.label);
+  return items;
+}
+
+async function loadReadiness() {
+  try {
+    const response = await fetch("/v1/final-batches");
+    if (!response.ok) throw new Error(`Server menjawab ${response.status}`);
+    const payload = await response.json();
+    state.readiness = payload.batches ?? [];
+  } catch {
+    state.readiness = [];
+  }
+  renderModeBand();
+}
+
+async function loadFinalBatch(batch) {
+  try {
+    const response = await fetch(`/v1/final-batch/${encodeURIComponent(batch)}`);
+    if (!response.ok) throw new Error(`Server menjawab ${response.status}`);
+    state.finalPayload = await response.json();
+  } catch {
+    state.finalPayload = null;
+  }
+  // Kalau label pilihan tidak ada di batch ini, saringan dilepas. Daftar
+  // dan kotak saringan harus selalu punya isi yang sama.
+  const available = new Set((state.finalPayload?.items ?? []).map((item) => item.label));
+  if (data.label && !available.has(data.label)) data.label = "";
+  state.finalVisible = finalVisibleItems();
+  state.finalIndex = state.finalVisible.length > 0 ? 0 : -1;
+  state.finalId = currentFinalItem()?.id ?? null;
+  state.dataPreviewId = null;
+}
+
+/**
+ * Switch between the two modes.
+ *
+ * The mode changes the accent color, the band under the top bar, the title of
+ * the browser tab, and the shape of the stage. Color alone is never the only
+ * signal, so the band states the mode in words.
+ */
+async function setMode(mode) {
+  if (mode === state.mode) return;
+  if (mode === "data" && !readyBatches().includes(state.batch)) {
+    showToast("Batch ini belum siap untuk mode data. Keputusannya belum lengkap atau belum sama dengan data.json.");
+    return;
+  }
+
+  state.mode = mode;
+  document.documentElement.dataset.mode = mode;
+  localStorage.setItem("board-mode", mode);
+  el("mode-review").setAttribute("aria-checked", mode === "review" ? "true" : "false");
+  el("mode-data").setAttribute("aria-checked", mode === "data" ? "true" : "false");
+  document.title = mode === "data" ? `Data final, ${state.batch}` : `Review dataset, ${state.batch}`;
+
+  // Saringan mode data tidak boleh bocor ke mode review dan sebaliknya.
+  // Isi kotak dan daftar ikut dikosongkan supaya yang tampil sama
+  // dengan yang dibaca.
+  resetFinalFilters();
+
+  if (mode === "data") {
+    closeKnowledge(false);
+    setFilterPanel(false);
+    await loadFinalBatch(state.batch);
+    renderModeBand();
+    render();
+    showFirstKnowledge(currentFinalItem());
+    return;
+  }
+
+  renderModeBand();
+  render();
+}
+
+/** Kosongkan saringan mode data dan pratinjau knowledge yang menyertainya. */
+function resetFinalFilters() {
+  data.search = "";
+  data.label = "";
+  const search = el("data-search");
+  if (search) search.value = "";
+  const label = el("data-label");
+  if (label) label.value = "";
+  state.dataPreviewId = null;
+  state.dataPreviewDoc = null;
+}
+
+function renderModeBand() {
+  const text = el("mode-band-text");
+  if (!text) return;
+
+  // Tombol mode data dimatikan kalau batch-nya belum siap, supaya tidak
+  // ada tombol yang keliru dipakai. Pita mode tetap menjelaskan alasannya.
+  const ready = readyBatches().includes(state.batch);
+  el("mode-data").disabled = !ready;
+  el("mode-data").title = ready
+    ? "Mode data: baca hasil akhir yang sudah diputuskan, tanpa bisa mengubah"
+    : "Batch ini belum siap untuk mode data. Keputusannya belum lengkap atau belum sama dengan data.json.";
+
+  if (isDataMode()) {
+    const payload = state.finalPayload;
+    const count = payload ? `${payload.decided} dari ${payload.total} item` : "memuat";
+    text.textContent = `Mode data. ${count} sudah diputuskan. Isi di bawah dibaca dari data.json, tidak ada yang bisa diubah di sini.`;
+  } else if (!ready) {
+    const entry = state.readiness.find((candidate) => candidate.batch === state.batch);
+    const reason = entry?.note ?? "Batch ini belum siap untuk mode data.";
+    text.textContent = `Mode review. Batch ini belum bisa dibaca di mode data: ${reason}`;
+  } else {
+    text.textContent = "Mode review. Bandingkan usulan tiap reviewer, lalu pilih satu sumber untuk setiap item.";
+  }
+}
+
+function renderDataPanel() {
+  const panel = el("data-panel");
+  const item = currentFinalItem();
+  panel.hidden = !isDataMode() || !item;
+  if (panel.hidden) return;
+
+  el("data-text").textContent = item.text;
+
+  const facts = [
+    ["Label", `<code>${escapeHtml(item.label)}</code>`],
+    ["Group", `<code>${escapeHtml(item.group)}</code>`],
+    ["Gaya", `<code>${escapeHtml(item.style)}</code>`],
+  ];
+  if (item.confusable_with) {
+    facts.push(["Mudah tertukar", `<code>${escapeHtml(item.confusable_with)}</code>`]);
+  }
+  facts.push(["ID", `<code>${escapeHtml(item.id)}</code>`]);
+  el("data-meta").innerHTML = facts
+    .map(([label, value]) => `<span class="meta-chip">${escapeHtml(label)} ${value}</span>`)
+    .join("");
+  el("data-facts").innerHTML = facts
+    .map(
+      ([label, value]) =>
+        `<span class="data-fact-label">${escapeHtml(label)}</span><span class="data-fact-value">${value}</span>`,
+    )
+    .join("");
+
+  const knowledgeBox = el("data-knowledge");
+  if (item.knowledge_ids.length === 0) {
+    knowledgeBox.innerHTML =
+      `<p class="data-knowledge-title">Knowledge</p>` +
+      `<p class="data-kn-summary">Item ini memang tanpa knowledge, jadi tidak ada dokumen pendukung untuk ditampilkan.</p>`;
+  } else {
+    knowledgeBox.innerHTML =
+      `<p class="data-knowledge-title">Knowledge yang menjawab</p>` +
+      `<ul class="data-kn-list">${item.knowledge_ids
+        .map(
+          (id, index) => `
+        <li class="data-kn-item${state.dataPreviewId === id ? " is-active" : ""}" data-kn-id="${escapeHtml(id)}">
+          <div class="data-kn-head">
+            <span class="data-kn-title">${escapeHtml(item.knowledge_titles[index] ?? id)}</span>
+            <span class="data-kn-id">${escapeHtml(id)}</span>
+          </div>
+          <button type="button" class="data-kn-open" data-open-kn="${escapeHtml(id)}">Buka isinya</button>
+        </li>`,
+        )
+        .join("")}</ul>`;
+    for (const button of knowledgeBox.querySelectorAll("[data-open-kn]")) {
+      button.addEventListener("click", () => openFinalKnowledge(button.dataset.openKn));
+    }
+  }
+
+  renderFinalPreview();
+}
+
+/**
+ * Show the knowledge that answers the item.
+ *
+ * The data mode has no separate "check knowledge" step, so the first
+ * knowledge document opens by itself. Otherwise the right column stays empty
+ * and the researcher has to click before seeing anything.
+ */
+async function showFirstKnowledge(item) {
+  if (state.dataPreviewId || !item?.knowledge_ids?.length) return;
+  const id = item.knowledge_ids[0];
+  try {
+    const response = await fetch(`/v1/knowledge/${encodeURIComponent(id)}`);
+    if (!response.ok) throw new Error(`Server menjawab ${response.status}`);
+    state.dataPreviewId = id;
+    state.dataPreviewDoc = await response.json();
+    renderFinalPreview();
+  } catch {
+    // A missing document is not worth a message. The list on the left still
+    // shows the knowledge id.
+  }
+}
+
+async function openFinalKnowledge(id) {
+  try {
+    const response = await fetch(`/v1/knowledge/${encodeURIComponent(id)}`);
+    if (!response.ok) throw new Error(`Server menjawab ${response.status}`);
+    const document_ = await response.json();
+    state.dataPreviewId = id;
+    state.dataPreviewDoc = document_;
+    renderDataPanel();
+  } catch (error) {
+    showToast(`Gagal membuka knowledge. ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+function renderFinalPreview() {
+  const preview = el("data-preview");
+  const placeholder = el("data-placeholder");
+  const doc = state.dataPreviewDoc;
+  if (!doc || state.dataPreviewId !== doc.id) {
+    preview.hidden = true;
+    preview.innerHTML = "";
+    placeholder.hidden = false;
+    return;
+  }
+  placeholder.hidden = true;
+  preview.hidden = false;
+  const meta = [];
+  if (doc.topic) meta.push(`Topik: ${doc.topic}`);
+  if (doc.lastReviewed) meta.push(`Diperiksa: ${doc.lastReviewed}`);
+  if (doc.retrievedAt) meta.push(`Diambil: ${doc.retrievedAt}`);
+  preview.innerHTML = `
+    <h3 class="data-preview-title">${escapeHtml(doc.title)}</h3>
+    <div class="data-preview-meta">${meta.map((part) => `<span>${escapeHtml(part)}</span>`).join("")}</div>
+    <p class="data-preview-body">${escapeHtml(doc.content ?? "")}</p>
+    <p class="data-preview-source">Sumber: ${escapeHtml(doc.source ?? "-")}${
+      doc.currentInfoWarning ? " <strong>(berubah-ubah, periksa lagi di sumber)</strong>" : ""
+    }</p>`;
+}
+
+function goFinalRelative(delta) {
+  if (!state.finalVisible.length) return;
+  const next = state.finalIndex + delta;
+  if (next < 0 || next >= state.finalVisible.length) return;
+  state.finalIndex = next;
+  state.finalId = currentFinalItem()?.id ?? null;
+  state.dataPreviewId = null;
+  state.dataPreviewDoc = null;
+  render();
+  showFirstKnowledge(currentFinalItem());
+}
+
+function setFinalSearch(value) {
+  data.search = value;
+  state.finalVisible = finalVisibleItems();
+  state.finalIndex = state.finalVisible.length > 0 ? 0 : -1;
+  state.finalId = currentFinalItem()?.id ?? null;
+  render();
+}
+
+function setFinalLabel(value) {
+  data.label = value;
+  state.finalVisible = finalVisibleItems();
+  state.finalIndex = state.finalVisible.length > 0 ? 0 : -1;
+  state.finalId = currentFinalItem()?.id ?? null;
+  render();
+}
+
 /* Mulai */
 
 wireEvents();
 restorePreferences();
 loadBatchList();
+loadReadiness().then(() => {
+  if (pendingMode === "data" && readyBatches().includes(state.batch)) {
+    pendingMode = null;
+    return setMode("data");
+  }
+  pendingMode = null;
+  return undefined;
+});
 load();
