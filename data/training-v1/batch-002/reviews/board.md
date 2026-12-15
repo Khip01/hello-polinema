@@ -50,13 +50,13 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 
 | Sumber | Item | terima | tulis ulang | ubah label | ubah group | hapus | tandai outlier |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Dukungan knowledge | 80 | 0 | 0 | 0 | 0 | 0 | 11 |
+| Dukungan knowledge | 80 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 | Pemeriksaan | Hasil |
 |---|---|
 | Item sudah diputuskan | 80 dari 80 |
 | Item belum diputuskan | 0 |
-| Item perlu perhatian | 11 |
+| Item perlu perhatian | 0 |
 
 ## Daftar review
 >
@@ -76,8 +76,25 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 | `training-v1-candidate-106` | Siapa saja pimpinan di lingkungan Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-107` | Siapa Direktur Polinema saat ini? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-108` | Polinema punya berapa jurusan dan prodi sih? | `in-scope` | `semi-formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-109` | Di gedung mana Unit Layanan Akademik Polinema berada? | `hard-negative` | `formal` | `kehidupan-kampus` | bukti dari label lain |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-110` | Bagaimana akreditasi prodi Teknologi Kimia Industri Polinema? | `hard-negative` | `formal` | `program-studi` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+
+### layanan-kampus
+
+> BAK, BAUK, PUSKOM, kontak unit, sistem resmi, administrasi, dan bantuan teknis.
+
+| ID | Pertanyaan | Group | Gaya | Mudah tertukar | Dukungan knowledge | `R1` | `R2` | Dipilih | Catatan |
+|---|---|---|---|---|---|---|---|---|---|
+| `training-v1-candidate-109` | Di gedung mana Unit Layanan Akademik Polinema berada? | `hard-negative` | `formal` | `kehidupan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] | Saya cek barusan di knowledge label profil-institusi gaada, benar ini label nya salah |
+| `training-v1-candidate-141` | Bagaimana cara mengajukan legalisir ijazah? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-142` | Kalau saya butuh Surat Bebas Tanggungan, harus lewat mana? | `in-scope` | `semi-formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-143` | Ke mana mahasiswa bisa menanyakan informasi beasiswa? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-144` | Bagaimana cara mendapatkan surat keterangan aktif kuliah? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-145` | Bagaimana cara mengurus Surat Keterangan Lunas Administrasi? | `in-scope` | `formal` | - | terdukung |  |  | Gen [ ]; R1 [ ]; R2 [x] |  |
+| `training-v1-candidate-146` | Kalau saya butuh bantuan teknis sistem informasi kampus, hubungi siapa? | `in-scope` | `sehari-hari` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-147` | Nomor telepon BAK berapa? | `in-scope` | `telegraphic` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-148` | Bagaimana cara mengubah data mahasiswa melalui SIAKAD? | `in-scope` | `formal` | - | terdukung |  |  | Gen [ ]; R1 [ ]; R2 [x] |  |
+| `training-v1-candidate-149` | Bagaimana cara mendaftar wisuda? | `hard-negative` | `formal` | `akademik` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-150` | Apakah Polinema punya layanan bursa kerja untuk alumni? | `hard-negative` | `formal` | `kehidupan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 
 ### program-studi
 
@@ -87,31 +104,12 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 |---|---|---|---|---|---|---|---|---|---|
 | `training-v1-candidate-111` | Jurusan apa saja yang termasuk rumpun teknik di Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-112` | Prodi apa yang cocok kalau saya suka desain? | `in-scope` | `sehari-hari` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-113` | Apakah ada program studi yang bisa diikuti sambil bekerja? | `in-scope` | `semi-formal` | - | bukti dari label lain |  |  | Gen [ ]; R1 [ ]; R2 [x] | kalo menurut saya, misal pertanyaannya tidak ada jawabannya di knowledge maka di perbarui saja pertanyaannya dan juga label nya. |
 | `training-v1-candidate-114` | Berapa lama masa studi D4 di Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-115` | Jurusan apa yang menaungi prodi multimedia? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-116` | Prodi apa saja di Jurusan Teknologi Informasi Polinema? | `in-scope` | `telegraphic` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-117` | Saya suka mesin, jurusan apa yang pas di Polinema? | `in-scope` | `sehari-hari` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-118` | Apa prospek kerja lulusan Teknik Sipil Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-119` | Apakah mahasiswa D4 menempuh Praktek Kerja Lapangan di semester akhir? | `hard-negative` | `formal` | `calon-mahasiswa` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-120` | Kapan jadwal pendaftaran prodi D4 dibuka? | `hard-negative` | `formal` | `calon-mahasiswa` | bukti dari label lain |  |  | Gen [ ]; R1 [ ]; R2 [x] |  |
-
-### calon-mahasiswa
-
-> Pendaftaran, jalur masuk, beasiswa, persyaratan, biaya daftar, dan cara mendaftar.
-
-| ID | Pertanyaan | Group | Gaya | Mudah tertukar | Dukungan knowledge | `R1` | `R2` | Dipilih | Catatan |
-|---|---|---|---|---|---|---|---|---|---|
-| `training-v1-candidate-121` | Apakah mahasiswa asing bisa kuliah di Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-122` | Polinema punya program Diploma IV juga, ya? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-123` | Bagaimana cara cek hasil seleksi masuk Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-124` | Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa? | `in-scope` | `semi-formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-125` | Berapa lama masa studi Program Sarjana Terapan Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] | Apa yang salah dengan ini? saya rasa ini baik baik saja? |
-| `training-v1-candidate-126` | Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak? | `in-scope` | `sehari-hari` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] | Apa yang salah dengan ini? saya rasa ini baik baik saja? |
-| `training-v1-candidate-127` | kpan pngumuman SNBT kluar? | `in-scope` | `typo` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-128` | Dokumen apa saja yang diperlukan untuk mendaftar Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-129` | Apakah ada kuota untuk penerima beasiswa Polinema? | `hard-negative` | `formal` | `kehidupan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-130` | Beasiswa apa saja yang rutin diberikan Polinema setiap tahun? | `hard-negative` | `formal` | `layanan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 
 ### akademik
 
@@ -119,6 +117,7 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Dukungan knowledge | `R1` | `R2` | Dipilih | Catatan |
 |---|---|---|---|---|---|---|---|---|---|
+| `training-v1-candidate-113` | Apakah pengalaman kerja bisa diakui sebagai capaian pembelajaran lewat RPL di Polinema? | `in-scope` | `semi-formal` | - | terdukung |  |  | Gen [ ]; R1 [ ]; R2 [x] | kalo menurut saya, misal pertanyaannya tidak ada jawabannya di knowledge maka di perbarui saja pertanyaannya dan juga label nya. |
 | `training-v1-candidate-131` | Berapa SKS maksimal yang boleh diambil semester ini? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-132` | Bagaimana prosedur cuti akademik? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-133` | Apa syarat mengikuti sidang tugas akhir? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
@@ -130,22 +129,23 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 | `training-v1-candidate-139` | Di mana mengambil formulir cuti akademik? | `hard-negative` | `formal` | `layanan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-140` | Siapa yang bisa dihubungi soal nilai yang belum keluar? | `hard-negative` | `sehari-hari` | `layanan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 
-### layanan-kampus
+### calon-mahasiswa
 
-> BAK, BAUK, PUSKOM, kontak unit, sistem resmi, administrasi, dan bantuan teknis.
+> Pendaftaran, jalur masuk, beasiswa, persyaratan, biaya daftar, dan cara mendaftar.
 
 | ID | Pertanyaan | Group | Gaya | Mudah tertukar | Dukungan knowledge | `R1` | `R2` | Dipilih | Catatan |
 |---|---|---|---|---|---|---|---|---|---|
-| `training-v1-candidate-141` | Bagaimana cara mengajukan legalisir ijazah? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-142` | Kalau saya butuh Surat Bebas Tanggungan, harus lewat mana? | `in-scope` | `semi-formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-143` | Ke mana mahasiswa bisa menanyakan informasi beasiswa? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-144` | Bagaimana cara mendapatkan surat keterangan aktif kuliah? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-145` | Di mana mengurus bebas tanggungan? | `in-scope` | `formal` | - | terdukung |  |  | Gen [ ]; R1 [ ]; R2 [x] |  |
-| `training-v1-candidate-146` | Kalau saya butuh bantuan teknis sistem informasi kampus, hubungi siapa? | `in-scope` | `sehari-hari` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-147` | Nomor telepon BAK berapa? | `in-scope` | `telegraphic` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-148` | Di mana saya bisa meminta Surat Keterangan Kuliah? | `in-scope` | `formal` | - | terdukung |  |  | Gen [ ]; R1 [ ]; R2 [x] |  |
-| `training-v1-candidate-149` | Bagaimana cara mendaftar wisuda? | `hard-negative` | `formal` | `akademik` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-150` | Apakah Polinema punya layanan bursa kerja untuk alumni? | `hard-negative` | `formal` | `kehidupan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-120` | Kapan jadwal pendaftaran prodi D4 dibuka? | `hard-negative` | `formal` | `program-studi` | terdukung |  |  | Gen [ ]; R1 [ ]; R2 [x] | Benar, saya setuju dengan Reviewer 2. |
+| `training-v1-candidate-121` | Apakah mahasiswa asing bisa kuliah di Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-122` | Polinema punya program Diploma IV juga, ya? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-123` | Bagaimana cara cek hasil seleksi masuk Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-124` | Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa? | `in-scope` | `semi-formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-125` | Berapa lama masa studi Program Sarjana Terapan Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] | Apa yang salah dengan ini? saya rasa ini baik baik saja? |
+| `training-v1-candidate-126` | Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak? | `in-scope` | `sehari-hari` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] | Apa yang salah dengan ini? saya rasa ini baik baik saja? |
+| `training-v1-candidate-127` | kpan pngumuman SNBT kluar? | `in-scope` | `typo` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-128` | Dokumen apa saja yang diperlukan untuk mendaftar Polinema? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-129` | Apakah ada kuota untuk penerima beasiswa Polinema? | `hard-negative` | `formal` | `kehidupan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
+| `training-v1-candidate-130` | Beasiswa apa saja yang rutin diberikan Polinema setiap tahun? | `hard-negative` | `formal` | `layanan-kampus` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 
 ### kehidupan-kampus
 

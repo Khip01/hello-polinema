@@ -8,8 +8,11 @@ Batch kandidat kedua untuk pool training `taxonomy-v1`.
 candidate_pending_quality_review
 ```
 
-Artinya: sudah lolos validasi mekanis, tetapi **belum direview manusia** dan
-belum boleh dipakai untuk training.
+Artinya: sudah lolos validasi mekanis. Keputusan manusia atas 80 item sudah
+lengkap di `reviews/board-decisions.json` dan sudah diterapkan ke `data.json`
+pada 15 Desember 2026. Status batch di `data.json` belum dinaikkan ke
+`candidate_quality_reviewed_pending_freeze` dan provenance per item belum
+dilengkapi. Batch belum boleh dipakai untuk training.
 
 ## Isi
 
@@ -31,14 +34,29 @@ belum boleh dipakai untuk training.
 | Pemeriksaan | Jumlah |
 |---|---:|
 | Total item | 80 |
-| Item per label | 10 |
 | `in-scope` | 56 |
 | `out-of-scope` | 8 |
 | `hard-negative` | 16 |
-| Hard-negative per label | 2 |
 | Duplikat teks dalam batch | 0 |
 | Bentrok dengan batch-001 | 0 |
 | Bentrok dengan pilot/evaluation set | 0 |
+
+Distribusi per label setelah keputusan review manusia:
+
+| Label | Item | hard-negative |
+|---|---:|---:|
+| `profil-institusi` | 9 | 1 |
+| `program-studi` | 8 | 1 |
+| `calon-mahasiswa` | 11 | 3 |
+| `akademik` | 11 | 2 |
+| `layanan-kampus` | 11 | 3 |
+| `kehidupan-kampus` | 10 | 2 |
+| `informasi-institusi` | 10 | 2 |
+| `luar-topik` | 10 | 2 |
+
+Komposisi global tetap 56 `in-scope`, 8 `out-of-scope`, dan 16 `hard-negative`.
+Validasi memakai target komposisi per batch agar komposisi hasil review ini tetap
+terkunci.
 
 ## Variasi bahasa
 
@@ -85,12 +103,20 @@ batch-001.
     `Dukungan knowledge` dihitung mesin dari catatan coverage. Berkas review
     dipisah per reviewer, jadi self-check generator dan review silang berdiri
     berdampingan dan boleh berbeda pendapat.
+13. Pada 15 Desember 2026, keputusan manusia diterapkan ke `data.json`: item
+    109 pindah label ke `layanan-kampus`, item 113 ditulis ulang dan pindah ke
+    `akademik`, item 120 pindah ke `calon-mahasiswa` dengan pengalih
+    `program-studi`, serta item 145 dan 148 ditulis ulang. Komposisi per label
+    mengikuti keputusan itu; komposisi global tetap 56 `in-scope`, 8
+    `out-of-scope`, dan 16 `hard-negative`.
 
 ## Uji silang knowledge
 
 Per 18 November 2026: 56 covered, 14 partial, 0 gap, 10 by-design dari 80 item.
-Arti status ada di `../README.md`. Item `partial` tetap dipakai karena subjeknya
-dibahas knowledge. Rincian per item ada di `reviews/knowledge-coverage.md`.
+Setelah keputusan review 15 Desember 2026: 57 covered, 13 partial, 0 gap, dan
+10 by-design dari 80 item. Arti status ada di `../README.md`. Item `partial`
+tetap dipakai karena subjeknya dibahas knowledge. Rincian per item ada di
+`reviews/knowledge-coverage.md`.
 
 ## Pengukuran Laya basis
 
@@ -108,35 +134,30 @@ Status dukungan knowledge, dihitung mesin dari catatan coverage:
 
 | Status | Jumlah |
 |---|---:|
-| Terdukung | 64 |
-| Label di luar routing knowledge | 6 |
+| Terdukung | 70 |
+| Label di luar routing knowledge | 0 |
 | Tanpa knowledge, memang luar topik | 10 |
 
-Enam item dengan label di luar routing knowledge adalah 109, 113, 120, 122, 125,
-dan 126. Item 113 dan 126 berstatus `partial` pada catatan coverage.
+Sebelumnya enam item berlabel di luar routing knowledge: 109, 113, 120, 122,
+125, dan 126. Item 122, 125, dan 126 selesai setelah `calon-mahasiswa`
+ditambahkan ke routing knowledge program studi. Item 109, 113, dan 120 selesai
+setelah keputusan review manusia diterapkan ke `data.json`.
 
 ## Yang belum dilakukan
 
-- Keputusan manusia pada 80 item di `reviews/board.md`. Belum ada satu pun
-  centang.
 - Review silang dari model di luar keluarga `deepseek-v4.1-flash`.
 - Perbaikan dua catatan coverage yang menyebut `fasilitas.json` pada item 156
   dan 158, sehingga pemetaan ke `routingTopics` gagal.
 - Pengisian provenance per item.
+- Kenaikan status batch di `data.json` ke
+  `candidate_quality_reviewed_pending_freeze`.
 - Pembekuan dataset dan split train/validation/test.
 
-`meta.reviewed_by` di `data.json` masih hanya menyebut self-check 2026-11-18.
-Metadata itu harus diperbarui bersama pengubahan pertama pada `data.json`, bukan
-sebelumnya, karena `data.json` tidak boleh diubah tanpa persetujuan peneliti.
+`meta.reviewed_by` sudah memuat self-check, review silang, dan peneliti.
+`meta.status` dan `meta.validated_by_human` belum diubah.
 
 ## Berikutnya
 
-Buka board web dengan `npm run review:board`, lalu isi kolom pilihan per item.
-Pilihan langsung tersimpan ke `reviews/board-decisions.json` dan `reviews/board.md`
-dibuat ulang dari file itu.
-
-Setelah semua item punya pilihan, jalankan `npm run collect:training:board -- batch-002`,
-periksa diff yang dicetak, lalu lengkapi provenance dan bekukan pool dan split.
-
-Alternatif tanpa browser: isi kolom `Dipilih` di `reviews/board.md` dengan tepat
-satu centang per item, lalu jalankan perintah collect yang sama.
+Keputusan manusia sudah lengkap 80/80 dan tersimpan di
+`reviews/board-decisions.json`. Langkah berikutnya: lengkapi provenance per
+item, tentukan kenaikan status batch, lalu bekukan pool dan split.

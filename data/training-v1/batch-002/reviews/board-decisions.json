@@ -1,7 +1,7 @@
 {
   "dataset_version": "training-v1-candidate-batch-002",
   "batch": "batch-002",
-  "collected_at": "2026-12-14",
+  "collected_at": "2026-12-15",
   "status": "complete",
   "all_items_reviewed": true,
   "pending_item_ids": [],
@@ -21,7 +21,7 @@
     "total_items": 80,
     "decided": 80,
     "pending": 0,
-    "needs_attention": 11,
+    "needs_attention": 10,
     "Gen": 76,
     "R1": 0,
     "R2": 4
@@ -112,18 +112,6 @@
       "human_note": ""
     },
     {
-      "item_id": "training-v1-candidate-109",
-      "chosen_source": "Gen",
-      "chosen_reviewer": null,
-      "decision": "accept",
-      "final_text": "Di gedung mana Unit Layanan Akademik Polinema berada?",
-      "final_label": "profil-institusi",
-      "final_group": "hard-negative",
-      "final_confusable_with": "kehidupan-kampus",
-      "reason": "",
-      "human_note": ""
-    },
-    {
       "item_id": "training-v1-candidate-102",
       "chosen_source": "Gen",
       "chosen_reviewer": null,
@@ -175,12 +163,12 @@
       "item_id": "training-v1-candidate-113",
       "chosen_source": "R2",
       "chosen_reviewer": "xkiro/deepseek/deepseek-v4.1-flash",
-      "decision": "flag_outlier",
-      "final_text": "Apakah ada program studi yang bisa diikuti sambil bekerja?",
-      "final_label": "program-studi",
+      "decision": "rewrite",
+      "final_text": "Apakah pengalaman kerja bisa diakui sebagai capaian pembelajaran lewat RPL di Polinema?",
+      "final_label": "akademik",
       "final_group": "in-scope",
       "final_confusable_with": null,
-      "reason": "Item partial. Label program-studi tidak didukung knowledge akademik-jalur-program. Perlu keputusan: ubah label atau perluas routing knowledge.",
+      "reason": "Keputusan peneliti lewat catatan: pertanyaan dan label diperbarui mengikuti knowledge akademik-jalur-program.",
       "human_note": "kalo menurut saya, misal pertanyaannya tidak ada jawabannya di knowledge maka di perbarui saja pertanyaannya dan juga label nya."
     },
     {
@@ -253,18 +241,6 @@
       "final_group": "hard-negative",
       "final_confusable_with": "calon-mahasiswa",
       "reason": "",
-      "human_note": ""
-    },
-    {
-      "item_id": "training-v1-candidate-120",
-      "chosen_source": "R2",
-      "chosen_reviewer": "xkiro/deepseek/deepseek-v4.1-flash",
-      "decision": "change_label",
-      "final_text": "Kapan jadwal pendaftaran prodi D4 dibuka?",
-      "final_label": "calon-mahasiswa",
-      "final_group": "hard-negative",
-      "final_confusable_with": "program-studi",
-      "reason": "Jadwal pendaftaran dijawab knowledge calon-mahasiswa; label dan pengalih terbalik.",
       "human_note": ""
     },
     {
@@ -986,6 +962,30 @@
       "final_confusable_with": "akademik",
       "reason": "",
       "human_note": ""
+    },
+    {
+      "item_id": "training-v1-candidate-109",
+      "chosen_source": "Gen",
+      "chosen_reviewer": null,
+      "decision": "change_label",
+      "final_text": "Di gedung mana Unit Layanan Akademik Polinema berada?",
+      "final_label": "layanan-kampus",
+      "final_group": "hard-negative",
+      "final_confusable_with": "kehidupan-kampus",
+      "reason": "Keputusan peneliti lewat catatan: label profil-institusi tidak cocok dengan knowledge layanan-bak-akademik; label diganti ke layanan-kampus.",
+      "human_note": "Saya cek barusan di knowledge label profil-institusi gaada, benar ini label nya salah"
+    },
+    {
+      "item_id": "training-v1-candidate-120",
+      "chosen_source": "R2",
+      "chosen_reviewer": "xkiro/deepseek/deepseek-v4.1-flash",
+      "decision": "change_label",
+      "final_text": "Kapan jadwal pendaftaran prodi D4 dibuka?",
+      "final_label": "calon-mahasiswa",
+      "final_group": "hard-negative",
+      "final_confusable_with": "program-studi",
+      "reason": "Jadwal pendaftaran dijawab knowledge calon-mahasiswa; label dan pengalih terbalik.",
+      "human_note": "Benar, saya setuju dengan Reviewer 2."
     }
   ]
 }

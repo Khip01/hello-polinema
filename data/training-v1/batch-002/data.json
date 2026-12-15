@@ -5,9 +5,11 @@
     "taxonomy_version": "taxonomy-v1",
     "generated_by": "openagentic/deepseek-v4.1-flash-free",
     "reviewed_by": [
-      "openagentic/deepseek-v4.1-flash-free (same-model self-check)"
+      "openagentic/deepseek-v4.1-flash-free",
+      "xkiro/deepseek/deepseek-v4.1-flash",
+      "researcher"
     ],
-    "review_independence": "same-model self-check; not cross-variant and not independent",
+    "review_independence": "same-model self-check plus cross-provider review in the same DeepSeek family; human researcher decisions per item; not independent cross-family validation",
     "validated_by_human": false,
     "human_review_status": "not_started",
     "human_review_sample_count": 0,
@@ -18,12 +20,14 @@
     "purpose": "Batch kandidat kedua pool training routing taxonomy-v1.",
     "not_for_training_until": "review manusia selesai dan split dibekukan",
     "style_note": "Batch ini menambahkan gaya typo dan campur-jawa sesuai rencana variasi bahasa.",
-    "llm_review_type": "same-model self-check",
+    "llm_review_type": "same-model self-check plus cross-provider same-family review",
     "llm_review_artifacts": [
-      "batch-002/reviews/llm-deepseek.md",
-      "batch-002/reviews/llm-deepseek.json"
+      "batch-002/reviews/llm-openagentic-deepseek-v4.1-flash-free.md",
+      "batch-002/reviews/llm-openagentic-deepseek-v4.1-flash-free.json",
+      "batch-002/reviews/llm-xkiro-deepseek-v4.1-flash.md",
+      "batch-002/reviews/llm-xkiro-deepseek-v4.1-flash.json"
     ],
-    "review_note": "Batch ini tidak memiliki review silang. Generator dan reviewer adalah model yang sama, sehingga hasilnya hanya self-check konsistensi internal.",
+    "review_note": "Batch ini punya self-check dari generator dan review silang dari provider berbeda dalam keluarga DeepSeek yang sama. Bukan validasi independen lintas keluarga model.",
     "rewrite_applied": [
       {
         "item_id": "training-v1-candidate-102",
@@ -72,6 +76,56 @@
         "161",
         "168",
         "146"
+      ]
+    },
+    "human_review_applied": {
+      "date": "2026-12-15",
+      "approved_by": "researcher",
+      "applied_by": "commandcode/deepseek/deepseek-v4.1-flash",
+      "note": "Keputusan review manusia batch-002 diterapkan ke data.json. Rincian per item mengikuti catatan peneliti di reviews/board-decisions.json.",
+      "changes": [
+        {
+          "item_id": "training-v1-candidate-109",
+          "field": "label",
+          "old": "profil-institusi",
+          "new": "layanan-kampus"
+        },
+        {
+          "item_id": "training-v1-candidate-113",
+          "field": "text",
+          "old": "Apakah ada program studi yang bisa diikuti sambil bekerja?",
+          "new": "Apakah pengalaman kerja bisa diakui sebagai capaian pembelajaran lewat RPL di Polinema?"
+        },
+        {
+          "item_id": "training-v1-candidate-113",
+          "field": "label",
+          "old": "program-studi",
+          "new": "akademik"
+        },
+        {
+          "item_id": "training-v1-candidate-120",
+          "field": "label",
+          "old": "program-studi",
+          "new": "calon-mahasiswa"
+        },
+        {
+          "item_id": "training-v1-candidate-120",
+          "field": "confusable_with",
+          "old": "calon-mahasiswa",
+          "new": "program-studi"
+        },
+        {
+          "item_id": "training-v1-candidate-145",
+          "field": "text",
+          "old": "Di mana mengurus bebas tanggungan?",
+          "new": "Bagaimana cara mengurus Surat Keterangan Lunas Administrasi?"
+        },
+        {
+          "item_id": "training-v1-candidate-148",
+          "field": "text",
+          "old": "Di mana saya bisa meminta Surat Keterangan Kuliah?",
+          "new": "Bagaimana cara mengubah data mahasiswa melalui SIAKAD?"
+        }
       ]
     }
   },
@@ -143,7 +197,7 @@
     {
       "id": "training-v1-candidate-109",
       "text": "Di gedung mana Unit Layanan Akademik Polinema berada?",
-      "label": "profil-institusi",
+      "label": "layanan-kampus",
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
@@ -176,8 +230,8 @@
     },
     {
       "id": "training-v1-candidate-113",
-      "text": "Apakah ada program studi yang bisa diikuti sambil bekerja?",
-      "label": "program-studi",
+      "text": "Apakah pengalaman kerja bisa diakui sebagai capaian pembelajaran lewat RPL di Polinema?",
+      "label": "akademik",
       "group": "in-scope",
       "style": "semi-formal",
       "source": "synthetic-training-v1-batch-002"
@@ -234,11 +288,11 @@
     {
       "id": "training-v1-candidate-120",
       "text": "Kapan jadwal pendaftaran prodi D4 dibuka?",
-      "label": "program-studi",
+      "label": "calon-mahasiswa",
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "calon-mahasiswa"
+      "confusable_with": "program-studi"
     },
     {
       "id": "training-v1-candidate-121",
@@ -438,7 +492,7 @@
     },
     {
       "id": "training-v1-candidate-145",
-      "text": "Di mana mengurus bebas tanggungan?",
+      "text": "Bagaimana cara mengurus Surat Keterangan Lunas Administrasi?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
@@ -462,7 +516,7 @@
     },
     {
       "id": "training-v1-candidate-148",
-      "text": "Di mana saya bisa meminta Surat Keterangan Kuliah?",
+      "text": "Bagaimana cara mengubah data mahasiswa melalui SIAKAD?",
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",

@@ -12,7 +12,7 @@ Last updated: 2026-12-15.
 - Working tree: clean at the time of writing.
 - Commits are not pushed to `origin/main` yet. Run
   `git log --oneline origin/main..HEAD` for the current list. At the time of
-  writing the commits were (plus the commit that added this file):
+  writing the unpushed series started with:
 
 ```
 9bf75bb docs: simpan keputusan review batch-001 dan batch-002 di git
@@ -35,7 +35,7 @@ irreplaceable. See "Hard rules" below.
 | Batch | Decided | By source | Validated | Locked | Grounding | Needs attention |
 |---|---|---|---|---|---|---|
 | batch-001 | 80/80 | Gen 71, R1 9 | yes | yes (default) | grounded 67, no_knowledge_match 3, by_design 10 | 12 |
-| batch-002 | 80/80 | Gen 76, R2 4 | no | no | grounded 67, label_not_in_routing 3, by_design 10 | 11 |
+| batch-002 | 80/80 | Gen 76, R2 4 | no | no | grounded 70, by_design 10 | 10 |
 
 Notes:
 
@@ -46,9 +46,19 @@ Notes:
   8 newer decisions; that is expected, not data loss.
 - `batch-002` stores everything in `reviews/board-decisions.json` plus the
   readable `reviews/board.md`.
-- The three remaining `label_not_in_routing` items in batch-002 are 109, 113,
-  and 120. They were deliberately left for the researcher to decide whether the
-  label or the knowledge is the one to adjust.
+- On 2026-12-15 the researcher's decisions for batch-002 were applied to
+  `data.json`: 109 moved to `layanan-kampus`, 113 was rewritten as an RPL
+  question under `akademik`, 120 moved to `calon-mahasiswa` with confusable
+  `program-studi`, and 145 and 148 were rewritten. All 70 non-out-of-scope
+  items are now grounded; no `label_not_in_routing` items remain.
+- The reviewed label composition of batch-002 is pinned per batch in
+  `scripts/validate-training-v1-batch.ts`: profil-institusi 9, program-studi
+  8, calon-mahasiswa 11, akademik 11, layanan-kampus 11, kehidupan-kampus 10,
+  informasi-institusi 10, luar-topik 10. Global groups remain 56 in-scope,
+  8 out-of-scope, and 16 hard-negative.
+- `reviews/board-decisions.json` reflects the final applied fields for 109 and
+  113, and keeps the researcher's notes intact. `reviews/knowledge-coverage.*`
+  and `reviews/board.md` were refreshed to match the applied data.
 - Lock state for a validated batch lives in `reviews/board-access.json`, which
   is gitignored. No file means locked.
 
@@ -113,6 +123,31 @@ Current corpus: 75 documents, 9 topic folders, 7 routing labels. Routing label
 counts after the change: layanan-kampus 21, akademik 15, program-studi 15,
 calon-mahasiswa 13, informasi-institusi 12, profil-institusi 12,
 kehidupan-kampus 10.
+
+Note: the RPL question in item 113 is grounded with label `akademik` through
+`akademik-jalur-program`; that knowledge is routed to `akademik` and
+`calon-mahasiswa`.
+
+### Review decisions applied (2026-12-15)
+
+After the researcher finished the board notes, the decisions were applied to
+`data/training-v1/batch-002/data.json`:
+
+- 109: label `profil-institusi` -> `layanan-kampus`.
+- 113: text rewritten to "Apakah pengalaman kerja bisa diakui sebagai capaian
+  pembelajaran lewat RPL di Polinema?" and label `program-studi` -> `akademik`.
+  The answer is in `knowledge/akademik/jalur-program.json`, whose
+  `routingTopics` include `akademik`.
+- 120: label `program-studi` -> `calon-mahasiswa`, confusable `calon-mahasiswa`
+  -> `program-studi`.
+- 145 and 148: text rewritten according to reviewer R2 (SKLA and PDM via
+  SIAKAD), both still answered by their existing knowledge.
+
+`data.json` now records the applied changes under `meta.human_review_applied`
+and the stale review metadata (`reviewed_by`, `llm_review_type`,
+`llm_review_artifacts`, `review_note`) was corrected. Coverage became 57
+covered, 13 partial, 0 gap, 10 by-design. A pre-apply snapshot lives at
+`~/.local/share/hello-polinema-backups/apply-batch2-20261215-150532`.
 
 ## Where the knowledge is written down
 
@@ -179,15 +214,19 @@ These come from the researcher and from `AGENTS.md`:
 
 - `~/.local/share/hello-polinema-backups/` holds durable copies taken at the
   end of the review sessions.
+- `~/.local/share/hello-polinema-backups/apply-batch2-20261215-150532` holds
+  batch-002 `data.json` and `reviews/` before applying the review decisions.
 - `reviews/backups/` inside each batch holds rolling backups the app writes
   before each save.
 - `/tmp/opencode/safety/` may hold older snapshots but `/tmp` can be cleared.
 
 ## Open items
 
-- Push the 7 commits: needs separate approval.
-- Items 109, 113, 120 in batch-002 still show "Bukti dari label lain". Decide
-  whether to adjust the label or the knowledge routing for each.
+- Push the unpushed commits: needs separate approval.
+- Batch-002 in `data.json` is still `candidate_pending_quality_review` with
+  `validated_by_human: false`. The researcher has completed all 80 decisions,
+  but per-item provenance is not filled and the batch is not marked reviewed
+  yet.
 - No official ULT Polinema knowledge source yet.
 - No independent cross-family review yet. batch-001 has a cross-variant GPT
   reviewer from the generator's own GPT family. batch-002 has a same-model
