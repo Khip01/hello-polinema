@@ -7,6 +7,16 @@ prototype, not an official institutional service.
 Do not change the research architecture, add RAG, add an agent framework, add
 user login, or add a chatbot UI without explicit researcher approval.
 
+## Read first
+
+- `docs/working-state.md`: current branch, commits, review data state,
+  verification commands, backups, and open items. Start here after a context
+  compaction.
+- `docs/ui-design-playbook.md`: design principles, research sources, measured
+  failures, and layout rationale for the review board.
+- `data/training-v1/README.md`: board endpoints, knowledge search behavior,
+  lock and unlock, and the legacy review format merge.
+
 ## Language policy
 
 The chatbot serves users in Bahasa Indonesia. Preserve Indonesian in:
@@ -335,8 +345,11 @@ Rules for the web app:
 - The board exposes read-only knowledge endpoints so the researcher can check a
   label against the corpus without leaving the item. They never write anything:
   `GET /v1/knowledge/meta`, `GET /v1/knowledge/search`, `GET /v1/knowledge/:id`.
-- A batch with `validated_by_human: true` is read only in the web app. Its
-  recorded decisions are shown, never rewritten.
+- A batch with `validated_by_human: true` is locked by default in the web app.
+  Its recorded decisions are shown and protected. The researcher can unlock it
+  explicitly from the board with a confirmation; that choice is stored in
+  `reviews/board-access.json`, never in `data.json`. When a locked batch is
+  edited, the app refuses with 409 and writes nothing.
 
 ### UI design knowledge
 

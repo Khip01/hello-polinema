@@ -278,10 +278,10 @@ dengan menjalankan pencarian memakai `search_keywords` tiap item dan
 memeriksa apakah `grounding.knowledge_ids` muncul di hasil. Artinya sekitar
 satu dari sembilan item akan menyesatkan tanpa bagian pinned.
 
-Yang lebih penting: lima dari delapan item itu berstatus `grounded`, artinya
+Yang lebih penting: tujuh dari delapan item itu berstatus `grounded`, artinya
 mesin menyatakan labelnya didukung knowledge, tetapi pencarian kata kunci
 tidak menemukan dokumen pendukungnya. Kalau peneliti hanya mengandalkan
-pencarian kata kunci, ia akan salah menyimpulkan bahwa lima item yang
+pencarian kata kunci, ia akan salah menyimpulkan bahwa tujuh item yang
 sebenarnya terdukung justru tidak terdukung. Ini alasan kuat mengapa bukti
 mesin harus dipisahkan dari hasil pencarian, bukan hanya diurutkan di atasnya.
 
@@ -573,11 +573,41 @@ Semua angka itu diukur, bukan diperkirakan:
 | 1024x768 | 45px | 369px |
 | 760x768 | 56px | 319px |
 
+## Kunci batch dan perlindungan data peneliti
+
+Batch yang sudah divalidasi manusia terkunci secara bawaan. Alasannya bukan
+teknis semata: batch-001 menyimpan keputusan dalam format lama `human.md` dan
+`human.json`, sedangkan board menulis `board-decisions.json`. Menulis tanpa
+perlindungan bisa menimpa catatan lama.
+
+Aturan yang dipakai sekarang:
+
+- Terkunci bawaan, dengan tombol "Buka kunci" dan konfirmasi. Peneliti yang
+  memutuskan, bukan aplikasi.
+- Status kunci disimpan di `reviews/board-access.json`, bukan di `data.json`,
+  supaya metadata dataset tidak ditulis ulang oleh aplikasi.
+- Selama terkunci, server menolak perubahan dengan 409 dan tidak menulis apa
+  pun. Klik sumber hanya memunculkan pesan, progres tidak berubah.
+- Kalau batch dengan format lama mulai ditulis, kedua format digabung: yang
+  baru menang per item, yang lama mengisi sisanya. Tanpa penggabungan ini, satu
+  klik saja akan membuat 72 keputusan lama hilang dari layar.
+
+Ada pula pelajaran tentang data kerja peneliti yang lebih umum. Sempat terjadi
+progress review hilang karena tes agen menghapus `board-decisions.json` dan
+`backups/` untuk mendapatkan keadaan bersih. Itu salah. Data kerja peneliti
+tidak boleh dihapus, dipotong, atau direset, termasuk untuk tes. Sebelum skrip
+yang bisa menulis, snapshot dulu ke luar repo dan bandingkan checksum
+sesudahnya. Kalau reset terasa perlu, tanya dulu.
+
 ## Batasan yang tidak boleh dilanggar
 
 - Server hanya mendengarkan di `127.0.0.1`.
 - Aplikasi hanya menulis di dalam folder `reviews/`, tidak pernah ke
   `data.json`.
-- Batch yang sudah divalidasi manusia bersifat baca saja.
+- Batch yang sudah divalidasi manusia terkunci secara bawaan dan hanya bisa
+  dibuka oleh peneliti lewat tombol buka kunci.
 - Tidak ada aksi massal yang menyetujui banyak item sekaligus.
 - Setiap keputusan manusia dapat dilacak ke item, sumber, dan catatan.
+- Berkas review peneliti tidak boleh dihapus, dipotong, atau direset, termasuk
+  `board-decisions.json`, `board.md`, `human.json`, `human.md`, `backups/`,
+  dan `board-access.json`.
