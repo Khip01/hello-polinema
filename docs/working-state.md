@@ -10,7 +10,9 @@ Last updated: 2026-12-15.
 - Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
 - Branch: `feat/training-review-board-ui`
 - Working tree: clean at the time of writing.
-- 7 commits are **not pushed** to `origin/main`.
+- Commits are not pushed to `origin/main` yet. Run
+  `git log --oneline origin/main..HEAD` for the current list. At the time of
+  writing the commits were (plus the commit that added this file):
 
 ```
 9bf75bb docs: simpan keputusan review batch-001 dan batch-002 di git
