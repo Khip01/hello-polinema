@@ -50,13 +50,13 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 
 | Sumber | Item | terima | tulis ulang | ubah label | ubah group | hapus | tandai outlier |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Dukungan knowledge | 80 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dukungan knowledge | 80 | 0 | 0 | 0 | 0 | 0 | 10 |
 
 | Pemeriksaan | Hasil |
 |---|---|
 | Item sudah diputuskan | 80 dari 80 |
 | Item belum diputuskan | 0 |
-| Item perlu perhatian | 0 |
+| Item perlu perhatian | 10 |
 
 ## Daftar review
 >

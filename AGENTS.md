@@ -460,8 +460,9 @@ The following numbers are exploratory records, not final claims:
   passes, but formal freezing still requires researcher approval.
 - Batch-001 coverage was recorded as 58 `covered`, 12 `partial`, and 0 `gap`,
   with 10 by-design off-topic items.
-- Batch-002 coverage was recorded as 56 `covered`, 14 `partial`, and 0 `gap`,
-  with 10 by-design off-topic items.
+- Batch-002 coverage was recorded as 57 `covered`, 13 `partial`, and 0 `gap`,
+  with 10 by-design off-topic items, after the researcher decisions of
+  2026-12-15 were applied to `data.json`.
 - Baseline Laya probes recorded 43/80 for batch-001 and 28/80 for batch-002.
 - The initial taxonomy-v1 baseline recorded 13/32, or 40.6%, for `laya-base`.
 - The first pilot batch recorded 8/16 in an exploratory evaluation.
@@ -475,10 +476,17 @@ the initial taxonomy-v1 baseline directly with the historical five-label
 result. Expand and review the dataset, freeze the taxonomy and criteria, and
 use an independent test set before making a final claim.
 
-No training dataset is frozen. Batch-001 needs reconciliation of changed
-review rows and per-item provenance. Batch-002 still needs human review and
-independent review. Training and threshold selection are not approved
-decisions.
+No training dataset is frozen. Both batches are fully decided by the
+researcher, but per-item provenance is still missing on all 160 candidate
+items, and batch-002 has no independent cross-family review. Training and
+threshold selection are not approved decisions.
+
+The researcher plans seven more generation rounds after batch-002, aiming for
+about 720 candidate items in total. That is a plan, not a fixed composition:
+label counts may differ per batch when the review decisions and the knowledge
+routing require it, and the combined pool is what has to stay reasonably even.
+Do not force a batch back to an even per-label split by relabeling items that
+are already correct.
 
 ## ONNX export and dependency rules
 
