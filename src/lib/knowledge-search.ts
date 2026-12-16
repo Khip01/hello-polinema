@@ -11,6 +11,21 @@
 
 import { getAllKnowledge, type KnowledgeItem } from "./knowledge.ts";
 
+/** Question words are useful evidence for highlighting and matching. */
+const QUESTION_WORDS = new Set([
+  "apa",
+  "apakah",
+  "adakah",
+  "siapa",
+  "mana",
+  "dimana",
+  "kapan",
+  "berapa",
+  "mengapa",
+  "kenapa",
+  "bagaimana",
+]);
+
 /** Indonesian function words that carry no search signal. */
 const STOPWORDS = new Set([
   "ada",
@@ -115,7 +130,7 @@ const STOPWORDS = new Set([
  * Split text into searchable tokens.
  * Keeps numbers and hyphenated terms; drops very short noise.
  */
-export function tokenize(text: string): string[] {
+export function tokenize(text: string, includeQuestionWords = false): string[] {
   const raw = text
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s-]/gu, " ")
@@ -126,7 +141,7 @@ export function tokenize(text: string): string[] {
   const seen = new Set<string>();
   const tokens: string[] = [];
   for (const token of raw) {
-    if (STOPWORDS.has(token)) continue;
+    if (STOPWORDS.has(token) && !(includeQuestionWords && QUESTION_WORDS.has(token))) continue;
     if (seen.has(token)) continue;
     seen.add(token);
     tokens.push(token);
@@ -181,6 +196,37 @@ export function keywordsFromQuestion(text: string, limit = 6): string[] {
     .map((token, index) => ({ token, index, frequency: df.get(token) ?? 0 }))
     .sort((a, b) => a.frequency - b.frequency || b.token.length - a.token.length || a.index - b.index)
     .slice(0, limit)
+    .map((entry) => entry.token);
+}
+
+/**
+ * Every meaningful word of a question, for highlighting.
+ *
+ * Search keywords are deliberately narrow: they drop question words and keep
+ * only the rarest tokens, otherwise a search for "siapa" matches almost every
+ * document. Highlighting needs the opposite: the researcher wants to see
+ * every part of the question inside the answer, question words included,
+ * because those words mark what the answer has to supply.
+ */
+export function highlightKeywordsFromQuestion(text: string): string[] {
+  const raw = text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, " ")
+    .split(/\s+/)
+    .map((token) => token.replace(/^-+|-+$/g, ""))
+    .filter((token) => token.length >= 3);
+
+  const seen = new Set<string>();
+  const tokens: string[] = [];
+  for (const token of raw) {
+    if (seen.has(token)) continue;
+    if (!QUESTION_WORDS.has(token) && STOPWORDS.has(token)) continue;
+    seen.add(token);
+    tokens.push(token);
+  }
+  return tokens
+    .map((token, index) => ({ token, index }))
+    .sort((a, b) => b.token.length - a.token.length || a.index - b.index)
     .map((entry) => entry.token);
 }
 
@@ -303,6 +349,45 @@ function makeSnippet(
   return `${lead}${text.slice(start, end)}${tail}`;
 }
 
+/**
+ * Every query token that appears anywhere in one document.
+ *
+ * Ranking uses `scoreDocument`, which rejects a document when a strict search
+ * needs every token and one is missing. That rejection throws the whole match
+ * list away, so a document that does contain one of the tokens would be shown
+ * as "no keyword matched" and nothing would be highlighted. This function
+ * answers the narrower question the UI needs: which tokens are in this text.
+ */
+function tokensPresentIn(item: KnowledgeItem, tokens: string[]): string[] {
+  if (tokens.length === 0) return [];
+  const haystack = [
+    item.id,
+    item.title,
+    item.summary ?? "",
+    item.content,
+    item.tags.join(" "),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return tokens.filter((token) => haystack.includes(token.toLowerCase()));
+}
+
+/**
+ * Strict search must be satisfied by the content words.
+ *
+ * Question words such as "siapa" or "berapa" are kept in the token list so
+ * they can be highlighted in the answer, but they appear in nearly every
+ * document. Requiring them would reject every document or relax the whole
+ * search, which returns most of the corpus and hides the knowledge that
+ * actually answers the question. A strict match therefore has to contain
+ * every content word, and question words stay optional.
+ */
+function coversAllContentTokens(tokens: string[], matched: string[]): boolean {
+  const contentTokens = tokens.filter((token) => !QUESTION_WORDS.has(token));
+  if (contentTokens.length === 0) return matched.length > 0;
+  return contentTokens.every((token) => matched.includes(token));
+}
+
 function scoreDocument(
   item: KnowledgeItem,
   tokens: string[],
@@ -352,7 +437,7 @@ function scoreDocument(
   }
 
   if (matched.length === 0) return null;
-  if (requireAll && matched.length !== tokens.length) return null;
+  if (requireAll && !coversAllContentTokens(tokens, matched)) return null;
 
   // A document that covers every token beats one that covers a single token,
   // even when the single token appears many times.
@@ -379,7 +464,7 @@ export function searchKnowledge(options: {
 }): KnowledgeSearchResult {
   const { query, routing = [], topic = "", ids = [], pin = [] } = options;
   const limit = options.limit ?? 40;
-  const tokens = tokenize(query);
+  const tokens = tokenize(query, true);
 
   const all = getAllKnowledge();
 
@@ -456,10 +541,17 @@ export function searchKnowledge(options: {
       const item = scoped.find((candidate) => candidate.id === id);
       if (!item) return null;
       const rankedEntry = ranked.find((entry) => entry.item.id === id);
+      // A pinned document is shown even when strict ranking rejected it, so
+      // the match list cannot come from ranking. Recount it against the whole
+      // document, otherwise the UI claims "no keyword matched" for a
+      // document that plainly contains one of the words.
+      const matched = rankedEntry?.matched?.length
+        ? rankedEntry.matched
+        : tokensPresentIn(item, tokens);
       return toHit(
         item,
         rankedEntry?.score ?? 0,
-        rankedEntry?.matched ?? [],
+        matched,
         rankedEntry?.fields ?? [],
         tokens,
       );

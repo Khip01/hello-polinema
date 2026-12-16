@@ -106,6 +106,26 @@ Tampilan panel knowledge:
   kedua format digabung: keputusan baru menang per item, keputusan lama
   mengisi sisanya. Keputusan lama tidak pernah hilang.
 
+Tampilan mode data:
+
+- Mode data menampilkan isi final `data.json` per batch dan tidak bisa
+  mengubah apa pun.
+- Kata dari pertanyaan disorot di dalam knowledge. Setiap kata punya
+  warnanya sendiri, dan badge kata memakai warna yang sama, jadi keduanya
+  mudah dicocokkan.
+- Setiap kata di pertanyaan bisa diklik untuk menyalakan atau mematikan
+  sorotannya. Sorotan yang dimatikan hilang dari knowledge tapi tetap
+  kelihatan di pertanyaan.
+- Knowledge yang sedang dibaca ditandai di daftar, dan tombol bukanya
+  diganti menjadi label "Sedang dibuka".
+- Tiga nama yang mirip diberi label eksplisit: routing label item, id
+  knowledge, dan topic knowledge.
+- Kotak "Cari di dalam knowledge ini" menyorot realtime tanpa kehilangan
+  fokus. Enter menyimpan frasa yang diketik, termasuk yang mengandung spasi,
+  sebagai sorotan tersendiri. Sorotan tersimpan ada di localStorage per batch
+  dan per item, bisa dimatikan dan dihapus, dan warnanya berbeda dari sorotan
+  kata pertanyaan.
+
 `collect` hanya mencetak apa yang akan berubah. `data.json` tidak diubah
 skrip mana pun tanpa persetujuan peneliti per item.
 

@@ -32,6 +32,13 @@ const state = {
   readiness: [],
   dataPreviewId: null,
   dataPreviewDoc: null,
+  /** Kata yang sengaja dimatikan peneliti, keyed by item id. */
+  dataMuted: new Map(),
+  /** Kata yang dicari peneliti di dalam knowledge yang sedang dibaca. */
+  dataSearch: "",
+  dataSearchHits: 0,
+  /** Sorotan tambahan yang disimpan di localStorage, per batch dan item. */
+  dataSavedHighlights: new Map(),
 };
 
 /** Mode yang diminta setelah reload, dicek lagi setelah readiness dimuat. */
@@ -143,7 +150,7 @@ async function load() {
     const empty = el("empty-state");
     empty.hidden = false;
     el("empty-detail").textContent =
-      `Gagal memuat board. ${error instanceof Error ? error.message : String(error)}`;
+      `Gagal memuat board. ${describeFetchError(error)}`;
   }
 }
 
@@ -181,6 +188,9 @@ async function switchBatch(batch) {
   state.noteDrafts.clear();
   state.lastUndo = null;
   state.readOnly = false;
+  state.dataMuted.clear();
+  state.dataSearch = "";
+  state.dataSearchHits = 0;
   closeKnowledge(false);
   el("search-input").value = "";
   el("filter-group").value = "";
@@ -562,12 +572,23 @@ function renderDataQueue() {
       state.finalId = item.id;
       state.dataPreviewId = null;
       state.dataPreviewDoc = null;
+      state.dataSearch = "";
+      state.dataSearchHits = 0;
       render();
       showFirstKnowledge(item);
     });
     li.appendChild(button);
     list.appendChild(li);
   });
+
+  // Antrean harus ikut item yang sedang dibaca. Tanpa ini, pindah item
+  // hanya mengganti isi panggung, tapi item aktif di daftar tetap di
+  // tempat yang sama, jadi user tidak tahu item mana yang sedang dibaca.
+  const currentRow = list.querySelector(".queue-row.is-current");
+  if (currentRow) {
+    const rowTop = currentRow.offsetTop;
+    list.scrollTop = Math.max(0, rowTop - list.clientHeight / 2 + currentRow.clientHeight / 2);
+  }
 }
 
 function counts() {
@@ -1282,6 +1303,7 @@ function applyTheme(theme) {
 }
 
 function restorePreferences() {
+  restoreDataHighlights();
   const theme = localStorage.getItem("board-theme");
   if (theme === "dark" || theme === "light") {
     applyTheme(theme);
@@ -1359,23 +1381,94 @@ const KN_STOPWORDS = new Set([
   "sih", "toko",
 ]);
 
+/**
+ * Kata tanya yang tetap dipakai sebagai kata kunci.
+ *
+ * Ini kata yang menandai apa yang sebenarnya ditanyakan. Di knowledge
+ * mereka justru muncul di bagian yang menjawab, jadi membuangnya membuat
+ * sorotan kehilangan arah. "Siapa-well" directing ke nama orang,
+ * "berapa" ke angka, "dimana" ke lokasi.
+ */
+const KN_QUESTION_WORDS = new Set([
+  "apa", "apakah", "adakah", "siapa", "mana", "dimana", "kapan",
+  "berapa", "mengapa", "kenapa", "bagaimana", "ke mana",
+]);
+
+/**
+ * Warna highlight per kata kunci.
+ *
+ * Setiap kata kunci punya warna sendiri supaya dua highlight tidak pernah
+ * tercampur. Warna sebuah kata tidak berubah antar dokumen, jadi "polinema"
+ * yang disorot di satu knowledge disorot warna sama di knowledge lain.
+ *
+ * Urutan warna ditentukan oleh urutan kata kunci, bukan urutan kemunculan di
+ * teks. Jadi daftar kata yang sama selalu menghasilkan warna yang sama,
+ * walupun teksnya berbeda.
+ */
+/* Urutan warna mengikuti palet yang diukur di ruang OKLCH.
+   Isian pucat hanya backing, pembeda utama ada di garis bawah yang
+   jenuh. Jarak minimum antara dua slot yang bersebelahan 0,29, jadi
+   dua kata yang sering muncul berdampingan tidak pernah tercampur. */
+const KN_HL_COLORS = ["teal", "pink", "green", "red", "blue", "orange", "violet", "lime"];
+
+/* Sorotan tersimpan memakai palet solid sendiri.
+   Setiap frasa tersimpan punya warna sendiri, jadi dua frasa tidak
+   pernah tercampur. Bentuknya blok solid, jadi berbeda dari kata
+   pertanyaan yang isiannya pucat. */
+const DATA_SAVED_HL_COLORS = ["sv-teal", "sv-red", "sv-green", "sv-blue", "sv-lime", "sv-pink"];
+
+/**
+ * Pasangan kata kunci dan indeks warnanya.
+ *
+ * Indeks warna ditentukan dari urutan kata kunci di panel, jadi warna kata
+ * pertama selalu sama. Kata yang tidak ada di daftar tetap dapat warna,
+ * hanya dilewati dalam urutan.
+ */
+function knColorMap(keywords) {
+  const map = new Map();
+  const list = (keywords ?? []).filter(Boolean);
+  list.forEach((keyword, index) => {
+    if (map.has(keyword)) return;
+    map.set(keyword, KN_HL_COLORS[index % KN_HL_COLORS.length]);
+  });
+  return map;
+}
+
+/**
+ * Frasa untuk disorot, lengkap dengan warnanya.
+ *
+ * Warna mengikuti urutan daftar, jadi warna sebuah frasa tidak bergeser
+ * walupun teksnya berbeda. `search` dipakai untuk frasa yang dicari peneliti
+ * sendiri, supaya tidak pernah bertabrakan dengan warna kata kunci.
+ */
+function knPhrases(words, colors = null) {
+  const list = [...new Set((words ?? []).map((word) => String(word).trim()).filter(Boolean))];
+  return list.map((word, index) => ({
+    word,
+    color: colors?.get(word.toLowerCase()) ?? knColorAt(index),
+  }));
+}
+
+/** Warna untuk satu frasa, dipakai saat frasa itu ditambahkan ke daftar. */
+function knColorAt(index) {
+  return KN_HL_COLORS[index % KN_HL_COLORS.length];
+}
+
 function knKeywordsFor(item) {
-  if (Array.isArray(item.search_keywords) && item.search_keywords.length > 0) {
-    return [...new Set(item.search_keywords.map((value) => String(value).trim().toLowerCase()).filter(Boolean))];
-  }
-  const seen = new Set();
-  const tokens = [];
-  for (const raw of String(item.text).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").split(/\s+/)) {
-    const token = raw.replace(/^-+|-+$/g, "");
-    if (token.length < 3 || KN_STOPWORDS.has(token) || seen.has(token)) continue;
-    seen.add(token);
-    tokens.push(token);
-  }
-  return tokens
-    .map((token, index) => ({ token, index }))
-    .sort((a, b) => b.token.length - a.token.length || a.index - b.index)
-    .slice(0, 6)
-    .map((entry) => entry.token);
+  // Server sudah menghitung dua daftar berbeda. `search_keywords` sengaja
+  // sempit supaya pencarian tidak mengembalikan semua dokumen. Kalau daftar
+  // itu dipakai juga untuk menyorot, knowledge yang memuat kata penting
+  // justru terlihat "tidak cocok dengan kata kunci". Penyorotan memakai
+  // daftar lengkap, termasuk kata tanya, karena kata tanya menandai apa
+  // yang sebenarnya ditanyakan.
+  const highlight = item.highlight_keywords;
+  const derived = Array.isArray(highlight) && highlight.length > 0
+    ? [...new Set(highlight.map((value) => String(value).trim().toLowerCase()).filter(Boolean))]
+    : finalKeywordsFor(item);
+  if (derived.length > 0) return derived;
+  return Array.isArray(item.search_keywords)
+    ? [...new Set(item.search_keywords.map((value) => String(value).trim().toLowerCase()).filter(Boolean))]
+    : [];
 }
 
 function knItem() {
@@ -1493,11 +1586,18 @@ function renderKnAll(item) {
 function renderKnChips() {
   const wrap = el("kn-chips");
   const missing = new Set(kn.result?.missing_tokens ?? []);
+  const colors = knColorMap(kn.keywords);
   wrap.innerHTML = "";
   for (const keyword of kn.keywords) {
+    // Warna badge sama dengan warna highlight di teks, jadi user bisa
+    // mencocokkan kata di badge dengan sorotnya di knowledge.
+    const color = colors.get(keyword);
     const chip = document.createElement("span");
-    chip.className = `kn-kw-chip${missing.has(keyword) ? " is-missing" : ""}`;
-    chip.innerHTML = `<span>${escapeHtml(keyword)}</span>${missing.has(keyword) ? `<span class="kn-match-note" title="Kata ini tidak ada di knowledge mana pun">tidak ada di knowledge</span>` : ""}`;
+    chip.className = `kn-kw-chip${missing.has(keyword) ? " is-missing" : ""}${color ? ` is-${color}` : ""}`;
+    const swatch = color
+      ? `<span class="kn-kw-dot hl hl-${color}" aria-hidden="true"></span>`
+      : "";
+    chip.innerHTML = `${swatch}<span>${escapeHtml(keyword)}</span>${missing.has(keyword) ? `<span class="kn-match-note" title="Kata ini tidak ada di knowledge mana pun">tidak ada di knowledge</span>` : ""}`;
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "x";
@@ -1672,7 +1772,7 @@ async function runKnSearch() {
   } catch (error) {
     if (seq !== kn.seq) return;
     const statusBox = el("kn-status");
-    const message = `Gagal mencari knowledge. ${error instanceof Error ? error.message : String(error)}`;
+    const message = `Gagal mencari knowledge. ${describeFetchError(error)}`;
     statusBox.textContent = message;
     statusBox.title = message;
     el("kn-hits")?.querySelectorAll(".kn-hit").forEach((node) => node.remove());
@@ -1682,14 +1782,59 @@ async function runKnSearch() {
   }
 }
 
-function knHighlight(text, tokens) {
-  let html = escapeHtml(text);
-  const unique = [...new Set((tokens ?? []).filter(Boolean))].sort((a, b) => b.length - a.length);
-  if (unique.length === 0) return html;
-  for (const token of unique) {
-    const pattern = new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-    html = html.replace(pattern, (match) => `<mark>${match}</mark>`);
+/**
+ * Sorot kata kunci di dalam teks.
+ *
+ * Setiap frasa disorot dengan warnanya sendiri supaya dua highlight tidak
+ * tercampur jadi satu blok. Frasa boleh mengandung spasi, jadi "direktur
+ * poli" disorot sebagai satu kesatuan.
+ *
+ * `phrases` adalah daftar `{ word, color }`. Frasa yang tumpang tindih
+ * diselesaikan sekali untuk seluruh teks: frasa terpanjang menang, dan
+ * frasa yang mulai di dalam frasa lain dilewati. Tanpa itu, frasa kedua
+ * akan menimpa mark buatan frasa pertama dan hasilnya mark di dalam mark.
+ */
+function knHighlight(text, phrases) {
+  // Frasa yang tumpang tindih harus diselesaikan sekali untuk seluruh teks.
+  // Kalau tiap frasa diganti berurutan, frasa kedua akan menimpa mark yang
+  // dibuat frasa pertama dan hasilnya jadi mark di dalam mark.
+  const list = (phrases ?? [])
+    .filter((entry) => entry?.word)
+    .sort((a, b) => b.word.length - a.word.length);
+
+  if (list.length === 0) return escapeHtml(text);
+
+  const lower = text.toLowerCase();
+  const ranges = [];
+  for (const { word, color } of list) {
+    const needle = word.toLowerCase();
+    let at = lower.indexOf(needle);
+    while (at !== -1) {
+      ranges.push({ start: at, end: at + needle.length, color, order: ranges.length });
+      at = lower.indexOf(needle, at + needle.length);
+    }
   }
+  if (ranges.length === 0) return escapeHtml(text);
+
+  // Frasa terpanjang menang. Kalau dua frasa mulai di tempat yang sama,
+  // yang sudah diurutkan lebih dulu yang dipakai.
+  ranges.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start) || a.order - b.order);
+  const taken = [];
+  let cursor = 0;
+  for (const range of ranges) {
+    if (range.start < cursor) continue;
+    taken.push(range);
+    cursor = range.end;
+  }
+
+  let html = "";
+  let last = 0;
+  for (const range of taken) {
+    html += escapeHtml(text.slice(last, range.start));
+    html += `<mark class="hl hl-${range.color}">${escapeHtml(text.slice(range.start, range.end))}</mark>`;
+    last = range.end;
+  }
+  html += escapeHtml(text.slice(last));
   return html;
 }
 
@@ -1734,7 +1879,7 @@ function knHitCard(hit, index, used, isPinned = false) {
         ${slot ? `<span class="kn-slot-badge">Bandingan ${slot}</span>` : ""}
         ${!isPinned && matchText ? `<span class="kn-match-note" title="${escapeHtml(`${matchText}${hit.matched_tokens?.length ? `: ${hit.matched_tokens.join(", ")}` : ""}`)}">${escapeHtml(matchText)}</span>` : ""}
       </span>
-      <span class="kn-snippet">${knHighlight(hit.snippet || hit.summary || "", hit.matched_tokens)}</span>
+      <span class="kn-snippet">${knHighlight(hit.snippet || hit.summary || "", knPhrases(hit.matched_tokens, knColorMap(kn.keywords)))}</span>
       ${isPinned && matchText ? `<span class="kn-pinned-note">${escapeHtml(matchText)}</span>` : ""}
     </div>
     <div class="kn-hit-foot">
@@ -1948,11 +2093,29 @@ function knDocMetaHtml(doc, item) {
   </div>`;
 }
 
+/**
+ * Ringkasan memakai sorotan yang sama dengan isi penuh.
+ *
+ * Ringkasan sering memuat kata kunci yang sama dengan isi, jadi kalau
+ * ringkasan polos dan isi disorot, peneliti mencari kata itu di dua tempat
+ * dengan hasil yang berbeda.
+ */
+function knDocSummaryHtml(doc, phrases) {
+  const summary = doc.summary ?? "";
+  if (!summary) return "";
+  return `<p class="kn-doc-summary">${knHighlight(summary, phrases)}</p>`;
+}
+
 function knDocBodyHtml(doc) {
   const content = doc.content || doc.summary || doc.snippet || "";
-  const tokens = doc.matched_tokens?.length ? doc.matched_tokens : (kn.hitCache.get(doc.id)?.matched_tokens ?? []);
+  // Snippet memakai matched_tokens untuk menjelaskan hasil ranking. Pratinjau
+  // dokumen memakai seluruh daftar query, sama seperti mode Data, supaya
+  // keyword yang tidak masuk hasil strict tetap dapat diperiksa di isi penuh.
+  const tokens = kn.keywords;
+  const colors = knColorMap(kn.keywords);
+  const phrases = knPhrases(tokens, colors);
   const paragraphs = String(content).split(/\n{1,}/).filter((part) => part.trim());
-  return paragraphs.map((part) => `<p>${knHighlight(part.trim(), tokens)}</p>`).join("") || `<p>${knHighlight(content, tokens)}</p>`;
+  return paragraphs.map((part) => `<p>${knHighlight(part.trim(), phrases)}</p>`).join("") || `<p>${knHighlight(content, phrases)}</p>`;
 }
 
 function renderKnPreviewSide() {
@@ -1988,7 +2151,7 @@ function renderKnPreviewSide() {
               <h3>${escapeHtml(doc.title)}</h3>
               ${knDocMetaHtml(doc, item)}
               ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
-              ${doc.summary ? `<p class="kn-doc-summary">${escapeHtml(doc.summary)}</p>` : ""}
+              ${knDocSummaryHtml(doc, knPhrases(kn.keywords, knColorMap(kn.keywords)))}
               <div class="kn-doc-text">${knDocBodyHtml(doc)}</div>
               <div class="kn-doc-foot"><span>Id ${escapeHtml(doc.id)}${index === 0 ? " (bandingan A)" : " (bandingan B)"}</span>${doc.source ? `<span>Sumber: <a href="${escapeHtml(doc.source)}" target="_blank" rel="noreferrer">${escapeHtml(doc.source)}</a></span>` : ""}</div>
             </article>`).join("")}
@@ -2043,7 +2206,9 @@ function renderKnPreviewSide() {
     <h2>${escapeHtml(doc.title)}</h2>
     ${knDocMetaHtml(doc, item)}
     ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
-    ${doc.summary ? `<p class="kn-doc-summary">${escapeHtml(doc.summary)}</p>` : (hit?.snippet ? `<p class="kn-doc-summary">${knHighlight(hit.snippet, hit.matched_tokens)}</p>` : "")}
+    ${doc.summary
+      ? knDocSummaryHtml(doc, knPhrases(kn.keywords, knColorMap(kn.keywords)))
+      : (hit?.snippet ? `<p class="kn-doc-summary">${knHighlight(hit.snippet, knPhrases(hit.matched_tokens?.length ? hit.matched_tokens : kn.keywords, knColorMap(kn.keywords)))}</p>` : "")}
     <div class="kn-doc-text">${knDocBodyHtml(doc)}</div>
     <div class="kn-doc-foot">
       <span>Id ${escapeHtml(doc.id)}</span>
@@ -2658,6 +2823,8 @@ function resetFinalFilters() {
   if (label) label.value = "";
   state.dataPreviewId = null;
   state.dataPreviewDoc = null;
+  state.dataSearch = "";
+  state.dataSearchHits = 0;
 }
 
 function renderModeBand() {
@@ -2685,13 +2852,226 @@ function renderModeBand() {
   }
 }
 
+/* Sorotan mode data.
+
+   Ada tiga lapis sorotan:
+   1. Kata dari pertanyaan item, warnanya mengikuti urutan kata.
+   2. Frasa yang ditambahkan peneliti lewat Enter. Frasa ini bisa mengandung
+      spasi, misalnya "direktur poli", dan warnanya sendiri.
+   3. Teks yang sedang diketik di kotak cari. Warna ini sementara, karena
+      teks itu belum disimpan.
+
+   Lapis 1 dan 2 bisa dimatikan per item. Lapis 2 disimpan di localStorage
+   supaya tidak hilang saat halaman dimuat ulang. Lapis 3 tidak disimpan,
+   karena yang disimpan adalah frasa yang sudah di Enter. */
+
+const DATA_HL_STORE = "board-data-highlights";
+
+function dataHlKey(itemId) {
+  return `${state.batch}::${itemId}`;
+}
+
+/** Frasa tersimpan untuk satu item. Bentuknya `{ word, on }`. */
+function savedHighlightsFor(itemId) {
+  return state.dataSavedHighlights.get(dataHlKey(itemId)) ?? [];
+}
+
+function persistDataHighlights() {
+  try {
+    const plain = {};
+    for (const [key, value] of state.dataSavedHighlights) plain[key] = value;
+    localStorage.setItem(DATA_HL_STORE, JSON.stringify(plain));
+  } catch {
+    // localStorage penuh atau diblokir. Sorotan tetap berjalan untuk sesi ini.
+  }
+}
+
+function restoreDataHighlights() {
+  try {
+    const raw = localStorage.getItem(DATA_HL_STORE);
+    if (!raw) return;
+    const plain = JSON.parse(raw);
+    if (!plain || typeof plain !== "object") return;
+    for (const [key, value] of Object.entries(plain)) {
+      if (!Array.isArray(value)) continue;
+      const list = value
+        .filter((entry) => entry && typeof entry.word === "string" && entry.word.trim())
+        .map((entry) => ({ word: entry.word.trim(), on: entry.on !== false }));
+      if (list.length) state.dataSavedHighlights.set(key, list);
+    }
+  } catch {
+    // Data rusak di localStorage tidak boleh membuat board gagal dimuat.
+  }
+}
+
+function setSavedHighlights(itemId, list) {
+  if (list.length) state.dataSavedHighlights.set(dataHlKey(itemId), list);
+  else state.dataSavedHighlights.delete(dataHlKey(itemId));
+  persistDataHighlights();
+}
+
+/** Tambah satu frasa ke daftar sorotan item yang sedang dibaca. */
+function addDataHighlight(raw) {
+  const item = currentFinalItem();
+  const word = String(raw ?? "").trim();
+  if (!item || word.length < 2) return false;
+  const list = savedHighlightsFor(item.id);
+  const questionWords = finalKeywordsFor(item);
+  if (questionWords.some((entry) => entry.toLowerCase() === word.toLowerCase())) {
+    showToast(`"${word}" sudah ada sebagai kata dari pertanyaan.`);
+    return false;
+  }
+  if (list.some((entry) => entry.word.toLowerCase() === word.toLowerCase())) {
+    showToast(`"${word}" sudah ada di daftar sorot.`);
+    return false;
+  }
+  setSavedHighlights(item.id, [...list, { word, on: true }]);
+  return true;
+}
+
+function removeDataHighlight(word) {
+  const item = currentFinalItem();
+  if (!item) return;
+  const list = savedHighlightsFor(item.id).filter((entry) => entry.word !== word);
+  setSavedHighlights(item.id, list);
+}
+
+function toggleSavedHighlight(word) {
+  const item = currentFinalItem();
+  if (!item) return;
+  const list = savedHighlightsFor(item.id).map((entry) =>
+    entry.word === word ? { ...entry, on: !entry.on } : entry,
+  );
+  setSavedHighlights(item.id, list);
+}
+
+/**
+ * Semua frasa untuk satu item, lengkap dengan warna dan keadaan nyala.
+ *
+ * Warna kata pertanyaan dihitung dari urutan daftar, jadi warnanya tidak
+ * bergeser. Frasa tersimpan memakai palet cyan dan indigo, terpisah dari
+ * palet kata pertanyaan, jadi lapisan sorotan mudah dibedakan.
+ */
+function dataPhrasesFor(item) {
+  const muted = state.dataMuted.get(item?.id) ?? new Set();
+  const questionWords = finalKeywordsFor(item);
+  const colors = knColorMap(questionWords);
+  const phrases = [];
+  for (const word of questionWords) {
+    phrases.push({
+      word,
+      color: colors.get(word) ?? "blue",
+      on: !muted.has(word),
+      origin: "question",
+    });
+  }
+  const saved = savedHighlightsFor(item?.id);
+  saved.forEach((entry, index) => {
+    phrases.push({
+      word: entry.word,
+      color: DATA_SAVED_HL_COLORS[index % DATA_SAVED_HL_COLORS.length],
+      on: entry.on,
+      origin: "saved",
+    });
+  });
+  return phrases;
+}
+
+/** Frasa yang sedang menyala, siap disorot di dalam knowledge. */
+function activePhrasesFor(item) {
+  const list = [];
+  // Frasa yang sedang diketik ikut disorot supaya hasilnya terlihat
+  // langsung, walupun belum disimpan.
+  const typed = String(state.dataSearch ?? "").trim();
+  if (typed.length >= 2) list.push({ word: typed, color: "search", on: true, origin: "typing" });
+  list.push(...dataPhrasesFor(item).filter((entry) => entry.on));
+  return list;
+}
+
+/** Nyalakan atau matikan satu kata dari pertanyaan. */
+function toggleDataHighlight(word) {
+  const item = currentFinalItem();
+  if (!item) return;
+  if (!state.dataMuted.has(item.id)) state.dataMuted.set(item.id, new Set());
+  const muted = state.dataMuted.get(item.id);
+  if (muted.has(word)) muted.delete(word);
+  else muted.add(word);
+  renderDataPanel();
+}
+
+/**
+ * Pertanyaan dengan kata yang bisa diklik.
+ *
+ * Setiap kata penting jadi tombol. Klik menyalakan atau mematikan sorotan
+ * kata itu di knowledge. Warna sorotan mengikuti warna kata, jadi yang
+ * dinyalakan terlihat nyambung dengan badge di bawah.
+ */
+function finalQuestionHtml(item, phrases) {
+  const words = phrases.filter((entry) => entry.origin === "question");
+  if (words.length === 0) return escapeHtml(item.text);
+  const text = String(item.text);
+  const lower = text.toLowerCase();
+  const isWordCharacter = (character) => Boolean(character && /[\p{L}\p{N}]/u.test(character));
+  const ranges = [];
+  for (const entry of words) {
+    const needle = entry.word.toLowerCase();
+    let at = lower.indexOf(needle);
+    while (at !== -1) {
+      const before = text[at - 1];
+      const after = text[at + needle.length];
+      if (!isWordCharacter(before) && !isWordCharacter(after)) {
+        ranges.push({ start: at, end: at + needle.length, entry, order: ranges.length });
+      }
+      at = lower.indexOf(needle, at + needle.length);
+    }
+  }
+  ranges.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start) || a.order - b.order);
+  const taken = [];
+  let cursor = 0;
+  for (const range of ranges) {
+    if (range.start < cursor) continue;
+    taken.push(range);
+    cursor = range.end;
+  }
+  let html = "";
+  let last = 0;
+  for (const range of taken) {
+    const { entry } = range;
+    const cls = entry.on ? `qw is-on hl-${entry.color}` : "qw";
+    html += escapeHtml(text.slice(last, range.start));
+    html += `<button type="button" class="${cls}" data-word="${escapeHtml(entry.word)}" aria-pressed="${entry.on ? "true" : "false"}" title="${entry.on ? "Matikan sorotan" : "Nyalakan sorotan"} kata ini">${escapeHtml(text.slice(range.start, range.end))}</button>`;
+    last = range.end;
+  }
+  return html + escapeHtml(text.slice(last));
+}
+
+/** Daftar sorotan: kata pertanyaan plus frasa yang ditambahkan peneliti. */
+function dataHighlightBarHtml(phrases) {
+  if (phrases.length === 0) return "";
+  const chips = phrases
+    .map((entry) => {
+      const state = entry.on ? "nyala" : "mati";
+      const cls = entry.on ? `is-on hl-${entry.color}` : "";
+      const title = entry.origin === "question"
+        ? `Kata dari pertanyaan. Klik untuk ${entry.on ? "mematikan" : "menyalakan"}.`
+        : `Frasa tersimpan. Klik untuk ${entry.on ? "mematikan" : "menyalakan"}.`;
+      const remove = entry.origin === "saved"
+        ? `<button type="button" class="data-hl-remove" data-hl-remove="${escapeHtml(entry.word)}" aria-label="Hapus sorotan ${escapeHtml(entry.word)}" title="Hapus dari daftar sorot">x</button>`
+        : "";
+      return `<span class="data-hl-chip ${cls}" data-hl-state="${state}"><button type="button" class="data-hl-toggle" data-hl-toggle="${escapeHtml(entry.word)}" aria-pressed="${entry.on ? "true" : "false"}" title="${escapeHtml(title)}">${escapeHtml(entry.word)}</button>${remove}</span>`;
+    })
+    .join("");
+  return `<div class="data-hl-bar"><span class="data-hl-label">Sorot</span>${chips}</div>`;
+}
+
 function renderDataPanel() {
   const panel = el("data-panel");
   const item = currentFinalItem();
   panel.hidden = !isDataMode() || !item;
   if (panel.hidden) return;
 
-  el("data-text").textContent = item.text;
+  const phrases = dataPhrasesFor(item);
+  el("data-text").innerHTML = finalQuestionHtml(item, phrases);
 
   const facts = [
     ["Label", `<code>${escapeHtml(item.label)}</code>`],
@@ -2713,22 +3093,30 @@ function renderDataPanel() {
     .join("");
 
   const knowledgeBox = el("data-knowledge");
+  const highlightBar = dataHighlightBarHtml(phrases);
   if (item.knowledge_ids.length === 0) {
     knowledgeBox.innerHTML =
       `<p class="data-knowledge-title">Knowledge</p>` +
-      `<p class="data-kn-summary">Item ini memang tanpa knowledge, jadi tidak ada dokumen pendukung untuk ditampilkan.</p>`;
+      `<p class="data-kn-summary">Item ini memang tanpa knowledge, jadi tidak ada dokumen pendukung untuk ditampilkan.</p>` +
+      highlightBar;
   } else {
     knowledgeBox.innerHTML =
       `<p class="data-knowledge-title">Knowledge yang menjawab</p>` +
+      `<p class="data-kn-explainer">Routing label item: <code>${escapeHtml(item.label)}</code>. ID knowledge menunjuk dokumen. Topic menjelaskan isi dokumen. Routing knowledge menunjukkan label yang dapat memakai dokumen.</p>` +
+      highlightBar +
       `<ul class="data-kn-list">${item.knowledge_ids
         .map(
           (id, index) => `
-        <li class="data-kn-item${state.dataPreviewId === id ? " is-active" : ""}" data-kn-id="${escapeHtml(id)}">
+        <li class="data-kn-item${state.dataPreviewId === id ? " is-active" : ""}"${state.dataPreviewId === id ? ' aria-current="true"' : ""} data-kn-id="${escapeHtml(id)}">
           <div class="data-kn-head">
             <span class="data-kn-title">${escapeHtml(item.knowledge_titles[index] ?? id)}</span>
-            <span class="data-kn-id">${escapeHtml(id)}</span>
+            <span class="data-kn-topic">Topic: ${escapeHtml(item.knowledge_topics[index] ?? "-")}</span>
           </div>
-          <button type="button" class="data-kn-open" data-open-kn="${escapeHtml(id)}">Buka isinya</button>
+          <span class="data-kn-id">ID knowledge: ${escapeHtml(id)}</span>
+          <div class="data-kn-routing">${(item.knowledge_routing_topics[index] ?? []).map((route) => `<span>${escapeHtml(route)}</span>`).join("")}</div>
+          ${state.dataPreviewId === id
+            ? `<span class="data-kn-open-state">Sedang dibuka</span>`
+            : `<button type="button" class="data-kn-open" data-open-kn="${escapeHtml(id)}">Buka isinya</button>`}
         </li>`,
         )
         .join("")}</ul>`;
@@ -2736,6 +3124,33 @@ function renderDataPanel() {
       button.addEventListener("click", () => openFinalKnowledge(button.dataset.openKn));
     }
   }
+
+  // Kata di pertanyaan bisa diklik untuk menyalakan atau mematikan sorotannya
+  // di knowledge. Sorotan ikut berubah seketika.
+  for (const button of el("data-text").querySelectorAll("[data-word]")) {
+    button.addEventListener("click", () => toggleDataHighlight(button.dataset.word));
+  }
+  // Daftar sorotan: toggle menyalakan, x menghapus.
+  for (const button of knowledgeBox.querySelectorAll("[data-hl-toggle]")) {
+    button.addEventListener("click", () => {
+      const word = button.dataset.hlToggle;
+      const isQuestionWord = phrases.some((entry) => entry.origin === "question" && entry.word === word);
+      if (isQuestionWord) toggleDataHighlight(word);
+      else {
+        toggleSavedHighlight(word);
+        renderDataPanel();
+      }
+    });
+  }
+  for (const button of knowledgeBox.querySelectorAll("[data-hl-remove]")) {
+    button.addEventListener("click", () => {
+      removeDataHighlight(button.dataset.hlRemove);
+      renderDataPanel();
+    });
+  }
+
+  const savedInput = el("data-kn-search");
+  if (savedInput) savedInput.value = state.dataSearch;
 
   renderFinalPreview();
 }
@@ -2755,7 +3170,9 @@ async function showFirstKnowledge(item) {
     if (!response.ok) throw new Error(`Server menjawab ${response.status}`);
     state.dataPreviewId = id;
     state.dataPreviewDoc = await response.json();
-    renderFinalPreview();
+    // Daftar di kiri harus ikut menyala, jadi seluruh panel yang dirender
+    // ulang, bukan hanya pratinjau di kanan.
+    renderDataPanel();
   } catch {
     // A missing document is not worth a message. The list on the left still
     // shows the knowledge id.
@@ -2771,8 +3188,106 @@ async function openFinalKnowledge(id) {
     state.dataPreviewDoc = document_;
     renderDataPanel();
   } catch (error) {
-    showToast(`Gagal membuka knowledge. ${error instanceof Error ? error.message : String(error)}`);
+    showToast(`Gagal membuka knowledge. ${describeFetchError(error)}`);
   }
+}
+
+/**
+ * Jelaskan kegagalan jaringan dalam bahasa yang bisa ditindaklanjuti.
+ *
+ * "Failed to fetch" dari browser tidak berguna. Penyebab yang paling umum
+ * adalah server board sudah berhenti, jadi peneliti diberi tahu untuk
+ * menyalakannya lagi.
+ */
+function describeFetchError(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/failed to fetch|networkerror|load failed/i.test(message)) {
+    return "Server board tidak menjawab. Jalankan `npm run review:board` lalu muat ulang halaman.";
+  }
+  return message;
+}
+
+/**
+ * Kata kunci dari pertanyaan item, untuk menyorot jawaban di knowledge.
+ *
+ * Mode data tidak memanggil LLM untuk merangkum jawaban. Yang dibutuhkan
+ * peneliti adalah "di mana dalam knowledge ini jawabannya", dan penyoratan
+ * kata memberi itu secara langsung. Kalau ringkasan LLM salah, peneliti
+ * tetap harus membuka dokumen aslinya untuk memeriksa.
+ *
+ * Semua kata dari pertanyaan dipakai, bukan hanya beberapa. Kalau hanya
+ * sebagian, sorotan jadi tidak lengkap dan peneliti kehilangan kata yang
+ * sebenarnya menjawab. Kata tanya tetap dipakai karena menunjukkan jenis
+ * jawaban yang dicari, sedangkan kata umum lain tetap dibuang.
+ */
+function finalKeywordsFor(item) {
+  if (!item?.text) return [];
+  // Server sudah menghitung daftar lengkapnya, termasuk kata tanya. Pakai
+  // itu kalau ada, supaya mode data dan cek knowledge menyorot kata yang
+  // sama persis.
+  if (Array.isArray(item.highlight_keywords) && item.highlight_keywords.length > 0) {
+    return [...new Set(item.highlight_keywords.map((value) => String(value).trim().toLowerCase()).filter(Boolean))];
+  }
+  const seen = new Set();
+  const tokens = [];
+  for (const raw of String(item.text).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").split(/\s+/)) {
+    const token = raw.replace(/^-+|-+$/g, "");
+    if (token.length < 3 || seen.has(token)) continue;
+    // Kata tanya tetap dipakai karena menandai apa yang ditanyakan.
+    if (!KN_QUESTION_WORDS.has(token) && KN_STOPWORDS.has(token)) continue;
+    seen.add(token);
+    tokens.push(token);
+  }
+  // Urutan panjang dulu supaya "jalur masuk" disorot sebelum "jalur", dan
+  // supaya warna kata pertama tidak bergeser tergantung panjang pertanyaan.
+  return tokens
+    .map((token, index) => ({ token, index }))
+    .sort((a, b) => b.token.length - a.token.length || a.index - b.index)
+    .map((entry) => entry.token);
+}
+
+/**
+ * Cari kata di dalam knowledge yang sedang dibaca.
+ *
+ * Hasil pencarian disorot dengan warna sendiri, terpisah dari warna kata
+ * kunci dari pertanyaan. Jadi peneliti bisa punya dua lapis sorotan
+ * sekaligus: kata dari pertanyaan dan kata yang dia cari sendiri.
+ */
+function setDataSearch(value) {
+  state.dataSearch = value;
+  const doc = state.dataPreviewDoc;
+  const content = String(doc?.content ?? "").toLowerCase();
+  const phrase = value.trim().toLowerCase();
+  const hits = phrase.length < 2 ? 0 : (() => {
+    let count = 0;
+    let at = content.indexOf(phrase);
+    while (at !== -1) {
+      count += 1;
+      at = content.indexOf(phrase, at + phrase.length);
+    }
+    return count;
+  })();
+  state.dataSearchHits = hits;
+  // Jangan render ulang seluruh preview saat input berubah. Rendering ulang
+  // membuat elemen input baru dan browser kehilangan fokus setelah satu huruf.
+  updateFinalPreviewBody();
+}
+
+function updateFinalPreviewBody() {
+  const body = el("data-preview-body");
+  if (!body) return;
+  const doc = state.dataPreviewDoc;
+  const item = currentFinalItem();
+  if (!doc || !item) return;
+  const phrases = activePhrasesFor(item);
+  const content = String(doc.content ?? "");
+  body.innerHTML = content
+    .split(/\n{1,}/)
+    .filter((part) => part.trim())
+    .map((part) => `<p>${knHighlight(part.trim(), phrases)}</p>`)
+    .join("");
+  const hits = el("data-preview-hits");
+  if (hits) hits.textContent = state.dataSearchHits ? `${state.dataSearchHits} kemunculan` : "";
 }
 
 function renderFinalPreview() {
@@ -2789,15 +3304,89 @@ function renderFinalPreview() {
   preview.hidden = false;
   const meta = [];
   if (doc.topic) meta.push(`Topik: ${doc.topic}`);
-  if (doc.lastReviewed) meta.push(`Diperiksa: ${doc.lastReviewed}`);
-  if (doc.retrievedAt) meta.push(`Diambil: ${doc.retrievedAt}`);
+  const lastReviewed = doc.lastReviewed ?? doc.last_reviewed;
+  const retrievedAt = doc.retrievedAt ?? doc.retrieved_at;
+  const currentInfoWarning = doc.currentInfoWarning ?? doc.current_info_warning;
+  if (lastReviewed) meta.push(`Diperiksa: ${lastReviewed}`);
+  if (retrievedAt) meta.push(`Diambil: ${retrievedAt}`);
+
+  // Kata yang disorot diambil dari pertanyaan item, jadi yang menyala
+  // benar-benar bagian jawaban untuk pertanyaan itu. Kata yang dimatikan
+  // peneliti tidak ikut disorot.
+  const item = currentFinalItem();
+  const phrases = dataPhrasesFor(item);
+  const content = String(doc.content ?? "");
+  const lowerContent = content.toLowerCase();
+
+  // Kata yang dicari sendiri di dalam knowledge. Hasil pencarian juga
+  // disorot, jadi peneliti bisa menyorot kata dari pertanyaan sekaligus
+  // mencari kata lain di dokumen yang sama.
+  // Legenda hanya memuat kata yang benar-benar ada di dokumen. Kalau kata
+  // tidak muncul, legend akan membingungkan karena tidak ada sorot yang
+  // cocok.
+  const present = phrases.filter((entry) => entry.on && lowerContent.includes(entry.word.toLowerCase()));
+
+  const legend = present.length
+    ? `<div class="data-preview-legend">${present
+    .map(
+          (entry) =>
+            `<span class="data-preview-key"><span class="hl hl-${entry.color}">${escapeHtml(entry.word)}</span></span>`,
+        )
+        .join("")}</div>`
+    : "";
+
+  const searchBar = `
+    <div class="data-preview-search">
+      <input type="search" id="data-kn-search" placeholder="Cari di dalam knowledge ini" aria-label="Cari kata di dalam knowledge ini" autocomplete="off" value="${escapeHtml(state.dataSearch ?? "")}">
+      <span class="data-preview-hits" id="data-preview-hits">${state.dataSearchHits ? `${state.dataSearchHits} kemunculan` : ""}</span>
+      <button type="button" class="data-preview-add" id="data-kn-add"${String(state.dataSearch ?? "").trim().length < 2 ? " disabled" : ""}>Tambah sorot</button>
+    </div>`;
+
   preview.innerHTML = `
     <h3 class="data-preview-title">${escapeHtml(doc.title)}</h3>
     <div class="data-preview-meta">${meta.map((part) => `<span>${escapeHtml(part)}</span>`).join("")}</div>
-    <p class="data-preview-body">${escapeHtml(doc.content ?? "")}</p>
+    ${searchBar}
+    ${legend}
+    <div class="data-preview-body" id="data-preview-body"></div>
     <p class="data-preview-source">Sumber: ${escapeHtml(doc.source ?? "-")}${
-      doc.currentInfoWarning ? " <strong>(berubah-ubah, periksa lagi di sumber)</strong>" : ""
+      currentInfoWarning ? " <strong>(berubah-ubah, periksa lagi di sumber)</strong>" : ""
     }</p>`;
+
+  const searchInput = el("data-kn-search");
+  if (searchInput) {
+    searchInput.addEventListener("input", (event) => {
+      setDataSearch(event.target.value);
+      const add = el("data-kn-add");
+      if (add) add.disabled = String(event.target.value).trim().length < 2;
+    });
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      if (addDataHighlight(searchInput.value)) {
+        searchInput.value = "";
+        state.dataSearch = "";
+        state.dataSearchHits = 0;
+        renderDataPanel();
+        el("data-kn-search")?.focus({ preventScroll: true });
+      }
+    });
+  }
+  const addButton = el("data-kn-add");
+  if (addButton) {
+    addButton.addEventListener("click", () => {
+      const input = el("data-kn-search");
+      if (input?.value && addDataHighlight(input.value)) {
+        input.value = "";
+        state.dataSearch = "";
+        state.dataSearchHits = 0;
+        renderDataPanel();
+        el("data-kn-search")?.focus({ preventScroll: true });
+      }
+    });
+  }
+  // Isi body setelah input dan daftar sorotan dibuat, supaya pencarian
+  // realtime memakai DOM yang sudah stabil.
+  updateFinalPreviewBody();
 }
 
 function goFinalRelative(delta) {
@@ -2808,6 +3397,8 @@ function goFinalRelative(delta) {
   state.finalId = currentFinalItem()?.id ?? null;
   state.dataPreviewId = null;
   state.dataPreviewDoc = null;
+  state.dataSearch = "";
+  state.dataSearchHits = 0;
   render();
   showFirstKnowledge(currentFinalItem());
 }
@@ -2817,6 +3408,10 @@ function setFinalSearch(value) {
   state.finalVisible = finalVisibleItems();
   state.finalIndex = state.finalVisible.length > 0 ? 0 : -1;
   state.finalId = currentFinalItem()?.id ?? null;
+  state.dataPreviewId = null;
+  state.dataPreviewDoc = null;
+  state.dataSearch = "";
+  state.dataSearchHits = 0;
   render();
 }
 
@@ -2825,6 +3420,10 @@ function setFinalLabel(value) {
   state.finalVisible = finalVisibleItems();
   state.finalIndex = state.finalVisible.length > 0 ? 0 : -1;
   state.finalId = currentFinalItem()?.id ?? null;
+  state.dataPreviewId = null;
+  state.dataPreviewDoc = null;
+  state.dataSearch = "";
+  state.dataSearchHits = 0;
   render();
 }
 

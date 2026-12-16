@@ -662,6 +662,149 @@ metadata item Review terpotong jadi hanya setengah terbaca. Pusatan diganti
 margin otomatis pada anak pertama, yang aman saat ruangnya mepet. Ini
 tidak terlihat di 1280px, jadi harus diuji di lebar terkecil.
 
+**Daftar harus ikut ke item yang sedang dibaca.** Mode review sudah
+menggulir antrean ke item aktif, mode data tidak. Akibatnya perpindahan item
+hanya mengganti isi panggung, tapi sorotan di daftar tetap di tempat yang
+sama, jadi peneliti tidak tahu item mana yang sedang dibaca. Aturan
+gulirnya harus sama di semua mode, dan diuji dengan lompat jauh, bukan
+hanya satu langkah panah.
+
+**Highlight per kata perlu warna per kata.** Kalau semua kata yang cocok
+disorot dengan warna yang sama, dua kata yang berbeda jadi satu blok
+warna dan tidak bisa dibedakan. Enam warna dipakai, dirotasi menurut urutan
+kata kunci. Warnanya ditentukan dari daftar kata, bukan dari kemunculan di
+teks, jadi satu kata punya warna yang sama di semua dokumen.
+
+**Badge kata kunci dan sorotan di teks harus warna sama.** Kalau tidak,
+peneliti harus mencari warna yang cocok sendiri. Badge memakai warna yang
+sama dengan sorot kata itu, plus titik warna kecil sebagai penanda tambahan
+supaya tetap terbaca kalau warnanya nyaris tidak terlihat.
+
+**Legenda hanya memuat kata yang benar-benar ada.** Kalau legenda
+menampilkan kata yang tidak muncul di dokumen, peneliti akan mencari
+sorotan yang tidak ada. Legenda yang lebih pendek tapi cocok lebih berguna
+daripada yang lengkap tapi menyesatkan.
+
+**Sorotan kata lebih baik daripada ringkasan LLM untuk panel baca.** Mode
+data menampilkan isi akhir yang sudah diputuskan. Yang dibutuhkan peneliti
+adalah "di mana dalam knowledge ini jawabannya". Sorotan kata menjawab itu
+secara langsung, tanpa menambah latensi dan biaya agentic per item. Kalau
+ringkasan LLM salah, peneliti tetap harus membuka dokumen aslinya untuk
+memeriksa. Sorotan tidak pernah salah.
+
+**Semua kata dari pertanyaan dipakai, bukan beberapa saja.** Versi pertama
+membatasi enam kata dan membuang kata tanya. Akibatnya pertanyaan "Polinema
+dipimpin oleh siapa?" cuma menyorot "polinema", padahal "dipimpin" dan
+"siapa" justru arahkan ke jawabannya. Batasinya dihapus, dan kata tanya
+tidak lagi dibuang sebagai kata umum.
+
+**Kata tanya bukan kata umum.** Kata seperti "siapa", "berapa", "dimana",
+dan "kapan" menandai apa yang sebenarnya ditanyakan. Di knowledge mereka
+muncul di bagian yang menjawab, jadi membuangnya membuat sorotan kehilangan
+arah. Kata umum lain seperti "oleh" dan "yang" tetap dibuang, karena mereka
+muncul di mana-mana dan tidak membedakan.
+
+**Sorotan harus bisa dimatikan oleh peneliti.** Setiap kata di pertanyaan
+jadi tombol. Klik menyalakan atau mematikan sorotan kata itu di knowledge.
+Peneliti tidak selalu butuh semua kata yang disorot, dan kalau kata
+terlalu umum, sorotan jadi noise. Kata yang dimatikan hilang dari
+sorotan dan dari legenda, tapi tetap kelihatan di pertanyaan sebagai teks
+bergaris putus-putus supaya jelas masih bisa dinyalakan.
+
+**Cari di dalam knowledge memakai warna sendiri.** Peneliti bisa punya dua
+lapis sorotan: kata dari pertanyaan dan kata yang dia cari sendiri di
+dokumen yang sama. Warna keduanya harus beda, kalau tidak keduanya
+tercampur dan tidak bisa dibedakan mana yang mana.
+
+**Aturan CSS umum tidak boleh menimpa kelas warna.** Dua aturan generic
+`mark` punya specificity lebih tinggi dari `mark.hl-warna`, jadi warna
+per kata hilang tanpa error yang terlihat. Aturan generic pakai
+`:not([class])`, supaya hanya berlaku pada mark yang memang tidak punya
+warna. Bug ini hanya kelihatan kalau warnanya dibandingkan dengan badge,
+bukan dari log konsol.
+
+**Search strict harus 만족i kata isi, bukan kata tanya.** Kalau kata tanya
+ikut dihitung sebagai syarat, hampir tidak ada dokumen yang memenuhi,
+pencarian otomatis melonggar, dan hasilnya 59 dari 75 dokumen. Itu
+jumlahnya terlihat masuk akal, tapi isinya tidak lagi berguna untuk
+memverifikasi satu item. Aturannya: kata isi wajib ada, kata tanya opsional.
+Kata tanya tetap masuk daftar token supaya bisa disorot di jawaban.
+
+**Dokumen yang dipinjol harus dihitung ulang sendiri.** Dokumentasi pinned
+ditampilkan walau pencarian strict menolaknya, jadi daftar tokennya tidak
+bisa diambil dari hasil ranking. Kalau tidak dihitung ulang, dokumen yang
+jelas memuat kata kunci tetap ditulis "tidak cocok dengan kata kunci".
+Gejalanya: kata yang sama disorot di satu tampilan dan tidak di tampilan
+lain.
+
+**Input pencarian tidak boleh dirender ulang saat mengetik.** Pratinjau yang
+dirender ulang seluruh isinya akan mengganti elemen input, sehingga fokus
+dan caret hilang setelah satu huruf. Yang boleh diperbarui hanya badan
+pratinjau, bukan kerangka panelnya.
+
+**Sorotan yang bertumpuk harus diselesaikan sekali untuk seluruh teks.**
+Kalau tiap frasa diganti berurutan, frasa kedua menimpa mark buatan frasa
+pertama dan hasilnya mark di dalam mark. Penyelesaian per rentang sekali
+sekali, frasa terpanjang menang, dan frasa yang mulai di dalam frasa lain
+dilewati.
+
+**Sorotan yang disimpan harus punya daftar sendiri, bukan sekadar catatan.**
+Peneliti butuh sorotan yang bertahan setelah halaman dimuat ulang, dan
+frasa yang mengandung spasi harus tetap utuh. Jadi frasa disimpan di
+localStorage per batch dan per item, dengan warna sendiri yang terpisah
+dari warna kata pertanyaan. Kata yang dimatikan di pertanyaan cukup
+session, karena itu pilihan sementara saat membaca.
+
+**Tiga nama yang mirip harus diberi label eksplisit.** Routing label item,
+ID knowledge, dan topic knowledge memakai tiga namespace berbeda.
+`profil-institusi` adalah routing label, `profil-lokasi` adalah ID dokumen,
+dan `profil` adalah topic isinya. Tanpa label eksplisit, dokumen yang
+sama terlihat punya nama yang sama di beberapa tempat.
+
+**Warna sorotan harus diukur, bukan dikira.** Isian pucat saja tidak cukup
+pembeda. Palet pertama memakai enam warna isian pucat, dan hasilnya
+`sorot` untuk "dipimpin" dan "siapa" praktis sama: jarak warna di ruang
+OKLCH hanya 0,02 sampai 0,04, di bawah ambang baca. Hue, bukan isian,
+yang jadi pembeda utama. Jadi isian dibuat pucat sebagai backing, dan
+garis bawahnya yang jenuh dan setebal 3 piksel membawa warnanya.
+
+**Jarak antar warna diukur di ruang OKLCH.** Jarak RGB tidak berarti
+apa-apa untuk warna yang sangat gelap atau sangat pucat. Warna diukur
+dengan selisih Euclidean di OKLCH. Palet final punya jarak minimum 0,29
+antar slot yang bersebelahan, naik dari 0,03 pada palet lama. Urutan
+slotnya juga dipilih agar dua slot yang bersebelahan jauh, karena dua
+kata yang sering muncul berdampingan adalah yang paling sering dibandingkan
+mata.
+
+**Isian pucat tidak bisa dipakai untuk lebih dari enam warna.** Delapan
+warna pucat di satu lightness tidak bisa dipisah satu sama lain, apa pun
+hue-nya. Palet yang bisa dipisah harus memakai lightness berbeda, atau
+harus mengurangi jumlah warna isian dan memindahkan pembeda ke garis bawah.
+
+**Lapisan sorotan harus beda bentuk, bukan cuma beda hue.** Kata dari
+pertanyaan pakai isian pucat dengan garis bawah jenuh. Kata yang sedang
+diketik pakai garis bawah putus-putus tanpa isian. Sorotan tersimpan
+pakai blok solid pekat. Tiga bentuk berbeda, jadi tidak mungkin tertukar
+walaupun warnanya kebetulan mirip.
+
+**Sorotan tersimpan butuh warna sendiri, bukan satu warna untuk semua.**
+Versi pertama memberi semua frasa tersimpan satu warna solid yang sama,
+dengan alasan "supaya tidak tertukar dengan kata pertanyaan". Hasilnya
+justru sebaliknya: lima frasa tersimpan jadi lima blok biru yang
+identik, dan tidak ada yang bisa dibedakan. Warna satu itu tidak
+membedakan apa pun.
+
+Aturan yang benar: frasa tersimpan memakai palet solid sendiri, satu warna
+per frasa. Yang membedakan frasa tersimpan dari kata pertanyaan adalah
+bentuknya, yaitu blok solid, bukan warnanya. Jarak antar blok solid
+terukur 0,128 atau lebih, dan jaraknya ke isian pucat kata pertanyaan
+0,408 atau lebih.
+
+**Warna yang dipakai bersama harus punya tugas yang jelas.** Kalau dua
+lapisan memakai warna yang sama, yang terjadi bukan salah warna, tapi satu
+lapisan jadi tak terlihat di dalam lapisan lain. Setiap warna yang dipakai
+di beberapa tempat harus punya satu tugas saja.
+
 ## Batasan yang tidak boleh dilanggar
 
 - Server hanya mendengarkan di `127.0.0.1`.

@@ -32,11 +32,61 @@
   --danger-text: #a51f18;
   --danger-bg: #fdecea;
   --neutral-bg: #e8edf2;
+  /* Warna highlight per kata kunci.
+     Isian pucat hanya backing. Pembeda utama ada di garis bawah yang
+     jenuh, jadi dua kata yang isiannya mirip tetap terbaca berbeda.
+     Jarak warna antar slot diukur di ruang OKLCH, minimal 0,29.
+     Sorotan tersimpan memakai blok solid, jadi beda bentuk, bukan cuma
+     beda hue. */
+  --hl-teal-bg: #99f1ea;
+  --hl-teal-text: #005d58;
+  --hl-teal-line: #008882;
+  --hl-pink-bg: #ffc9f5;
+  --hl-pink-text: #722065;
+  --hl-pink-line: #a82795;
+  --hl-green-bg: #c1edb7;
+  --hl-green-text: #0b5800;
+  --hl-green-line: #008100;
+  --hl-red-bg: #ffc7d1;
+  --hl-red-text: #811736;
+  --hl-red-line: #bf124e;
+  --hl-blue-bg: #aae6ff;
+  --hl-blue-text: #004d8a;
+  --hl-blue-line: #006fce;
+  --hl-orange-bg: #ffd1a5;
+  --hl-orange-text: #7a2c00;
+  --hl-orange-line: #b53c00;
+  --hl-violet-bg: #dcd5ff;
+  --hl-violet-text: #4a348c;
+  --hl-violet-line: #6d48d1;
+  --hl-lime-bg: #e6e2a0;
+  --hl-lime-text: #544900;
+  --hl-lime-line: #7d6a00;
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 8px 28px rgba(19, 30, 41, 0.13);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --hl-sv-teal-bg: #006d71;
+  --hl-sv-teal-text: #ffffff;
+  --hl-sv-teal-line: #00a6a7;
+  --hl-sv-red-bg: #9e0042;
+  --hl-sv-red-text: #ffffff;
+  --hl-sv-red-line: #de4675;
+  --hl-sv-green-bg: #006a00;
+  --hl-sv-green-text: #ffffff;
+  --hl-sv-green-line: #1da12b;
+  --hl-sv-blue-bg: #0052b2;
+  --hl-sv-blue-text: #ffffff;
+  --hl-sv-blue-line: #008bf0;
+  --hl-sv-lime-bg: #704d00;
+  --hl-sv-lime-text: #ffffff;
+  --hl-sv-lime-line: #a68300;
+  --hl-sv-pink-bg: #7f188e;
+  --hl-sv-pink-text: #ffffff;
+  --hl-sv-pink-line: #b956c8;
+  --hl-search-text: #a9d000;
+  --hl-search-line: #a9d000;
 }
 
 html[data-theme="dark"] {
@@ -65,7 +115,53 @@ html[data-theme="dark"] {
   --danger-text: #ffa49d;
   --danger-bg: #3a1715;
   --neutral-bg: #1b2733;
+  /* Warna highlight per kata kunci di tema gelap. Isian tetap gelap
+     supaya menyorot tidak menyilaukan saat membaca panjang. */
+  --hl-teal-bg: #004946;
+  --hl-teal-text: #6afffb;
+  --hl-teal-line: #00b4ac;
+  --hl-pink-bg: #552d4d;
+  --hl-pink-text: #ffc7ff;
+  --hl-pink-line: #d55cbf;
+  --hl-green-bg: #26461f;
+  --hl-green-text: #b9feaa;
+  --hl-green-line: #46ac2a;
+  --hl-red-bg: #5e2b34;
+  --hl-red-text: #ffc3d4;
+  --hl-red-line: #ee5377;
+  --hl-blue-bg: #0c4160;
+  --hl-blue-text: #92f3ff;
+  --hl-blue-line: #009cf9;
+  --hl-orange-bg: #59320c;
+  --hl-orange-text: #ffd38c;
+  --hl-orange-line: #e26d00;
+  --hl-violet-bg: #3d3561;
+  --hl-violet-text: #e6d9ff;
+  --hl-violet-line: #9477fc;
+  --hl-lime-bg: #433f02;
+  --hl-lime-text: #f5ed81;
+  --hl-lime-line: #a59500;
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  --hl-sv-teal-bg: #008485;
+  --hl-sv-teal-text: #ffffff;
+  --hl-sv-teal-line: #00bdbd;
+  --hl-sv-red-bg: #b32f5a;
+  --hl-sv-red-text: #ffffff;
+  --hl-sv-red-line: #f26a8e;
+  --hl-sv-green-bg: #008016;
+  --hl-sv-green-text: #ffffff;
+  --hl-sv-green-line: #51b954;
+  --hl-sv-blue-bg: #006cc3;
+  --hl-sv-blue-text: #ffffff;
+  --hl-sv-blue-line: #22a5ff;
+  --hl-sv-lime-bg: #846600;
+  --hl-sv-lime-text: #ffffff;
+  --hl-sv-lime-line: #bb9d00;
+  --hl-sv-pink-bg: #943fa2;
+  --hl-sv-pink-text: #ffffff;
+  --hl-sv-pink-line: #ce76dc;
+  --hl-search-text: #afd700;
+  --hl-search-line: #afd700;
 }
 
 /* Mode data memakai aksen hijau. Hijau sudah dipakai di board untuk
@@ -1486,6 +1582,34 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
 }
 .kn-kw-chip button:hover { background: var(--surface); color: var(--danger-text); }
 .kn-kw-chip.is-missing { border-color: var(--warn-border); background: var(--warn-bg); }
+/* Badge kata kunci memakai warna yang sama dengan sorot kata itu di dalam
+   knowledge. Jadi user bisa mencocokkan badge dengan sorotnya tanpa
+   mencari warna yang sama. Garis bawah badge memakai warna jenuh, sama
+   seperti garis bawah sorotnya. */
+.kn-kw-chip.is-teal { border-color: var(--hl-teal-line); background: var(--hl-teal-bg); color: var(--hl-teal-text); box-shadow: inset 0 -2px 0 var(--hl-teal-line); }
+.kn-kw-chip.is-teal .kn-kw-dot { background: var(--hl-teal-line); box-shadow: none; }
+.kn-kw-chip.is-pink { border-color: var(--hl-pink-line); background: var(--hl-pink-bg); color: var(--hl-pink-text); box-shadow: inset 0 -2px 0 var(--hl-pink-line); }
+.kn-kw-chip.is-pink .kn-kw-dot { background: var(--hl-pink-line); box-shadow: none; }
+.kn-kw-chip.is-green { border-color: var(--hl-green-line); background: var(--hl-green-bg); color: var(--hl-green-text); box-shadow: inset 0 -2px 0 var(--hl-green-line); }
+.kn-kw-chip.is-green .kn-kw-dot { background: var(--hl-green-line); box-shadow: none; }
+.kn-kw-chip.is-red { border-color: var(--hl-red-line); background: var(--hl-red-bg); color: var(--hl-red-text); box-shadow: inset 0 -2px 0 var(--hl-red-line); }
+.kn-kw-chip.is-red .kn-kw-dot { background: var(--hl-red-line); box-shadow: none; }
+.kn-kw-chip.is-blue { border-color: var(--hl-blue-line); background: var(--hl-blue-bg); color: var(--hl-blue-text); box-shadow: inset 0 -2px 0 var(--hl-blue-line); }
+.kn-kw-chip.is-blue .kn-kw-dot { background: var(--hl-blue-line); box-shadow: none; }
+.kn-kw-chip.is-orange { border-color: var(--hl-orange-line); background: var(--hl-orange-bg); color: var(--hl-orange-text); box-shadow: inset 0 -2px 0 var(--hl-orange-line); }
+.kn-kw-chip.is-orange .kn-kw-dot { background: var(--hl-orange-line); box-shadow: none; }
+.kn-kw-chip.is-violet { border-color: var(--hl-violet-line); background: var(--hl-violet-bg); color: var(--hl-violet-text); box-shadow: inset 0 -2px 0 var(--hl-violet-line); }
+.kn-kw-chip.is-violet .kn-kw-dot { background: var(--hl-violet-line); box-shadow: none; }
+.kn-kw-chip.is-lime { border-color: var(--hl-lime-line); background: var(--hl-lime-bg); color: var(--hl-lime-text); box-shadow: inset 0 -2px 0 var(--hl-lime-line); }
+.kn-kw-chip.is-lime .kn-kw-dot { background: var(--hl-lime-line); box-shadow: none; }
+
+/* Titik warna di badge kata kunci. Warnanya sama dengan sorot kata itu
+   di dalam knowledge, jadi pencocokan keduanya gampang. */
+.kn-kw-dot {
+  display: inline-block; width: 11px; height: 11px; flex: 0 0 auto;
+  border-radius: 3px; background: var(--hl-teal-line); box-shadow: none;
+}
+
 .kn-add input[type="text"] { flex: 1 1 auto; min-width: 96px; height: 34px; }
 .kn-add .top-button { height: 34px; flex: 0 0 auto; }
 
@@ -1552,8 +1676,10 @@ html[data-theme="dark"] .kn-scope button[aria-pressed="true"] { color: #0a1119; 
 .kn-snippet {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.kn-preview .kn-doc-text mark,
-.kn-compare .kn-doc-text mark {
+/* Pratinjau memakai warna highlight per kata. Aturan umum ini hanya berlaku
+   untuk mark tanpa kelas warna, supaya kelas warna tidak tertimpa. */
+.kn-preview .kn-doc-text mark:not([class]),
+.kn-compare .kn-doc-text mark:not([class]) {
   background: var(--accent-soft); color: var(--text); font-weight: 600;
   border-radius: 3px; padding: 0 1px; box-shadow: none;
 }
@@ -1652,9 +1778,70 @@ html[data-theme="dark"] .kn-scope button[aria-pressed="true"] { color: #0a1119; 
 .kn-slot-badge { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 4px; padding: 1px 6px; }
 html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
 .kn-snippet { margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
-.kn-snippet mark, .kn-doc-text mark {
+.kn-snippet mark:not([class]), .kn-doc-text mark:not([class]) {
   background: var(--warn-bg); color: var(--warn-text); font-weight: 750;
   border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -1px 0 var(--warn-border);
+}
+
+/* Highlight per kata kunci. Setiap kata punya warna sendiri supaya dua
+   kata yang berbeda tidak tercampur jadi satu blok warna. Warna ini
+   dipakai juga di panel cek knowledge, jadi kata yang sama punya warna
+   yang sama di kedua tempat. */
+/* Highlight per kata kunci. Isian pucat hanya backing, pembeda utama ada
+   di garis bawah yang jenuh. Dua kata yang isiannya mirip jadi tetap
+   terbaca berbeda karena garis bawahnya berbeda hue. */
+mark[class*="hl-"] { border-radius: 3px; padding: 0 2px; font-weight: 750; }
+mark.hl-teal { background: var(--hl-teal-bg); color: var(--hl-teal-text); box-shadow: inset 0 -3px 0 var(--hl-teal-line); }
+mark.hl-pink { background: var(--hl-pink-bg); color: var(--hl-pink-text); box-shadow: inset 0 -3px 0 var(--hl-pink-line); }
+mark.hl-green { background: var(--hl-green-bg); color: var(--hl-green-text); box-shadow: inset 0 -3px 0 var(--hl-green-line); }
+mark.hl-red { background: var(--hl-red-bg); color: var(--hl-red-text); box-shadow: inset 0 -3px 0 var(--hl-red-line); }
+mark.hl-blue { background: var(--hl-blue-bg); color: var(--hl-blue-text); box-shadow: inset 0 -3px 0 var(--hl-blue-line); }
+mark.hl-orange { background: var(--hl-orange-bg); color: var(--hl-orange-text); box-shadow: inset 0 -3px 0 var(--hl-orange-line); }
+mark.hl-violet { background: var(--hl-violet-bg); color: var(--hl-violet-text); box-shadow: inset 0 -3px 0 var(--hl-violet-line); }
+mark.hl-lime { background: var(--hl-lime-bg); color: var(--hl-lime-text); box-shadow: inset 0 -3px 0 var(--hl-lime-line); }
+
+/* Kata yang dicari sendiri di dalam knowledge. Warnanya beda dari warna
+   kata kunci, dan tidak memakai isian, jadi hanya garis bawahnya yang
+   terlihat. Bentuknya berbeda, bukan cuma warnanya. */
+mark.hl-search {
+  background: transparent; color: var(--hl-search-text);
+  box-shadow: inset 0 -3px 0 var(--hl-search-line);
+  font-weight: 750; text-decoration: underline wavy var(--hl-search-line) 1px;
+  text-underline-offset: 3px;
+}
+
+/* Sorotan tersimpan. Bentuknya blok solid, jadi jelas berbeda dari
+   sorotan kata pertanyaan yang isiannya pucat. Setiap frasa tersimpan
+   punya warna sendiri, jadi dua frasa tidak pernah tercampur. */
+mark.hl-sv-teal {
+  background: var(--hl-sv-teal-bg); color: var(--hl-sv-teal-text);
+  box-shadow: inset 0 -3px 0 var(--hl-sv-teal-line);
+  border-radius: 3px; padding: 0 3px; font-weight: 750;
+}
+mark.hl-sv-red {
+  background: var(--hl-sv-red-bg); color: var(--hl-sv-red-text);
+  box-shadow: inset 0 -3px 0 var(--hl-sv-red-line);
+  border-radius: 3px; padding: 0 3px; font-weight: 750;
+}
+mark.hl-sv-green {
+  background: var(--hl-sv-green-bg); color: var(--hl-sv-green-text);
+  box-shadow: inset 0 -3px 0 var(--hl-sv-green-line);
+  border-radius: 3px; padding: 0 3px; font-weight: 750;
+}
+mark.hl-sv-blue {
+  background: var(--hl-sv-blue-bg); color: var(--hl-sv-blue-text);
+  box-shadow: inset 0 -3px 0 var(--hl-sv-blue-line);
+  border-radius: 3px; padding: 0 3px; font-weight: 750;
+}
+mark.hl-sv-lime {
+  background: var(--hl-sv-lime-bg); color: var(--hl-sv-lime-text);
+  box-shadow: inset 0 -3px 0 var(--hl-sv-lime-line);
+  border-radius: 3px; padding: 0 3px; font-weight: 750;
+}
+mark.hl-sv-pink {
+  background: var(--hl-sv-pink-bg); color: var(--hl-sv-pink-text);
+  box-shadow: inset 0 -3px 0 var(--hl-sv-pink-line);
+  border-radius: 3px; padding: 0 3px; font-weight: 750;
 }
 .kn-hit-actions { position: absolute; top: 6px; right: 7px; z-index: 2; display: flex; gap: 6px; align-items: center; }
 .kn-hit-actions .top-button { height: 26px; font-size: 11.5px; padding: 0 9px; background: var(--surface); }
@@ -1828,6 +2015,40 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
 
 .data-head .item-text { margin: 0; }
 
+/* Kata di pertanyaan yang bisa diklik untuk menyalakan atau mematikan
+   sorotannya di knowledge. Yang menyala memakai warna yang sama dengan
+   sorot kata itu, jadi yang dinyalakan terlihat nyambung. Yang dimatikan
+   tetap kelihatan sebagai teks biasa, supaya peneliti tahu kata itu ada
+   dan masih bisa dinyalakan. */
+.qw {
+  display: inline;
+  margin: 0;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.qw:hover { background: var(--surface-2); }
+.qw:focus-visible { outline: 2px solid var(--mode-accent); outline-offset: 2px; }
+.qw.is-on {
+  background: var(--hl-teal-bg); color: var(--hl-teal-text);
+  box-shadow: inset 0 -3px 0 var(--hl-teal-line);
+}
+.qw.is-on.hl-teal { background: var(--hl-teal-bg); color: var(--hl-teal-text); box-shadow: inset 0 -3px 0 var(--hl-teal-line); }
+.qw.is-on.hl-pink { background: var(--hl-pink-bg); color: var(--hl-pink-text); box-shadow: inset 0 -3px 0 var(--hl-pink-line); }
+.qw.is-on.hl-green { background: var(--hl-green-bg); color: var(--hl-green-text); box-shadow: inset 0 -3px 0 var(--hl-green-line); }
+.qw.is-on.hl-red { background: var(--hl-red-bg); color: var(--hl-red-text); box-shadow: inset 0 -3px 0 var(--hl-red-line); }
+.qw.is-on.hl-blue { background: var(--hl-blue-bg); color: var(--hl-blue-text); box-shadow: inset 0 -3px 0 var(--hl-blue-line); }
+.qw.is-on.hl-orange { background: var(--hl-orange-bg); color: var(--hl-orange-text); box-shadow: inset 0 -3px 0 var(--hl-orange-line); }
+.qw.is-on.hl-violet { background: var(--hl-violet-bg); color: var(--hl-violet-text); box-shadow: inset 0 -3px 0 var(--hl-violet-line); }
+.qw.is-on.hl-lime { background: var(--hl-lime-bg); color: var(--hl-lime-text); box-shadow: inset 0 -3px 0 var(--hl-lime-line); }
+
+.qw:not(.is-on) { color: var(--text-3); text-decoration: underline dotted var(--border-strong); text-underline-offset: 3px; }
+
 .data-facts {
   flex: 0 0 auto;
   display: grid;
@@ -1959,7 +2180,25 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
   font-family: var(--mono);
   font-size: 11px;
   color: var(--text-3);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+.data-kn-topic { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+.data-kn-explainer { margin: -3px 0 0; color: var(--text-3); font-size: 11.5px; line-height: 1.45; }
+
+.data-kn-routing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+.data-kn-routing::before { content: "Routing label:"; margin-right: 2px; }
+.data-kn-routing span {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
 }
 
 .data-kn-summary {
@@ -1989,6 +2228,68 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
   color: var(--mode-accent);
 }
 
+.data-kn-open-state {
+  align-self: flex-start;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: var(--mode-accent-soft);
+  color: var(--mode-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.data-hl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 2px;
+}
+.data-hl-label {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 2px;
+}
+.data-hl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-3);
+  overflow: hidden;
+}
+.data-hl-toggle,
+.data-hl-remove {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.data-hl-toggle { padding: 3px 7px; font-size: 11px; }
+.data-hl-remove { width: 23px; height: 23px; font-size: 13px; }
+.data-hl-remove:hover { background: var(--danger-bg); color: var(--danger-text); }
+.data-hl-chip.is-on.hl-teal { border-color: var(--hl-teal-line); background: var(--hl-teal-bg); color: var(--hl-teal-text); box-shadow: inset 0 -2px 0 var(--hl-teal-line); }
+.data-hl-chip.is-on.hl-pink { border-color: var(--hl-pink-line); background: var(--hl-pink-bg); color: var(--hl-pink-text); box-shadow: inset 0 -2px 0 var(--hl-pink-line); }
+.data-hl-chip.is-on.hl-green { border-color: var(--hl-green-line); background: var(--hl-green-bg); color: var(--hl-green-text); box-shadow: inset 0 -2px 0 var(--hl-green-line); }
+.data-hl-chip.is-on.hl-red { border-color: var(--hl-red-line); background: var(--hl-red-bg); color: var(--hl-red-text); box-shadow: inset 0 -2px 0 var(--hl-red-line); }
+.data-hl-chip.is-on.hl-blue { border-color: var(--hl-blue-line); background: var(--hl-blue-bg); color: var(--hl-blue-text); box-shadow: inset 0 -2px 0 var(--hl-blue-line); }
+.data-hl-chip.is-on.hl-orange { border-color: var(--hl-orange-line); background: var(--hl-orange-bg); color: var(--hl-orange-text); box-shadow: inset 0 -2px 0 var(--hl-orange-line); }
+.data-hl-chip.is-on.hl-violet { border-color: var(--hl-violet-line); background: var(--hl-violet-bg); color: var(--hl-violet-text); box-shadow: inset 0 -2px 0 var(--hl-violet-line); }
+.data-hl-chip.is-on.hl-lime { border-color: var(--hl-lime-line); background: var(--hl-lime-bg); color: var(--hl-lime-text); box-shadow: inset 0 -2px 0 var(--hl-lime-line); }
+.data-hl-chip.is-on.hl-search { border-color: var(--hl-search-line); background: transparent; color: var(--hl-search-text); box-shadow: inset 0 -2px 0 var(--hl-search-line); }
+.data-hl-chip.is-on.hl-sv-teal { border-color: var(--hl-sv-teal-line); background: var(--hl-sv-teal-bg); color: var(--hl-sv-teal-text); box-shadow: inset 0 -2px 0 var(--hl-sv-teal-line); }
+.data-hl-chip.is-on.hl-sv-red { border-color: var(--hl-sv-red-line); background: var(--hl-sv-red-bg); color: var(--hl-sv-red-text); box-shadow: inset 0 -2px 0 var(--hl-sv-red-line); }
+.data-hl-chip.is-on.hl-sv-green { border-color: var(--hl-sv-green-line); background: var(--hl-sv-green-bg); color: var(--hl-sv-green-text); box-shadow: inset 0 -2px 0 var(--hl-sv-green-line); }
+.data-hl-chip.is-on.hl-sv-blue { border-color: var(--hl-sv-blue-line); background: var(--hl-sv-blue-bg); color: var(--hl-sv-blue-text); box-shadow: inset 0 -2px 0 var(--hl-sv-blue-line); }
+.data-hl-chip.is-on.hl-sv-lime { border-color: var(--hl-sv-lime-line); background: var(--hl-sv-lime-bg); color: var(--hl-sv-lime-text); box-shadow: inset 0 -2px 0 var(--hl-sv-lime-line); }
+.data-hl-chip.is-on.hl-sv-pink { border-color: var(--hl-sv-pink-line); background: var(--hl-sv-pink-bg); color: var(--hl-sv-pink-text); box-shadow: inset 0 -2px 0 var(--hl-sv-pink-line); }
 .data-kn-open:disabled {
   cursor: not-allowed;
   opacity: 0.45;
@@ -2055,6 +2356,70 @@ html[data-theme="dark"] .kn-slot-badge { color: #0a1119; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* Legenda kata yang disorot. Memberi tahu peneliti kata mana yang
+   dinyalakan, jadi sorotan tidak perlu ditebak. */
+.data-preview-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+.data-preview-search input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+.data-preview-search input[type="search"]:focus-visible {
+  outline: 2px solid var(--mode-accent);
+  outline-offset: 1px;
+}
+.data-preview-hits {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.data-preview-add {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.data-preview-add:hover:not(:disabled) { border-color: var(--mode-accent); color: var(--mode-accent); }
+.data-preview-add:disabled { cursor: not-allowed; opacity: .5; }
+.data-preview-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.data-preview-legend::before {
+  content: "Disorot:";
+  margin-right: 2px;
+}
+.data-preview-key .hl {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.data-preview-body p { margin: 0 0 9px; }
 
 .data-preview-source {
   font-size: 12px;

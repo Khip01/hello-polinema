@@ -14,6 +14,8 @@ import { basename, dirname, join } from "node:path";
 export type KnowledgeItem = {
   id: string;
   title: string;
+  /** Detailed knowledge topic, separate from routingTopics. */
+  topic: string;
   routingTopics: string[];
   summary?: string;
   content?: string;

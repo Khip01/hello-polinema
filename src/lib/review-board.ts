@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { LABELS, type Label } from "./board-format.ts";
 import { previewDecision, sourcesDisagree, type EffectivePreview } from "./board-preview.ts";
 import { loadHumanDecisions } from "./human-decisions.ts";
-import { keywordsFromQuestion } from "./knowledge-search.ts";
+import { highlightKeywordsFromQuestion, keywordsFromQuestion } from "./knowledge-search.ts";
 import {
   checkGrounding,
   loadCoverage,
@@ -69,6 +69,8 @@ export type BoardItem = {
   disagreement: boolean;
   /** Suggested knowledge search terms, taken from the question. */
   search_keywords: string[];
+  /** Every meaningful word of the question, for highlighting the answer. */
+  highlight_keywords: string[];
 };
 
 export type BoardPayload = {
@@ -291,6 +293,9 @@ export async function loadBoard(context: BoardContext): Promise<BoardPayload> {
       // Starting points for the knowledge search, so the researcher does not
       // have to retype the question by hand.
       search_keywords: keywordsFromQuestion(item.text),
+      // Highlighting needs every word of the question, not just the rarest
+      // few, so the answer can be read against the whole question.
+      highlight_keywords: highlightKeywordsFromQuestion(item.text),
     };
   });
 

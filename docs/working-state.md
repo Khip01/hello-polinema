@@ -188,6 +188,71 @@ Neither writes anything.
 
 Design research and rationale: `docs/board-two-modes-design.md`.
 
+### Highlighting in both modes
+
+Both modes now highlight the question words inside the knowledge text.
+
+- The server sends two keyword lists per item. `search_keywords` stays narrow
+  so a search does not return the whole corpus. `highlight_keywords` holds
+  every meaningful word of the question, question words included, so the
+  answer can be read against the whole question.
+- Question words are optional for strict search. Only content words are
+  required, otherwise a query like "Polinema dipimpin oleh siapa?" relaxes
+  and returns 59 of 75 documents.
+- A pinned document is recounted against its own text, so a document that
+  plainly contains a keyword is never labelled "tidak cocok dengan kata
+  kunci".
+- Every keyword has its own color. The keyword badge uses the same color, so
+  badge and highlight can be matched without searching for a color.
+- In `Data` mode each word of the question is a button. Clicking it turns
+  that word's highlight on or off.
+- The knowledge card states the three namespaces explicitly: routing label of
+  the item, id of the knowledge document, and topic of the document.
+- The preview has a search box that highlights in realtime without losing
+  focus. Pressing Enter stores the typed phrase, spaces included, as its own
+  highlight. Stored phrases live in localStorage per batch and item, can be
+  toggled and deleted, and use cyan and indigo so they never look like the
+  question words.
+- The knowledge document that is open is marked in the list with
+  `aria-current`, and its open button is replaced by a "Sedang dibuka"
+  label.
+
+### Highlight palette
+
+The palette was rebuilt after the researcher reported that the highlights
+looked nearly identical. The cause was measured, not guessed: in the space
+OKLCH the old pairs `violet`/`indigo` sat at distance 0.01 and `teal`/`cyan`
+at 0.02, which is below the readable threshold.
+
+The new palette uses eight hues. The pale fill is only a backing, and the
+saturated three pixel underline carries the hue, so two words with similar
+fills stay distinct. The slot order was chosen so neighbouring slots are
+far apart, because the words that appear side by side are the ones the
+researcher compares. The minimum distance between neighbouring underlines
+is 0.29, up from 0.03.
+
+The three highlight layers differ in shape, not only in colour:
+
+| Layer | Shape |
+|---|---|
+| Question words | Pale fill plus saturated underline |
+| Phrase being typed | Wavy underline, no fill |
+| Saved phrase | Solid saturated block |
+
+Saved phrases use their own solid palette, one colour per phrase, so two
+saved phrases are never identical. The researcher reported that an earlier
+version gave every saved phrase the same solid colour, which made five
+saved phrases look like five identical blue blocks. What separates a saved
+phrase from a question word is the shape, a solid block, not the colour.
+Measured separation between the solid blocks is 0.13 or more, and from
+the pale question fills 0.41 or more in the light theme.
+
+Read-only verification done for this work: typecheck, `node --check`,
+`verify:knowledge`, `audit:knowledge:freeze`, both batch validations, the
+similarity check, and browser checks in both modes at 1440, 1024, 760, and
+480 pixels in light and dark theme. No console errors, no horizontal
+overflow, and `data.json` plus `knowledge/` are unchanged.
+
 ## Where the knowledge is written down
 
 - `AGENTS.md`: architecture, language policy, grounding rules, the hard rule

@@ -15,6 +15,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 import { loadHumanDecisions } from "./human-decisions.ts";
+import { highlightKeywordsFromQuestion } from "./knowledge-search.ts";
 import {
   loadCoverage,
   loadKnowledge,
@@ -31,6 +32,10 @@ export type FinalItem = {
   confusable_with: string | null;
   knowledge_ids: string[];
   knowledge_titles: string[];
+  knowledge_topics: string[];
+  knowledge_routing_topics: string[][];
+  /** Every meaningful word of the question, for highlighting the answer. */
+  highlight_keywords: string[];
 };
 
 export type FinalBatch = {
@@ -146,6 +151,11 @@ export async function loadFinalBatch(
       confusable_with: item.confusable_with ?? null,
       knowledge_ids: knowledgeIds,
       knowledge_titles: knowledgeIds.map((id) => knowledge.get(id)?.title ?? id).slice(0, 3),
+      knowledge_topics: knowledgeIds.map((id) => knowledge.get(id)?.topic ?? "").slice(0, 3),
+      knowledge_routing_topics: knowledgeIds
+        .map((id) => knowledge.get(id)?.routingTopics ?? [])
+        .slice(0, 3),
+      highlight_keywords: highlightKeywordsFromQuestion(item.text),
     });
   }
 
