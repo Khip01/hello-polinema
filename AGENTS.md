@@ -355,6 +355,12 @@ Rules for the web app:
   decision and no recorded decision disagrees with `data.json`. Otherwise the
   mode would present unreviewed raw data as the approved result. The mode
   button is disabled for such a batch and the band states the reason.
+- Review decisions may live in several files at once: `reviews/board-decisions.json`,
+  `reviews/human.json`, and `reviews/human.md`. All of them are merged, never
+  one replacing another, so an older recorded decision cannot disappear from
+  the screen. The board file wins per item, `human.json` fills the rest, and
+  `human.md` fills the remainder. An item still marked `Belum` in `human.md`
+  counts as decided when another source already holds its decision.
 - The data mode endpoints are read only: `GET /v1/final-batches` and
   `GET /v1/final-batch/:batch`. Neither writes anything.
 - A batch with `validated_by_human: true` is locked by default in the web app.

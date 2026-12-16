@@ -48,12 +48,12 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 
 | Sumber | Item | terima | tulis ulang | ubah label | ubah group | hapus | tandai outlier |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Dukungan knowledge | 80 | 72 | 0 | 0 | 0 | 0 | 12 |
+| Dukungan knowledge | 80 | 71 | 0 | 0 | 0 | 0 | 12 |
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Item sudah diputuskan | 8 dari 80 |
-| Item belum diputuskan | 72 |
+| Item sudah diputuskan | 9 dari 80 |
+| Item belum diputuskan | 71 |
 | Item perlu perhatian | 12 |
 
 ## Daftar review
@@ -160,7 +160,7 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 | `training-v1-candidate-027` | Situs resmi untuk daftar Polinema yang mana? | `hard-negative` | `sehari-hari` | `layanan-kampus` | terdukung |  | Gen [ ]; R1 [ ] |  |
 | `training-v1-candidate-028` | Saya baru lulus SMA, bagaimana cara memilih jalur masuk Polinema? | `in-scope` | `semi-formal` | - | terdukung |  | Gen [ ]; R1 [ ] |  |
 | `training-v1-candidate-039` | Kapan pendaftaran mahasiswa baru Polinema dimulai? | `hard-negative` | `formal` | `akademik` | terdukung |  | Gen [ ]; R1 [ ] |  |
-| `training-v1-candidate-059` | Jalur masuk mana yang memakai hasil UTBK? | `in-scope` | `formal` | - | terdukung |  | Gen [ ]; R1 [ ] |  |
+| `training-v1-candidate-059` | Jalur masuk mana yang memakai hasil UTBK? | `in-scope` | `formal` | - | terdukung |  | Gen [x]; R1 [ ] | Hampir duplikat dengan candidate-021 dan tidak memiliki pengalih kehidupan-kampus yang jelas. |
 
 ### kehidupan-kampus
 

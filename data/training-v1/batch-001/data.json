@@ -20,7 +20,7 @@
     "not_for_training_until": "split train/validation/test dibekukan",
     "distribution_note": "Batch awal diseimbangkan per label, bukan keputusan ukuran dataset final.",
     "human_review_date": "2026-11-18",
-    "human_review_selection": "Seluruh 80 item ditinjau; peneliti menyetujui 9 rekomendasi Sol dan rebalance group hard-negative.",
+    "human_review_selection": "Seluruh 80 item ditinjau; 71 item diputuskan pada 2026-11-18 dan 9 item ditinjau ulang pada 2026-12-15.",
     "gap_replacements": {
       "date": "2026-11-18",
       "note": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
@@ -39,6 +39,77 @@
       "ids": [
         "034",
         "059"
+      ]
+    },
+    "human_review_applied": {
+      "date": "2026-12-15",
+      "approved_by": "researcher",
+      "applied_by": "commandcode/deepseek/deepseek-v4.1-flash",
+      "note": "Sembilan item yang teksnya diganti setelah review 2026-11-18 ditinjau ulang peneliti lewat board. Keputusan dipakai apa adanya tanpa perubahan isi. Rincian per item mengikuti reviews/board-decisions.json.",
+      "changes": [
+        {
+          "item_id": "training-v1-candidate-009",
+          "field": "reviewed_again",
+          "label": "informasi-institusi",
+          "group": "hard-negative",
+          "confusable_with": "kehidupan-kampus"
+        },
+        {
+          "item_id": "training-v1-candidate-013",
+          "field": "reviewed_again",
+          "label": "program-studi",
+          "group": "in-scope",
+          "confusable_with": null
+        },
+        {
+          "item_id": "training-v1-candidate-029",
+          "field": "reviewed_again",
+          "label": "kehidupan-kampus",
+          "group": "hard-negative",
+          "confusable_with": "calon-mahasiswa"
+        },
+        {
+          "item_id": "training-v1-candidate-034",
+          "field": "reviewed_again",
+          "label": "akademik",
+          "group": "in-scope",
+          "confusable_with": null
+        },
+        {
+          "item_id": "training-v1-candidate-059",
+          "field": "reviewed_again",
+          "label": "calon-mahasiswa",
+          "group": "in-scope",
+          "confusable_with": null
+        },
+        {
+          "item_id": "training-v1-candidate-063",
+          "field": "reviewed_again",
+          "label": "informasi-institusi",
+          "group": "in-scope",
+          "confusable_with": null
+        },
+        {
+          "item_id": "training-v1-candidate-065",
+          "field": "reviewed_again",
+          "label": "informasi-institusi",
+          "group": "in-scope",
+          "confusable_with": null
+        },
+        {
+          "item_id": "training-v1-candidate-066",
+          "field": "reviewed_again",
+          "label": "informasi-institusi",
+          "group": "hard-negative",
+          "confusable_with": "kehidupan-kampus"
+        },
+        {
+          "item_id": "training-v1-candidate-067",
+          "field": "reviewed_again",
+          "label": "informasi-institusi",
+          "group": "in-scope",
+          "confusable_with": null
+        }
       ]
     }
   },

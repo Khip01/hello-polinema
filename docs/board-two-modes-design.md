@@ -127,21 +127,64 @@ final, tapi data mentah yang belum pernah disetujui.
 
 Dua syarat harus terpenuhi:
 
-1. Semua item punya keputusan. Batch-001 dan batch-002: 80 dari 80.
+1. Semua item punya keputusan.
 2. Tidak ada selisih antara keputusan final dan `data.json`.
 
-Syarat kedua penting. Saat ini batch-001 punya satu item yang selisih: item
-`059`. `human.json` berisi teks "Lulusan SMK bisa memilih jalur masuk Polinema
-yang mana?", sedangkan `data.json` masih berisi "Jalur masuk mana yang memakai
-hasil UTBK?". `human.md` menandai baris itu `Belum` dengan alasan teks
-diganti setelah review.
+### Rekonsiliasi batch-001
 
-Jadi batch-001 **belum** siap untuk mode `Data` sampai itu diselesaikan.
-Batch-002 sudah siap.
+Batch-001 punya riwayat review yang terbelah di beberapa format. Semuanya
+harus digabung, tidak boleh salah satu menggantikan yang lain.
+
+| Sumber | Isi | Jumlah |
+|---|---|---|
+| `reviews/human.md` | kolom keputusan pada lembar review lama | 71 item |
+| `reviews/human.json` | 9 keputusan yang dicatat peneliti pada 2026-11-18 | 9 item |
+| `reviews/board-decisions.json` | keputusan yang dikumpulkan lewat board | 9 item |
+
+Tujuh puluh satu item punya keputusan di `human.md`, dan sembilan item sisanya
+sudah diputuskan peneliti lewat board. Jadi totalnya 80 dari 80, dan item
+`059` sudah `accept` dengan catatan duplikat.
+
+Kesembilan item itu persis sama dengan sembilan baris yang masih ditandai
+`Belum` di `human.md`, yaitu `009`, `013`, `029`, `034`, `059`, `063`, `065`,
+`066`, dan `067`. Alasannya sama untuk semua: teks item diganti setelah
+review 2026-11-18, jadi butuh review ulang. Review ulang itu sudah dilakukan
+dan tercatat di `board-decisions.json`.
+
+Kalau review ulang belum dilakukan, item `059` akan terlihat selisih:
+`human.json` berisi "Lulusan SMK bisa memilih jalur masuk Polinema yang
+mana?", sedangkan `data.json` berisi "Jalur masuk mana yang memakai hasil
+UTBK?". Teks yang dipakai di `data.json` sekarang sudah sesuai dengan
+keputusan peneliti, dan `knowledge/pendaftaran/jalur-masuk.json` memuat
+SNBT berbasis UTBK, jadi item ini tetap terdukung knowledge.
+
+Jadi **kedua batch sudah siap** untuk mode `Data`: batch-001 dan batch-002,
+masing-masing 80 dari 80, tanpa selisih.
+
+Perubahan ini juga memperbarui metadata `data.json` batch-002, yang sebelumnya
+masih `candidate_pending_quality_review` padahal review-nya sudah selesai.
+Sekarang keduanya `candidate_quality_reviewed_pending_freeze` dengan
+`validated_by_human: true`. Isi item tidak berubah, hanya metadata.
 
 Konsekuensi yang perlu disepakati: `data.json` tidak boleh diubah tanpa
-persetujuan peneliti. Jadi item `059` diperbaiki lewat proses review,
+persetujuan peneliti. Kalau ada selisih, perbaikannya lewat proses review,
 bukan lewat penulisan langsung.
+
+### Cara menentukan keputusan mana yang dipakai
+
+`src/lib/human-decisions.ts` menggabungkan tiga sumber dengan aturan ini:
+
+1. `board-decisions.json` menang per item, karena itu keputusan yang paling
+   baru dan paling dekat dengan peneliti.
+2. `human.json` mengisi item yang belum ada di board.
+3. `human.md` mengisi sisanya, dan juga menandai item yang belum diputuskan.
+
+Semua sumber digabung. Kalau salah satu diganti, keputusan yang sudah ada
+di sumber lain tidak boleh hilang dari layar.
+
+Item yang ditandai `Belum` di `human.md` tetap dihitung sebagai belum
+diputuskan kalau memang belum ada keputusannya di sumber lain. Kalau sudah
+ada di `board-decisions.json`, item itu dihitung sudah diputuskan.
 
 ## Pembeda visual
 
@@ -207,7 +250,7 @@ terjadi, dan bantuan menyebutnya.
 3. Mode `Data` dengan tema gelap.
 4. Keyboard penuh tanpa mouse.
 5. Mode `Data` tidak menulis apa pun ke `reviews/`.
-6. Batch-001 tidak muncul di mode `Data` sampai item `059` selesai.
+6. Batch-001 dan batch-002 sama-sama muncul di mode `Data`.
 7. Kembali ke mode `Review` dari mode `Data`: hanya satu panel isi yang
    boleh tampil, dan semua kontrol review harus kembali.
 

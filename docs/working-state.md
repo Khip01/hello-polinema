@@ -35,15 +35,19 @@ irreplaceable. See "Hard rules" below.
 | Batch | Decided | By source | Validated | Locked | Grounding | Needs attention |
 |---|---|---|---|---|---|---|
 | batch-001 | 80/80 | Gen 71, R1 9 | yes | yes (default) | grounded 67, no_knowledge_match 3, by_design 10 | 12 |
-| batch-002 | 80/80 | Gen 76, R2 4 | no | no | grounded 70, by_design 10 | 10 |
+| batch-002 | 80/80 | Gen 76, R2 4 | yes | yes (default) | grounded 70, by_design 10 | 10 |
 
 Notes:
 
 - `batch-001` keeps its older decisions in `reviews/human.json` and
-  `reviews/human.md`. The 8 items that were pending were filled from the board
+  `reviews/human.md`. The 9 items that were pending were filled from the board
   into `reviews/board-decisions.json`. At read time the two sources are merged,
   so the board shows 80/80. Opening `board-decisions.json` alone shows only the
-  8 newer decisions; that is expected, not data loss.
+  9 newer decisions; that is expected, not data loss.
+- On 2026-12-15 the 9 pending items of batch-001 were re-reviewed by the
+  researcher through the board, and the decisions were copied into the
+  decision column of `reviews/human.md`. The old reconciliation note is kept
+  there as the trail, with the review date added.
 - `batch-002` stores everything in `reviews/board-decisions.json` plus the
   readable `reviews/board.md`.
 - On 2026-12-15 the researcher's decisions for batch-002 were applied to
@@ -168,10 +172,16 @@ color changes across the app, a band under the top bar states the mode in
 words, and the browser tab title changes.
 
 A batch only appears in `Data` mode when every item has a recorded decision
-and no decision disagrees with `data.json`. Right now `batch-002` qualifies
-and `batch-001` does not, because item 059 still differs between
-`reviews/human.json` and `data.json`. The mode button is disabled for that
-batch and the band explains why.
+and no decision disagrees with `data.json`. Right now both batches qualify:
+`batch-001` and `batch-002`, 80 of 80 each, no drift.
+
+Batch-001 needed care because its review history is split across three
+files. `reviews/human.md` holds 71 decisions, `reviews/human.json` holds 9
+from 2026-11-18, and `reviews/board-decisions.json` holds 9 collected through
+the board. All three are merged, with the board file winning per item. The
+nine items marked `Belum` in `human.md` are exactly the nine the researcher
+re-reviewed through the board, so the batch is complete. See
+`src/lib/human-decisions.ts` for the merge order.
 
 Read-only endpoints: `GET /v1/final-batches` and `GET /v1/final-batch/:batch`.
 Neither writes anything.
@@ -255,10 +265,9 @@ These come from the researcher and from `AGENTS.md`:
 ## Open items
 
 - Push the unpushed commits: needs separate approval.
-- Batch-002 in `data.json` is still `candidate_pending_quality_review` with
-  `validated_by_human: false`. The researcher has completed all 80 decisions,
-  but per-item provenance is not filled and the batch is not marked reviewed
-  yet.
+- Per-item provenance is still not filled for either batch. `meta.human_review_applied`
+  records the batch-level approval with the per-item changes, but the `provenance`
+  field on each item is missing.
 - No official ULT Polinema knowledge source yet.
 - No independent cross-family review yet. batch-001 has a cross-variant GPT
   reviewer from the generator's own GPT family. batch-002 has a same-model

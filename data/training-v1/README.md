@@ -257,10 +257,11 @@ lewat OCR dan menjadi sumber knowledge akademik.
 
 | Batch | Item | Status | Data |
 |---|---:|---|---|
-| `batch-001` | 80 | review historis selesai; 9 teks saat ini perlu rekonsiliasi | `batch-001/data.json` |
-| `batch-002` | 80 | belum direview manusia | `batch-002/data.json` |
+| `batch-001` | 80 | review historis selesai 2026-11-18; 9 baris teks direview ulang lewat board 2026-12-15, 80 dari 80 sudah diputuskan | `batch-001/data.json` |
+| `batch-002` | 80 | review manusia selesai 2026-12-15, 80 dari 80 sudah diterapkan ke `data.json` | `batch-002/data.json` |
 
-Belum ada dataset yang dibekukan.
+Kedua batch sudah berstatus `candidate_quality_reviewed_pending_freeze` dengan
+`validated_by_human: true`. Belum ada dataset yang dibekukan.
 
 ## Jejak model
 
@@ -275,8 +276,8 @@ final berdasarkan aturan baru.
 
 | Batch | Pembuat | Pemeriksa | Jenis pemeriksaan | Pengesahan |
 |---|---|---|---|---|
-| `batch-001` | `xkiro/openai/gpt-6-luna` | `xkiro/openai/gpt-6.1-sol` | silang antarvarian GPT, bukan lintas keluarga | review historis, 2026-11-18; 9 baris teks kini perlu rekonsiliasi |
-| `batch-002` | `openagentic/deepseek-v4.1-flash-free` | `openagentic/deepseek-v4.1-flash-free` | self-check model yang sama, bukan silang | dua usul tulis ulang disetujui 2026-11-18; review final 80 item belum |
+| `batch-001` | `xkiro/openai/gpt-6-luna` | `xkiro/openai/gpt-6.1-sol` | silang antarvarian GPT, bukan lintas keluarga | review historis 2026-11-18; 9 baris teks direview ulang lewat board, jadi 80 dari 80 sudah diputuskan |
+| `batch-002` | `openagentic/deepseek-v4.1-flash-free` | `openagentic/deepseek-v4.1-flash-free` | self-check model yang sama, bukan silang | review final 80 item selesai 2026-12-15 dan sudah diterapkan ke `data.json` |
 
 Yang perlu dibaca dari tabel ini:
 
@@ -286,9 +287,9 @@ Yang perlu dibaca dari tabel ini:
 - Batch-002 karenanya lebih bergantung pada review manusia dibanding batch-001.
 - Pergantian model antar batch wajar. Yang wajib adalah jejaknya tercatat.
 - Review batch-001 merujuk sebagian teks sebelum penggantian knowledge. Sembilan
-  baris pada lembar review kini ditandai untuk rekonsiliasi.
-- Lembar review batch-002 sudah disamakan dengan teks aktual, tetapi seluruh
-  80 keputusan tetap belum diisi.
+  baris itu sudah direview ulang lewat board pada 2026-12-15.
+- Batch-002 punya `meta.human_review_applied` yang mencatat tanggal, siapa yang
+  menyetujui, dan perubahan per item. Batch-001 belum punya catatan itu.
 
 Nilai mentahnya ada di `meta.generated_by`, `meta.reviewed_by`, dan
 `meta.review_independence` pada setiap `data.json`.

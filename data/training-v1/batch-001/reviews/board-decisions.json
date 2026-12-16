@@ -1,7 +1,7 @@
 {
   "dataset_version": "training-v1-candidate-batch-001",
   "batch": "batch-001",
-  "collected_at": "2026-12-14",
+  "collected_at": "2026-12-15",
   "status": "incomplete",
   "all_items_reviewed": false,
   "pending_item_ids": [
@@ -56,7 +56,6 @@
     "training-v1-candidate-055",
     "training-v1-candidate-056",
     "training-v1-candidate-057",
-    "training-v1-candidate-059",
     "training-v1-candidate-060",
     "training-v1-candidate-061",
     "training-v1-candidate-062",
@@ -87,10 +86,10 @@
   ],
   "summary": {
     "total_items": 80,
-    "decided": 8,
-    "pending": 72,
+    "decided": 9,
+    "pending": 71,
     "needs_attention": 12,
-    "Gen": 8,
+    "Gen": 9,
     "R1": 0
   },
   "decisions": [
@@ -189,6 +188,18 @@
       "final_confusable_with": null,
       "reason": "",
       "human_note": ""
+    },
+    {
+      "item_id": "training-v1-candidate-059",
+      "chosen_source": "Gen",
+      "chosen_reviewer": null,
+      "decision": "accept",
+      "final_text": "Jalur masuk mana yang memakai hasil UTBK?",
+      "final_label": "calon-mahasiswa",
+      "final_group": "in-scope",
+      "final_confusable_with": null,
+      "reason": "",
+      "human_note": "Hampir duplikat dengan candidate-021 dan tidak memiliki pengalih kehidupan-kampus yang jelas."
     }
   ]
 }

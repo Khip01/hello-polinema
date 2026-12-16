@@ -1,7 +1,7 @@
 {
   "meta": {
     "dataset_version": "training-v1-candidate-batch-002",
-    "status": "candidate_pending_quality_review",
+    "status": "candidate_quality_reviewed_pending_freeze",
     "taxonomy_version": "taxonomy-v1",
     "generated_by": "openagentic/deepseek-v4.1-flash-free",
     "reviewed_by": [
@@ -10,9 +10,9 @@
       "researcher"
     ],
     "review_independence": "same-model self-check plus cross-provider review in the same DeepSeek family; human researcher decisions per item; not independent cross-family validation",
-    "validated_by_human": false,
-    "human_review_status": "not_started",
-    "human_review_sample_count": 0,
+    "validated_by_human": true,
+    "human_review_status": "completed",
+    "human_review_sample_count": 80,
     "date": "2026-11-18",
     "prompt_version": "training-v1-candidate-batch-002",
     "source_version": "taxonomy-v1-baseline-2026-11-01",
@@ -127,7 +127,9 @@
           "new": "Bagaimana cara mengubah data mahasiswa melalui SIAKAD?"
         }
       ]
-    }
+    },
+    "human_review_date": "2026-12-15",
+    "human_review_selection": "Seluruh 80 item ditinjau; keputusan dipakai apa adanya tanpa perubahan reviewer."
   },
   "items": [
     {
