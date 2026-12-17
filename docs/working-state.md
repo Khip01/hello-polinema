@@ -346,16 +346,18 @@ These come from the researcher and from `AGENTS.md`:
   family. Neither is independent cross-family validation.
 - Evaluation set not frozen, fine-tuning not run.
 - The routing criteria are the largest single lever on routing accuracy.
-  Measured on 2026-12-16: the eight criteria render at 262 tokens against a
-  256 head budget, so 15 of the 35 instruction tokens are cut and every
+  Measured on 2026-12-16: the eight long criteria render at 262 tokens against
+  a 256 head budget, so 15 of the 35 instruction tokens are cut and every
   option is capped at 30 tokens. Shortening the criteria so everything fits
   lifts the pool from 68/160 to 84/160 and the evaluation set from 13/32 to
   20/32, with no model or data change. Truncation alone is only a small part
   of it: a 512 head that removes every truncation adds just 3 items, so the
-  criteria wording itself is the dominant factor. Details and the full
-  eight-variant table in `docs/routing-criteria-and-head-budget.md`. The
-  criteria text must be decided and frozen before any training data is
-  frozen, because the criteria are part of every training item.
+  criteria wording itself is the dominant factor.
+  On 2026-12-17 the short K1 word list was adopted in
+  `src/lib/laya.ts`; `head_max_len` stays 256. The three candidates and the
+  extra-detail test are in `docs/routing-criteria-and-head-budget.md`. The
+  criteria text has to be frozen before any training data is frozen, because
+  the criteria are part of every training item.
 
 ## Small technical notes
 

@@ -206,3 +206,61 @@ Three consequences for the research plan:
 - Whether the criteria should be short-but-specific or long-and-truncated is
   an open question the researcher should decide. This note only shows that
   "short enough to fit" beats "long and cut".
+
+## Candidate criteria measured on 2026-12-17
+
+Three shorter wordings were drafted as candidates. All three fit the 256
+token head budget with no truncation and no collapsed options:
+
+| Code | Name | Instruction tokens | Option tokens | Cap |
+|---|---|---:|---:|---|
+| K1 | Kata kunci | 15 | 149 | none |
+| K2 | Kalimat pendek | 17 | 200 | none |
+| K3 | Pangkas asli | 29 | 221 | none |
+
+K1 is the same wording as the probe variant above. K2 is a slightly fuller
+sentence form. K3 is the current text with only filler words removed.
+
+Measured on the same 192 items (160 pool items, 32 evaluation items):
+
+| Wordset | Pool 160 | Eval 32 | Total 192 |
+|---|---:|---:|---:|
+| Current criteria | 68 (42.5%) | 13 (40.6%) | 81 (42.2%) |
+| K1 Kata kunci | 84 (52.5%) | 20 (62.5%) | 104 (54.2%) |
+| K2 Kalimat pendek | 79 (49.4%) | 19 (59.4%) | 98 (51.0%) |
+| K3 Pangkas asli | 67 (41.9%) | 14 (43.8%) | 81 (42.2%) |
+| K1 plus extra detail | 66 (41.3%) | 15 (46.9%) | 81 (42.2%) |
+
+The extra-detail variant added back missing terms from the original criteria
+(organisasi, pimpinan, prospek, SPMB, double degree, pedoman, KRS, nilai,
+yudisium, bantuan teknis, organisasi mahasiswa, keamanan, akuntabilitas).
+It fit the budget at 194 option tokens, but it scored the same as the current
+long criteria. Adding detail back costs accuracy, so the shorter K1 wording
+is the one to keep.
+
+K1 wins on all three counts. K2 is close. K3 shows that removing filler words
+alone does not help, because the criteria still list too many overlapping
+topics.
+
+Candidate texts:
+
+| Label | K1 | K2 | K3 |
+|---|---|---|---|
+| `profil-institusi` | Identitas, sejarah, visi misi, akreditasi, lokasi Polinema. | Identitas, sejarah, visi misi, organisasi, akreditasi, lokasi, atau pimpinan Polinema. | Pertanyaan tentang identitas, sejarah, visi, misi, organisasi, akreditasi, lokasi, atau gambaran umum Polinema. |
+| `program-studi` | Jurusan, program studi, jenjang, PSDKU. | Jurusan, program studi, jenjang pendidikan, bidang belajar, atau PSDKU. | Pertanyaan tentang jurusan, program studi, jenjang, bidang belajar, prospek, atau PSDKU Polinema. |
+| `calon-mahasiswa` | Pendaftaran, jalur masuk, beasiswa, cara mendaftar. | Pendaftaran, jalur masuk, SPMB, beasiswa, kelas internasional, atau double degree. | Pertanyaan tentang pendaftaran, jalur masuk, SPMB, beasiswa, kelas internasional, atau cara mendaftar. |
+| `akademik` | Kalender akademik, MBKM, jadwal kuliah, urusan mahasiswa. | Kalender akademik, pedoman, MBKM, jadwal kuliah, KRS, nilai, atau yudisium. | Pertanyaan tentang kalender akademik, pedoman, MBKM, jadwal kuliah, atau urusan akademik mahasiswa. |
+| `layanan-kampus` | BAK, BAUK, PUSKOM, kontak unit, layanan administrasi. | BAK, BAUK, PUSKOM, kontak unit, layanan administrasi, atau bantuan teknis. | Pertanyaan tentang BAK, BAUK, PUSKOM, kontak unit, layanan administrasi, atau bantuan teknis. |
+| `kehidupan-kampus` | Fasilitas, UKM, olahraga, kesehatan, kehidupan kampus. | Fasilitas, UKM, organisasi mahasiswa, olahraga, kesehatan, atau keamanan. | Pertanyaan tentang fasilitas, UKM, organisasi mahasiswa, olahraga, kesehatan, atau keamanan. |
+| `informasi-institusi` | Penelitian, pengabdian, publikasi, kerja sama, dokumen resmi. | Penelitian, pengabdian, publikasi, kerja sama, akuntabilitas, atau dokumen resmi. | Pertanyaan tentang penelitian, pengabdian, publikasi, kerja sama, atau dokumen resmi. |
+| `luar-topik` | Bukan tentang Polinema. | Bukan tentang Polinema, misalnya resep, cuaca, laptop, kode, atau film. | Bukan pertanyaan tentang Polinema: resep, cuaca, laptop, kode, film, atau topik umum lain. |
+
+Instructions used for each candidate:
+
+- K1: `Area informasi utama dalam konteks Polinema. Pilih satu.`
+- K2: `Pilih satu area utama pertanyaan tentang Polinema, meskipun menyebut beberapa hal.`
+- K3: `Pesan pengguna termasuk area informasi utama yang mana dalam konteks Politeknik Negeri Malang (Polinema)? Pilih satu area utama.`
+
+K1 is adopted in `src/lib/laya.ts` on 2026-12-17 after the researcher
+reviewed the eight descriptions. The wording is the same probe used earlier.
+The eight labels remain the approved `taxonomy-v1` snapshot.

@@ -8,25 +8,22 @@ import { predict, type RunlayaQuestion } from "./runlaya.ts";
 
 export const CHOICE_QUESTION: RunlayaQuestion = {
   type: "choice",
-  instructions:
-    "Pesan pengguna termasuk area informasi utama yang mana dalam konteks Politeknik Negeri Malang (Polinema)? Pilih satu area utama, meskipun pertanyaan menyebut beberapa hal.",
+  instructions: "Area informasi utama dalam konteks Polinema. Pilih satu.",
   criteria: {
     "profil-institusi":
-      "Pertanyaan tentang identitas, sejarah, visi, misi, organisasi, senat, akreditasi, lokasi, atau gambaran umum Polinema.",
-    "program-studi":
-      "Pertanyaan tentang jurusan, program studi, jenjang pendidikan, bidang belajar, prospek program, atau PSDKU Polinema.",
+      "Identitas, sejarah, visi misi, akreditasi, lokasi Polinema.",
+    "program-studi": "Jurusan, program studi, jenjang, PSDKU.",
     "calon-mahasiswa":
-      "Pertanyaan dari calon mahasiswa tentang pendaftaran, jalur masuk, SPMB, beasiswa, kelas internasional, double degree, atau cara mendaftar.",
+      "Pendaftaran, jalur masuk, beasiswa, cara mendaftar.",
     akademik:
-      "Pertanyaan tentang kalender akademik, pedoman akademik, MBKM, jadwal kuliah, program pendidikan, atau urusan akademik mahasiswa.",
+      "Kalender akademik, MBKM, jadwal kuliah, urusan mahasiswa.",
     "layanan-kampus":
-      "Pertanyaan tentang BAK, BAUK, PUSKOM, kontak unit, sistem eksternal, layanan administrasi, bantuan teknis, atau tujuan layanan resmi.",
+      "BAK, BAUK, PUSKOM, kontak unit, layanan administrasi.",
     "kehidupan-kampus":
-      "Pertanyaan tentang fasilitas, UKM, organisasi mahasiswa, olahraga, kesehatan, keamanan, atau kehidupan mahasiswa di kampus.",
+      "Fasilitas, UKM, olahraga, kesehatan, kehidupan kampus.",
     "informasi-institusi":
-      "Pertanyaan tentang penelitian, pengabdian masyarakat, publikasi, kerja sama, akuntabilitas, dokumen resmi, atau informasi kelembagaan lain.",
-    "luar-topik":
-      "Bukan pertanyaan tentang Polinema: resep, cuaca, laptop, kode, film, atau topik umum lain.",
+      "Penelitian, pengabdian, publikasi, kerja sama, dokumen resmi.",
+    "luar-topik": "Bukan tentang Polinema.",
   },
 };
 
