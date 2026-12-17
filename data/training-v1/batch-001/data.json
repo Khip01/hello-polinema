@@ -120,7 +120,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-002",
@@ -128,7 +147,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-003",
@@ -136,7 +174,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-004",
@@ -144,7 +201,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-005",
@@ -153,7 +229,26 @@
       "group": "hard-negative",
       "style": "semi-formal",
       "confusable_with": "kehidupan-kampus",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-006",
@@ -161,7 +256,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-007",
@@ -170,7 +284,26 @@
       "group": "hard-negative",
       "style": "telegraphic",
       "confusable_with": "informasi-institusi",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-008",
@@ -178,7 +311,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-009",
@@ -187,7 +339,38 @@
       "group": "hard-negative",
       "style": "formal",
       "confusable_with": "kehidupan-kampus",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Mitra industri apa saja yang bekerja sama dengan Polinema untuk magang?",
+            "new": "Apa saja ruang lingkup pengawasan Satuan Pengawasan Intern Polinema?",
+            "reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-010",
@@ -196,7 +379,26 @@
       "group": "hard-negative",
       "style": "semi-formal",
       "confusable_with": "layanan-kampus",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-011",
@@ -204,7 +406,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-012",
@@ -212,7 +433,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-013",
@@ -220,7 +460,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Tidak ada perubahan isi; ditinjau ulang dan diterima.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-014",
@@ -229,7 +488,38 @@
       "group": "hard-negative",
       "style": "semi-formal",
       "confusable_with": "profil-institusi",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Pertanyaan menggabungkan lokasi PSDKU dan bidang studi. Ini menjadi dua maksud, bukan hard-negative yang bersih.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Program studi apa yang tersedia di PSDKU Polinema?",
+            "reason": "Pertanyaan menggabungkan lokasi PSDKU dan bidang studi. Ini menjadi dua maksud, bukan hard-negative yang bersih.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-014"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-015",
@@ -237,7 +527,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-016",
@@ -245,7 +554,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-017",
@@ -253,7 +581,38 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Susunan kalimat tidak natural dan objek perbandingan belum jelas.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Apa perbedaan jurusan yang tersedia di Polinema?",
+            "reason": "Susunan kalimat tidak natural dan objek perbandingan belum jelas.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-017"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-018",
@@ -262,7 +621,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-001",
-      "confusable_with": "akademik"
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "promote_to_hard_negative",
+            "fields": [
+              "group"
+            ],
+            "old": "in-scope",
+            "new": "hard-negative",
+            "reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-018"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-019",
@@ -270,7 +660,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-020",
@@ -279,7 +688,26 @@
       "group": "hard-negative",
       "style": "sehari-hari",
       "confusable_with": "program-studi",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-021",
@@ -287,7 +715,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-022",
@@ -295,7 +742,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-023",
@@ -303,7 +769,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-024",
@@ -311,7 +796,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-025",
@@ -319,7 +823,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-026",
@@ -327,7 +850,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-027",
@@ -336,7 +878,38 @@
       "group": "hard-negative",
       "style": "sehari-hari",
       "source": "synthetic-training-v1-batch-001",
-      "confusable_with": "layanan-kampus"
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "promote_to_hard_negative",
+            "fields": [
+              "group"
+            ],
+            "old": "in-scope",
+            "new": "hard-negative",
+            "reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-027"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-028",
@@ -344,7 +917,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-029",
@@ -353,7 +945,38 @@
       "group": "hard-negative",
       "style": "sehari-hari",
       "confusable_with": "calon-mahasiswa",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Saya ingin mendaftar UKM di Polinema, prosedurnya bagaimana?",
+            "new": "Saya mau ikut UKM di Polinema, ada apa saja pilihannya?",
+            "reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-030",
@@ -361,7 +984,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-031",
@@ -369,7 +1011,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-032",
@@ -377,7 +1038,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-033",
@@ -385,7 +1065,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-034",
@@ -393,7 +1092,38 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Jadwal kuliah semester ini diakses melalui sistem apa?",
+            "new": "Apakah mahasiswa bisa mengulang ujian tugas akhir kalau tidak lulus?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-035",
@@ -401,7 +1131,38 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "KRS adalah maksud akademik langsung. Tidak ada pengalih layanan yang cukup kuat untuk group hard-negative.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "change_group",
+            "fields": [
+              "group"
+            ],
+            "old": "hard-negative",
+            "new": "in-scope",
+            "reason": "KRS adalah maksud akademik langsung. Tidak ada pengalih layanan yang cukup kuat untuk group hard-negative.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-035"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-038",
@@ -410,7 +1171,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-001",
-      "confusable_with": "informasi-institusi"
+      "confusable_with": "informasi-institusi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "promote_to_hard_negative",
+            "fields": [
+              "group"
+            ],
+            "old": "in-scope",
+            "new": "hard-negative",
+            "reason": "Menggantikan tiga item yang dipindahkan ke in-scope agar setiap label tetap memiliki dua hard-negative.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-038"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-039",
@@ -419,7 +1211,26 @@
       "group": "hard-negative",
       "style": "formal",
       "confusable_with": "akademik",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-040",
@@ -428,7 +1239,26 @@
       "group": "hard-negative",
       "style": "formal",
       "confusable_with": "akademik",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-041",
@@ -436,7 +1266,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-042",
@@ -444,7 +1293,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-043",
@@ -452,7 +1320,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-044",
@@ -461,7 +1348,26 @@
       "group": "hard-negative",
       "style": "telegraphic",
       "confusable_with": "kehidupan-kampus",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-045",
@@ -469,7 +1375,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-046",
@@ -477,7 +1402,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-047",
@@ -485,7 +1429,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-048",
@@ -493,7 +1456,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-049",
@@ -501,7 +1483,38 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Hampir duplikat dengan candidate-034 karena sama-sama menanyakan akses jadwal kuliah melalui sistem.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Di mana melihat KHS semester saya?",
+            "reason": "Hampir duplikat dengan candidate-034 karena sama-sama menanyakan akses jadwal kuliah melalui sistem.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-049"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-050",
@@ -509,7 +1522,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-051",
@@ -517,7 +1549,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-052",
@@ -525,7 +1576,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-053",
@@ -533,7 +1603,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-054",
@@ -542,7 +1631,26 @@
       "group": "hard-negative",
       "style": "formal",
       "confusable_with": "layanan-kampus",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-055",
@@ -550,7 +1658,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-056",
@@ -558,7 +1685,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-057",
@@ -566,7 +1712,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-059",
@@ -574,7 +1739,60 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Lulusan SMK bisa memilih jalur masuk Polinema yang mana?",
+            "reason": "Hampir duplikat dengan candidate-021 dan tidak memiliki pengalih kehidupan-kampus yang jelas.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-059"
+          },
+          {
+            "at": "2026-11-18",
+            "action": "change_group",
+            "fields": [
+              "group"
+            ],
+            "old": "hard-negative",
+            "new": "in-scope",
+            "reason": "Hampir duplikat dengan candidate-021 dan tidak memiliki pengalih kehidupan-kampus yang jelas.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-059"
+          },
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Lulusan SMK bisa memilih jalur masuk Polinema yang mana?",
+            "new": "Jalur masuk mana yang memakai hasil UTBK?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-060",
@@ -582,7 +1800,38 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Bertumpang tindih dengan candidate-040 dan candidate-045 tentang perubahan data mahasiswa.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Bagaimana prosedur meminta surat keterangan mahasiswa?",
+            "reason": "Bertumpang tindih dengan candidate-040 dan candidate-045 tentang perubahan data mahasiswa.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-060"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-061",
@@ -590,7 +1839,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-062",
@@ -598,7 +1866,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-063",
@@ -606,7 +1893,38 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Polinema memiliki kerja sama dengan lembaga atau perusahaan apa?",
+            "new": "Apa saja bentuk kerja sama yang ditawarkan Polinema kepada mitra usaha?",
+            "reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-064",
@@ -614,7 +1932,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-065",
@@ -622,7 +1959,38 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Di mana publikasi laporan tahunan Polinema dapat diakses?",
+            "new": "dana pengabdian masyarakat polinema berasal dari mana",
+            "reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-066",
@@ -631,7 +1999,38 @@
       "group": "hard-negative",
       "style": "sehari-hari",
       "confusable_with": "kehidupan-kampus",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Berita kegiatan Polinema ada di mana?",
+            "new": "Penelitian dosen Polinema dibiayai dari mana?",
+            "reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-067",
@@ -639,7 +2038,38 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Program inovasi kelembagaan Polinema membahas bidang apa?",
+            "new": "Apa saja skema PKM Hibah yang tersedia di Polinema?",
+            "reason": "Pertanyaan gap diganti dengan pertanyaan yang knowledge-nya sudah ada. Label, group, dan confusable_with tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-068",
@@ -647,7 +2077,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-069",
@@ -655,7 +2104,38 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Terlalu dekat dengan candidate-052 dan candidate-029 yang sama-sama berfokus pada UKM.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Selain UKM, organisasi mahasiswa apa yang tersedia di Polinema?",
+            "reason": "Terlalu dekat dengan candidate-052 dan candidate-029 yang sama-sama berfokus pada UKM.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-069"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-070",
@@ -663,7 +2143,49 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Hampir duplikat dengan candidate-011 dan tidak memiliki pengalih informasi-institusi yang jelas.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Apa perbedaan jurusan dan program studi di Polinema?",
+            "reason": "Hampir duplikat dengan candidate-011 dan tidak memiliki pengalih informasi-institusi yang jelas.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-070"
+          },
+          {
+            "at": "2026-11-18",
+            "action": "change_group",
+            "fields": [
+              "group"
+            ],
+            "old": "hard-negative",
+            "new": "in-scope",
+            "reason": "Hampir duplikat dengan candidate-011 dan tidak memiliki pengalih informasi-institusi yang jelas.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-070"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-071",
@@ -671,7 +2193,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-072",
@@ -679,7 +2220,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-073",
@@ -687,7 +2247,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-074",
@@ -695,7 +2274,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-075",
@@ -703,7 +2301,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-076",
@@ -711,7 +2328,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-077",
@@ -719,7 +2355,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-078",
@@ -727,7 +2382,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-079",
@@ -736,7 +2410,38 @@
       "group": "hard-negative",
       "style": "sehari-hari",
       "confusable_with": "program-studi",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Hampir duplikat dengan candidate-020 karena memakai pola laptop dan jurusan informatika.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Apakah jurusan akuntansi Polinema bisa menghitung pajak usaha saya?",
+            "reason": "Hampir duplikat dengan candidate-020 karena memakai pola laptop dan jurusan informatika.",
+            "human_approval": "data/training-v1/batch-001/reviews/human.json#training-v1-candidate-079"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-081",
@@ -744,7 +2449,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-082",
@@ -752,7 +2476,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-083",
@@ -760,7 +2503,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-084",
@@ -768,7 +2530,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-001"
+      "source": "synthetic-training-v1-batch-001",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "created_at": "2026-11-16",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "xkiro/openai/gpt-6-luna"
+        },
+        "last_edited_at": "2026-11-16",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-11-18",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     }
   ]
 }

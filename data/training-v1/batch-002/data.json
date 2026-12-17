@@ -138,7 +138,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-102",
@@ -146,7 +165,38 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Frasa \"nilai yang dipegang\" kurang lazim; bentuk \"nilai apa\" lebih wajar tanpa mengubah maksud.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Nilai apa yang dipegang Polinema sebagai kampus vokasi?",
+            "reason": "Frasa \"nilai yang dipegang\" kurang lazim; bentuk \"nilai apa\" lebih wajar tanpa mengubah maksud.",
+            "human_approval": "data/training-v1/batch-002/data.json#meta.rewrite_applied#training-v1-candidate-102"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-103",
@@ -154,7 +204,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-104",
@@ -162,7 +231,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-105",
@@ -170,7 +258,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-106",
@@ -178,7 +285,26 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-107",
@@ -186,7 +312,38 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apa arti singkatan Polinema?",
+            "new": "Siapa Direktur Polinema saat ini?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-108",
@@ -194,7 +351,38 @@
       "label": "profil-institusi",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apa yang membedakan Polinema dari politeknik lain?",
+            "new": "Polinema punya berapa jurusan dan prodi sih?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-109",
@@ -203,7 +391,49 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "kehidupan-kampus"
+      "confusable_with": "kehidupan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-15",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Saya cek barusan di knowledge label profil-institusi gaada, benar ini label nya salah",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Di mana letak gedung rektorat Polinema?",
+            "new": "Di gedung mana Unit Layanan Akademik Polinema berada?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          },
+          {
+            "at": "2026-12-15",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "profil-institusi",
+            "new": "layanan-kampus",
+            "reason": "Saya cek barusan di knowledge label profil-institusi gaada, benar ini label nya salah",
+            "human_approval": "data/training-v1/batch-002/reviews/board-decisions.json#training-v1-candidate-109"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-110",
@@ -212,7 +442,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "program-studi"
+      "confusable_with": "program-studi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Bagaimana akreditasi program studi Teknik Elektro Polinema?",
+            "new": "Bagaimana akreditasi prodi Teknologi Kimia Industri Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-111",
@@ -220,7 +481,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-112",
@@ -228,7 +508,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-113",
@@ -236,7 +535,49 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-15",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Keputusan peneliti lewat catatan: pertanyaan dan label diperbarui mengikuti knowledge akademik-jalur-program.",
+        "change_log": [
+          {
+            "at": "2026-12-15",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apakah ada program studi yang bisa diikuti sambil bekerja?",
+            "new": "Apakah pengalaman kerja bisa diakui sebagai capaian pembelajaran lewat RPL di Polinema?",
+            "reason": "Keputusan peneliti lewat catatan: pertanyaan dan label diperbarui mengikuti knowledge akademik-jalur-program.",
+            "human_approval": "data/training-v1/batch-002/reviews/board-decisions.json#training-v1-candidate-113"
+          },
+          {
+            "at": "2026-12-15",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "program-studi",
+            "new": "akademik",
+            "reason": "Keputusan peneliti lewat catatan: pertanyaan dan label diperbarui mengikuti knowledge akademik-jalur-program.",
+            "human_approval": "data/training-v1/batch-002/reviews/board-decisions.json#training-v1-candidate-113"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-114",
@@ -244,7 +585,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-115",
@@ -252,7 +612,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-116",
@@ -260,7 +639,38 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Pertanyaan \"Prodi sistem informasi Polinema ada?\" berisiko menyebut prodi yang belum tentu ada. Diganti ke rumpun jurusan yang pasti ada.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": null,
+            "new": "Prodi apa saja di Jurusan Teknologi Informasi Polinema?",
+            "reason": "Pertanyaan \"Prodi sistem informasi Polinema ada?\" berisiko menyebut prodi yang belum tentu ada. Diganti ke rumpun jurusan yang pasti ada.",
+            "human_approval": "data/training-v1/batch-002/data.json#meta.rewrite_applied#training-v1-candidate-116"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-117",
@@ -268,7 +678,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-118",
@@ -276,7 +705,26 @@
       "label": "program-studi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-119",
@@ -285,7 +733,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "calon-mahasiswa"
+      "confusable_with": "calon-mahasiswa",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Berapa biaya kuliah per semester prodi D4?",
+            "new": "Apakah mahasiswa D4 menempuh Praktek Kerja Lapangan di semester akhir?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-120",
@@ -294,7 +773,49 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "program-studi"
+      "confusable_with": "program-studi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-15",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Jadwal pendaftaran dijawab knowledge calon-mahasiswa; label dan pengalih terbalik.",
+        "change_log": [
+          {
+            "at": "2026-12-15",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "program-studi",
+            "new": "calon-mahasiswa",
+            "reason": "Jadwal pendaftaran dijawab knowledge calon-mahasiswa; label dan pengalih terbalik.",
+            "human_approval": "data/training-v1/batch-002/reviews/board-decisions.json#training-v1-candidate-120"
+          },
+          {
+            "at": "2026-12-15",
+            "action": "change_confusable_with",
+            "fields": [
+              "confusable_with"
+            ],
+            "old": "calon-mahasiswa",
+            "new": "program-studi",
+            "reason": "Jadwal pendaftaran dijawab knowledge calon-mahasiswa; label dan pengalih terbalik.",
+            "human_approval": "data/training-v1/batch-002/reviews/board-decisions.json#training-v1-candidate-120"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-121",
@@ -302,7 +823,38 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apa syarat nilai rapor untuk SNBP Polinema?",
+            "new": "Apakah mahasiswa asing bisa kuliah di Polinema?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-122",
@@ -310,7 +862,38 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apakah Polinema menerima lulusan SMK?",
+            "new": "Polinema punya program Diploma IV juga, ya?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-123",
@@ -318,7 +901,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-124",
@@ -326,7 +928,38 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apakah ada tes fisik saat masuk Polinema?",
+            "new": "Kalau saya ikut kelas internasional, tugas akhirnya pakai bahasa apa?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-125",
@@ -334,7 +967,38 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Berapa kuota tiap jalur masuk Polinema?",
+            "new": "Berapa lama masa studi Program Sarjana Terapan Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-126",
@@ -342,7 +1006,38 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Saya lulus tahun lalu, masih bisa daftar Polinema?",
+            "new": "Aku lulusan D3 Polinema, bisa lanjut ke D4 nggak?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-127",
@@ -350,7 +1045,26 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "typo",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-128",
@@ -358,7 +1072,38 @@
       "label": "calon-mahasiswa",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apa dokumen tambahan untuk jalur prestasi?",
+            "new": "Dokumen apa saja yang diperlukan untuk mendaftar Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-129",
@@ -367,7 +1112,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "kehidupan-kampus"
+      "confusable_with": "kehidupan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apakah Polinema menyediakan asrama untuk mahasiswa baru?",
+            "new": "Apakah ada kuota untuk penerima beasiswa Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-130",
@@ -376,7 +1152,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "layanan-kampus"
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Bagaimana cara mengurus KIP Kuliah setelah diterima?",
+            "new": "Beasiswa apa saja yang rutin diberikan Polinema setiap tahun?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-131",
@@ -384,7 +1191,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-132",
@@ -392,7 +1218,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-133",
@@ -400,7 +1245,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-134",
@@ -408,7 +1272,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-135",
@@ -416,7 +1299,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-136",
@@ -424,7 +1326,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-137",
@@ -432,7 +1353,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "typo",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-138",
@@ -440,7 +1380,26 @@
       "label": "akademik",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-139",
@@ -449,7 +1408,26 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "layanan-kampus"
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-140",
@@ -458,7 +1436,26 @@
       "group": "hard-negative",
       "style": "sehari-hari",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "layanan-kampus"
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-141",
@@ -466,7 +1463,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-142",
@@ -474,7 +1490,38 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Ke mana melaporkan kehilangan barang di kampus?",
+            "new": "Kalau saya butuh Surat Bebas Tanggungan, harus lewat mana?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-143",
@@ -482,7 +1529,38 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apa jam layanan BAK?",
+            "new": "Ke mana mahasiswa bisa menanyakan informasi beasiswa?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-144",
@@ -490,7 +1568,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-145",
@@ -498,7 +1595,38 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-15",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Duplikat makna dengan 142; layanan lain di knowledge layanan-bak-bantuan tetap tersedia.",
+        "change_log": [
+          {
+            "at": "2026-12-15",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Di mana mengurus bebas tanggungan?",
+            "new": "Bagaimana cara mengurus Surat Keterangan Lunas Administrasi?",
+            "reason": "Duplikat makna dengan 142; layanan lain di knowledge layanan-bak-bantuan tetap tersedia.",
+            "human_approval": "data/training-v1/batch-002/reviews/board-decisions.json#training-v1-candidate-145"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-146",
@@ -506,7 +1634,38 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Saya lupa password portal mahasiswa, harus ke mana?",
+            "new": "Kalau saya butuh bantuan teknis sistem informasi kampus, hubungi siapa?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-147",
@@ -514,7 +1673,26 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "telegraphic",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-148",
@@ -522,7 +1700,49 @@
       "label": "layanan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-15",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Duplikat makna dengan 144; layanan lain di knowledge layanan-bak-akademik tetap tersedia.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Bagaimana prosedur pengajuan izin kegiatan mahasiswa?",
+            "new": "Di mana saya bisa meminta Surat Keterangan Kuliah?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          },
+          {
+            "at": "2026-12-15",
+            "action": "rewrite_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Di mana saya bisa meminta Surat Keterangan Kuliah?",
+            "new": "Bagaimana cara mengubah data mahasiswa melalui SIAKAD?",
+            "reason": "Duplikat makna dengan 144; layanan lain di knowledge layanan-bak-akademik tetap tersedia.",
+            "human_approval": "data/training-v1/batch-002/reviews/board-decisions.json#training-v1-candidate-148"
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-149",
@@ -531,7 +1751,26 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "akademik"
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-150",
@@ -540,7 +1779,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "kehidupan-kampus"
+      "confusable_with": "kehidupan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apakah ada layanan antar jemput kampus?",
+            "new": "Apakah Polinema punya layanan bursa kerja untuk alumni?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-151",
@@ -548,7 +1818,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-152",
@@ -556,7 +1845,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-153",
@@ -564,7 +1872,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-154",
@@ -572,7 +1899,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-155",
@@ -580,7 +1926,38 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Bagaimana suasana kegiatan mahasiswa saat orientasi?",
+            "new": "UKM kerohanian apa aja yang ada di Polinema?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-156",
@@ -588,7 +1965,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-157",
@@ -596,7 +1992,38 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "campur-jawa",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Ana komunitas programming neng Polinema?",
+            "new": "Ana UKM olahraga neng Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-158",
@@ -604,7 +2031,26 @@
       "label": "kehidupan-kampus",
       "group": "in-scope",
       "style": "semi-formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-159",
@@ -613,7 +2059,38 @@
       "group": "hard-negative",
       "style": "telegraphic",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "calon-mahasiswa"
+      "confusable_with": "calon-mahasiswa",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Berapa biaya pendaftaran UKM?",
+            "new": "UKM seni dan budaya apa yang bisa diikuti mahasiswa baru Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-160",
@@ -622,7 +2099,26 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "akademik"
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-161",
@@ -630,7 +2126,38 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apa saja pusat penelitian yang dimiliki Polinema?",
+            "new": "Apa visi Satuan Pengawasan Intern Polinema?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-162",
@@ -638,7 +2165,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-163",
@@ -646,7 +2192,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-164",
@@ -654,7 +2219,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-165",
@@ -662,7 +2246,38 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Di mana melihat daftar kerja sama industri?",
+            "new": "Bentuk kerja sama apa yang bisa diambil industri dengan Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-166",
@@ -670,7 +2285,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-167",
@@ -678,7 +2312,26 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-168",
@@ -686,7 +2339,38 @@
       "label": "informasi-institusi",
       "group": "in-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apa saja inovasi yang dihasilkan Polinema?",
+            "new": "Apakah laporan keuangan Polinema dipublikasikan per semester?",
+            "reason": "Item dengan subjek yang tidak dibahas di knowledge mana pun diganti. Label, group, confusable_with, dan style tetap.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-169",
@@ -695,7 +2379,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "program-studi"
+      "confusable_with": "program-studi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Siapa dosen yang meneliti bidang kecerdasan buatan?",
+            "new": "UPT apa yang mengelola penelitian dan pengabdian di Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-170",
@@ -704,7 +2419,38 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "akademik"
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+        "change_log": [
+          {
+            "at": "2026-11-18",
+            "action": "replace_text",
+            "fields": [
+              "text"
+            ],
+            "old": "Apakah mahasiswa bisa ikut penelitian dosen?",
+            "new": "Skema PKM Hibah apa saja yang dikelola Polinema?",
+            "reason": "Item tanpa sumber di snapshot diganti pertanyaan yang knowledge-nya ada. Label, group, confusable_with, dan style tidak berubah.",
+            "human_approval": null
+          }
+        ]
+      }
     },
     {
       "id": "training-v1-candidate-171",
@@ -712,7 +2458,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-172",
@@ -720,7 +2485,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-173",
@@ -728,7 +2512,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-174",
@@ -736,7 +2539,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "campur-jawa",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-175",
@@ -744,7 +2566,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "sehari-hari",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-176",
@@ -752,7 +2593,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-177",
@@ -760,7 +2620,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-178",
@@ -768,7 +2647,26 @@
       "label": "luar-topik",
       "group": "out-of-scope",
       "style": "formal",
-      "source": "synthetic-training-v1-batch-002"
+      "source": "synthetic-training-v1-batch-002",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-179",
@@ -777,7 +2675,26 @@
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "layanan-kampus"
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     },
     {
       "id": "training-v1-candidate-180",
@@ -786,7 +2703,26 @@
       "group": "hard-negative",
       "style": "semi-formal",
       "source": "synthetic-training-v1-batch-002",
-      "confusable_with": "akademik"
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "created_at": "2026-11-18",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "openagentic/deepseek-v4.1-flash-free"
+        },
+        "last_edited_at": "2026-11-18",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-15",
+        "change_reason": "Kandidat awal; tidak ada perubahan setelah dibuat.",
+        "change_log": []
+      }
     }
   ]
 }

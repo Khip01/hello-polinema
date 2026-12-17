@@ -3,7 +3,7 @@
 Read this first after a context compaction. It records what was built, what the
 review data looks like now, and which rules must not be broken.
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-17.
 
 ## Where the work lives
 
@@ -265,6 +265,9 @@ overflow, and `data.json` plus `knowledge/` are unchanged.
   that still have to pass.
 - `data/training-v1/README.md`: board endpoints, knowledge search behavior,
   lock/unlock, legacy merge, placeholder and highlight notes.
+- `docs/routing-criteria-and-head-budget.md`: the measured head-budget
+  overflow in the routing question, the evidence that the criteria text
+  drives accuracy, and the constraints on the fix.
 - `docs/working-state.md`: this file, the session handoff.
 
 ## How to run and verify
@@ -330,15 +333,29 @@ These come from the researcher and from `AGENTS.md`:
 ## Open items
 
 - Push the unpushed commits: needs separate approval.
-- Per-item provenance is still not filled for either batch. `meta.human_review_applied`
-  records the batch-level approval with the per-item changes, but the `provenance`
-  field on each item is missing.
+- Per-item provenance is filled for all 160 items from the recorded review
+  artefacts (2026-12-17). Each item has creator, created_at, last_editor,
+  last_edited_at, last_reviewer, last_reviewed_at, change_reason, and
+  change_log. Where the old text was not recorded before the first commit,
+  `old` is null. Where the record does not name an applier, the editor is the
+  recorded human actor (researcher).
 - No official ULT Polinema knowledge source yet.
 - No independent cross-family review yet. batch-001 has a cross-variant GPT
   reviewer from the generator's own GPT family. batch-002 has a same-model
   self-check and a cross-provider reviewer from the same `deepseek-v4.1-flash`
   family. Neither is independent cross-family validation.
 - Evaluation set not frozen, fine-tuning not run.
+- The routing criteria are the largest single lever on routing accuracy.
+  Measured on 2026-12-16: the eight criteria render at 262 tokens against a
+  256 head budget, so 15 of the 35 instruction tokens are cut and every
+  option is capped at 30 tokens. Shortening the criteria so everything fits
+  lifts the pool from 68/160 to 84/160 and the evaluation set from 13/32 to
+  20/32, with no model or data change. Truncation alone is only a small part
+  of it: a 512 head that removes every truncation adds just 3 items, so the
+  criteria wording itself is the dominant factor. Details and the full
+  eight-variant table in `docs/routing-criteria-and-head-budget.md`. The
+  criteria text must be decided and frozen before any training data is
+  frozen, because the criteria are part of every training item.
 
 ## Small technical notes
 
