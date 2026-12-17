@@ -332,6 +332,11 @@ initial dataset. Per-label results were `profil-institusi` 0/4,
 `layanan-kampus` 1/4, `kehidupan-kampus` 1/4,
 `informasi-institusi` 1/4, and `luar-topik` 1/4.
 
+On 2026-12-17 the routing criteria were shortened to K1 to fit the 256-token
+head budget. With K1 the same evaluation set scored 20/32 (62.5%) and the
+160-item pool scored 84/160 (52.5%), 104/192 combined against 81/192 for the
+previous criteria. See `docs/routing-criteria-and-head-budget.md`.
+
 This is an initial baseline, not a final result or a direct comparison with
 the historical five-label result. The dataset must be expanded and frozen
 after the knowledge batch and evaluation criteria are reviewed.

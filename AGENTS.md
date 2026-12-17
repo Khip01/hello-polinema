@@ -483,6 +483,10 @@ The following numbers are exploratory records, not final claims:
   2026-12-15 were applied to `data.json`.
 - Baseline Laya probes recorded 43/80 for batch-001 and 28/80 for batch-002.
 - The initial taxonomy-v1 baseline recorded 13/32, or 40.6%, for `laya-base`.
+- With the K1 criteria adopted on 2026-12-17, the same 192 items (160 pool
+  items and 32 evaluation items) recorded 104/192, or 54.2%, against 81/192,
+  or 42.2%, for the previous criteria. The evaluation set alone moved from
+  13/32 to 20/32. This is a measured candidate result, not a final claim.
 - The first pilot batch recorded 8/16 in an exploratory evaluation.
 - The second pilot batch retained eight hard-negative items and recorded seven
   ambiguous items as requiring clarification, with one ambiguous item assigned
@@ -495,9 +499,9 @@ result. Expand and review the dataset, freeze the taxonomy and criteria, and
 use an independent test set before making a final claim.
 
 No training dataset is frozen. Both batches are fully decided by the
-researcher, but per-item provenance is still missing on all 160 candidate
-items, and batch-002 has no independent cross-family review. Training and
-threshold selection are not approved decisions.
+researcher, and per-item provenance is filled for all 160 candidate items
+since 2026-12-17. Batch-002 has no independent cross-family review. Training
+and threshold selection are not approved decisions.
 
 The researcher plans seven more generation rounds after batch-002, aiming for
 about 720 candidate items in total. That is a plan, not a fixed composition:

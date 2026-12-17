@@ -91,5 +91,7 @@ See [`API.md`](API.md) for the complete endpoint reference and examples.
 | 5. runlaya integration | Complete | Routing through the runlaya API, with no local Laya runtime |
 
 The evaluation numbers are exploratory baselines, not final research results.
-The dataset, knowledge freeze, evaluation set, and fine-tuning decision still
+With the K1 criteria adopted on 2026-12-17, the evaluation set scored 20/32
+(62.5%) and the 160-item pool scored 84/160 (52.5%), 104/192 combined. The
+dataset, knowledge freeze, evaluation set, and fine-tuning decision still
 require researcher review.
