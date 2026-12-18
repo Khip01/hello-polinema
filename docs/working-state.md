@@ -3,29 +3,27 @@
 Read this first after a context compaction. It records what was built, what the
 review data looks like now, and which rules must not be broken.
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-18.
 
 ## Where the work lives
 
 - Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
-- Branch: `feat/training-review-board-ui`
-- Working tree: clean at the time of writing.
-- Commits are not pushed to `origin/main` yet. Run
-  `git log --oneline origin/main..HEAD` for the current list. At the time of
-  writing the unpushed series started with:
-
-```
-9bf75bb docs: simpan keputusan review batch-001 dan batch-002 di git
-e9ede7f feat: batch tervalidasi bisa dibuka kuncinya oleh peneliti
-cd82a01 fix: jelaskan tanda bukti beda label dengan bahasa sederhana
-e7d3126 fix: kartu duplikat di pinned dan hasil harus menyala bersama
-e4226bd fix: dua kartu menyala dan placeholder terpotong di panel knowledge
-c898ab8 feat: pencarian knowledge di dalam board review
-cb963f3 feat: web app board review dataset dengan multi-reviewer LLM
-```
-
-Pushing needs its own explicit approval from the researcher. A commit approval
-does not carry over to a push.
+- Branch: `main`
+- Working tree: clean before this handoff edit. The current handoff update is
+  local and not committed yet.
+- `origin/main` is synced through `55c1cb7`. Recent commits:
+  - `55c1cb7 docs: sinkronkan status criteria K1 dan provenance`
+  - `55b8de7 feat: pakai criteria routing K1 kata kunci di CHOICE_QUESTION`
+  - `cca3a9c feat: isi provenance 160 item dan catat temuan criteria routing`
+- `private_thesis_needs` is synced through `cca37e7` on `origin/main`.
+- Latest records: `docs/routing-criteria-and-head-budget.md` and the snapshot
+  `private_thesis_needs/skripsi-notes/updates/SN-CRITERIA1-2026-12-17/`.
+- Next work ordered by the researcher on 2026-12-18: build batches 003 to 009
+  once batch-001 and batch-002 are settled. Knowledge freeze waits until all
+  batches are done. Pool freeze, split, and fine-tuning wait until every batch
+  is reviewed and fixed. The draft 32-item evaluation set is still pending a
+  decision to expand or freeze. Cross-family review is optional strengthening,
+  not a freeze requirement; record it as a limitation if skipped.
 
 ## Review data state
 
@@ -332,7 +330,6 @@ These come from the researcher and from `AGENTS.md`:
 
 ## Open items
 
-- Push the unpushed commits: needs separate approval.
 - Per-item provenance is filled for all 160 items from the recorded review
   artefacts (2026-12-17). Each item has creator, created_at, last_editor,
   last_edited_at, last_reviewer, last_reviewed_at, change_reason, and
@@ -343,8 +340,14 @@ These come from the researcher and from `AGENTS.md`:
 - No independent cross-family review yet. batch-001 has a cross-variant GPT
   reviewer from the generator's own GPT family. batch-002 has a same-model
   self-check and a cross-provider reviewer from the same `deepseek-v4.1-flash`
-  family. Neither is independent cross-family validation.
-- Evaluation set not frozen, fine-tuning not run.
+  family. Neither is independent cross-family validation. On 2026-12-18 the
+  researcher treated this as optional strengthening, not a freeze requirement.
+  If skipped, record it as a limitation.
+- Evaluation set not frozen (draft 32 items). No decision yet on expanding or
+  freezing it. Fine-tuning not run.
+- Knowledge freeze, pool freeze, split, and fine-tuning are deferred until
+  batch-003 through batch-009 are made, reviewed, and fixed.
+- Batch-003 through batch-009 are planned; batch-003 is the next data batch.
 - The routing criteria are the largest single lever on routing accuracy.
   Measured on 2026-12-16: the eight long criteria render at 262 tokens against
   a 256 head budget, so 15 of the 35 instruction tokens are cut and every
