@@ -486,7 +486,12 @@ The following numbers are exploratory records, not final claims:
 - With the K1 criteria adopted on 2026-12-17, the same 192 items (160 pool
   items and 32 evaluation items) recorded 104/192, or 54.2%, against 81/192,
   or 42.2%, for the previous criteria. The evaluation set alone moved from
-  13/32 to 20/32. This is a measured candidate result, not a final claim.
+  13/32 to 20/32. This is a measured candidate result on the earlier 32-item
+  evaluation draft, not a final claim.
+- On 2026-12-19 the taxonomy-v1 evaluation set was expanded to 64 items (8 per
+  label) and frozen. The 32 original items stayed unchanged. Review decisions
+  and computed checks are stored beside the dataset. A fresh baseline on the
+  frozen 64-item set is pending.
 - The first pilot batch recorded 8/16 in an exploratory evaluation.
 - The second pilot batch retained eight hard-negative items and recorded seven
   ambiguous items as requiring clarification, with one ambiguous item assigned
@@ -498,10 +503,11 @@ the initial taxonomy-v1 baseline directly with the historical five-label
 result. Expand and review the dataset, freeze the taxonomy and criteria, and
 use an independent test set before making a final claim.
 
-No training dataset is frozen. Both batches are fully decided by the
-researcher, and per-item provenance is filled for all 160 candidate items
-since 2026-12-17. Batch-002 has no independent cross-family review. Training
-and threshold selection are not approved decisions.
+The evaluation set is frozen at 64 items; no training dataset is frozen. Both
+batches are fully decided by the researcher, and per-item provenance is filled
+for all 160 candidate items since 2026-12-17. Batch-002 has no independent
+cross-family review. Training and threshold selection are not approved
+decisions.
 
 The researcher plans seven more generation rounds after batch-002, aiming for
 about 720 candidate items in total. That is a plan, not a fixed composition:

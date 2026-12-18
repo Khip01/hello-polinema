@@ -85,13 +85,15 @@ See [`API.md`](API.md) for the complete endpoint reference and examples.
 | 1. Model verification | Complete | Verified with taxonomy-v1 examples through the runlaya API |
 | 2. Historical routing evaluation | Complete | `choice` 80% versus `noul` 50% on the five-label historical taxonomy |
 | 2b. Taxonomy-v1 pilot dataset | In progress | Human review is recorded; ambiguous items require clarification behavior |
-| 2a. Taxonomy-v1 evaluation | Complete as an initial baseline | `laya-base`: 13/32 (40.6%) on the initial dataset |
+| 2a. Taxonomy-v1 evaluation | Frozen at 64 items | `laya-base` 13/32 (40.6%) on the earlier 32-item draft; fresh baseline on the frozen set pending |
 | 3. Fastify API | Complete | `POST /v1/ask`, Bearer authentication, and Scalar docs |
 | 4. Gemini answer generation | Complete | `gemini-3.5-flash-lite` with a knowledge fallback |
 | 5. runlaya integration | Complete | Routing through the runlaya API, with no local Laya runtime |
 
 The evaluation numbers are exploratory baselines, not final research results.
 With the K1 criteria adopted on 2026-12-17, the evaluation set scored 20/32
-(62.5%) and the 160-item pool scored 84/160 (52.5%), 104/192 combined. The
-dataset, knowledge freeze, evaluation set, and fine-tuning decision still
-require researcher review.
+(62.5%) and the 160-item pool scored 84/160 (52.5%), 104/192 combined. Those
+evaluation numbers used the earlier 32-item draft. On 2026-12-19 the evaluation
+set was expanded to 64 items (8 per label) and frozen; a fresh baseline on it is
+pending. The dataset, knowledge freeze, and fine-tuning decision still require
+researcher review.

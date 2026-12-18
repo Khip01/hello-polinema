@@ -1,0 +1,462 @@
+{
+  "dataset": "data/routing-evaluation-v1.json",
+  "taxonomy_version": "taxonomy-v1",
+  "reviewed_at": "2026-12-19",
+  "reviewer": {
+    "actor_type": "human",
+    "actor_id": "researcher"
+  },
+  "review_type": "human researcher approval",
+  "scope": "All 64 items reviewed; 32 legacy items kept unchanged and 32 added items accepted without changes.",
+  "generated_by": "commandcode/deepseek/deepseek-v4.1-flash",
+  "decisions": [
+    {
+      "id": "profil-institusi-01",
+      "label": "profil-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "profil-institusi-02",
+      "label": "profil-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "profil-institusi-03",
+      "label": "profil-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "profil-institusi-04",
+      "label": "profil-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "program-studi-01",
+      "label": "program-studi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "program-studi-02",
+      "label": "program-studi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "program-studi-03",
+      "label": "program-studi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "program-studi-04",
+      "label": "program-studi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "calon-mahasiswa-01",
+      "label": "calon-mahasiswa",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "calon-mahasiswa-02",
+      "label": "calon-mahasiswa",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "calon-mahasiswa-03",
+      "label": "calon-mahasiswa",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "calon-mahasiswa-04",
+      "label": "calon-mahasiswa",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "akademik-01",
+      "label": "akademik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "akademik-02",
+      "label": "akademik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "akademik-03",
+      "label": "akademik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "akademik-04",
+      "label": "akademik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "layanan-kampus-01",
+      "label": "layanan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "layanan-kampus-02",
+      "label": "layanan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "layanan-kampus-03",
+      "label": "layanan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "layanan-kampus-04",
+      "label": "layanan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "kehidupan-kampus-01",
+      "label": "kehidupan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "kehidupan-kampus-02",
+      "label": "kehidupan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "kehidupan-kampus-03",
+      "label": "kehidupan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "kehidupan-kampus-04",
+      "label": "kehidupan-kampus",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "informasi-institusi-01",
+      "label": "informasi-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "informasi-institusi-02",
+      "label": "informasi-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "informasi-institusi-03",
+      "label": "informasi-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "informasi-institusi-04",
+      "label": "informasi-institusi",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "luar-topik-01",
+      "label": "luar-topik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "luar-topik-02",
+      "label": "luar-topik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "luar-topik-03",
+      "label": "luar-topik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "luar-topik-04",
+      "label": "luar-topik",
+      "legacy": true,
+      "decision": "accepted",
+      "note": "Teks dan label tetap dari baseline 2026-11-01."
+    },
+    {
+      "id": "profil-institusi-05",
+      "label": "profil-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "profil-institusi-06",
+      "label": "profil-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "profil-institusi-07",
+      "label": "profil-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "profil-institusi-08",
+      "label": "profil-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "program-studi-05",
+      "label": "program-studi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "program-studi-06",
+      "label": "program-studi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "program-studi-07",
+      "label": "program-studi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "program-studi-08",
+      "label": "program-studi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "calon-mahasiswa-05",
+      "label": "calon-mahasiswa",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "calon-mahasiswa-06",
+      "label": "calon-mahasiswa",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "calon-mahasiswa-07",
+      "label": "calon-mahasiswa",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "calon-mahasiswa-08",
+      "label": "calon-mahasiswa",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "akademik-05",
+      "label": "akademik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "akademik-06",
+      "label": "akademik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "akademik-07",
+      "label": "akademik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "akademik-08",
+      "label": "akademik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "layanan-kampus-05",
+      "label": "layanan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "layanan-kampus-06",
+      "label": "layanan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "layanan-kampus-07",
+      "label": "layanan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "layanan-kampus-08",
+      "label": "layanan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "kehidupan-kampus-05",
+      "label": "kehidupan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "kehidupan-kampus-06",
+      "label": "kehidupan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "kehidupan-kampus-07",
+      "label": "kehidupan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "kehidupan-kampus-08",
+      "label": "kehidupan-kampus",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "informasi-institusi-05",
+      "label": "informasi-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "informasi-institusi-06",
+      "label": "informasi-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "informasi-institusi-07",
+      "label": "informasi-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "informasi-institusi-08",
+      "label": "informasi-institusi",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "luar-topik-05",
+      "label": "luar-topik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "luar-topik-06",
+      "label": "luar-topik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "luar-topik-07",
+      "label": "luar-topik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    },
+    {
+      "id": "luar-topik-08",
+      "label": "luar-topik",
+      "legacy": false,
+      "decision": "accepted",
+      "note": "Disetujui peneliti tanpa perubahan."
+    }
+  ]
+}

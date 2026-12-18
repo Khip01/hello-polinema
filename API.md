@@ -338,8 +338,11 @@ head budget. With K1 the same evaluation set scored 20/32 (62.5%) and the
 previous criteria. See `docs/routing-criteria-and-head-budget.md`.
 
 This is an initial baseline, not a final result or a direct comparison with
-the historical five-label result. The dataset must be expanded and frozen
-after the knowledge batch and evaluation criteria are reviewed.
+the historical five-label result. On 2026-12-19 the evaluation set was expanded
+to 64 items (8 per label) and frozen in `data/routing-evaluation-v1.json`; a
+fresh baseline on the frozen set is pending. The training dataset must still
+be expanded and frozen after the knowledge batch and evaluation criteria are
+reviewed.
 
 ## Runtime responsibility boundaries
 

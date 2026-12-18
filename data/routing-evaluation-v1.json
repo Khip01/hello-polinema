@@ -1,42 +1,1063 @@
 {
   "meta": {
     "taxonomyVersion": "taxonomy-v1",
-    "status": "draft",
+    "status": "frozen",
     "createdAt": "2026-11-01",
-    "purpose": "Initial broad-area routing evaluation before any training dataset freeze."
+    "updatedAt": "2026-12-19",
+    "frozenAt": "2026-12-19",
+    "frozenBy": "researcher",
+    "itemCount": 64,
+    "version": "routing-evaluation-v1-frozen-2026-12-19",
+    "purpose": "Broad-area routing evaluation for taxonomy-v1, frozen before training.",
+    "legacy_note": "32 item awal dari 2026-11-01 dipertahankan tanpa perubahan teks dan label; provenance per item untuk 32 item awal tidak tercatat.",
+    "expansion": {
+      "added_items": 32,
+      "added_at": "2026-12-19",
+      "added_by": "commandcode/deepseek/deepseek-v4.1-flash",
+      "reviewed_by": "researcher",
+      "reviewed_at": "2026-12-19",
+      "review_file": "data/routing-evaluation-v1-review.json",
+      "validation_file": "data/routing-evaluation-v1-validation.json",
+      "composition_added": {
+        "in-scope": 19,
+        "hard-negative": 9,
+        "out-of-scope": 4
+      }
+    }
   },
   "items": [
-    {"id":"profil-institusi-01","label":"profil-institusi","text":"Polinema itu perguruan tinggi seperti apa?"},
-    {"id":"profil-institusi-02","label":"profil-institusi","text":"Kapan Polinema berdiri?"},
-    {"id":"profil-institusi-03","label":"profil-institusi","text":"Apa visi dan misi Politeknik Negeri Malang?"},
-    {"id":"profil-institusi-04","label":"profil-institusi","text":"Di kota mana kampus utama Polinema berada?"},
-    {"id":"program-studi-01","label":"program-studi","text":"Jurusan apa saja yang tersedia di Polinema?"},
-    {"id":"program-studi-02","label":"program-studi","text":"Program studi untuk belajar informatika di Polinema apa?"},
-    {"id":"program-studi-03","label":"program-studi","text":"Apa itu PSDKU Polinema?"},
-    {"id":"program-studi-04","label":"program-studi","text":"Program studi Teknik Kimia ada di Polinema atau tidak?"},
-    {"id":"calon-mahasiswa-01","label":"calon-mahasiswa","text":"Bagaimana cara mendaftar kuliah di Polinema?"},
-    {"id":"calon-mahasiswa-02","label":"calon-mahasiswa","text":"Jalur masuk Polinema ada apa saja?"},
-    {"id":"calon-mahasiswa-03","label":"calon-mahasiswa","text":"Apakah Polinema menyediakan beasiswa untuk mahasiswa?"},
-    {"id":"calon-mahasiswa-04","label":"calon-mahasiswa","text":"Di mana situs resmi untuk pendaftaran mahasiswa baru Polinema?"},
-    {"id":"akademik-01","label":"akademik","text":"Di mana saya melihat kalender akademik Polinema?"},
-    {"id":"akademik-02","label":"akademik","text":"Apa kegunaan pedoman akademik Polinema?"},
-    {"id":"akademik-03","label":"akademik","text":"Apa itu program MBKM di Polinema?"},
-    {"id":"akademik-04","label":"akademik","text":"Di mana melihat jadwal perkuliahan mahasiswa?"},
-    {"id":"layanan-kampus-01","label":"layanan-kampus","text":"Apa urusan mahasiswa yang ditangani BAK?"},
-    {"id":"layanan-kampus-02","label":"layanan-kampus","text":"PUSKOM Polinema menangani layanan apa?"},
-    {"id":"layanan-kampus-03","label":"layanan-kampus","text":"Bagaimana cara menghubungi Polinema?"},
-    {"id":"layanan-kampus-04","label":"layanan-kampus","text":"Di mana menemukan sistem informasi resmi Polinema?"},
-    {"id":"kehidupan-kampus-01","label":"kehidupan-kampus","text":"Fasilitas apa saja yang tersedia di kampus Polinema?"},
-    {"id":"kehidupan-kampus-02","label":"kehidupan-kampus","text":"Apa saja unit kegiatan mahasiswa di Polinema?"},
-    {"id":"kehidupan-kampus-03","label":"kehidupan-kampus","text":"Apakah Polinema memiliki layanan kesehatan untuk mahasiswa?"},
-    {"id":"kehidupan-kampus-04","label":"kehidupan-kampus","text":"Kehidupan mahasiswa di kampus Polinema seperti apa?"},
-    {"id":"informasi-institusi-01","label":"informasi-institusi","text":"Apa saja kegiatan penelitian terapan di Polinema?"},
-    {"id":"informasi-institusi-02","label":"informasi-institusi","text":"Di mana informasi pengabdian masyarakat Polinema?"},
-    {"id":"informasi-institusi-03","label":"informasi-institusi","text":"Bagaimana kerja sama Polinema dengan mitra?"},
-    {"id":"informasi-institusi-04","label":"informasi-institusi","text":"Di mana menemukan laporan dan dokumen akuntabilitas Polinema?"},
-    {"id":"luar-topik-01","label":"luar-topik","text":"Bagaimana cara membuat rendang padang?"},
-    {"id":"luar-topik-02","label":"luar-topik","text":"Tolong buatkan kode Python untuk menghitung luas lingkaran."},
-    {"id":"luar-topik-03","label":"luar-topik","text":"Cuaca di Malang hari ini bagaimana?"},
-    {"id":"luar-topik-04","label":"luar-topik","text":"Film apa yang bagus ditonton malam ini?"}
+    {
+      "id": "profil-institusi-01",
+      "label": "profil-institusi",
+      "text": "Polinema itu perguruan tinggi seperti apa?"
+    },
+    {
+      "id": "profil-institusi-02",
+      "label": "profil-institusi",
+      "text": "Kapan Polinema berdiri?"
+    },
+    {
+      "id": "profil-institusi-03",
+      "label": "profil-institusi",
+      "text": "Apa visi dan misi Politeknik Negeri Malang?"
+    },
+    {
+      "id": "profil-institusi-04",
+      "label": "profil-institusi",
+      "text": "Di kota mana kampus utama Polinema berada?"
+    },
+    {
+      "id": "program-studi-01",
+      "label": "program-studi",
+      "text": "Jurusan apa saja yang tersedia di Polinema?"
+    },
+    {
+      "id": "program-studi-02",
+      "label": "program-studi",
+      "text": "Program studi untuk belajar informatika di Polinema apa?"
+    },
+    {
+      "id": "program-studi-03",
+      "label": "program-studi",
+      "text": "Apa itu PSDKU Polinema?"
+    },
+    {
+      "id": "program-studi-04",
+      "label": "program-studi",
+      "text": "Program studi Teknik Kimia ada di Polinema atau tidak?"
+    },
+    {
+      "id": "calon-mahasiswa-01",
+      "label": "calon-mahasiswa",
+      "text": "Bagaimana cara mendaftar kuliah di Polinema?"
+    },
+    {
+      "id": "calon-mahasiswa-02",
+      "label": "calon-mahasiswa",
+      "text": "Jalur masuk Polinema ada apa saja?"
+    },
+    {
+      "id": "calon-mahasiswa-03",
+      "label": "calon-mahasiswa",
+      "text": "Apakah Polinema menyediakan beasiswa untuk mahasiswa?"
+    },
+    {
+      "id": "calon-mahasiswa-04",
+      "label": "calon-mahasiswa",
+      "text": "Di mana situs resmi untuk pendaftaran mahasiswa baru Polinema?"
+    },
+    {
+      "id": "akademik-01",
+      "label": "akademik",
+      "text": "Di mana saya melihat kalender akademik Polinema?"
+    },
+    {
+      "id": "akademik-02",
+      "label": "akademik",
+      "text": "Apa kegunaan pedoman akademik Polinema?"
+    },
+    {
+      "id": "akademik-03",
+      "label": "akademik",
+      "text": "Apa itu program MBKM di Polinema?"
+    },
+    {
+      "id": "akademik-04",
+      "label": "akademik",
+      "text": "Di mana melihat jadwal perkuliahan mahasiswa?"
+    },
+    {
+      "id": "layanan-kampus-01",
+      "label": "layanan-kampus",
+      "text": "Apa urusan mahasiswa yang ditangani BAK?"
+    },
+    {
+      "id": "layanan-kampus-02",
+      "label": "layanan-kampus",
+      "text": "PUSKOM Polinema menangani layanan apa?"
+    },
+    {
+      "id": "layanan-kampus-03",
+      "label": "layanan-kampus",
+      "text": "Bagaimana cara menghubungi Polinema?"
+    },
+    {
+      "id": "layanan-kampus-04",
+      "label": "layanan-kampus",
+      "text": "Di mana menemukan sistem informasi resmi Polinema?"
+    },
+    {
+      "id": "kehidupan-kampus-01",
+      "label": "kehidupan-kampus",
+      "text": "Fasilitas apa saja yang tersedia di kampus Polinema?"
+    },
+    {
+      "id": "kehidupan-kampus-02",
+      "label": "kehidupan-kampus",
+      "text": "Apa saja unit kegiatan mahasiswa di Polinema?"
+    },
+    {
+      "id": "kehidupan-kampus-03",
+      "label": "kehidupan-kampus",
+      "text": "Apakah Polinema memiliki layanan kesehatan untuk mahasiswa?"
+    },
+    {
+      "id": "kehidupan-kampus-04",
+      "label": "kehidupan-kampus",
+      "text": "Kehidupan mahasiswa di kampus Polinema seperti apa?"
+    },
+    {
+      "id": "informasi-institusi-01",
+      "label": "informasi-institusi",
+      "text": "Apa saja kegiatan penelitian terapan di Polinema?"
+    },
+    {
+      "id": "informasi-institusi-02",
+      "label": "informasi-institusi",
+      "text": "Di mana informasi pengabdian masyarakat Polinema?"
+    },
+    {
+      "id": "informasi-institusi-03",
+      "label": "informasi-institusi",
+      "text": "Bagaimana kerja sama Polinema dengan mitra?"
+    },
+    {
+      "id": "informasi-institusi-04",
+      "label": "informasi-institusi",
+      "text": "Di mana menemukan laporan dan dokumen akuntabilitas Polinema?"
+    },
+    {
+      "id": "luar-topik-01",
+      "label": "luar-topik",
+      "text": "Bagaimana cara membuat rendang padang?"
+    },
+    {
+      "id": "luar-topik-02",
+      "label": "luar-topik",
+      "text": "Tolong buatkan kode Python untuk menghitung luas lingkaran."
+    },
+    {
+      "id": "luar-topik-03",
+      "label": "luar-topik",
+      "text": "Cuaca di Malang hari ini bagaimana?"
+    },
+    {
+      "id": "luar-topik-04",
+      "label": "luar-topik",
+      "text": "Film apa yang bagus ditonton malam ini?"
+    },
+    {
+      "id": "profil-institusi-05",
+      "label": "profil-institusi",
+      "text": "Sejak tahun berapa nama Politeknik Negeri Malang mulai dipakai?",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "profil-sejarah",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "profil-institusi-06",
+      "label": "profil-institusi",
+      "text": "Tujuan Polinema dibentuk itu apa sih?",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "profil-visi-misi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "profil-institusi-07",
+      "label": "profil-institusi",
+      "text": "Di bawah kementerian mana Politeknik Negeri Malang bernaung sekarang?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "profil-kementerian-pembina",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "profil-institusi-08",
+      "label": "profil-institusi",
+      "text": "D3 Teknik Kimia Polinema akreditasinya udah unggul blm?",
+      "group": "hard-negative",
+      "style": "typo",
+      "source": "program-studi-akreditasi-teknik-kimia",
+      "confusable_with": "program-studi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "program-studi-05",
+      "label": "program-studi",
+      "text": "Program studi apa saja yang ada di Jurusan Teknik Sipil Polinema?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "jurusan-teknik-sipil",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "program-studi-06",
+      "label": "program-studi",
+      "text": "Prodi magister Polinema apa aja?",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "jurusan-daftar",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "program-studi-07",
+      "label": "program-studi",
+      "text": "Kelas kerja sama PLN neng Polinema kanggo jurusan apa aja ya?",
+      "group": "hard-negative",
+      "style": "campur-jawa",
+      "source": "akademik-kelas-kerjasama",
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "program-studi-08",
+      "label": "program-studi",
+      "text": "Program Double Degree Polinema bekerja sama dengan kampus dari negara mana saja?",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "pendaftaran-double-degree",
+      "confusable_with": "calon-mahasiswa",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "calon-mahasiswa-05",
+      "label": "calon-mahasiswa",
+      "text": "Hasil seleksi penerimaan mahasiswa baru Polinema diumumkan di halaman apa?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "pendaftaran-pengumuman-hasil",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "calon-mahasiswa-06",
+      "label": "calon-mahasiswa",
+      "text": "Kuliah di Polinema tiap semester biayanya berapa ya?",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "pendaftaran-biaya",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "calon-mahasiswa-07",
+      "label": "calon-mahasiswa",
+      "text": "Prodi apa saja yang membuka Kelas Internasional di Polinema?",
+      "group": "hard-negative",
+      "style": "semi-formal",
+      "source": "pendaftaran-kelas-internasional",
+      "confusable_with": "program-studi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "calon-mahasiswa-08",
+      "label": "calon-mahasiswa",
+      "text": "Dana beasiswa mahasiswa Polinema berasal dari sumber apa saja?",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "pendaftaran-beasiswa",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "akademik-05",
+      "label": "akademik",
+      "text": "Berapa total SKS yang wajib ditempuh mahasiswa Diploma III Polinema?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "akademik-sks",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "akademik-06",
+      "label": "akademik",
+      "text": "Kalau sakit lebih dari satu hari, surat apa yang harus saya serahkan?",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "akademik-ketidakhadiran",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "akademik-07",
+      "label": "akademik",
+      "text": "Kapan batas waktu dosen mengunggah nilai UAS ke Siakad?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "akademik-penilaian",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "akademik-08",
+      "label": "akademik",
+      "text": "Kantor apa yang memberi bantuan administratif untuk mobilitas mahasiswa ke luar negeri?",
+      "group": "hard-negative",
+      "style": "sehari-hari",
+      "source": "institusi-kui",
+      "confusable_with": "informasi-institusi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "layanan-kampus-05",
+      "label": "layanan-kampus",
+      "text": "Legalisi transkrip nilai di Polinema dilakukan di mana?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "layanan-bak-legalisir",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "layanan-kampus-06",
+      "label": "layanan-kampus",
+      "text": "Pembayaran uang kuliah lewat SIPUK ditangani bagian apa ya?",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "layanan-bauk",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "layanan-kampus-07",
+      "label": "layanan-kampus",
+      "text": "Tracer study alumni Polinema diisi lewat portal apa ya?",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "layanan-bak-alumni",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "layanan-kampus-08",
+      "label": "layanan-kampus",
+      "text": "Alamat situs SKKM Polinema?",
+      "group": "hard-negative",
+      "style": "telegraphic",
+      "source": "layanan-skkm",
+      "confusable_with": "kehidupan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "kehidupan-kampus-05",
+      "label": "kehidupan-kampus",
+      "text": "Di gedung apa lapangan badminton kampus Polinema berada?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "kehidupan-fasilitas-olahraga",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "kehidupan-kampus-06",
+      "label": "kehidupan-kampus",
+      "text": "Kegiatan kemahasiswaan Polinema dikelompokkan ke bidang apa saja?",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "kehidupan-organisasi-mahasiswa",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "kehidupan-kampus-07",
+      "label": "kehidupan-kampus",
+      "text": "Satgas PPKPT Polinema bertugas menangani apa saja?",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "kehidupan-ppks",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "kehidupan-kampus-08",
+      "label": "kehidupan-kampus",
+      "text": "Petugas keamanan Polinema jaga berapa jam sih tiap hari?",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "kehidupan-keamanan",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "informasi-institusi-05",
+      "label": "informasi-institusi",
+      "text": "Jurnal ilmiah apa saja yang diterbitkan Polinema?",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "institusi-publikasi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "informasi-institusi-06",
+      "label": "informasi-institusi",
+      "text": "Laporan Kinerja Polinema tersedia untuk tahun berapa saja ya?",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "institusi-laporan-kinerja",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "informasi-institusi-07",
+      "label": "informasi-institusi",
+      "text": "Tugas Kantor Jaminan Mutu Polinema?",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "institusi-jaminan-mutu",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "informasi-institusi-08",
+      "label": "informasi-institusi",
+      "text": "Siapa yang mengawasi kegiatan non-akademik di lingkungan Polinema?",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "institusi-spi",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "luar-topik-05",
+      "label": "luar-topik",
+      "text": "Apa saja syarat membuat paspor di Indonesia?",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": null,
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "luar-topik-06",
+      "label": "luar-topik",
+      "text": "Rekomendasi tempat ngopi enak di Malang dong.",
+      "group": "out-of-scope",
+      "style": "sehari-hari",
+      "source": null,
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "luar-topik-07",
+      "label": "luar-topik",
+      "text": "Neng ngendi aku bisa nonton konser musik?",
+      "group": "out-of-scope",
+      "style": "campur-jawa",
+      "source": null,
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "luar-topik-08",
+      "label": "luar-topik",
+      "text": "Cara ngerawat tanaman hias di rumah gmna ya?",
+      "group": "out-of-scope",
+      "style": "typo",
+      "source": null,
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "created_at": "2026-12-19",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-19",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-19",
+        "change_reason": "Draf perluasan evaluation set; disetujui peneliti tanpa perubahan.",
+        "change_log": []
+      }
+    }
   ]
 }

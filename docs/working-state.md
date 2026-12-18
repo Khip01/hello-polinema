@@ -3,26 +3,32 @@
 Read this first after a context compaction. It records what was built, what the
 review data looks like now, and which rules must not be broken.
 
-Last updated: 2026-12-18.
+Last updated: 2026-12-19.
 
 ## Where the work lives
 
 - Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
 - Branch: `main`
-- Working tree: clean before this handoff edit. The current handoff update is
-  local and not committed yet.
-- `origin/main` is synced through `55c1cb7`. Recent commits:
+- Working tree: has the 2026-12-19 evaluation set expansion and doc sync,
+  not committed yet.
+- `origin/main` is synced through `55c1cb7`, plus local commit `565429c`
+  (`docs: perbarui catatan serah-terima dan rencana lanjutan`) not pushed yet.
+  Recent commits:
+  - `565429c docs: perbarui catatan serah-terima dan rencana lanjutan`
   - `55c1cb7 docs: sinkronkan status criteria K1 dan provenance`
   - `55b8de7 feat: pakai criteria routing K1 kata kunci di CHOICE_QUESTION`
   - `cca3a9c feat: isi provenance 160 item dan catat temuan criteria routing`
 - `private_thesis_needs` is synced through `cca37e7` on `origin/main`.
-- Latest records: `docs/routing-criteria-and-head-budget.md` and the snapshot
-  `private_thesis_needs/skripsi-notes/updates/SN-CRITERIA1-2026-12-17/`.
+- Latest records: `docs/routing-criteria-and-head-budget.md`, the snapshot
+  `private_thesis_needs/skripsi-notes/updates/SN-CRITERIA1-2026-12-17/`, and
+  the frozen 64-item evaluation set in `data/routing-evaluation-v1.json` with
+  `data/routing-evaluation-v1-review.json` and
+  `data/routing-evaluation-v1-validation.json`.
 - Next work ordered by the researcher on 2026-12-18: build batches 003 to 009
   once batch-001 and batch-002 are settled. Knowledge freeze waits until all
   batches are done. Pool freeze, split, and fine-tuning wait until every batch
-  is reviewed and fixed. The draft 32-item evaluation set is still pending a
-  decision to expand or freeze. Cross-family review is optional strengthening,
+  is reviewed and fixed. The evaluation set was expanded to 64 items (8 per
+  label) and frozen on 2026-12-19. Cross-family review is optional strengthening,
   not a freeze requirement; record it as a limitation if skipped.
 
 ## Review data state
@@ -343,8 +349,13 @@ These come from the researcher and from `AGENTS.md`:
   family. Neither is independent cross-family validation. On 2026-12-18 the
   researcher treated this as optional strengthening, not a freeze requirement.
   If skipped, record it as a limitation.
-- Evaluation set not frozen (draft 32 items). No decision yet on expanding or
-  freezing it. Fine-tuning not run.
+- Evaluation set frozen on 2026-12-19 at 64 items (8 per label). The 32
+  original items are unchanged; 32 added items have `group`, `style`, `source`,
+  and provenance. Human review decisions are in
+  `data/routing-evaluation-v1-review.json`; computed checks are in
+  `data/routing-evaluation-v1-validation.json`. Earlier 192-item measurements
+  used the previous 32-item draft and remain historical. A final independent
+  test set is still created after the pool is frozen. Fine-tuning not run.
 - Knowledge freeze, pool freeze, split, and fine-tuning are deferred until
   batch-003 through batch-009 are made, reviewed, and fixed.
 - Batch-003 through batch-009 are planned; batch-003 is the next data batch.
@@ -353,7 +364,9 @@ These come from the researcher and from `AGENTS.md`:
   a 256 head budget, so 15 of the 35 instruction tokens are cut and every
   option is capped at 30 tokens. Shortening the criteria so everything fits
   lifts the pool from 68/160 to 84/160 and the evaluation set from 13/32 to
-  20/32, with no model or data change. Truncation alone is only a small part
+  20/32, with no model or data change. Those evaluation numbers used the
+  earlier 32-item draft. On 2026-12-19 the evaluation set was expanded to 64
+  frozen items (8 per label); a fresh measurement on it is pending. Truncation alone is only a small part
   of it: a 512 head that removes every truncation adds just 3 items, so the
   criteria wording itself is the dominant factor.
   On 2026-12-17 the short K1 word list was adopted in

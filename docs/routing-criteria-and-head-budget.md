@@ -186,16 +186,18 @@ Three consequences for the research plan:
   accuracy on this set and lose meaning. The short criteria used above are a
   measurement probe, not a proposed final wording.
 - The measurement above uses the pool and the evaluation set that already
-  exist. It is a tuning result, not a final result. The evaluation set is
-  still `draft` and is not frozen, so a frozen independent test set is still
-  required before any claim is made.
+  exist. It is a tuning result, not a final result. The evaluation set was
+  still `draft` and not frozen when measured on 2026-12-17. On 2026-12-19 it
+  was expanded to 64 items (8 per label) and frozen, so a frozen independent
+  test set is still required before any claim is made.
 
 ## Open questions
 
-- The evaluation set is `draft` with 32 items and 4 per label. That is too
-  small to separate a real improvement from noise. The short-criteria gain is
-  7 items on the evaluation set, which is large enough to be worth taking
-  seriously, but not enough to be a result.
+- The evaluation set had 32 items and 4 per label when this note was measured
+  on 2026-12-17. That was too small to separate a real improvement from noise.
+  The short-criteria gain is 7 items on that draft, which is large enough to be
+  worth taking seriously, but not enough to be a result. On 2026-12-19 the set
+  was expanded to 64 frozen items; a fresh measurement on it is pending.
 - `max_prefixes: 6` in the checkpoint config does not appear anywhere in the
   inference code, Python or TypeScript. It is metadata, not a runtime limit,
   and it does not explain the failure.

@@ -1,0 +1,34 @@
+{
+  "dataset": "data/routing-evaluation-v1.json",
+  "checked_at": "2026-12-19",
+  "checked_by": "commandcode/deepseek/deepseek-v4.1-flash",
+  "checks": {
+    "item_count": 64,
+    "items_per_label": {
+      "profil-institusi": 8,
+      "program-studi": 8,
+      "calon-mahasiswa": 8,
+      "akademik": 8,
+      "layanan-kampus": 8,
+      "kehidupan-kampus": 8,
+      "informasi-institusi": 8,
+      "luar-topik": 8
+    },
+    "duplicate_ids": [],
+    "duplicate_texts": [],
+    "missing_sources": [],
+    "label_not_in_source_routing_topics": [],
+    "similarity": {
+      "method": "jaccard token similarity",
+      "threshold": 0.7,
+      "internal_new_pairs": [],
+      "external_new_pairs": [],
+      "compared_against": {
+        "legacy_evaluation_items": 32,
+        "pool_items": 160,
+        "pilot_items": 32
+      }
+    }
+  },
+  "passed": true
+}
