@@ -2783,6 +2783,26 @@ function readyBatches() {
   return state.readiness.filter((entry) => entry.ready).map((entry) => entry.batch);
 }
 
+/**
+ * Batch awal yang dibuka board.
+ *
+ * Kalau ada batch setelah batch terakhir yang selesai direview, buka batch
+ * itu (batch yang sedang direview). Kalau tidak ada, buka batch terakhir yang
+ * selesai direview. Kalau belum ada batch yang siap sama sekali, buka batch
+ * pertama.
+ */
+function pickDefaultBatch() {
+  const entries = [...state.readiness].sort((a, b) => a.batch.localeCompare(b.batch));
+  if (entries.length === 0) return state.batch;
+  let lastReadyIndex = -1;
+  entries.forEach((entry, index) => {
+    if (entry.ready) lastReadyIndex = index;
+  });
+  if (lastReadyIndex === -1) return entries[0].batch;
+  const next = entries[lastReadyIndex + 1];
+  return next ? next.batch : entries[lastReadyIndex].batch;
+}
+
 function currentFinalItem() {
   if (state.finalIndex < 0 || state.finalIndex >= state.finalVisible.length) return null;
   return state.finalVisible[state.finalIndex];
@@ -3490,15 +3510,19 @@ function setFinalLabel(value) {
 
 /* Mulai */
 
-wireEvents();
-restorePreferences();
-loadBatchList();
-loadReadiness().then(() => {
+async function startBoard() {
+  wireEvents();
+  restorePreferences();
+  await loadReadiness();
+  state.batch = pickDefaultBatch();
+  await loadBatchList();
+  await load();
   if (pendingMode === "data" && readyBatches().includes(state.batch)) {
     pendingMode = null;
-    return setMode("data");
+    await setMode("data");
+    return;
   }
   pendingMode = null;
-  return undefined;
-});
-load();
+}
+
+startBoard();

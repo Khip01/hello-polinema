@@ -132,6 +132,9 @@ Notes:
   no native horizontal scrollbar; it fades at overflowing edges, supports
   mouse-wheel horizontal scroll, and uses theme `color-scheme` so vertical
   scrollbars follow light/dark themes.
+- On load the board opens the batch right after the last ready batch (the
+  active review batch); if no later batch exists, it opens the last ready
+  batch; if no batch is ready at all, it opens the first batch.
 
 ### Knowledge corpus changes
 
