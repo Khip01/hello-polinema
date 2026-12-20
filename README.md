@@ -52,6 +52,16 @@ repository. Model weights are intentionally excluded from this repository.
 
 ## Running the API
 
+Shortcuts from the repository root:
+
+```sh
+./help        # show available commands
+./run-api     # start the chatbot API (same as npm start)
+./run-board   # start the training review board
+```
+
+Manual setup and details:
+
 Prerequisite: **runlaya** must be running with a registered model. Start it
 from the runlaya repository before starting this service.
 
@@ -64,7 +74,7 @@ npm install --ignore-scripts
 # RUNLAYA_URL, RUNLAYA_TOKEN, and RUNLAYA_MODEL as needed.
 cp .env.example .env
 
-npm start
+npm start     # or ./run-api
 ```
 
 The server listens at `http://localhost:3000` by default. Interactive Scalar

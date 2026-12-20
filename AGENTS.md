@@ -324,7 +324,7 @@ The board can also be used through a local web app. It is the same board, but
 the questions and reasons are readable instead of squeezed into table cells.
 
 ```sh
-npm run review:board     # http://127.0.0.1:4310
+./run-board              # http://127.0.0.1:4310
 ```
 
 Rules for the web app:

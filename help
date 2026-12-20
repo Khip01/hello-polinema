@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+read_env() {
+  local key="$1"
+  [[ -f .env ]] || return 0
+  local line value
+  line="$(grep -E "^${key}=" .env | tail -n 1 || true)"
+  [[ -n "$line" ]] || return 0
+  value="${line#*=}"
+  value="${value%"${value##*[![:space:]]}"}"
+  value="${value#\"}"
+  value="${value%\"}"
+  value="${value#\'}"
+  value="${value%\'}"
+  printf '%s' "$value"
+}
+
+port="${PORT:-}"
+if [[ -z "$port" ]]; then
+  port="$(read_env PORT)"
+fi
+port="${port:-3000}"
+board_port="${REVIEW_BOARD_PORT:-4310}"
+
+cat <<EOF
+Hello Polinema
+  ./run-api      Start the chatbot API (http://localhost:${port}/docs)
+  ./run-board    Start the training review board (http://127.0.0.1:${board_port})
+  ./help         Show this help
+
+runlaya must be running before ./run-api.
+Set PORT or REVIEW_BOARD_PORT to change a port.
+EOF
