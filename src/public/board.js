@@ -1349,6 +1349,7 @@ const kn = {
   open: false,
   forId: null,
   keywords: [],
+  disabled: new Set(),
   scope: "all",
   routing: new Set(),
   topic: "",
@@ -1471,6 +1472,10 @@ function knKeywordsFor(item) {
     : [];
 }
 
+function knActiveKeywords() {
+  return kn.keywords.filter((keyword) => !kn.disabled.has(keyword));
+}
+
 function knItem() {
   return state.payload?.items.find((candidate) => candidate.id === kn.forId) ?? currentItem();
 }
@@ -1495,6 +1500,7 @@ function openKnowledge(item) {
   kn.open = true;
   kn.forId = item.id;
   kn.keywords = knKeywordsFor(item);
+  kn.disabled = new Set();
   kn.scope = "all";
   kn.routing = new Set();
   kn.topic = "";
@@ -1583,6 +1589,14 @@ function renderKnAll(item) {
   el("kn-open")?.setAttribute("aria-expanded", kn.open ? "true" : "false");
 }
 
+function updateKnChipsScroll() {
+  const wrap = el("kn-chips");
+  if (!wrap) return;
+  const max = wrap.scrollWidth - wrap.clientWidth;
+  wrap.classList.toggle("has-overflow-left", wrap.scrollLeft > 2);
+  wrap.classList.toggle("has-overflow-right", max > 2 && wrap.scrollLeft < max - 2);
+}
+
 function renderKnChips() {
   const wrap = el("kn-chips");
   const missing = new Set(kn.result?.missing_tokens ?? []);
@@ -1592,24 +1606,47 @@ function renderKnChips() {
     // Warna badge sama dengan warna highlight di teks, jadi user bisa
     // mencocokkan kata di badge dengan sorotnya di knowledge.
     const color = colors.get(keyword);
+    const on = !kn.disabled.has(keyword);
     const chip = document.createElement("span");
-    chip.className = `kn-kw-chip${missing.has(keyword) ? " is-missing" : ""}${color ? ` is-${color}` : ""}`;
+    chip.className = `kn-kw-chip${on ? "" : " is-off"}${on && missing.has(keyword) ? " is-missing" : ""}${on && color ? ` is-${color}` : ""}`;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "kn-kw-toggle";
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.setAttribute("aria-label", on ? `Nonaktifkan kata kunci ${keyword}` : `Aktifkan kata kunci ${keyword}`);
+    toggle.title = on ? `Nonaktifkan kata kunci ${keyword}` : `Aktifkan kata kunci ${keyword}`;
     const swatch = color
       ? `<span class="kn-kw-dot hl hl-${color}" aria-hidden="true"></span>`
       : "";
-    chip.innerHTML = `${swatch}<span>${escapeHtml(keyword)}</span>${missing.has(keyword) ? `<span class="kn-match-note" title="Kata ini tidak ada di knowledge mana pun">tidak ada di knowledge</span>` : ""}`;
+    toggle.innerHTML = `${swatch}<span>${escapeHtml(keyword)}</span>`;
+    toggle.addEventListener("click", () => {
+      if (kn.disabled.has(keyword)) kn.disabled.delete(keyword);
+      else kn.disabled.add(keyword);
+      runKnSearch();
+    });
+    chip.appendChild(toggle);
+    if (on && missing.has(keyword)) {
+      const note = document.createElement("span");
+      note.className = "kn-match-note";
+      note.title = "Kata ini tidak ada di knowledge mana pun";
+      note.textContent = "tidak ada di knowledge";
+      chip.appendChild(note);
+    }
     const remove = document.createElement("button");
     remove.type = "button";
+    remove.className = "kn-kw-remove";
     remove.textContent = "x";
     remove.setAttribute("aria-label", `Hapus kata kunci ${keyword}`);
     remove.title = `Hapus ${keyword}`;
     remove.addEventListener("click", () => {
       kn.keywords = kn.keywords.filter((value) => value !== keyword);
+      kn.disabled.delete(keyword);
       runKnSearch();
     });
     chip.appendChild(remove);
     wrap.appendChild(chip);
   }
+  requestAnimationFrame(updateKnChipsScroll);
 }
 
 /* Status diringkas jadi jumlah hasil supaya tetap satu tinggi. Kalimat
@@ -1619,7 +1656,8 @@ function knStatusText(data) {
   const item = knItem();
   const used = knUsedIds(item);
   const totalCorpus = kn.meta?.total ?? 75;
-  const tokens = data.tokens ?? kn.keywords;
+  const active = knActiveKeywords();
+  const tokens = data.tokens ?? active;
   const scopeText = kn.scope === "item" ? `dari ${used.size} knowledge item ini` : `dari ${totalCorpus} knowledge`;
   const filterText = [
     kn.routing.size ? `label ${[...kn.routing].join(", ")}` : "",
@@ -1628,12 +1666,12 @@ function knStatusText(data) {
   const shown = data.hits.length;
   const total = data.total;
   const cut = shown < total ? `, ${total - shown} lagi tidak ditampilkan` : "";
-  const short = kn.keywords.length === 0
+  const short = active.length === 0
     ? `${shown} knowledge${kn.scope === "item" ? " item ini" : ""}${cut}`
     : `${shown} hasil${cut}`;
-  const long = kn.keywords.length === 0
+  const long = active.length === 0
     ? `${shown} knowledge${kn.scope === "item" ? " milik item ini" : ""} ditampilkan${filterText ? `, filter ${filterText}` : ""}. Urut judul.`
-    : `${shown} hasil ${scopeText} untuk kata ${tokens.join(", ") || kn.keywords.join(", ")}${filterText ? `, filter ${filterText}` : ""}.`;
+    : `${shown} hasil ${scopeText} untuk kata ${tokens.join(", ") || active.join(", ")}${filterText ? `, filter ${filterText}` : ""}.`;
   return { short, long };
 }
 
@@ -1747,7 +1785,7 @@ async function runKnSearch() {
   el("kn-status").hidden = false;
   el("kn-status").textContent = "Mencari di knowledge...";
   const params = new URLSearchParams();
-  params.set("q", kn.keywords.join(" "));
+  params.set("q", knActiveKeywords().join(" "));
   // Minta seluruh korpus. Daftar digulir di dalam panel, jadi tidak ada
   // alasan memotong hasil di server.
   params.set("limit", "200");
@@ -1857,13 +1895,14 @@ function knHitCard(hit, index, used, isPinned = false) {
   card.className = `kn-hit${isShown ? " is-active" : ""}`;
   card.setAttribute("role", "listitem");
   const matchedCount = hit.matched_tokens?.length ?? 0;
-  const tokenTotal = kn.result?.tokens?.length ?? kn.keywords.length;
+  const activeCount = knActiveKeywords().length;
+  const tokenTotal = kn.result?.tokens?.length ?? activeCount;
   let matchText = "";
   if (isPinned) {
-    matchText = kn.keywords.length > 0 && matchedCount === 0
+    matchText = activeCount > 0 && matchedCount === 0
       ? "tidak cocok dengan kata kunci"
       : matchedCount > 0 ? `${matchedCount} kata cocok` : "";
-  } else if (kn.keywords.length > 0) {
+  } else if (activeCount > 0) {
     matchText = matchedCount === tokenTotal && tokenTotal > 0
       ? `semua ${matchedCount} kata cocok`
       : `${matchedCount} kata cocok`;
@@ -1921,7 +1960,7 @@ function renderKnResults(data) {
   const item = knItem();
   const used = new Set(knUsedIds(item));
   const totalCorpus = kn.meta?.total ?? 75;
-  const tokens = data.tokens ?? kn.keywords;
+  const tokens = data.tokens ?? knActiveKeywords();
 
   const filterText = [
     kn.routing.size ? `label ${[...kn.routing].join(", ")}` : "",
@@ -1971,9 +2010,9 @@ function renderKnResults(data) {
     } else if (missing.length > 0 && missing.length === tokens.length) {
       detail = `Kata ${missing.map((token) => `"${token}"`).join(", ")} tidak ditemukan di satu pun dari ${totalCorpus} knowledge. Ini bukan daftar yang gagal dimuat. Kata itu memang tidak ada di korpus.`;
     } else if (filterText) {
-      detail = `Tidak ada hasil untuk kata kunci ini dengan filter ${filterText}. Longgarkan filter, atau hapus satu kata kunci dari chip di atas.`;
+      detail = `Tidak ada hasil untuk kata kunci ini dengan filter ${filterText}. Longgarkan filter, atau hapus atau nonaktifkan satu kata kunci dari chip di atas.`;
     } else {
-      detail = "Tidak ada knowledge yang memuat kata kunci ini. Hapus satu kata kunci dari chip, atau tambahkan kata lain yang lebih mungkin ada di knowledge.";
+      detail = "Tidak ada knowledge yang memuat kata kunci ini. Hapus atau nonaktifkan satu kata kunci dari chip, atau tambahkan kata lain yang lebih mungkin ada di knowledge.";
     }
     empty.innerHTML = `
       <h3>${escapeHtml(heading)}</h3>
@@ -2111,7 +2150,7 @@ function knDocBodyHtml(doc) {
   // Snippet memakai matched_tokens untuk menjelaskan hasil ranking. Pratinjau
   // dokumen memakai seluruh daftar query, sama seperti mode Data, supaya
   // keyword yang tidak masuk hasil strict tetap dapat diperiksa di isi penuh.
-  const tokens = kn.keywords;
+  const tokens = knActiveKeywords();
   const colors = knColorMap(kn.keywords);
   const phrases = knPhrases(tokens, colors);
   const paragraphs = String(content).split(/\n{1,}/).filter((part) => part.trim());
@@ -2151,7 +2190,7 @@ function renderKnPreviewSide() {
               <h3>${escapeHtml(doc.title)}</h3>
               ${knDocMetaHtml(doc, item)}
               ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
-              ${knDocSummaryHtml(doc, knPhrases(kn.keywords, knColorMap(kn.keywords)))}
+              ${knDocSummaryHtml(doc, knPhrases(knActiveKeywords(), knColorMap(kn.keywords)))}
               <div class="kn-doc-text">${knDocBodyHtml(doc)}</div>
               <div class="kn-doc-foot"><span>Id ${escapeHtml(doc.id)}${index === 0 ? " (bandingan A)" : " (bandingan B)"}</span>${doc.source ? `<span>Sumber: <a href="${escapeHtml(doc.source)}" target="_blank" rel="noreferrer">${escapeHtml(doc.source)}</a></span>` : ""}</div>
             </article>`).join("")}
@@ -2207,8 +2246,8 @@ function renderKnPreviewSide() {
     ${knDocMetaHtml(doc, item)}
     ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
     ${doc.summary
-      ? knDocSummaryHtml(doc, knPhrases(kn.keywords, knColorMap(kn.keywords)))
-      : (hit?.snippet ? `<p class="kn-doc-summary">${knHighlight(hit.snippet, knPhrases(hit.matched_tokens?.length ? hit.matched_tokens : kn.keywords, knColorMap(kn.keywords)))}</p>` : "")}
+      ? knDocSummaryHtml(doc, knPhrases(knActiveKeywords(), knColorMap(kn.keywords)))
+      : (hit?.snippet ? `<p class="kn-doc-summary">${knHighlight(hit.snippet, knPhrases(hit.matched_tokens?.length ? hit.matched_tokens : knActiveKeywords(), knColorMap(kn.keywords)))}</p>` : "")}
     <div class="kn-doc-text">${knDocBodyHtml(doc)}</div>
     <div class="kn-doc-foot">
       <span>Id ${escapeHtml(doc.id)}</span>
@@ -2234,7 +2273,12 @@ function knEvidenceFor(docs) {
   lines.push("Bukti review knowledge");
   lines.push(`Item: ${item.id}, label ${item.label}, group ${item.group}`);
   lines.push(`Pertanyaan: ${item.text}`);
-  lines.push(`Kata kunci dicari: ${kn.keywords.join(", ") || "(semua knowledge)"}`);
+  const activeKeywords = knActiveKeywords();
+  const disabledKeywords = kn.keywords.filter((keyword) => kn.disabled.has(keyword));
+  lines.push(`Kata kunci dicari: ${activeKeywords.join(", ") || "(semua knowledge)"}`);
+  if (disabledKeywords.length > 0) {
+    lines.push(`Kata kunci dinonaktifkan: ${disabledKeywords.join(", ")}`);
+  }
   const chosen = chosenOf(item.id);
   lines.push(chosen ? `Dipilih peneliti: ${chosen}` : "Dipilih peneliti: belum");
   lines.push("Keputusan tiap sumber:");
@@ -2434,13 +2478,30 @@ function wireKnowledge() {
     if (!value) return;
     for (const part of value.split(/\s+/)) {
       const token = part.replace(/[^\p{L}\p{N}-]/gu, "");
-      if (token && !kn.keywords.includes(token)) kn.keywords.push(token);
+      if (!token) continue;
+      if (kn.disabled.has(token)) kn.disabled.delete(token);
+      else if (!kn.keywords.includes(token)) kn.keywords.push(token);
     }
     input.value = "";
     runKnSearch();
     input.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      const wrap = el("kn-chips");
+      wrap?.lastElementChild?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      updateKnChipsScroll();
+    });
   });
   el("kn-results")?.addEventListener("scroll", updateKnScrollFade, { passive: true });
+  el("kn-chips")?.addEventListener("scroll", updateKnChipsScroll, { passive: true });
+  el("kn-chips")?.addEventListener("wheel", (event) => {
+    const wrap = event.currentTarget;
+    if (!(wrap instanceof HTMLElement)) return;
+    if (wrap.scrollWidth <= wrap.clientWidth) return;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    wrap.scrollLeft += event.deltaY;
+  }, { passive: false });
+  window.addEventListener("resize", updateKnChipsScroll, { passive: true });
   document.addEventListener("click", (event) => {
     if (!kn.facetsOpen) return;
     const target = event.target;

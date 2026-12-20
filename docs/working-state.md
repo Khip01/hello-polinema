@@ -9,21 +9,26 @@ Last updated: 2026-12-20.
 
 - Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
 - Branch: `main`
-- Working tree: clean before the 2026-12-20 run shortcut edit. The shortcut
-  scripts and doc sync are local and not committed yet.
-- `origin/main` is synced through `a537333`. Recent commits:
+- Working tree: has the 2026-12-20 keyword toggle UI change in
+  `src/public/board.css` and `src/public/board.js`, not committed yet. The
+  researcher is reviewing batch-003 live; `data/training-v1/batch-003/reviews/board-decisions.json`
+  and `board.md` are review progress, not part of this UI change. Do not
+  overwrite or stage them with unrelated changes.
+- `origin/main` is synced through `77a7c92`. Recent commits:
+  - `77a7c92 feat: tambah kandidat batch-003 dengan review Sol dan DeepSeek`
+  - `6511219 feat: tambah shortcut run-api, run-board, dan help`
   - `a537333 feat: perluas dan bekukan evaluation set 64 item`
   - `565429c docs: perbarui catatan serah-terima dan rencana lanjutan`
   - `55c1cb7 docs: sinkronkan status criteria K1 dan provenance`
-  - `55b8de7 feat: pakai criteria routing K1 kata kunci di CHOICE_QUESTION`
-  - `cca3a9c feat: isi provenance 160 item dan catat temuan criteria routing`
 - `private_thesis_needs` is synced through `416985c` on `origin/main`.
 - Latest records: `docs/routing-criteria-and-head-budget.md`, the snapshots
   `private_thesis_needs/skripsi-notes/updates/SN-CRITERIA1-2026-12-17/` and
-  `SN-EVAL1-2026-12-19/`, and the frozen 64-item evaluation set in
+  `SN-EVAL1-2026-12-19/`, the frozen 64-item evaluation set in
   `data/routing-evaluation-v1.json` with
   `data/routing-evaluation-v1-review.json` and
-  `data/routing-evaluation-v1-validation.json`.
+  `data/routing-evaluation-v1-validation.json`, and the batch-003 candidate
+  with reviews from `xkiro/openai/gpt-6.2-sol` (self-check) and
+  `commandcode/deepseek/deepseek-v4.1-flash` (cross-family review).
 - Run shortcuts at the repository root: `./help`, `./run-api`, `./run-board`.
 - Next work ordered by the researcher on 2026-12-18: build batches 003 to 009
   once batch-001 and batch-002 are settled. Knowledge freeze waits until all
@@ -68,6 +73,9 @@ Notes:
 - `reviews/board-decisions.json` reflects the final applied fields for 109 and
   113, and keeps the researcher's notes intact. `reviews/knowledge-coverage.*`
   and `reviews/board.md` were refreshed to match the applied data.
+- `batch-003` candidate is committed (`77a7c92`) and currently under human
+  review by the researcher. Its `reviews/board-decisions.json` and `board.md`
+  are live review progress, not part of the keyword-toggle UI change.
 - Lock state for a validated batch lives in `reviews/board-access.json`, which
   is gitignored. No file means locked.
 
@@ -116,6 +124,14 @@ Notes:
 - `loadHumanDecisions` merges the legacy files with `board-decisions.json`
   instead of picking one, so older decisions never disappear once a batch
   starts writing from the board.
+- Cek knowledge keyword chips can be deactivated by clicking the chip label,
+  without removing the keyword. Search queries, status, highlights, and copied
+  evidence use only active keywords; inactive chips stay in the row as muted
+  pills and can be enabled again. The x button still removes a keyword.
+  Disabled state resets when the knowledge panel is reopened. The chip row has
+  no native horizontal scrollbar; it fades at overflowing edges, supports
+  mouse-wheel horizontal scroll, and uses theme `color-scheme` so vertical
+  scrollbars follow light/dark themes.
 
 ### Knowledge corpus changes
 
