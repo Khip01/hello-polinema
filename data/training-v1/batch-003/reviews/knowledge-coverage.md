@@ -5,6 +5,7 @@
 - Checked by: `xkiro/openai/gpt-6.2-sol`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
 - Snapshot: 75 knowledge items per 2026-11-18.
+- Diperbarui: `2026-12-20` setelah keputusan review manusia (label item 219, 239, 268).
 
 ## Summary
 
@@ -20,12 +21,12 @@
 | Label | Covered | Partial | By-design |
 |---|---:|---:|---:|
 | `profil-institusi` | 9 | 1 | 0 |
-| `program-studi` | 9 | 1 | 0 |
-| `calon-mahasiswa` | 10 | 0 | 0 |
-| `akademik` | 10 | 0 | 0 |
-| `layanan-kampus` | 10 | 0 | 0 |
+| `program-studi` | 10 | 0 | 0 |
+| `calon-mahasiswa` | 10 | 1 | 0 |
+| `akademik` | 9 | 0 | 0 |
+| `layanan-kampus` | 11 | 0 | 0 |
 | `kehidupan-kampus` | 10 | 0 | 0 |
-| `informasi-institusi` | 10 | 0 | 0 |
+| `informasi-institusi` | 9 | 0 | 0 |
 | `luar-topik` | 0 | 0 | 10 |
 
 ## Per item
@@ -50,7 +51,7 @@
 | `training-v1-candidate-216` | `program-studi` | `in-scope` | `covered` | Fokus keilmuan Doktor Terapan Optimasi Desain Mekanik itu apa? | Knowledge jurusan-teknik-mesin menjelaskan fokus optimasi desain mekanik, simulasi, dan analisis sistem mekanik. |
 | `training-v1-candidate-217` | `program-studi` | `in-scope` | `covered` | Magister Terapan Sistem Informasi Akuntansi ditempuh berapa semester? | Knowledge jurusan-akuntansi menyebut Magister Terapan Sistem Informasi Akuntansi berdurasi 2 tahun atau 4 semester. |
 | `training-v1-candidate-218` | `program-studi` | `in-scope` | `covered` | Apa fokus pembelajaran D-IV Manajemen Pemasaran di Jurusan Administrasi Niaga? | Knowledge jurusan-administrasi-niaga menjelaskan D-IV Manajemen Pemasaran dengan fokus perencanaan, pelaksanaan, dan evaluasi program pemasaran berbasis teknologi. |
-| `training-v1-candidate-219` | `program-studi` | `hard-negative` | `partial` | Untuk mengikuti Kelas Internasional, persyaratan bahasa Inggris dan wawancaranya seperti apa? | Knowledge pendaftaran-kelas-internasional menyebut syarat bahasa Inggris dan wawancara, tetapi tidak memuat rincian tingkat atau format persyaratannya. |
+| `training-v1-candidate-219` | `calon-mahasiswa` | `hard-negative` | `partial` | Untuk mengikuti Kelas Internasional, persyaratan bahasa Inggris dan wawancaranya seperti apa? | Knowledge pendaftaran-kelas-internasional menyebut syarat bahasa Inggris dan wawancara, tetapi tidak memuat rincian tingkat atau format persyaratannya. |
 | `training-v1-candidate-220` | `program-studi` | `hard-negative` | `covered` | Program Double Degree kuwi, kuliahnya berapa semester di kampus mitra? | Knowledge pendaftaran-double-degree memuat empat semester di kampus mitra, dengan pola khusus 3+1 untuk MSU. |
 | `training-v1-candidate-221` | `calon-mahasiswa` | `in-scope` | `covered` | Jalur Mandiri Polinema dapat dipilih untuk jenjang pendidikan apa saja? | Knowledge pendaftaran-jalur menyebut Jalur Mandiri dapat dipilih untuk program Diploma III dan Diploma IV; pendaftaran-tautan-resmi memuat laman informasinya. |
 | `training-v1-candidate-222` | `calon-mahasiswa` | `in-scope` | `covered` | SNBP dan SNBT Polinema berada di bawah koordinasi sistem seleksi apa? | Knowledge pendaftaran-jalur menjelaskan SNBP dan SNBT dilaksanakan dalam sistem terpadu di bawah koordinasi tim seleksi nasional. |
@@ -70,7 +71,7 @@
 | `training-v1-candidate-236` | `akademik` | `in-scope` | `covered` | Kalau tidak masuk kuliah karena sakit sehari, surat keterangan apa yang perlu diserahkan? | Knowledge akademik-ketidakhadiran menyebut sakit satu hari memerlukan surat keterangan tertulis. |
 | `training-v1-candidate-237` | `akademik` | `in-scope` | `covered` | Revisi tugas akhir Polinema paling lambat diselesaikan kapan? | Knowledge akademik-tugas-akhir menyebut revisi tugas akhir harus diselesaikan paling lambat 1 hari sebelum Yudisium Akhir Studi setiap tahap. |
 | `training-v1-candidate-238` | `akademik` | `in-scope` | `covered` | Porsi pembelajaran teori dan praktik Polinema? | Knowledge akademik-sistem-pendidikan menyebut komposisi pembelajaran 40 persen teori dan 60 persen praktik. |
-| `training-v1-candidate-239` | `akademik` | `hard-negative` | `covered` | Program studi apa yang menaungi kelas kerja sama GMF AeroAsia? | Knowledge akademik-kelas-kerjasama menyebut Kelas GMF berada pada Program Studi Diploma III Teknik Mesin. |
+| `training-v1-candidate-239` | `program-studi` | `hard-negative` | `covered` | Program studi apa yang menaungi kelas kerja sama GMF AeroAsia? | Knowledge akademik-kelas-kerjasama menyebut Kelas GMF berada pada Program Studi Diploma III Teknik Mesin. |
 | `training-v1-candidate-240` | `akademik` | `hard-negative` | `covered` | Mahasiswa RPL tetap mengisi KRS pada awal semester, bukan? | Knowledge akademik-krs menyebut pengisian KRS dilakukan sekali pada awal semester, termasuk bagi mahasiswa RPL. |
 | `training-v1-candidate-241` | `layanan-kampus` | `in-scope` | `covered` | Verifikasi data dan foto ijazah dilakukan melalui sistem layanan apa? | Knowledge layanan-bak-akademik menyebut verifikasi data dan foto ijazah dilakukan melalui siakad.polinema.ac.id. |
 | `training-v1-candidate-242` | `layanan-kampus` | `in-scope` | `covered` | Konsultasi atau pengaduan akademik BAK disampaikan melalui portal mana? | Knowledge layanan-bak-bantuan menyebut konsultasi dan pengaduan akademik diajukan melalui helpakademik.polinema.ac.id. |
@@ -99,7 +100,7 @@
 | `training-v1-candidate-265` | `informasi-institusi` | `in-scope` | `covered` | Komponen apa saja yang ada dalam Laporan Keuangan BLU Polinema? | Knowledge institusi-laporan-keuangan memuat komponen laporan realisasi anggaran, neraca, laporan operasional, arus kas, perubahan ekuitas, dan catatan atas laporan keuangan. |
 | `training-v1-candidate-266` | `informasi-institusi` | `in-scope` | `covered` | Dasar peraturan apa yang disebut untuk penyusunan Laporan Kinerja Polinema? | Knowledge institusi-laporan-kinerja menyebut dasar UU Nomor 8 Tahun 2006, Perpres Nomor 29 Tahun 2014, dan PermenPAN-RB Nomor 53 Tahun 2014. |
 | `training-v1-candidate-267` | `informasi-institusi` | `in-scope` | `covered` | KJM Polinema menerbitkan dokumen mutu pada level apa saja? | Knowledge institusi-jaminan-mutu menjelaskan dokumen mutu Level I sampai Level IV yang diterbitkan KJM. |
-| `training-v1-candidate-268` | `informasi-institusi` | `in-scope` | `covered` | Kantor SPI Polinema berada di gedung mana? | Knowledge institusi-spi menyebut kantor SPI berada di Gedung AA. |
+| `training-v1-candidate-268` | `layanan-kampus` | `in-scope` | `covered` | Kantor SPI Polinema berada di gedung mana? | Knowledge institusi-spi menyebut kantor SPI berada di Gedung AA. |
 | `training-v1-candidate-269` | `informasi-institusi` | `hard-negative` | `covered` | Apakah kerja sama Polinema juga mencakup konsultansi dan layanan produksi? | Knowledge institusi-kerjasama menyebut kerja sama mencakup layanan produksi, layanan jasa, dan konsultansi. |
 | `training-v1-candidate-270` | `informasi-institusi` | `hard-negative` | `covered` | KUI Polinema dibentuk berdasarkan surat keputusan direktur nomor berapa? | Knowledge institusi-kui menyebut KUI dibentuk berdasarkan Surat Keputusan Direktur Nomor 142 Tahun 2012. |
 | `training-v1-candidate-271` | `luar-topik` | `out-of-scope` | `by-design` | Bagaimana cara memperpanjang Surat Izin Mengemudi? | Luar topik, tidak perlu knowledge. |

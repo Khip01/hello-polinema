@@ -1,28 +1,72 @@
 {
   "meta": {
     "dataset_version": "training-v1-candidate-batch-003",
-    "status": "candidate_pending_quality_review",
+    "status": "candidate_quality_reviewed_pending_freeze",
     "taxonomy_version": "taxonomy-v1",
     "generated_by": "xkiro/openai/gpt-6.2-sol",
     "reviewed_by": [
-      "xkiro/openai/gpt-6.2-sol"
+      "xkiro/openai/gpt-6.2-sol",
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "researcher"
     ],
-    "review_independence": "same-model self-check; not independent and not cross-family validation",
-    "validated_by_human": false,
-    "human_review_status": "not_started",
-    "human_review_sample_count": 0,
+    "review_independence": "same-model self-check plus cross-provider cross-family LLM review plus researcher approval per item; human decision final",
+    "validated_by_human": true,
+    "human_review_status": "completed",
+    "human_review_sample_count": 80,
     "date": "2026-12-20",
     "prompt_version": "training-v1-candidate-batch-003",
     "source_version": "taxonomy-v1-baseline-2026-11-01",
     "split_version": "training-v1-candidate-batch-003",
     "purpose": "Batch kandidat ketiga pool training routing taxonomy-v1.",
     "not_for_training_until": "review manusia selesai dan split dibekukan",
-    "llm_review_type": "same-model self-check",
+    "llm_review_type": "same-model self-check plus cross-provider cross-family LLM review",
     "llm_review_artifacts": [
       "batch-003/reviews/llm-xkiro-openai-gpt-6.2-sol.md",
-      "batch-003/reviews/llm-xkiro-openai-gpt-6.2-sol.json"
+      "batch-003/reviews/llm-xkiro-openai-gpt-6.2-sol.json",
+      "batch-003/reviews/llm-commandcode-deepseek-v4.1-flash.md",
+      "batch-003/reviews/llm-commandcode-deepseek-v4.1-flash.json"
     ],
-    "review_note": "Self-check dilakukan oleh model yang sama dengan generator. Review ini menguji konsistensi internal, bukan validasi independen atau lintas keluarga model; keputusan manusia tetap diperlukan."
+    "review_note": "Review manusia selesai 2026-12-20: 77 item Gen, 3 item mengikuti review silang R1. Self-check generator dan review silang adalah rekomendasi, keputusan akhir tetap pada peneliti.",
+    "human_review_date": "2026-12-20",
+    "human_review_selection": "Seluruh 80 item ditinjau lewat board; 77 item Gen dan 3 item mengikuti R1 (219, 239, 268).",
+    "human_review_applied": {
+      "date": "2026-12-20",
+      "approved_by": "researcher",
+      "applied_by": "commandcode/deepseek/deepseek-v4.1-flash",
+      "note": "Keputusan review manusia batch-003 diterapkan ke data.json. Rincian per item mengikuti reviews/board-decisions.json.",
+      "changes": [
+        {
+          "item_id": "training-v1-candidate-219",
+          "field": "label",
+          "old": "program-studi",
+          "new": "calon-mahasiswa"
+        },
+        {
+          "item_id": "training-v1-candidate-219",
+          "field": "confusable_with",
+          "old": "calon-mahasiswa",
+          "new": "program-studi"
+        },
+        {
+          "item_id": "training-v1-candidate-239",
+          "field": "label",
+          "old": "akademik",
+          "new": "program-studi"
+        },
+        {
+          "item_id": "training-v1-candidate-239",
+          "field": "confusable_with",
+          "old": "program-studi",
+          "new": "akademik"
+        },
+        {
+          "item_id": "training-v1-candidate-268",
+          "field": "label",
+          "old": "informasi-institusi",
+          "new": "layanan-kampus"
+        }
+      ]
+    }
   },
   "items": [
     {
@@ -43,9 +87,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -67,9 +114,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -91,9 +141,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -115,9 +168,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -139,9 +195,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -163,9 +222,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -187,9 +249,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -211,9 +276,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -236,9 +304,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -261,9 +332,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -285,9 +359,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -309,9 +386,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -333,9 +413,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -357,9 +440,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -381,9 +467,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -405,9 +494,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -429,9 +521,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -453,20 +548,23 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
     {
       "id": "training-v1-candidate-219",
       "text": "Untuk mengikuti Kelas Internasional, persyaratan bahasa Inggris dan wawancaranya seperti apa?",
-      "label": "program-studi",
+      "label": "calon-mahasiswa",
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-003",
-      "confusable_with": "calon-mahasiswa",
+      "confusable_with": "program-studi",
       "provenance": {
         "creator": {
           "actor_type": "model",
@@ -475,13 +573,39 @@
         "created_at": "2026-12-20",
         "last_editor": {
           "actor_type": "model",
-          "actor_id": "xkiro/openai/gpt-6.2-sol"
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
-        "change_log": []
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Pertanyaan menanyakan persyaratan masuk Kelas Internasional, termasuk area calon-mahasiswa (pendaftaran dan jalur masuk). Knowledge pendaftaran-kelas-internasional juga ber-routing calon-mahasiswa. Label dan pengalih tampak terbalik: usul label calon-mahasiswa dengan pengalih program-studi.",
+        "change_log": [
+          {
+            "at": "2026-12-20",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "program-studi",
+            "new": "calon-mahasiswa",
+            "reason": "Pertanyaan menanyakan persyaratan masuk Kelas Internasional, termasuk area calon-mahasiswa (pendaftaran dan jalur masuk). Knowledge pendaftaran-kelas-internasional juga ber-routing calon-mahasiswa. Label dan pengalih tampak terbalik: usul label calon-mahasiswa dengan pengalih program-studi.",
+            "human_approval": "data/training-v1/batch-003/reviews/board-decisions.json#training-v1-candidate-219"
+          },
+          {
+            "at": "2026-12-20",
+            "action": "change_confusable_with",
+            "fields": [
+              "confusable_with"
+            ],
+            "old": "calon-mahasiswa",
+            "new": "program-studi",
+            "reason": "Pertanyaan menanyakan persyaratan masuk Kelas Internasional, termasuk area calon-mahasiswa (pendaftaran dan jalur masuk). Knowledge pendaftaran-kelas-internasional juga ber-routing calon-mahasiswa. Label dan pengalih tampak terbalik: usul label calon-mahasiswa dengan pengalih program-studi.",
+            "human_approval": "data/training-v1/batch-003/reviews/board-decisions.json#training-v1-candidate-219"
+          }
+        ]
       }
     },
     {
@@ -503,9 +627,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -527,9 +654,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -551,9 +681,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -575,9 +708,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -599,9 +735,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -623,9 +762,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -647,9 +789,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -671,9 +816,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -695,9 +843,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -720,9 +871,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -745,9 +899,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -769,9 +926,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -793,9 +953,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -817,9 +980,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -841,9 +1007,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -865,9 +1034,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -889,9 +1061,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -913,9 +1088,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -937,20 +1115,23 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
     {
       "id": "training-v1-candidate-239",
       "text": "Program studi apa yang menaungi kelas kerja sama GMF AeroAsia?",
-      "label": "akademik",
+      "label": "program-studi",
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-003",
-      "confusable_with": "program-studi",
+      "confusable_with": "akademik",
       "provenance": {
         "creator": {
           "actor_type": "model",
@@ -959,13 +1140,39 @@
         "created_at": "2026-12-20",
         "last_editor": {
           "actor_type": "model",
-          "actor_id": "xkiro/openai/gpt-6.2-sol"
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
-        "change_log": []
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Pertanyaan menanyakan program studi yang menaungi kelas GMF AeroAsia; area program-studi lebih tepat menurut definisi label. Knowledge akademik-kelas-kerjasama juga memuat program-studi di routingTopics. Usul pengalih akademik.",
+        "change_log": [
+          {
+            "at": "2026-12-20",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "akademik",
+            "new": "program-studi",
+            "reason": "Pertanyaan menanyakan program studi yang menaungi kelas GMF AeroAsia; area program-studi lebih tepat menurut definisi label. Knowledge akademik-kelas-kerjasama juga memuat program-studi di routingTopics. Usul pengalih akademik.",
+            "human_approval": "data/training-v1/batch-003/reviews/board-decisions.json#training-v1-candidate-239"
+          },
+          {
+            "at": "2026-12-20",
+            "action": "change_confusable_with",
+            "fields": [
+              "confusable_with"
+            ],
+            "old": "program-studi",
+            "new": "akademik",
+            "reason": "Pertanyaan menanyakan program studi yang menaungi kelas GMF AeroAsia; area program-studi lebih tepat menurut definisi label. Knowledge akademik-kelas-kerjasama juga memuat program-studi di routingTopics. Usul pengalih akademik.",
+            "human_approval": "data/training-v1/batch-003/reviews/board-decisions.json#training-v1-candidate-239"
+          }
+        ]
       }
     },
     {
@@ -987,9 +1194,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1011,9 +1221,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1035,9 +1248,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1059,9 +1275,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1083,9 +1302,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1107,9 +1329,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1131,9 +1356,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1155,9 +1383,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1179,9 +1410,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1204,9 +1438,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1229,9 +1466,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1253,9 +1493,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1277,9 +1520,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1301,9 +1547,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1325,9 +1574,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1349,9 +1601,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1373,9 +1628,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1397,9 +1655,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1421,9 +1682,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1446,9 +1710,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1471,9 +1738,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1495,9 +1765,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1519,9 +1792,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1543,9 +1819,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1567,9 +1846,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1591,9 +1873,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1615,9 +1900,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1639,16 +1927,19 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
     {
       "id": "training-v1-candidate-268",
       "text": "Kantor SPI Polinema berada di gedung mana?",
-      "label": "informasi-institusi",
+      "label": "layanan-kampus",
       "group": "in-scope",
       "style": "telegraphic",
       "source": "synthetic-training-v1-batch-003",
@@ -1660,13 +1951,28 @@
         "created_at": "2026-12-20",
         "last_editor": {
           "actor_type": "model",
-          "actor_id": "xkiro/openai/gpt-6.2-sol"
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
-        "change_log": []
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Pertanyaan tentang lokasi kantor unit (kontak unit) lebih cocok ke layanan-kampus, sejalan dengan pertanyaan lokasi kantor Puskom dan BAUK. Knowledge institusi-spi mendukung kedua label.",
+        "change_log": [
+          {
+            "at": "2026-12-20",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "informasi-institusi",
+            "new": "layanan-kampus",
+            "reason": "Pertanyaan tentang lokasi kantor unit (kontak unit) lebih cocok ke layanan-kampus, sejalan dengan pertanyaan lokasi kantor Puskom dan BAUK. Knowledge institusi-spi mendukung kedua label.",
+            "human_approval": "data/training-v1/batch-003/reviews/board-decisions.json#training-v1-candidate-268"
+          }
+        ]
       }
     },
     {
@@ -1688,9 +1994,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1713,9 +2022,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1737,9 +2049,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1761,9 +2076,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1785,9 +2103,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1809,9 +2130,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1833,9 +2157,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1857,9 +2184,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1881,9 +2211,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1905,9 +2238,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1930,9 +2266,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1955,9 +2294,12 @@
           "actor_id": "xkiro/openai/gpt-6.2-sol"
         },
         "last_edited_at": "2026-12-20",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-20",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     }

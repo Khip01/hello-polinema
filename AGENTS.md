@@ -481,7 +481,13 @@ The following numbers are exploratory records, not final claims:
 - Batch-002 coverage was recorded as 57 `covered`, 13 `partial`, and 0 `gap`,
   with 10 by-design off-topic items, after the researcher decisions of
   2026-12-15 were applied to `data.json`.
+- Batch-003 candidate has 80 items in three groups (56 in-scope, 16
+  hard-negative, 8 out-of-scope). Coverage is 68 `covered`, 2 `partial`, 0
+  `gap`, and 10 by-design. Human review completed 2026-12-20: 77 Gen and 3 R1;
+  items 219, 239, and 268 changed label. Status is
+  `candidate_quality_reviewed_pending_freeze`, not frozen.
 - Baseline Laya probes recorded 43/80 for batch-001 and 28/80 for batch-002.
+  Batch-003 has not been probed yet.
 - The initial taxonomy-v1 baseline recorded 13/32, or 40.6%, for `laya-base`.
 - With the K1 criteria adopted on 2026-12-17, the same 192 items (160 pool
   items and 32 evaluation items) recorded 104/192, or 54.2%, against 81/192,
@@ -503,13 +509,13 @@ the initial taxonomy-v1 baseline directly with the historical five-label
 result. Expand and review the dataset, freeze the taxonomy and criteria, and
 use an independent test set before making a final claim.
 
-The evaluation set is frozen at 64 items; no training dataset is frozen. Both
-batches are fully decided by the researcher, and per-item provenance is filled
-for all 160 candidate items since 2026-12-17. Batch-002 has no independent
-cross-family review. Training and threshold selection are not approved
-decisions.
+The evaluation set is frozen at 64 items; no training dataset is frozen. All
+three candidate batches are fully decided by the researcher, and per-item
+provenance is filled for all 240 candidate items. Batch-003 has a cross-family
+review beside its self-check; batches 001/002 do not. Training and threshold
+selection are not approved decisions.
 
-The researcher plans seven more generation rounds after batch-002, aiming for
+The researcher plans six more generation rounds after batch-003, aiming for
 about 720 candidate items in total. That is a plan, not a fixed composition:
 label counts may differ per batch when the review decisions and the knowledge
 routing require it, and the combined pool is what has to stay reasonably even.

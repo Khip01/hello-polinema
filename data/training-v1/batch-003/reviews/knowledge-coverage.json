@@ -17,22 +17,22 @@
       "by-design": 0
     },
     "program-studi": {
-      "covered": 9,
-      "partial": 1,
+      "covered": 10,
+      "partial": 0,
       "by-design": 0
     },
     "calon-mahasiswa": {
       "covered": 10,
-      "partial": 0,
+      "partial": 1,
       "by-design": 0
     },
     "akademik": {
-      "covered": 10,
+      "covered": 9,
       "partial": 0,
       "by-design": 0
     },
     "layanan-kampus": {
-      "covered": 10,
+      "covered": 11,
       "partial": 0,
       "by-design": 0
     },
@@ -42,7 +42,7 @@
       "by-design": 0
     },
     "informasi-institusi": {
-      "covered": 10,
+      "covered": 9,
       "partial": 0,
       "by-design": 0
     },
@@ -200,7 +200,7 @@
     {
       "item_id": "training-v1-candidate-219",
       "text": "Untuk mengikuti Kelas Internasional, persyaratan bahasa Inggris dan wawancaranya seperti apa?",
-      "label": "program-studi",
+      "label": "calon-mahasiswa",
       "group": "hard-negative",
       "status": "partial",
       "note": "Knowledge pendaftaran-kelas-internasional menyebut syarat bahasa Inggris dan wawancara, tetapi tidak memuat rincian tingkat atau format persyaratannya."
@@ -360,7 +360,7 @@
     {
       "item_id": "training-v1-candidate-239",
       "text": "Program studi apa yang menaungi kelas kerja sama GMF AeroAsia?",
-      "label": "akademik",
+      "label": "program-studi",
       "group": "hard-negative",
       "status": "covered",
       "note": "Knowledge akademik-kelas-kerjasama menyebut Kelas GMF berada pada Program Studi Diploma III Teknik Mesin."
@@ -592,7 +592,7 @@
     {
       "item_id": "training-v1-candidate-268",
       "text": "Kantor SPI Polinema berada di gedung mana?",
-      "label": "informasi-institusi",
+      "label": "layanan-kampus",
       "group": "in-scope",
       "status": "covered",
       "note": "Knowledge institusi-spi menyebut kantor SPI berada di Gedung AA."
@@ -693,5 +693,7 @@
       "status": "by-design",
       "note": "Luar topik Polinema-adjacent, tetapi pembuatan aplikasi untuk usaha pribadi bukan area informasi kampus; tidak perlu knowledge."
     }
-  ]
+  ],
+  "updated_at": "2026-12-20",
+  "update_note": "Label item 219, 239, dan 268 disesuaikan setelah keputusan review manusia 2026-12-20; status coverage tidak berubah."
 }
