@@ -9,11 +9,13 @@
  */
 
 import { readdir, readFile } from "node:fs/promises";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 
 export type KnowledgeItem = {
   id: string;
   title: string;
+  /** Repository-relative path of the knowledge file, derived while loading. */
+  path: string;
   /** Detailed knowledge topic, separate from routingTopics. */
   topic: string;
   routingTopics: string[];
@@ -35,6 +37,7 @@ export type Grounding = {
   label: string;
   group: string;
   knowledge_ids: string[];
+  knowledge_paths: string[];
   routing_topics: string[];
   status: GroundingStatus;
   detail: string;
@@ -54,8 +57,12 @@ export async function loadKnowledge(root: string): Promise<Map<string, Knowledge
       .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
       .map((entry) => join(directory, entry.name));
     for (const file of files) {
-      const item = JSON.parse(await readFile(file, "utf8")) as KnowledgeItem;
-      knowledge.set(item.id, { ...item, file });
+      const item = JSON.parse(await readFile(file, "utf8")) as Omit<KnowledgeItem, "path" | "file">;
+      knowledge.set(item.id, {
+        ...item,
+        file,
+        path: `knowledge/${relative(root, file).replaceAll("\\", "/")}`,
+      });
     }
   }
   return knowledge;
@@ -100,6 +107,7 @@ export function checkGrounding(
       label: item.label,
       group: item.group,
       knowledge_ids: ids,
+      knowledge_paths: [],
       routing_topics: [],
       status: "by_design",
       detail: "Di luar topik, memang tanpa knowledge.",
@@ -112,12 +120,14 @@ export function checkGrounding(
       label: item.label,
       group: item.group,
       knowledge_ids: [],
+      knowledge_paths: [],
       routing_topics: [],
       status: "no_knowledge_match",
       detail: `Catatan coverage tidak menyebut id knowledge yang valid: "${note}"`,
     };
   }
 
+  const knowledgePaths = ids.map((id) => knowledge.get(id)?.path ?? "");
   const routing = [...new Set(ids.flatMap((id) => knowledge.get(id)?.routingTopics ?? []))];
   if (routing.includes(item.label)) {
     return {
@@ -125,6 +135,7 @@ export function checkGrounding(
       label: item.label,
       group: item.group,
       knowledge_ids: ids,
+      knowledge_paths: knowledgePaths,
       routing_topics: routing,
       status: "grounded",
       detail: `Knowledge ${ids.join(", ")} dipakai untuk label ${routing.join(", ")}. Label item ini termasuk di dalamnya.`,
@@ -136,6 +147,7 @@ export function checkGrounding(
     label: item.label,
     group: item.group,
     knowledge_ids: ids,
+    knowledge_paths: knowledgePaths,
     routing_topics: routing,
     status: "label_not_in_routing",
     detail:

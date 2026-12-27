@@ -855,7 +855,10 @@ function renderFocus(item) {
   if (state.groundingOpen) {
     detail.innerHTML = `
       ${escapeHtml(item.grounding.detail)}
-      ${item.grounding.knowledge_ids.length > 0 ? `<div>Knowledge: <code>${escapeHtml(item.grounding.knowledge_ids.join(", "))}</code></div>` : ""}
+      ${item.grounding.knowledge_ids.length > 0 ? item.grounding.knowledge_ids.map((id, index) => {
+        const filePath = item.grounding.knowledge_paths?.[index];
+        return `<div>Knowledge: <code>${escapeHtml(id)}</code>${filePath ? `<span class="kn-path">${escapeHtml(filePath)}</span>` : ""}</div>`;
+      }).join("") : ""}
       ${item.grounding.routing_topics.length > 0 ? `<div>Label yang dilayani knowledge ini: <code>${escapeHtml(item.grounding.routing_topics.join(", "))}</code></div>` : ""}`;
   }
 
@@ -1919,6 +1922,7 @@ function knHitCard(hit, index, used, isPinned = false) {
         ${!isPinned && matchText ? `<span class="kn-match-note" title="${escapeHtml(`${matchText}${hit.matched_tokens?.length ? `: ${hit.matched_tokens.join(", ")}` : ""}`)}">${escapeHtml(matchText)}</span>` : ""}
       </span>
       <span class="kn-snippet">${knHighlight(hit.snippet || hit.summary || "", knPhrases(hit.matched_tokens, knColorMap(kn.keywords)))}</span>
+      ${hit.path ? `<span class="kn-hit-path">${escapeHtml(hit.path)}</span>` : ""}
       ${isPinned && matchText ? `<span class="kn-pinned-note">${escapeHtml(matchText)}</span>` : ""}
     </div>
     <div class="kn-hit-foot">
@@ -2129,7 +2133,7 @@ function knDocMetaHtml(doc, item) {
     ${used.has(doc.id) ? `<span class="kn-used">Dipakai item ini</span>` : ""}
     ${knSlotOf(doc.id) ? `<span class="kn-slot-badge">Bandingan ${knSlotOf(doc.id)}</span>` : ""}
     ${doc.freshness ? `<span class="meta-chip">${escapeHtml(doc.freshness)}</span>` : ""}
-  </div>`;
+  </div>${doc.path ? `<div class="kn-doc-path"><span>Path file</span> <code>${escapeHtml(doc.path)}</code></div>` : ""}`;
 }
 
 /**
@@ -2305,6 +2309,7 @@ function knEvidenceFor(docs) {
       ? String(doc.content).replace(/\s+/g, " ").trim().slice(0, 700)
       : (hit?.snippet ?? doc.summary ?? "");
     lines.push(`Knowledge: ${doc.id}, "${doc.title}"`);
+    lines.push(`Path file: ${doc.path || "-"}`);
     lines.push(`Label routing: ${(doc.routing_topics ?? []).join(", ") || "-"}, topik folder: ${doc.topic}`);
     if (hit?.matched_tokens?.length) lines.push(`Kata yang cocok dari pencarian: ${hit.matched_tokens.join(", ")}`);
     lines.push(`Kutipan: ${excerpt}`);
@@ -3183,7 +3188,7 @@ function renderDataPanel() {
   } else {
     knowledgeBox.innerHTML =
       `<p class="data-knowledge-title">Knowledge yang menjawab</p>` +
-      `<p class="data-kn-explainer">Routing label item: <code>${escapeHtml(item.label)}</code>. ID knowledge menunjuk dokumen. Topic menjelaskan isi dokumen. Routing knowledge menunjukkan label yang dapat memakai dokumen.</p>` +
+      `<p class="data-kn-explainer">Routing label item: <code>${escapeHtml(item.label)}</code>. ID knowledge menunjuk dokumen. Path menunjukkan lokasi file. Topic menjelaskan isi dokumen. Routing knowledge menunjukkan label yang dapat memakai dokumen.</p>` +
       highlightBar +
       `<ul class="data-kn-list">${item.knowledge_ids
         .map(
@@ -3194,6 +3199,7 @@ function renderDataPanel() {
             <span class="data-kn-topic">Topic: ${escapeHtml(item.knowledge_topics[index] ?? "-")}</span>
           </div>
           <span class="data-kn-id">ID knowledge: ${escapeHtml(id)}</span>
+          <span class="data-kn-path">Path: ${escapeHtml(item.knowledge_paths?.[index] ?? "-")}</span>
           <div class="data-kn-routing">${(item.knowledge_routing_topics[index] ?? []).map((route) => `<span>${escapeHtml(route)}</span>`).join("")}</div>
           ${state.dataPreviewId === id
             ? `<span class="data-kn-open-state">Sedang dibuka</span>`
@@ -3384,6 +3390,7 @@ function renderFinalPreview() {
   placeholder.hidden = true;
   preview.hidden = false;
   const meta = [];
+  if (doc.path) meta.push(`Path: ${doc.path}`);
   if (doc.topic) meta.push(`Topik: ${doc.topic}`);
   const lastReviewed = doc.lastReviewed ?? doc.last_reviewed;
   const retrievedAt = doc.retrievedAt ?? doc.retrieved_at;

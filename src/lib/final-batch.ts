@@ -31,6 +31,7 @@ export type FinalItem = {
   style: string;
   confusable_with: string | null;
   knowledge_ids: string[];
+  knowledge_paths: string[];
   knowledge_titles: string[];
   knowledge_topics: string[];
   knowledge_routing_topics: string[][];
@@ -150,6 +151,7 @@ export async function loadFinalBatch(
       style: item.style,
       confusable_with: item.confusable_with ?? null,
       knowledge_ids: knowledgeIds,
+      knowledge_paths: knowledgeIds.map((id) => knowledge.get(id)?.path ?? "").slice(0, 3),
       knowledge_titles: knowledgeIds.map((id) => knowledge.get(id)?.title ?? id).slice(0, 3),
       knowledge_topics: knowledgeIds.map((id) => knowledge.get(id)?.topic ?? "").slice(0, 3),
       knowledge_routing_topics: knowledgeIds

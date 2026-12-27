@@ -235,6 +235,8 @@ export type KnowledgeMatchField = "title" | "summary" | "content" | "tags" | "id
 export type KnowledgeHit = {
   id: string;
   title: string;
+  /** Repository-relative path of the knowledge file. */
+  path: string;
   topic: string;
   routing_topics: string[];
   tags: string[];
@@ -609,6 +611,7 @@ function toHit(
   return {
     id: item.id,
     title: item.title,
+    path: item.path,
     topic: item.topic,
     routing_topics: item.routingTopics,
     tags: item.tags,

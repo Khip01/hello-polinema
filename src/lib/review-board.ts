@@ -58,6 +58,7 @@ export type BoardItem = {
     status: GroundingStatus;
     detail: string;
     knowledge_ids: string[];
+    knowledge_paths: string[];
     routing_topics: string[];
   };
   reviews: Record<string, BoardReviewerDecision>;
@@ -284,6 +285,7 @@ export async function loadBoard(context: BoardContext): Promise<BoardPayload> {
         status: grounding.status,
         detail: grounding.detail,
         knowledge_ids: grounding.knowledge_ids,
+        knowledge_paths: grounding.knowledge_paths,
         routing_topics: grounding.routing_topics,
       },
       reviews,

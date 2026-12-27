@@ -9,6 +9,8 @@ const KNOWLEDGE_DIR =
 export interface KnowledgeItem {
   id: string;
   title: string;
+  /** Repository-relative path of the knowledge file, derived at load time. */
+  path: string;
   /** Detailed website/content topic, not necessarily a routing label. */
   topic: string;
   /**
@@ -49,7 +51,10 @@ function loadAllKnowledge(): KnowledgeItem[] {
 
     for (const file of files) {
       const raw = readFileSync(join(topicDir, file), "utf-8");
-      const item = JSON.parse(raw) as KnowledgeItem;
+      const item: KnowledgeItem = {
+        ...(JSON.parse(raw) as Omit<KnowledgeItem, "path">),
+        path: `knowledge/${topic}/${file}`,
+      };
       if (!Array.isArray(item.routingTopics) || item.routingTopics.length === 0) {
         throw new Error(
           `[knowledge] ${topic}/${file} must have non-empty routingTopics.`,
