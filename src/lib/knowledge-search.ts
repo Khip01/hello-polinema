@@ -255,7 +255,7 @@ export type KnowledgeHit = {
 export type KnowledgeSearchResult = {
   query: string;
   tokens: string[];
-  /** True when the strict search found nothing and the query was relaxed. */
+  /** True when hits exist but no document contains every content word. */
   relaxed: boolean;
   /** Tokens that appear in no document at all, so the UI can say so. */
   missing_tokens: string[];
@@ -354,11 +354,9 @@ function makeSnippet(
 /**
  * Every query token that appears anywhere in one document.
  *
- * Ranking uses `scoreDocument`, which rejects a document when a strict search
- * needs every token and one is missing. That rejection throws the whole match
- * list away, so a document that does contain one of the tokens would be shown
- * as "no keyword matched" and nothing would be highlighted. This function
- * answers the narrower question the UI needs: which tokens are in this text.
+ * Ranking uses `scoreDocument` for partial matching. This function answers
+ * the narrower question the UI needs for pinned documents: which tokens are
+ * in this text.
  */
 function tokensPresentIn(item: KnowledgeItem, tokens: string[]): string[] {
   if (tokens.length === 0) return [];
@@ -375,14 +373,12 @@ function tokensPresentIn(item: KnowledgeItem, tokens: string[]): string[] {
 }
 
 /**
- * Strict search must be satisfied by the content words.
+ * Whether one document covers every content word.
  *
- * Question words such as "siapa" or "berapa" are kept in the token list so
- * they can be highlighted in the answer, but they appear in nearly every
- * document. Requiring them would reject every document or relax the whole
- * search, which returns most of the corpus and hides the knowledge that
- * actually answers the question. A strict match therefore has to contain
- * every content word, and question words stay optional.
+ * Question words such as "siapa" or "berapa" stay in the token list for
+ * highlighting, but they are optional when deciding whether a document
+ * matches the whole query. The result is used to tell the UI when all hits
+ * are partial matches; it does not remove partial hits from the list.
  */
 function coversAllContentTokens(tokens: string[], matched: string[]): boolean {
   const contentTokens = tokens.filter((token) => !QUESTION_WORDS.has(token));
@@ -393,7 +389,6 @@ function coversAllContentTokens(tokens: string[], matched: string[]): boolean {
 function scoreDocument(
   item: KnowledgeItem,
   tokens: string[],
-  requireAll: boolean,
 ): { score: number; matched: string[]; fields: KnowledgeMatchField[] } | null {
   const id = item.id.toLowerCase();
   const title = item.title.toLowerCase();
@@ -439,10 +434,10 @@ function scoreDocument(
   }
 
   if (matched.length === 0) return null;
-  if (requireAll && !coversAllContentTokens(tokens, matched)) return null;
 
   // A document that covers every token beats one that covers a single token,
-  // even when the single token appears many times.
+  // even when the single token appears many times. The final sort uses
+  // matched count first, then this score.
   score += matched.length * 6;
 
   return { score, matched, fields: [...fields] };
@@ -451,9 +446,10 @@ function scoreDocument(
 /**
  * Search the knowledge corpus.
  *
- * Strict mode requires every token to appear somewhere in the document.
- * When that yields nothing the search relaxes to any token, and the result
- * says so, so the UI can be honest instead of pretending there was a match.
+ * Every active token is an optional match: a document that matches at least
+ * one token stays in the list. Documents matching more distinct tokens rank
+ * above documents matching fewer tokens. The `relaxed` flag only tells the
+ * UI that no document covers every content word, so all hits are partial.
  */
 export function searchKnowledge(options: {
   query: string;
@@ -467,6 +463,8 @@ export function searchKnowledge(options: {
   const { query, routing = [], topic = "", ids = [], pin = [] } = options;
   const limit = options.limit ?? 40;
   const tokens = tokenize(query, true);
+  const contentTokens = tokens.filter((token) => !QUESTION_WORDS.has(token));
+  const matchTokens = contentTokens.length > 0 ? contentTokens : tokens;
 
   const all = getAllKnowledge();
 
@@ -485,21 +483,14 @@ export function searchKnowledge(options: {
   } else {
     ranked = scoped
       .map((item) => {
-        const result = scoreDocument(item, tokens, true);
+        const result = scoreDocument(item, matchTokens);
         return result ? { item, ...result } : null;
       })
       .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
-    if (ranked.length === 0) {
-      ranked = scoped
-        .map((item) => {
-          const result = scoreDocument(item, tokens, false);
-          return result ? { item, ...result } : null;
-        })
-        .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
-      // Relaxed only means something when it actually produced hits.
-      relaxed = ranked.length > 0;
-    }
+    // The flag describes partial-only result sets. Partial matches themselves
+    // remain in the list even when an exact match exists.
+    relaxed = ranked.length > 0 && !ranked.some((entry) => coversAllContentTokens(matchTokens, entry.matched));
   }
 
   // Step 2: facets. Every value in scope is listed, so the researcher can
@@ -549,13 +540,13 @@ export function searchKnowledge(options: {
       // document that plainly contains one of the words.
       const matched = rankedEntry?.matched?.length
         ? rankedEntry.matched
-        : tokensPresentIn(item, tokens);
+        : tokensPresentIn(item, matchTokens);
       return toHit(
         item,
         rankedEntry?.score ?? 0,
         matched,
         rankedEntry?.fields ?? [],
-        tokens,
+        matchTokens,
       );
     })
     .filter((hit): hit is KnowledgeHit => hit !== null);
@@ -575,6 +566,7 @@ export function searchKnowledge(options: {
   }
 
   filtered.sort((a, b) => {
+    if (b.matched.length !== a.matched.length) return b.matched.length - a.matched.length;
     if (b.score !== a.score) return b.score - a.score;
     return a.item.title.localeCompare(b.item.title, "id");
   });
