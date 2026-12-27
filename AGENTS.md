@@ -486,8 +486,15 @@ The following numbers are exploratory records, not final claims:
   `gap`, and 10 by-design. Human review completed 2026-12-20: 77 Gen and 3 R1;
   items 219, 239, and 268 changed label. Status is
   `candidate_quality_reviewed_pending_freeze`, not frozen.
+- Batch-004 candidate has 80 items in three groups (56 in-scope, 16
+  hard-negative, 8 out-of-scope). Coverage is 70 `covered`, 0 `partial`, 0
+  `gap`, and 10 by-design. Human review completed 2026-12-27: 71 Gen and 9 R1;
+  seven items changed label (299, 302, 307, 309, 319, 320, 339), while 310
+  and 340 stayed because R1 accepted and 300 stayed `program-studi` by
+  researcher decision. Status is `candidate_quality_reviewed_pending_freeze`,
+  not frozen.
 - Baseline Laya probes recorded 43/80 for batch-001 and 28/80 for batch-002.
-  Batch-003 has not been probed yet.
+  Batch-003 and batch-004 have not been probed yet.
 - The initial taxonomy-v1 baseline recorded 13/32, or 40.6%, for `laya-base`.
 - With the K1 criteria adopted on 2026-12-17, the same 192 items (160 pool
   items and 32 evaluation items) recorded 104/192, or 54.2%, against 81/192,
@@ -510,17 +517,17 @@ result. Expand and review the dataset, freeze the taxonomy and criteria, and
 use an independent test set before making a final claim.
 
 The evaluation set is frozen at 64 items; no training dataset is frozen. All
-three candidate batches are fully decided by the researcher, and per-item
-provenance is filled for all 240 candidate items. Batch-003 has a cross-family
-review beside its self-check; batches 001/002 do not. Training and threshold
-selection are not approved decisions.
+four candidate batches are fully decided by the researcher, and per-item
+provenance is filled for all 320 candidate items. Batch-003 and batch-004 have
+a cross-family review beside its self-check; batches 001/002 do not. Training
+and threshold selection are not approved decisions.
 
-The researcher plans six more generation rounds after batch-003, aiming for
-about 720 candidate items in total. That is a plan, not a fixed composition:
-label counts may differ per batch when the review decisions and the knowledge
-routing require it, and the combined pool is what has to stay reasonably even.
-Do not force a batch back to an even per-label split by relabeling items that
-are already correct.
+After batch-004, five more generation rounds (batch-005 through batch-009)
+remain, aiming for about 720 candidate items in total. That is a plan, not a
+fixed composition: label counts may differ per batch when the review decisions
+and the knowledge routing require it, and the combined pool is what has to stay
+reasonably even. Do not force a batch back to an even per-label split by
+relabeling items that are already correct.
 
 ## ONNX export and dependency rules
 

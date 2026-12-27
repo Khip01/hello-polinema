@@ -4,7 +4,8 @@
 - Checked at: `2026-12-25`
 - Checked by: `commandcode/moonshotai/Kimi-K3.1-Pro`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
-- Snapshot: 75 knowledge items per 2026-11-18.
+- Snapshot: 75 item, knowledge/ per 2026-11-18.
+- Diperbarui: `2026-12-27` setelah keputusan review manusia (label item 299, 302, 307, 309, 319, 320, 339).
 
 ## Summary
 
@@ -21,11 +22,11 @@
 |---|---:|---:|---:|
 | `profil-institusi` | 10 | 0 | 0 |
 | `program-studi` | 10 | 0 | 0 |
-| `calon-mahasiswa` | 10 | 0 | 0 |
+| `calon-mahasiswa` | 7 | 0 | 0 |
 | `akademik` | 10 | 0 | 0 |
-| `layanan-kampus` | 10 | 0 | 0 |
-| `kehidupan-kampus` | 10 | 0 | 0 |
-| `informasi-institusi` | 10 | 0 | 0 |
+| `layanan-kampus` | 13 | 0 | 0 |
+| `kehidupan-kampus` | 9 | 0 | 0 |
+| `informasi-institusi` | 11 | 0 | 0 |
 | `luar-topik` | 0 | 0 | 10 |
 
 ## Per item
@@ -50,17 +51,17 @@
 | `training-v1-candidate-296` | `program-studi` | `in-scope` | `covered` | Program D-III Teknologi Pertambangan diselenggarakan melalui kerja sama dengan pihak apa? | Knowledge jurusan-teknik-sipil menyebut D-III Teknologi Pertambangan diselenggarakan bersama BUMN dan industri alat berat. |
 | `training-v1-candidate-297` | `program-studi` | `in-scope` | `covered` | Lulusan D-IV Manajemen Rekayasa Konstruksi dipersiapkan untuk peran apa? | Knowledge jurusan-teknik-sipil menyebut D-IV Manajemen Rekayasa Konstruksi menyiapkan tenaga manajerial untuk konstruksi bangunan gedung, bangunan air, dan bangunan transportasi. |
 | `training-v1-candidate-298` | `program-studi` | `in-scope` | `covered` | Gelar S.ST diberikan setelah menyelesaikan jenjang pendidikan apa di Polinema? | Knowledge program-studi-sarjana-terapan menyebut lulusan Diploma IV atau Sarjana Terapan memperoleh gelar S.ST setelah menyelesaikan seluruh ketentuan studi. |
-| `training-v1-candidate-299` | `program-studi` | `hard-negative` | `covered` | Mahasiswa Kelas PLN menerima uang saku pada kegiatan akademik apa? | Knowledge akademik-kelas-kerjasama menyebut PLN memberi uang saku dan biaya selama Praktek Kerja Lapangan pada semester 5; routingTopics knowledge mencakup program-studi. |
+| `training-v1-candidate-299` | `akademik` | `hard-negative` | `covered` | Mahasiswa Kelas PLN menerima uang saku pada kegiatan akademik apa? | Knowledge akademik-kelas-kerjasama menyebut PLN memberi uang saku dan biaya selama Praktek Kerja Lapangan pada semester 5; routingTopics knowledge mencakup program-studi. |
 | `training-v1-candidate-300` | `program-studi` | `hard-negative` | `covered` | Izin pembukaan PSDKU Kediri keluar lewat SK nomor berapa sih? | Knowledge program-studi-psdku menyebut izin PSDKU Kota Kediri melalui SK Kemenristekdikti Nomor 354/KPT/1/2019. |
 | `training-v1-candidate-301` | `calon-mahasiswa` | `in-scope` | `covered` | Apakah Polinema menyediakan jalur Fast Track untuk calon mahasiswa? | Knowledge akademik-jalur-program mencantumkan Program Percepatan Pembelajaran atau Fast Track sebagai salah satu jalur penerimaan program pendidikan; routingTopics mencakup calon-mahasiswa. |
-| `training-v1-candidate-302` | `calon-mahasiswa` | `in-scope` | `covered` | Capaian pembelajaran dari pendidikan nonformal dapat diakui melalui jalur apa di Polinema? | Knowledge akademik-jalur-program menjelaskan RPL sebagai pengakuan capaian pembelajaran dari pendidikan formal, nonformal, informal, dan pengalaman kerja; routingTopics mencakup calon-mahasiswa. |
+| `training-v1-candidate-302` | `akademik` | `in-scope` | `covered` | Capaian pembelajaran dari pendidikan nonformal dapat diakui melalui jalur apa di Polinema? | Knowledge akademik-jalur-program menjelaskan RPL sebagai pengakuan capaian pembelajaran dari pendidikan formal, nonformal, informal, dan pengalaman kerja; routingTopics mencakup calon-mahasiswa. |
 | `training-v1-candidate-303` | `calon-mahasiswa` | `in-scope` | `covered` | Jalur SNBP di Polinema bisa dipakai untuk memilih jenjang apa saja ya? | Knowledge pendaftaran-jalur menyebut SNBP mencakup Program Diploma III dan Sarjana Terapan atau Diploma IV. |
 | `training-v1-candidate-304` | `calon-mahasiswa` | `in-scope` | `covered` | Pengumuman gelombang Jalur Mandiri Polinema dapat dipantau melalui alamat situs apa? | Knowledge pendaftaran-jadwal dan pendaftaran-tautan-resmi menyebut jadwal serta gelombang Jalur Mandiri diumumkan melalui https://spmb.polinema.ac.id/info/. |
 | `training-v1-candidate-305` | `calon-mahasiswa` | `in-scope` | `covered` | Apakah laman penerimaan Polinema mencantumkan nominal UKT untuk calon mahasiswa? | Knowledge pendaftaran-biaya secara eksplisit menyebut laman penerimaan tidak memuat nominal biaya pendaftaran, UKT, SPP, atau biaya kuliah per semester. |
 | `training-v1-candidate-306` | `calon-mahasiswa` | `in-scope` | `covered` | Apakah UKT Kelas Internasional mencakup biaya pertukaran mahasiswa ke luar negeri? | Knowledge pendaftaran-kelas-internasional menyebut UKT Kelas Internasional tidak mencakup biaya pertukaran, magang, atau perkuliahan di kampus luar negeri. |
-| `training-v1-candidate-307` | `calon-mahasiswa` | `in-scope` | `covered` | Prodi apa yang tersedia untuk Double Degree dengan Shenyang Aerospace University? | Knowledge pendaftaran-double-degree menyebut program dengan Shenyang Aerospace University tersedia untuk Teknik Informatika. |
+| `training-v1-candidate-307` | `program-studi` | `in-scope` | `covered` | Prodi apa yang tersedia untuk Double Degree dengan Shenyang Aerospace University? | Knowledge pendaftaran-double-degree menyebut program dengan Shenyang Aerospace University tersedia untuk Teknik Informatika. |
 | `training-v1-candidate-308` | `calon-mahasiswa` | `in-scope` | `covered` | Tahapan daftar ulang peserta Jalur Mandiri yang diterima tersedia pada halaman apa ya? | Knowledge pendaftaran-pengumuman-hasil menyebut halaman Pengumuman SPMB memuat tahapan daftar ulang bagi calon mahasiswa yang diterima pada jalur Mandiri dan konsorsium. |
-| `training-v1-candidate-309` | `calon-mahasiswa` | `hard-negative` | `covered` | Sekretariat beasiswa Polinema berada di bawah subbagian apa? | Knowledge pendaftaran-beasiswa menyebut informasi beasiswa dapat diperoleh melalui sekretariat beasiswa di Subbagian Kemahasiswaan; routingTopics mencakup calon-mahasiswa. |
+| `training-v1-candidate-309` | `layanan-kampus` | `hard-negative` | `covered` | Sekretariat beasiswa Polinema berada di bawah subbagian apa? | Knowledge pendaftaran-beasiswa menyebut informasi beasiswa dapat diperoleh melalui sekretariat beasiswa di Subbagian Kemahasiswaan; routingTopics mencakup calon-mahasiswa. |
 | `training-v1-candidate-310` | `calon-mahasiswa` | `hard-negative` | `covered` | lulusan D3 alih jnjang ke D4 nambah brp SKS? | Knowledge program-studi-diploma-tiga menyebut alih jenjang dari Diploma III ke Diploma IV atau Sarjana berlangsung 3 semester dengan beban 30 SKS; routingTopics mencakup calon-mahasiswa. |
 | `training-v1-candidate-311` | `akademik` | `in-scope` | `covered` | Dalam satu SKS praktikum, berapa menit kegiatan terbimbing setiap minggu? | Knowledge akademik-sks menyebut satu SKS praktikum mencakup minimal 100 menit kegiatan terbimbing dan 60 menit kegiatan mandiri setiap minggu. |
 | `training-v1-candidate-312` | `akademik` | `in-scope` | `covered` | Beban belajar total program Magister Terapan Polinema berkisar berapa SKS ya? | Knowledge akademik-sks menyebut beban belajar total Magister Terapan berkisar 36 sampai 46 SKS. |
@@ -70,8 +71,8 @@
 | `training-v1-candidate-316` | `akademik` | `in-scope` | `covered` | UTS di Polinema jadwalnya disatuin kayak UAS enggak? | Knowledge akademik-penilaian menjelaskan UAS dilaksanakan secara terjadwal, sedangkan UTS tidak dilaksanakan secara terjadwal. |
 | `training-v1-candidate-317` | `akademik` | `in-scope` | `covered` | Berapa nilai minimal kelulusan ujian tugas akhir untuk Doktor Terapan Polinema? | Knowledge akademik-tugas-akhir menyebut batas kelulusan minimal B untuk Magister Terapan dan Doktor Terapan. |
 | `training-v1-candidate-318` | `akademik` | `in-scope` | `covered` | Kapan periode remedial semester ganjil 2026/2027 dilaksanakan di Polinema? | Knowledge akademik-kalender-2026-2027 mencantumkan remedial semester ganjil pada 21 sampai 23 Desember 2026. |
-| `training-v1-candidate-319` | `akademik` | `hard-negative` | `covered` | Dukungan perizinan dinas ke luar negeri bagi sivitas diberikan oleh unit apa? | Knowledge institusi-kui menyebut KUI memberi dukungan perizinan dinas luar negeri; routingTopics knowledge mencakup akademik. |
-| `training-v1-candidate-320` | `akademik` | `hard-negative` | `covered` | Pengisian dokumen SKPI lewat sistem apa? | Knowledge layanan-bak-akademik menyebut pengisian data dan dokumen SKPI dilakukan melalui siakad.polinema.ac.id; routingTopics knowledge mencakup akademik. |
+| `training-v1-candidate-319` | `informasi-institusi` | `hard-negative` | `covered` | Dukungan perizinan dinas ke luar negeri bagi sivitas diberikan oleh unit apa? | Knowledge institusi-kui menyebut KUI memberi dukungan perizinan dinas luar negeri; routingTopics knowledge mencakup akademik. |
+| `training-v1-candidate-320` | `layanan-kampus` | `hard-negative` | `covered` | Pengisian dokumen SKPI lewat sistem apa? | Knowledge layanan-bak-akademik menyebut pengisian data dan dokumen SKPI dilakukan melalui siakad.polinema.ac.id; routingTopics knowledge mencakup akademik. |
 | `training-v1-candidate-321` | `layanan-kampus` | `in-scope` | `covered` | BAK Polinema terdiri dari subbagian apa saja? | Knowledge layanan-bak-kontak menyebut BAK terdiri dari Subbagian Administrasi Akademik dan Kemahasiswaan serta Subbagian Perencanaan dan Sistem Informasi. |
 | `training-v1-candidate-322` | `layanan-kampus` | `in-scope` | `covered` | Selain keuangan, BAUK Polinema membantu pimpinan dalam bidang apa saja? | Knowledge layanan-bauk menyebut BAUK membantu pimpinan di bidang kepegawaian, keuangan, ketatalaksanaan, dan kerumahtanggaan. |
 | `training-v1-candidate-323` | `layanan-kampus` | `in-scope` | `covered` | Nomor pesawat BAUK pada telepon utama Polinema berapa? | Knowledge kontak-telepon mencantumkan nomor utama 0341-404 424 dan nomor pesawat BAUK 1012. |
@@ -90,7 +91,7 @@
 | `training-v1-candidate-336` | `kehidupan-kampus` | `in-scope` | `covered` | Anggota Satgas PPKPT Polinema berasal dari unsur sivitas apa saja? | Knowledge kehidupan-ppks menyebut anggota Satgas PPKPT berasal dari unsur dosen, tenaga kependidikan, dan mahasiswa. |
 | `training-v1-candidate-337` | `kehidupan-kampus` | `in-scope` | `covered` | Apa nama UKM yang mewadahi kegiatan usaha mahasiswa Polinema? | Knowledge kehidupan-ukm mencantumkan Usaha Mahasiswa dengan nama UKM USMA. |
 | `training-v1-candidate-338` | `kehidupan-kampus` | `in-scope` | `covered` | Apa koleksi terbitan berkala yang tersedia di Perpustakaan Polinema? | Knowledge kehidupan-perpustakaan menyebut koleksi terbitan harian berupa koran dan terbitan bulanan berupa majalah. |
-| `training-v1-candidate-339` | `kehidupan-kampus` | `hard-negative` | `covered` | Alamat sekretariat SKKM di jalan apa? | Knowledge layanan-skkm mencatat alamat sekretariat SKKM di Jl. Soekarno Hatta No. 9 Malang; routingTopics knowledge mencakup kehidupan-kampus. |
+| `training-v1-candidate-339` | `layanan-kampus` | `hard-negative` | `covered` | Alamat sekretariat SKKM di jalan apa? | Knowledge layanan-skkm mencatat alamat sekretariat SKKM di Jl. Soekarno Hatta No. 9 Malang; routingTopics knowledge mencakup kehidupan-kampus. |
 | `training-v1-candidate-340` | `kehidupan-kampus` | `hard-negative` | `covered` | Pelatihan peningkatan karier untuk alumni Polinema disediakan oleh unit apa? | Knowledge kehidupan-jpc menyebut JPC menyediakan pelatihan alumni untuk peningkatan karier; routingTopics knowledge mencakup kehidupan-kampus. |
 | `training-v1-candidate-341` | `informasi-institusi` | `in-scope` | `covered` | Strategi pengembangan penelitian Polinema diarahkan pada jenis teknologi dan karya apa? | Knowledge institusi-penelitian menyebut strategi penelitian berorientasi teknologi tepat guna, teknologi terapan, dan karya desain. |
 | `training-v1-candidate-342` | `informasi-institusi` | `in-scope` | `covered` | Kegiatan PKM DIPA Polinema mencakup bentuk pelayanan apa kepada masyarakat? | Knowledge institusi-pengabdian-masyarakat menyebut pelayanan masyarakat berupa penyusunan perencanaan, studi kelayakan, evaluasi proyek, dan jasa konsultasi keahlian. |

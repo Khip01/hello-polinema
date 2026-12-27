@@ -22,7 +22,7 @@
       "by-design": 0
     },
     "calon-mahasiswa": {
-      "covered": 10,
+      "covered": 7,
       "partial": 0,
       "by-design": 0
     },
@@ -32,17 +32,17 @@
       "by-design": 0
     },
     "layanan-kampus": {
-      "covered": 10,
+      "covered": 13,
       "partial": 0,
       "by-design": 0
     },
     "kehidupan-kampus": {
-      "covered": 10,
+      "covered": 9,
       "partial": 0,
       "by-design": 0
     },
     "informasi-institusi": {
-      "covered": 10,
+      "covered": 11,
       "partial": 0,
       "by-design": 0
     },
@@ -200,7 +200,7 @@
     {
       "item_id": "training-v1-candidate-299",
       "text": "Mahasiswa Kelas PLN menerima uang saku pada kegiatan akademik apa?",
-      "label": "program-studi",
+      "label": "akademik",
       "group": "hard-negative",
       "status": "covered",
       "note": "Knowledge akademik-kelas-kerjasama menyebut PLN memberi uang saku dan biaya selama Praktek Kerja Lapangan pada semester 5; routingTopics knowledge mencakup program-studi."
@@ -224,7 +224,7 @@
     {
       "item_id": "training-v1-candidate-302",
       "text": "Capaian pembelajaran dari pendidikan nonformal dapat diakui melalui jalur apa di Polinema?",
-      "label": "calon-mahasiswa",
+      "label": "akademik",
       "group": "in-scope",
       "status": "covered",
       "note": "Knowledge akademik-jalur-program menjelaskan RPL sebagai pengakuan capaian pembelajaran dari pendidikan formal, nonformal, informal, dan pengalaman kerja; routingTopics mencakup calon-mahasiswa."
@@ -264,7 +264,7 @@
     {
       "item_id": "training-v1-candidate-307",
       "text": "Prodi apa yang tersedia untuk Double Degree dengan Shenyang Aerospace University?",
-      "label": "calon-mahasiswa",
+      "label": "program-studi",
       "group": "in-scope",
       "status": "covered",
       "note": "Knowledge pendaftaran-double-degree menyebut program dengan Shenyang Aerospace University tersedia untuk Teknik Informatika."
@@ -280,7 +280,7 @@
     {
       "item_id": "training-v1-candidate-309",
       "text": "Sekretariat beasiswa Polinema berada di bawah subbagian apa?",
-      "label": "calon-mahasiswa",
+      "label": "layanan-kampus",
       "group": "hard-negative",
       "status": "covered",
       "note": "Knowledge pendaftaran-beasiswa menyebut informasi beasiswa dapat diperoleh melalui sekretariat beasiswa di Subbagian Kemahasiswaan; routingTopics mencakup calon-mahasiswa."
@@ -360,7 +360,7 @@
     {
       "item_id": "training-v1-candidate-319",
       "text": "Dukungan perizinan dinas ke luar negeri bagi sivitas diberikan oleh unit apa?",
-      "label": "akademik",
+      "label": "informasi-institusi",
       "group": "hard-negative",
       "status": "covered",
       "note": "Knowledge institusi-kui menyebut KUI memberi dukungan perizinan dinas luar negeri; routingTopics knowledge mencakup akademik."
@@ -368,7 +368,7 @@
     {
       "item_id": "training-v1-candidate-320",
       "text": "Pengisian dokumen SKPI lewat sistem apa?",
-      "label": "akademik",
+      "label": "layanan-kampus",
       "group": "hard-negative",
       "status": "covered",
       "note": "Knowledge layanan-bak-akademik menyebut pengisian data dan dokumen SKPI dilakukan melalui siakad.polinema.ac.id; routingTopics knowledge mencakup akademik."
@@ -520,7 +520,7 @@
     {
       "item_id": "training-v1-candidate-339",
       "text": "Alamat sekretariat SKKM di jalan apa?",
-      "label": "kehidupan-kampus",
+      "label": "layanan-kampus",
       "group": "hard-negative",
       "status": "covered",
       "note": "Knowledge layanan-skkm mencatat alamat sekretariat SKKM di Jl. Soekarno Hatta No. 9 Malang; routingTopics knowledge mencakup kehidupan-kampus."

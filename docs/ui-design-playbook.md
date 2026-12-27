@@ -723,19 +723,18 @@ per kata hilang tanpa error yang terlihat. Aturan generic pakai
 warna. Bug ini hanya kelihatan kalau warnanya dibandingkan dengan badge,
 bukan dari log konsol.
 
-**Search strict harus 만족i kata isi, bukan kata tanya.** Kalau kata tanya
-ikut dihitung sebagai syarat, hampir tidak ada dokumen yang memenuhi,
-pencarian otomatis melonggar, dan hasilnya 59 dari 75 dokumen. Itu
-jumlahnya terlihat masuk akal, tapi isinya tidak lagi berguna untuk
-memverifikasi satu item. Aturannya: kata isi wajib ada, kata tanya opsional.
-Kata tanya tetap masuk daftar token supaya bisa disorot di jawaban.
+**Search knowledge mencocokkan kata isi secara parsial.** Setiap kata isi
+yang aktif dianggap pilihan: knowledge yang cocok minimal satu kata tetap
+tampil, diurutkan dari jumlah kata cocok terbanyak lalu skor field. Hasil
+parsial tetap tampil walau ada exact match. Kata tanya tidak dipakai untuk
+mencocokkan supaya tidak menarik seluruh korpus; kata tanya tetap masuk daftar
+token untuk disorot di jawaban.
 
-**Dokumen yang dipinjol harus dihitung ulang sendiri.** Dokumentasi pinned
-ditampilkan walau pencarian strict menolaknya, jadi daftar tokennya tidak
-bisa diambil dari hasil ranking. Kalau tidak dihitung ulang, dokumen yang
-jelas memuat kata kunci tetap ditulis "tidak cocok dengan kata kunci".
-Gejalanya: kata yang sama disorot di satu tampilan dan tidak di tampilan
-lain.
+**Dokumen yang dipinjol harus dihitung ulang sendiri.** Dokumen pinned
+ditampilkan walau tidak cocok kata kunci, jadi daftar tokennya tidak bisa
+diambil dari hasil ranking. Kalau tidak dihitung ulang, dokumen yang jelas
+memuat kata kunci tetap ditulis "tidak cocok dengan kata kunci". Gejalanya:
+kata yang sama disorot di satu tampilan dan tidak di tampilan lain.
 
 **Input pencarian tidak boleh dirender ulang saat mengetik.** Pratinjau yang
 dirender ulang seluruh isinya akan mengganti elemen input, sehingga fokus
