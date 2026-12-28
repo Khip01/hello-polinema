@@ -5,6 +5,7 @@
 - Checked by: `commandcode/moonshotai/Kimi-K3.1-Pro`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
 - Snapshot: 75 item, knowledge/ per 2026-11-18.
+- Diperbarui: `2026-12-28` setelah keputusan review manusia (label item 388, 389, 417).
 
 ## Summary
 
@@ -20,11 +21,11 @@
 | Label | Covered | Partial | Gap | By-design |
 |---|---:|---:|---:|---:|
 | `profil-institusi` | 10 | 0 | 0 | 0 |
-| `program-studi` | 10 | 0 | 0 | 0 |
-| `calon-mahasiswa` | 10 | 0 | 0 | 0 |
+| `program-studi` | 11 | 0 | 0 | 0 |
+| `calon-mahasiswa` | 8 | 0 | 0 | 0 |
 | `akademik` | 10 | 0 | 0 | 0 |
-| `layanan-kampus` | 10 | 0 | 0 | 0 |
-| `kehidupan-kampus` | 10 | 0 | 0 | 0 |
+| `layanan-kampus` | 12 | 0 | 0 | 0 |
+| `kehidupan-kampus` | 9 | 0 | 0 | 0 |
 | `informasi-institusi` | 10 | 0 | 0 | 0 |
 | `luar-topik` | 0 | 0 | 0 | 10 |
 
@@ -59,8 +60,8 @@
 | `training-v1-candidate-385` | `calon-mahasiswa` | `in-scope` | `covered` | Beasiswa dari bidang Kemahasiswaan Polinema bertujuan membantu apa ya? | Knowledge pendaftaran-beasiswa menyebut pemberian beasiswa oleh bidang Kemahasiswaan ditujukan untuk membantu kesejahteraan mahasiswa. |
 | `training-v1-candidate-386` | `calon-mahasiswa` | `in-scope` | `covered` | Apakah halaman Pengumuman SPMB memuat hasil seleksi Jalur RPL? | Knowledge pendaftaran-pengumuman-hasil secara eksplisit mencantumkan hasil seleksi Jalur RPL sebagai salah satu berkas unduhan pada halaman Pengumuman SPMB. |
 | `training-v1-candidate-387` | `calon-mahasiswa` | `in-scope` | `covered` | Tahapan daftar ulang pada Pengumuman SPMB juga tersedia bagi peserta jalur apa selain Mandiri? | Knowledge pendaftaran-pengumuman-hasil menyebut tahapan daftar ulang tersedia bagi peserta yang diterima pada jalur Mandiri dan konsorsium. |
-| `training-v1-candidate-388` | `calon-mahasiswa` | `in-scope` | `covered` | Alih jenjang dari D3 ke D4 total jam belajarnya berapa sih? | Knowledge program-studi-diploma-tiga menyebut alih jenjang dari Diploma III ke Diploma IV atau Sarjana berlangsung 3 semester dengan beban 2.166 jam atau setara 30 SKS; routingTopics knowledge mencakup calon-mahasiswa. |
-| `training-v1-candidate-389` | `calon-mahasiswa` | `hard-negative` | `covered` | Beasiswa Online Polinema dapat diakses melalui alamat situs apa? | Knowledge pendaftaran-beasiswa mencantumkan aplikasi Beasiswa Online di http://beasiswa.polinema.ac.id untuk informasi beasiswa; routingTopics knowledge mencakup calon-mahasiswa. |
+| `training-v1-candidate-388` | `program-studi` | `in-scope` | `covered` | Alih jenjang dari D3 ke D4 total jam belajarnya berapa sih? | Knowledge program-studi-diploma-tiga menyebut alih jenjang dari Diploma III ke Diploma IV atau Sarjana berlangsung 3 semester dengan beban 2.166 jam atau setara 30 SKS; routingTopics knowledge mencakup calon-mahasiswa. |
+| `training-v1-candidate-389` | `layanan-kampus` | `hard-negative` | `covered` | Beasiswa Online Polinema dapat diakses melalui alamat situs apa? | Knowledge pendaftaran-beasiswa mencantumkan aplikasi Beasiswa Online di http://beasiswa.polinema.ac.id untuk informasi beasiswa; routingTopics knowledge mencakup calon-mahasiswa. |
 | `training-v1-candidate-390` | `calon-mahasiswa` | `hard-negative` | `covered` | Selain Reguler, Kelas Internasional, dan Fast Track, jalur program pendidikan apa yang tersedia? | Knowledge akademik-jalur-program mencantumkan empat jalur, yaitu Reguler, Kelas Internasional, Fast Track, dan Rekognisi Pembelajaran Lampau; routingTopics knowledge mencakup calon-mahasiswa. |
 | `training-v1-candidate-391` | `akademik` | `in-scope` | `covered` | Kapan daftar ulang mahasiswa lama untuk semester ganjil 2026/2027 dilaksanakan? | Knowledge akademik-kalender-2026-2027 mencantumkan daftar ulang mahasiswa lama semester ganjil pada 10 sampai 14 Agustus 2026. |
 | `training-v1-candidate-392` | `akademik` | `in-scope` | `covered` | Kapan libur Idul Fitri pada semester genap 2026/2027 menurut kalender akademik? | Knowledge akademik-kalender-2026-2027 mencantumkan libur Idul Fitri pada 8 sampai 19 Maret 2027. |
@@ -88,7 +89,7 @@
 | `training-v1-candidate-414` | `kehidupan-kampus` | `in-scope` | `covered` | UKM radio kampus Polinema namanya apa sih? | Knowledge kehidupan-ukm mencantumkan Radio Kampus PLFM sebagai salah satu Unit Kegiatan Mahasiswa. |
 | `training-v1-candidate-415` | `kehidupan-kampus` | `in-scope` | `covered` | Himpunan Mahasiswa Jurusan Teknik Sipil Polinema disingkat apa? | Knowledge kehidupan-organisasi-mahasiswa mencantumkan Himpunan Mahasiswa Jurusan Teknik Sipil dengan singkatan HMS. |
 | `training-v1-candidate-416` | `kehidupan-kampus` | `in-scope` | `covered` | Satgas PPKPT Polinema dibentuk berdasarkan Keputusan Direktur nomor berapa? | Knowledge kehidupan-ppks menyebut Satgas PPKPT dibentuk berdasarkan Keputusan Direktur Polinema Nomor 790/HK/2024. |
-| `training-v1-candidate-417` | `kehidupan-kampus` | `in-scope` | `covered` | Selain informasi lowongan kerja, JPC menyediakan basis data tentang apa? | Knowledge kehidupan-jpc menyebut penyediaan basis data calon tenaga kerja potensial sebagai salah satu aktivitas utama JPC; routingTopics knowledge mencakup kehidupan-kampus. |
+| `training-v1-candidate-417` | `layanan-kampus` | `in-scope` | `covered` | Selain informasi lowongan kerja, JPC menyediakan basis data tentang apa? | Knowledge kehidupan-jpc menyebut penyediaan basis data calon tenaga kerja potensial sebagai salah satu aktivitas utama JPC; routingTopics knowledge mencakup kehidupan-kampus. |
 | `training-v1-candidate-418` | `kehidupan-kampus` | `in-scope` | `covered` | Poliklinik Polinema melayani pemeriksaan kesehatan pada waktu apa ya? | Knowledge kehidupan-fasilitas menyebut Poliklinik melayani pemeriksaan kesehatan pada jam kerja. |
 | `training-v1-candidate-419` | `kehidupan-kampus` | `hard-negative` | `covered` | Satgas PPKPT Polinema dibentuk untuk periode tahun apa saja? | Knowledge kehidupan-ppks menyebut Keputusan Direktur Nomor 790/HK/2024 membentuk Satgas PPKPT untuk periode 2024 sampai 2026; routingTopics knowledge mencakup kehidupan-kampus. |
 | `training-v1-candidate-420` | `kehidupan-kampus` | `hard-negative` | `covered` | JPC bertujuan membantu mahasiswa memperoleh pekerjaan pada waktu apa? | Knowledge kehidupan-jpc menyebut tujuan membantu mahasiswa mendapatkan pekerjaan sebelum lulus dan memperpendek waktu tunggu pekerjaan pertama; routingTopics knowledge mencakup kehidupan-kampus. |

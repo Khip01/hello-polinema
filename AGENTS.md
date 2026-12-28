@@ -493,8 +493,15 @@ The following numbers are exploratory records, not final claims:
   and 340 stayed because R1 accepted and 300 stayed `program-studi` by
   researcher decision. Status is `candidate_quality_reviewed_pending_freeze`,
   not frozen.
+- Batch-005 candidate has 80 items in three groups (56 in-scope, 16
+  hard-negative, 8 out-of-scope). Coverage is 70 `covered`, 0 `partial`, 0
+  `gap`, and 10 by-design. Human review completed 2026-12-28: 75 Gen, 3 R1,
+  and 2 R2; three items changed label (388 to `program-studi`, 389 to
+  `layanan-kampus` with confusable `calon-mahasiswa`, and 417 to
+  `layanan-kampus`). Items 390 and 438 chose R1 but R1 accepted them. Status
+  is `candidate_quality_reviewed_pending_freeze`, not frozen.
 - Baseline Laya probes recorded 43/80 for batch-001 and 28/80 for batch-002.
-  Batch-003 and batch-004 have not been probed yet.
+  Batch-003, batch-004, and batch-005 have not been probed yet.
 - The initial taxonomy-v1 baseline recorded 13/32, or 40.6%, for `laya-base`.
 - With the K1 criteria adopted on 2026-12-17, the same 192 items (160 pool
   items and 32 evaluation items) recorded 104/192, or 54.2%, against 81/192,
@@ -517,12 +524,12 @@ result. Expand and review the dataset, freeze the taxonomy and criteria, and
 use an independent test set before making a final claim.
 
 The evaluation set is frozen at 64 items; no training dataset is frozen. All
-four candidate batches are fully decided by the researcher, and per-item
-provenance is filled for all 320 candidate items. Batch-003 and batch-004 have
-a cross-family review beside its self-check; batches 001/002 do not. Training
-and threshold selection are not approved decisions.
+five candidate batches are fully decided by the researcher, and per-item
+provenance is filled for all 400 candidate items. Batch-003, batch-004, and
+batch-005 have a cross-family review beside its self-check; batches 001/002 do
+not. Training and threshold selection are not approved decisions.
 
-After batch-004, five more generation rounds (batch-005 through batch-009)
+After batch-005, four more generation rounds (batch-006 through batch-009)
 remain, aiming for about 720 candidate items in total. That is a plan, not a
 fixed composition: label counts may differ per batch when the review decisions
 and the knowledge routing require it, and the combined pool is what has to stay
