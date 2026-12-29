@@ -20,7 +20,9 @@ routing implications have been reviewed.
 
 - Primary site: https://www.polinema.ac.id/
 - Exploration started: 2026-11-01
-- Retrieval method: read-only HTTP requests and the public WordPress REST API
+- Retrieval method: read-only HTTP requests and the public WordPress REST API,
+  captured with the deterministic script `scripts/capture-polinema-snapshot.ts`
+  from an explicit source plan
 - Current site API: `https://www.polinema.ac.id/wp-json/`
 
 The website disallows automated crawling in `robots.txt` with `Disallow: /`.
@@ -83,3 +85,13 @@ These counts are observations from 2026-11-01, not permanent facts.
 The site contains stale and time-sensitive material side by side. News,
 announcements, admission schedules, and current programs must not be treated
 like timeless institutional facts without a freshness policy.
+
+## Knowledge-collection pilot 2026-12-29
+
+- Method: `method/knowledge-collection.md`
+- Capture script: `scripts/capture-polinema-snapshot.ts`
+- Snapshot: `snapshots/2026-12-29/`
+- Source plan: `snapshots/2026-12-29/plan.json`
+- Candidates (pending review): `candidates/2026-12-29/`
+- Review packet: `candidates/2026-12-29/review.md`
+- Activity inventory: `analysis/activity-inventory.md`

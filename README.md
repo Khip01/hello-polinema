@@ -58,7 +58,14 @@ Shortcuts from the repository root:
 ./help        # show available commands
 ./run-api     # start the chatbot API (same as npm start)
 ./run-board   # start the training review board
+./run-capture --dry-run  # validate a Polinema snapshot plan
+./run-capture            # capture a Polinema snapshot
 ```
+
+`./run-capture` defaults to today's date in Asia/Jakarta and the source plan at
+`exploration/polinema-site/snapshots/<date>/plan.json`. Pass `--date` and
+`--plan` to target a specific snapshot, and `--force` only when intentionally
+overwriting an existing manifest.
 
 Manual setup and details:
 

@@ -1,0 +1,24 @@
+{
+  "snapshotId": "polinema-site-2026-12-29",
+  "createdAt": "2026-12-29",
+  "reviewStatus": "pending_researcher_review",
+  "protocol": "exploration/polinema-site/method/knowledge-collection.md",
+  "candidateCount": 15,
+  "items": [
+    "layanan-web-akomodasi-mahasiswa-internasional",
+    "layanan-web-elearning",
+    "layanan-web-etu",
+    "layanan-web-international-bachelor",
+    "layanan-web-jalur-kuliah-pekerja",
+    "layanan-web-p3ai",
+    "layanan-web-pengelola-usaha",
+    "layanan-web-pmb-pendaftaran",
+    "layanan-web-ppid-informasi-publik",
+    "layanan-web-rpl-transfer",
+    "layanan-web-upt-bahasa",
+    "layanan-web-upt-humas",
+    "layanan-web-upt-mku",
+    "layanan-web-upt-p2m",
+    "layanan-web-upt-percetakan"
+  ]
+}

@@ -13,6 +13,7 @@
     "verify": "node scripts/verify-model.ts",
     "verify:knowledge": "node scripts/verify-knowledge.ts",
     "audit:knowledge:freeze": "node scripts/audit-knowledge-freeze.ts",
+    "capture:polinema:snapshot": "node scripts/capture-polinema-snapshot.ts",
     "validate:pilot": "node scripts/validate-pilot-v1.ts",
     "evaluate:pilot": "node scripts/evaluate-pilot-v1.ts",
     "validate:pilot:batch2": "node scripts/validate-pilot-v1-batch2.ts",

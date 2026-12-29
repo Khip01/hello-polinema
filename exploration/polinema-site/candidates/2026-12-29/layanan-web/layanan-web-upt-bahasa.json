@@ -1,0 +1,25 @@
+{
+  "id": "layanan-web-upt-bahasa",
+  "title": "UPT Bahasa Polinema",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "layanan-kampus",
+    "akademik"
+  ],
+  "summary": "UPT Bahasa Polinema melayani sivitas akademik dan masyarakat dalam pengembangan kemampuan bahasa, terutama Bahasa Inggris, melalui English Competition, PECT yang setara TOEIC bagi mahasiswa baru, calon lulusan, dan dosen, serta seminar pembelajaran bilingual dan seminar modul ajar. Tidak memuat jadwal tes, biaya, pendaftaran, atau kontak terbaru.",
+  "tags": [
+    "upt bahasa",
+    "bahasa inggris",
+    "pect",
+    "toeic",
+    "english competition",
+    "seminar bilingual"
+  ],
+  "content": "Unit Pelaksana Teknis Bahasa (UPT Bahasa) Polinema menyelenggarakan kegiatan untuk menunjang kemampuan berbahasa lisan dan tulisan sivitas akademik serta masyarakat, terutama dalam Bahasa Inggris. Program layanan yang tercantum antara lain English Competition, PECT yang setara TOEIC bagi mahasiswa baru, calon lulusan, dan dosen, Seminar Inovasi Pembelajaran Bilingual, dan Seminar Modul Ajar. Halaman unit menjelaskan bahwa layanan ditujukan bagi sivitas akademik dan masyarakat yang ingin mengembangkan pemahaman serta kemampuan interaksi internasional. Halaman ini tidak mencantumkan jadwal tes, biaya, prosedur pendaftaran, alamat kantor, atau kontak terbaru. Pengguna perlu memeriksa kanal resmi UPT Bahasa atau UPA Bahasa untuk informasi kegiatan terbaru. Tidak memuat jadwal tes, biaya, pendaftaran, atau kontak terbaru.",
+  "source": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-bahasa/",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}

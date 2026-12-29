@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  echo "Usage: ./run-capture [options]"
+  echo "Capture a dated Polinema snapshot from an explicit source plan."
+  echo "Default date: today in Asia/Jakarta"
+  echo "Default plan: exploration/polinema-site/snapshots/<date>/plan.json"
+  echo "Example: ./run-capture --dry-run"
+  echo "Example: ./run-capture --date 2026-12-29 --plan path/to/plan.json"
+  echo ""
+  exec node scripts/capture-polinema-snapshot.ts --help
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js is required." >&2
+  exit 1
+fi
+
+exec node scripts/capture-polinema-snapshot.ts "$@"

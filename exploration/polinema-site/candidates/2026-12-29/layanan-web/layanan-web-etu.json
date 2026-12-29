@@ -1,0 +1,27 @@
+{
+  "id": "layanan-web-etu",
+  "title": "ETU: Entrepreneurship Training Unit",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "layanan-kampus",
+    "kehidupan-kampus"
+  ],
+  "summary": "ETU Polinema adalah wadah pelatihan dan konsultasi kewirausahaan dan bisnis bagi mahasiswa, alumni, dan masyarakat, yang dibentuk melalui Entrepreneurial Skill Development Program (ESDP) bersama ASPI. Unit ini berada di Gd. AF Lt. 3 dengan telepon 0341-404 424 pswt. 1416 dan situs etu.polinema.ac.id. Tidak memuat jadwal pelatihan, syarat peserta, atau formulir pendaftaran terbaru.",
+  "tags": [
+    "etu",
+    "entrepreneurship training unit",
+    "kewirausahaan",
+    "esdp",
+    "aspi",
+    "konsultasi bisnis",
+    "mahasiswa",
+    "alumni"
+  ],
+  "content": "Entrepreneurship Training Unit (ETU) Polinema adalah wadah pelatihan dan konsultasi kewirausahaan dan bisnis bagi mahasiswa, alumni, atau masyarakat. Unit ini terbentuk melalui Entrepreneurial Skill Development Program (ESDP), hasil kerja sama Polinema dengan Asosiasi Politeknik Indonesia (ASPI) berdasarkan perjanjian tahun 2006, untuk menambahkan kurikulum bidang Kewirausahaan (KWU) dan Penjaminan Mutu (QMS) bagi mahasiswa. ETU kemudian dibentuk sebagai unit untuk pelatihan dan konsultasi kewirausahaan dan bisnis. Alamat ETU berada di Gd. AF Lt. 3, Jl. Soekarno Hatta No. 9 Malang, telepon 0341-404 424 pswt. 1416, situs http://etu.polinema.ac.id/. Halaman ini menjelaskan sejarah dan tujuan unit, tetapi tidak mencantumkan jadwal pelatihan, syarat peserta, formulir pendaftaran, atau kontak email terbaru. Pengguna perlu menghubungi unit melalui telepon atau situs resminya untuk informasi kegiatan terbaru. Tidak memuat jadwal pelatihan, syarat peserta, atau formulir pendaftaran terbaru.",
+  "source": "https://www.polinema.ac.id/layanan/etu/",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "layanan-web-elearning",
+  "title": "Akses E-learning dan LMS Jurusan Polinema",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "akademik"
+  ],
+  "summary": "Halaman E-learning Polinema menjelaskan e-learning sebagai penunjang proses belajar dan menyediakan tautan komunitas e-learning per jurusan, antara lain LMS Teknik Listrik di lmsslc.polinema.ac.id dan LMS Teknik Informatika di lms.jti.polinema.ac.id. Tidak memuat kredensial akun, daftar mata kuliah, atau jadwal kelas.",
+  "tags": [
+    "elearning",
+    "e-learning",
+    "lms",
+    "moodle",
+    "belajar daring",
+    "teknik listrik",
+    "teknik informatika"
+  ],
+  "content": "Halaman resmi E-learning Polinema di https://www.polinema.ac.id/e-learning/ menjelaskan e-learning sebagai sarana untuk menunjang pelaksanaan proses belajar dan meningkatkan daya serap mahasiswa atas materi yang diajarkan. Halaman ini menyediakan tautan komunitas atau kelas e-learning untuk beberapa jurusan, antara lain Teknik Listrik menuju https://lmsslc.polinema.ac.id dan Teknik Informatika menuju http://lms.jti.polinema.ac.id, ditambah tautan lain yang tercantum di halaman. Aktivitas belajar daring dilakukan melalui platform LMS masing-masing yang meminta akun pengguna. Chatbot hanya menjelaskan tautan halaman resmi dan tidak membuat akun, membuka kredensial, atau mengambil data kelas pribadi. Pengguna perlu memeriksa tautan aktivitas terbaru di halaman resmi karena platform dan tautan dapat berubah. Tidak memuat kredensial akun, daftar mata kuliah, atau jadwal kelas.",
+  "source": "https://www.polinema.ac.id/e-learning/",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}

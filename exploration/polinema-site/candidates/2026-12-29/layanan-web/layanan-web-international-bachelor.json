@@ -1,0 +1,28 @@
+{
+  "id": "layanan-web-international-bachelor",
+  "title": "Pendaftaran International Bachelor Program untuk Mahasiswa Asing",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "calon-mahasiswa"
+  ],
+  "summary": "Portal SPMB Polinema memuat International Bachelor Program for Overseas Students dengan skema fully funded, partly funded, dan self-funded. Tahap persiapan kedatangan mencakup visa, akomodasi, dan imigrasi. Halaman resmi ini tidak menyebut asrama khusus mahasiswa internasional di area kampus. Tidak memuat lokasi atau prosedur pemesanan akomodasi.",
+  "tags": [
+    "international bachelor",
+    "mahasiswa asing",
+    "spmb",
+    "beasiswa",
+    "fully funded",
+    "partly funded",
+    "self funded",
+    "visa",
+    "akomodasi",
+    "kedatangan"
+  ],
+  "content": "Aktivitas pendaftaran International Bachelor Program for Overseas Students di Polinema diarahkan melalui portal SPMB di https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas. Program Applied Bachelor ini memakai bahasa Inggris dan membuka skema fully funded (Polinema menanggung biaya kuliah delapan semester dan living allowance IDR 2.700.000 per bulan selama delapan semester), partly funded (biaya kuliah delapan semester), serta self-funded dengan biaya per semester yang tercantum di halaman. Syarat, berkas, jadwal seleksi, dan program studi tersedia di halaman tersebut. Tahap persiapan kedatangan mencantumkan Preparation of Arrival yang meliputi visa, akomodasi, dan imigrasi, dengan kontak KUI di kui@polinema.ac.id dan +6281232471828. Calon mahasiswa perlu memeriksa jadwal, biaya, dan ketentuan terbaru. Chatbot hanya mengarahkan ke portal dan tidak mengirim formulir atau mengecek hasil seleksi. Tidak memuat lokasi atau prosedur pemesanan akomodasi serta tidak menyebut asrama khusus mahasiswa internasional di area kampus.",
+  "source": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "annually",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true
+}

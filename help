@@ -28,6 +28,7 @@ cat <<EOF
 Hello Polinema
   ./run-api      Start the chatbot API (http://localhost:${port}/docs)
   ./run-board    Start the training review board (http://127.0.0.1:${board_port})
+  ./run-capture  Capture a dated Polinema snapshot from a source plan
   ./help         Show this help
 
 runlaya must be running before ./run-api.

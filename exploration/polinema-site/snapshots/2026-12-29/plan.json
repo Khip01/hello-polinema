@@ -1,0 +1,62 @@
+{
+  "snapshotId": "polinema-site-2026-12-29",
+  "policy": "Read-only targeted retrieval for knowledge-collection pilot. Not an unrestricted crawl. No login or private data.",
+  "note": "Raw HTML for focused sources and WordPress REST API page payloads saved for auditability. Candidate knowledge remains under candidates/2026-12-29/.",
+  "sources": [
+    {
+      "id": "pmb-polinema",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+      "file": "raw/pmb-page.html"
+    },
+    {
+      "id": "spmb-home",
+      "url": "https://spmb.polinema.ac.id/",
+      "file": "raw/spmb-portal.html"
+    },
+    {
+      "id": "spmb-rpl-transfer",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2",
+      "file": "raw/spmb-rpl-transfer.html"
+    },
+    {
+      "id": "spmb-international-bachelor",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "file": "raw/spmb-international-bachelor.html"
+    },
+    {
+      "id": "ppid-informasi-setiap-saat",
+      "url": "https://ppid.polinema.ac.id/informasi-setiap-saat",
+      "file": "raw/ppid-informasi-setiap-saat.html"
+    },
+    {
+      "id": "elearning",
+      "url": "https://www.polinema.ac.id/e-learning/",
+      "file": "raw/elearning.html"
+    },
+    {
+      "id": "kui-polinema",
+      "url": "https://www.polinema.ac.id/layanan/kantor-urusan-internasional/",
+      "file": "raw/kui-polinema.html"
+    },
+    {
+      "id": "kelas-kerjasama",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/",
+      "file": "raw/kelas-kerjasama.html"
+    },
+    {
+      "id": "calon-mahasiswa-index",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/",
+      "file": "raw/calon-mahasiswa-index.html"
+    },
+    {
+      "id": "wordpress-pages-1",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=1&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "file": "raw/wordpress-pages-1.json"
+    },
+    {
+      "id": "wordpress-pages-2",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=2&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "file": "raw/wordpress-pages-2.json"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "layanan-web-rpl-transfer",
+  "title": "Pendaftaran RPL Transfer Kredit dan Alih Jenjang",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "akademik",
+    "calon-mahasiswa"
+  ],
+  "summary": "Portal SPMB Polinema membuka jalur Rekognisi Pembelajaran Lampau (RPL) Transfer Kredit untuk transfer dari Diploma Dua ke Diploma Tiga, Diploma Dua ke Sarjana Terapan, dan Diploma Tiga ke Sarjana Terapan. Transkrip menentukan rekognisi maksimal 100 SKS, dengan syarat lulus D2 atau D3 tahun 2024 sampai 2026 dan IPK minimal 3,00. Tidak memuat jadwal gelombang berikutnya atau biaya terbaru.",
+  "tags": [
+    "rpl",
+    "transfer kredit",
+    "alih jenjang",
+    "spmb",
+    "diploma dua",
+    "diploma tiga",
+    "sarjana terapan",
+    "rekognisi"
+  ],
+  "content": "Aktivitas pendaftaran jalur Rekognisi Pembelajaran Lampau (RPL) Transfer Kredit tersedia melalui portal SPMB di https://spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2. Halaman ini mencantumkan tiga jenjang transfer: Diploma Dua ke Diploma Tiga, Diploma Dua ke Sarjana Terapan, dan Diploma Tiga ke Sarjana Terapan. Transkrip nilai dari jenjang sebelumnya menentukan jumlah mata kuliah yang direkognisi dengan batas maksimal 100 SKS, sedangkan mata kuliah yang belum terekognisi tetap ditempuh. Masa studi mengikuti jenjang tujuan dan kebijakan program studi, dan matrikulasi dapat diadakan bila diperlukan. Syarat yang tercantum adalah sudah lulus Diploma Dua atau Diploma Tiga pada tahun 2026, 2025, atau 2024 dengan IPK minimal 3,00. Calon peserta perlu memeriksa jadwal, biaya, dan program studi pilihan di halaman resmi. Chatbot hanya mengarahkan ke halaman SPMB dan tidak mengirim formulir atau mengecek status pendaftaran. Tidak memuat jadwal gelombang berikutnya atau biaya terbaru.",
+  "source": "https://spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "annually",
+  "freshness": "date-scoped",
+  "currentInfoWarning": true
+}

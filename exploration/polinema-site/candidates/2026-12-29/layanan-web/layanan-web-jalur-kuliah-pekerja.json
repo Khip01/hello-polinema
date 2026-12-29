@@ -1,0 +1,29 @@
+{
+  "id": "layanan-web-jalur-kuliah-pekerja",
+  "title": "Jalur Kuliah bagi Pekerja dan Kelas Kerja Sama Industri",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "calon-mahasiswa",
+    "akademik"
+  ],
+  "summary": "Halaman resmi PMB Polinema mencantumkan jalur SNBP, SNBT, dan Jalur Mandiri, sedangkan portal SPMB mencantumkan RPL Transfer Kredit dan halaman Kelas Kerja Sama mencatat Kelas PLN serta Kelas GMF sebagai kelas kerja sama industri. Tidak ditemukan halaman resmi yang menyebut kelas malam umum bagi pekerja. Tidak memuat jadwal kelas malam, program khusus pekerja, atau kebijakan kampus tentang kelas malam.",
+  "tags": [
+    "kelas karyawan",
+    "kelas malam",
+    "pekerja",
+    "kuliah sambil bekerja",
+    "rpl",
+    "transfer kredit",
+    "kelas kerjasama",
+    "kelas pln",
+    "kelas gmf",
+    "iduka"
+  ],
+  "content": "Pertanyaan tentang kuliah sambil bekerja dapat diarahkan ke jalur yang benar-benar tercantum di situs resmi. Halaman Penerimaan Mahasiswa Baru di https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/ mencantumkan SNBP, SNBT, dan Jalur Mandiri. Portal SPMB di https://spmb.polinema.ac.id/ menyediakan informasi jalur RPL Transfer Kredit bagi lulusan D2 atau D3, serta tautan Kelas Internasional dan Joint Degree. Halaman Kelas Kerja Sama di https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/ mencatat Kelas PLN dan Kelas GMF sebagai kelas kerja sama industri yang lulusannya terikat dengan mitra industri. Pada pencarian halaman resmi yang tersimpan di snapshot, tidak ditemukan halaman Polinema yang menawarkan kelas malam umum bagi pekerja atau menyebut istilah kelas karyawan sebagai jalur pendaftaran terbuka. Klaim situs pihak ketiga tentang kelas karyawan Polinema tidak dipakai sebagai sumber. Chatbot perlu menyebut ketiadaan sumber resmi ini dan mengarahkan pengguna ke jalur resmi yang tercantum. Tidak memuat jadwal kelas malam, program khusus pekerja, atau kebijakan kampus tentang kelas malam.",
+  "source": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}

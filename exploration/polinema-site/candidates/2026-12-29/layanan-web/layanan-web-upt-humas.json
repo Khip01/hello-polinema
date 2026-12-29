@@ -1,0 +1,26 @@
+{
+  "id": "layanan-web-upt-humas",
+  "title": "UPT Humas Polinema",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "informasi-institusi",
+    "layanan-kampus"
+  ],
+  "summary": "UPT Humas Polinema berperan sebagai pintu gerbang informasi antara Polinema dan masyarakat, menangani pemberitaan kegiatan dan kebijakan, pemutakhiran informasi di website dan media, penerbitan buletin, protokoler, serta layanan tamu dan sentral telepon. Tidak memuat kontak narahubung, alamat surel, atau prosedur permintaan liputan.",
+  "tags": [
+    "upt humas",
+    "hubungan masyarakat",
+    "pemberitaan",
+    "protokoler",
+    "tamu",
+    "website",
+    "media"
+  ],
+  "content": "Unit Pelaksana Teknis Hubungan Masyarakat (UPT Humas) Polinema berfungsi sebagai pintu gerbang informasi antara Polinema dan masyarakat luas. Tugas pokok dan fungsinya meliputi pemberitaan kegiatan Polinema dan kebijakan institusi atau pimpinan melalui media cetak dan elektronik, pemutakhiran informasi aktual melalui teknologi informasi dan komunikasi termasuk website, penerbitan dan pendistribusian buletin serta bahan penerbitan untuk tamu, tugas protokoler perguruan tinggi, layanan penerimaan tamu umum dan kedinasan, serta komunikasi internal dan eksternal melalui sentral telepon dan website. Halaman UPT Humas juga memuat visi dan misi kehumasan, tetapi tidak mencantumkan nomor kontak narahubung, alamat email, alamat kantor, atau prosedur permintaan liputan dan kunjungan. Pengguna perlu memeriksa kanal resmi Polinema untuk kontak terbaru. Tidak memuat kontak narahubung, alamat surel, atau prosedur permintaan liputan.",
+  "source": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-humas/",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}

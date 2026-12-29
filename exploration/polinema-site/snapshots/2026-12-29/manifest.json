@@ -1,0 +1,130 @@
+{
+  "snapshotId": "polinema-site-2026-12-29",
+  "retrievedAt": "2026-12-29",
+  "timezone": "Asia/Jakarta",
+  "policy": "Read-only targeted retrieval for knowledge-collection pilot. Not an unrestricted crawl. No login or private data.",
+  "sources": [
+    {
+      "id": "pmb-polinema",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+      "finalUrl": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:44:58+07:00",
+      "bytes": 53896,
+      "sha256": "bbce37d4d3032f20d899e04920289c8a12f20f58b75c1b300c471e35a192fa18",
+      "file": "raw/pmb-page.html"
+    },
+    {
+      "id": "spmb-home",
+      "url": "https://spmb.polinema.ac.id/",
+      "finalUrl": "https://spmb.polinema.ac.id/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:45:09+07:00",
+      "bytes": 19385,
+      "sha256": "b76057c5fc9c56281b4409f1a762459db502948bb135a09052332557d583b335",
+      "file": "raw/spmb-portal.html"
+    },
+    {
+      "id": "spmb-rpl-transfer",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2",
+      "finalUrl": "https://spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:45:16+07:00",
+      "bytes": 22459,
+      "sha256": "27f144f431b3ec40b5fcda5a3ee46dfa33bd9809c6a4936747a046ac29e2d639",
+      "file": "raw/spmb-rpl-transfer.html"
+    },
+    {
+      "id": "spmb-international-bachelor",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "finalUrl": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:45:24+07:00",
+      "bytes": 21205,
+      "sha256": "20e9900cd4274b965d9426018a812abcaf14466f546d0b8423dedbd0f640dbdf",
+      "file": "raw/spmb-international-bachelor.html"
+    },
+    {
+      "id": "ppid-informasi-setiap-saat",
+      "url": "https://ppid.polinema.ac.id/informasi-setiap-saat",
+      "finalUrl": "https://ppid.polinema.ac.id/informasi-setiap-saat/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:45:29+07:00",
+      "bytes": 107974,
+      "sha256": "6895cf08784c61947e9ace7d46620365f66875c2c4af076a40672ccae079ea25",
+      "file": "raw/ppid-informasi-setiap-saat.html"
+    },
+    {
+      "id": "elearning",
+      "url": "https://www.polinema.ac.id/e-learning/",
+      "finalUrl": "https://www.polinema.ac.id/e-learning/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:45:41+07:00",
+      "bytes": 54145,
+      "sha256": "875b9d221cb7aa7a29b43ba918482b0a1acce1ae69390ee3b836660cd85f35ef",
+      "file": "raw/elearning.html"
+    },
+    {
+      "id": "kui-polinema",
+      "url": "https://www.polinema.ac.id/layanan/kantor-urusan-internasional/",
+      "finalUrl": "https://www.polinema.ac.id/kerjasama/kantor-urusan-internasional/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:45:49+07:00",
+      "bytes": 55753,
+      "sha256": "9d1b4d37c4ecc8720d561eeef4931db1406633fcf5f7bb92e2afa20aff582630",
+      "file": "raw/kui-polinema.html"
+    },
+    {
+      "id": "kelas-kerjasama",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/",
+      "finalUrl": "https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:46:01+07:00",
+      "bytes": 54689,
+      "sha256": "d629d9c6ba3177d8a6428a3b4db1fc4c38396e2c10afc0662c38978006415a59",
+      "file": "raw/kelas-kerjasama.html"
+    },
+    {
+      "id": "calon-mahasiswa-index",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/",
+      "finalUrl": "https://www.polinema.ac.id/akademik/calon-mahasiswa/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-29T11:46:07+07:00",
+      "bytes": 54566,
+      "sha256": "00921f8f24fe70d59a2f603ccb5f027204b00400d0df322c178c2c770e27aaa3",
+      "file": "raw/calon-mahasiswa-index.html"
+    },
+    {
+      "id": "wordpress-pages-1",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=1&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "finalUrl": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=1&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=UTF-8",
+      "fetchedAt": "2026-12-29T20:57:14+07:00",
+      "bytes": 508472,
+      "sha256": "e8108032ee2e49306b94b11e882d85acfb24fff5aeead7455d2b1ed26a0ba07c",
+      "file": "raw/wordpress-pages-1.json"
+    },
+    {
+      "id": "wordpress-pages-2",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=2&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "finalUrl": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=2&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=UTF-8",
+      "fetchedAt": "2026-12-29T20:57:16+07:00",
+      "bytes": 67237,
+      "sha256": "e0d18e1b0cc15218b3d4c6a8c55a78466559b5d602dea735ebd91423e72edaa5",
+      "file": "raw/wordpress-pages-2.json"
+    }
+  ],
+  "note": "Raw HTML for focused sources and WordPress REST API page payloads saved for auditability. Candidate knowledge remains under candidates/2026-12-29/."
+}

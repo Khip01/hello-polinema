@@ -1,0 +1,25 @@
+{
+  "id": "layanan-web-pengelola-usaha",
+  "title": "Pengelola Usaha: Sewa Aset BMN dan Pelatihan Sertifikasi",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "Pengelola Usaha Polinema mengelola layanan non-akademik Aset Barang Milik Negara (BMN), termasuk konfirmasi ketersediaan, formulir peminjaman, dan pembayaran melalui Virtual Account. Unit ini juga menayangkan pelatihan dan sertifikasi kompetensi yang berubah per periode. Tidak memuat tarif terbaru, ketersediaan aset, atau jadwal sertifikasi tahun berjalan.",
+  "tags": [
+    "pengelola usaha",
+    "sewa",
+    "bmn",
+    "virtual account",
+    "pelatihan",
+    "sertifikasi kompetensi",
+    "gedung aa"
+  ],
+  "content": "Pengelola Usaha Polinema menangani layanan non-akademik terkait Aset Barang Milik Negara (BMN). Prosedur sewa yang tercantum dimulai dengan konfirmasi ketersediaan aset kepada Pengelola Usaha, lalu mengisi formulir peminjaman yang disediakan unit atau bersurat kepada Wakil Direktur II Polinema, kemudian melakukan pembayaran melalui rekening Virtual Account dan mengonfirmasikannya. Tarif mengacu pada Surat Keputusan Direktur Nomor 27 Tahun 2023. Jam layanan hari kerja Senin sampai Jumat pukul 08.00 sampai 16.00, dengan kantor di Gedung AA Lantai 1 Ruang Pengelola Usaha, Jl. Soekarno Hatta No. 09 Lowokwaru Malang, narahubung telepon 0852-4661-4433. Halaman unit juga menayangkan informasi pelatihan dan sertifikasi kompetensi untuk mahasiswa, dosen, tenaga kependidikan, dan mitra eksternal. Jadwal, tautan pendaftaran, tarif, dan ketersediaan aset dapat berubah, sehingga pengguna perlu memeriksa halaman resmi atau menghubungi unit. Tidak memuat tarif terbaru, ketersediaan aset, atau jadwal sertifikasi tahun berjalan.",
+  "source": "https://www.polinema.ac.id/layanan/pengelola-usaha/",
+  "retrievedAt": "2026-12-29",
+  "lastReviewed": "2026-12-29",
+  "reviewInterval": "semesterly",
+  "freshness": "semi-static",
+  "currentInfoWarning": true
+}
