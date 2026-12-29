@@ -184,7 +184,6 @@ async function switchBatch(batch) {
   state.batch = batch;
   state.currentId = null;
   state.currentIndex = -1;
-  state.filters = { search: "", labels: new Set(), group: "", grounding: "", source: "", attention: false };
   state.noteDrafts.clear();
   state.lastUndo = null;
   state.readOnly = false;
@@ -192,11 +191,6 @@ async function switchBatch(batch) {
   state.dataSearch = "";
   state.dataSearchHits = 0;
   closeKnowledge(false);
-  el("search-input").value = "";
-  el("filter-group").value = "";
-  el("filter-grounding").value = "";
-  el("filter-source").value = "";
-  el("filter-attention").checked = false;
   el("focus-panel").hidden = true;
   el("stage-foot").hidden = true;
   el("data-panel").hidden = true;
@@ -248,6 +242,7 @@ function buildSourceFilter() {
     select.appendChild(option);
   }
   select.value = keep;
+  state.filters.source = select.value;
 }
 
 /* Dialog reviewer */
@@ -1524,7 +1519,6 @@ function openKnowledge(item) {
     if (kn.open && kn.forId === item.id && !kn.result) renderKnFacets();
   });
   runKnSearch();
-  el("kn-keyword-input").focus({ preventScroll: true });
 }
 
 function closeKnowledge(restoreFocus) {
