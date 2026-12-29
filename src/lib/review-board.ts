@@ -309,6 +309,15 @@ export async function loadBoard(context: BoardContext): Promise<BoardPayload> {
       human_note: choice.human_note,
     };
   }
+  // Catatan yang disimpan tanpa memilih sumber tetap milik item dan harus
+  // ikut dikirim ke UI, walau item itu belum dihitung sebagai keputusan.
+  for (const [itemId, note] of human.notes) {
+    if (decisions[itemId]) {
+      if (!decisions[itemId].human_note) decisions[itemId].human_note = note;
+    } else {
+      decisions[itemId] = { chosen_source: "", human_note: note };
+    }
+  }
 
   const bySource: Record<string, number> = { Gen: 0 };
   for (const reviewer of reviewers) bySource[reviewer.code] = 0;
