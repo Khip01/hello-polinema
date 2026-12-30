@@ -1503,7 +1503,18 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
    konteks, kartu sumber turun menjadi strip keputusan di kepala panel,
    dan sisa tinggi panggung dipakai master detail (daftar lalu pratinjau). */
 .kn-open-button { cursor: pointer; font-family: inherit; }
-.focus-panel.kn-mode { gap: 12px; }
+/* Mode knowledge harus mengambil tinggi panggung yang tersisa. Basis auto
+   dan shrink 0 membuat focus-panel setinggi seluruh daftar/pratinjau
+   knowledge, lalu stage-scroll ikut menggulung header dan toolbar keluar
+   layar. Dengan basis 0 dan min-height 0, panel mengisi viewport dan hanya
+   daftar serta pratinjau yang menggulung. */
+.focus-panel.kn-mode {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  gap: 12px;
+}
 .focus-panel.kn-mode .focus-top { flex: 0 0 auto; justify-content: flex-start; gap: 8px; }
 .focus-panel.kn-mode .item-text { font-size: clamp(21px, 2vw, 30px); max-width: none; }
 .focus-panel.kn-mode .source-grid,
@@ -1574,7 +1585,7 @@ html[data-theme="dark"] .src-chosen { color: #0a1119; }
   grid-template-columns: var(--kn-split, 400px) 8px minmax(320px, 1fr);
 }
 .kn-left { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; background: var(--surface); }
-.kn-right { min-height: 0; min-width: 0; overflow-y: auto; background: var(--surface); scrollbar-width: thin; }
+.kn-right { min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); scrollbar-width: thin; }
 /* Pemisah yang bisa digeser. Tipis dan menyatu dengan kolom, jadi tidak
    terlihat seperti celah kosong di tengah panel. */
 .kn-splitter {
@@ -1789,7 +1800,7 @@ html[data-theme="dark"] .kn-scope button[aria-pressed="true"] { color: #0a1119; 
 .kn-results-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
 .kn-results-wrap[hidden] { display: none; }
 .kn-results {
-  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px;
   scrollbar-width: thin; scrollbar-gutter: stable; scroll-padding: 10px 0 30px;
 }
