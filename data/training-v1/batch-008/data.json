@@ -1,0 +1,1968 @@
+{
+  "meta": {
+    "dataset_version": "training-v1-candidate-batch-008",
+    "status": "candidate_pending_quality_review",
+    "taxonomy_version": "taxonomy-v1",
+    "generated_by": "commandcode/moonshotai/Kimi-K3.1-Pro",
+    "reviewed_by": [
+      "commandcode/moonshotai/Kimi-K3.1-Pro",
+      "commandcode/deepseek/deepseek-v4.1-flash"
+    ],
+    "review_independence": "same-model self-check plus cross-family LLM review; human decision still required",
+    "validated_by_human": false,
+    "human_review_status": "not_started",
+    "human_review_sample_count": 0,
+    "date": "2026-12-30",
+    "prompt_version": "training-v1-candidate-batch-008",
+    "source_version": "taxonomy-v1-baseline-2026-11-01",
+    "split_version": "training-v1-candidate-batch-008",
+    "purpose": "Batch kandidat kedelapan pool training routing taxonomy-v1.",
+    "not_for_training_until": "review manusia selesai dan split dibekukan",
+    "llm_review_type": "same-model self-check plus cross-family LLM review",
+    "llm_review_artifacts": [
+      "batch-008/reviews/llm-commandcode-moonshotai-kimi-k3.1-pro.md",
+      "batch-008/reviews/llm-commandcode-moonshotai-kimi-k3.1-pro.json",
+      "batch-008/reviews/llm-commandcode-deepseek-v4.1-flash.md",
+      "batch-008/reviews/llm-commandcode-deepseek-v4.1-flash.json"
+    ],
+    "review_note": "Self-check dilakukan oleh model yang sama dengan generator, sehingga bukan review independen. Review silang lintas keluarga model oleh DeepSeek tersedia sebagai usulan. Keputusan akhir setiap item wajib ditetapkan manusia melalui board sebelum status batch dinaikkan."
+  },
+  "items": [
+    {
+      "id": "training-v1-candidate-601",
+      "text": "Tujuan institusi Polinema menyebut lulusan perlu menguasai dua kelompok kemampuan apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-602",
+      "text": "Fase Renstra 2015-2019 mengatur pemberian remunerasi berdasarkan ukuran apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-603",
+      "text": "Pengembangan sistem informasi manajemen pendidikan pada Renstra 2015-2019 diarahkan menjadi seperti apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-604",
+      "text": "Dalam gambaran umum Polinema, jaringan kerja sama mencakup organisasi nonpemerintah dan tiga jenis institusi apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-605",
+      "text": "Kampus utama Polinema berada di lingkungan kawasan Kota Malang yang dikenal untuk fungsi apa ya?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-606",
+      "text": "Pada 1991, Politeknik Malang berada di bawah naungan universitas mana sih?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-607",
+      "text": "Cikal bakal Polinema dibuka melalui Surat Keputusan pejabat dari direktorat jenderal apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-608",
+      "text": "Periode implementasi SPMI pada Renstra Polinema?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-609",
+      "text": "Akreditasi UNGGUL D-IV Teknologi Kimia Industri dikaitkan dengan kualitas pada aspek apa saja?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "program-studi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-610",
+      "text": "Sejak memperoleh status kemandirian pada 2004, Polinema mengembangkan dua jenjang program studi apa?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "program-studi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-611",
+      "text": "Berapa semester mahasiswa Sarjana Terapan Polinema mengikuti kuliah di kampus sebelum tahap akhir?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-612",
+      "text": "Syarat memperoleh A.Md pada Program Diploma III mencakup Praktek Kerja Lapangan dan tugas dalam bentuk apa ya?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-613",
+      "text": "Dua program studi D-IV bidang pariwisata di Jurusan Administrasi Niaga Polinema adalah apa?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-614",
+      "text": "Apa nama program jenjang S3 yang tersedia di Jurusan Teknik Mesin Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-615",
+      "text": "Prodi magister terapan di Jurusan Teknologi Informasi Polinema namanya apa sih?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-616",
+      "text": "Setelah izin PSDKU Kediri diperoleh, tiga program D-IV apa yang ditambahkan Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-617",
+      "text": "Pilihan Program Double Degree dengan Management and Science University Malaysia mencakup prodi apa saja?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-618",
+      "text": "Prodi D4 ap ja yg ad d PSDKU Pmksan?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "style": "typo",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-619",
+      "text": "Kelas GMF neng Polinema fokuse ing bidang keahlian apa?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "style": "campur-jawa",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-620",
+      "text": "Program D-III yang mempelajari konstruksi jalan, jembatan, dan bangunan air berada di bawah jurusan apa?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "calon-mahasiswa",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-621",
+      "text": "Pendaftaran RPL Transfer Kredit Polinema dilakukan melalui portal resmi apa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-622",
+      "text": "Pembayaran melalui Bank Himbara di portal SPMB dapat diproses oleh bank apa saja?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-623",
+      "text": "Komponen pembiayaan apa yang ditanggung skema fully funded International Bachelor Program selain living allowance?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-624",
+      "text": "Pada skema self-funded International Bachelor Program, biaya ditetapkan dalam periode waktu apa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-625",
+      "text": "Matrikulasi pada RPL Transfer Kredit Polinema diselenggarakan dalam kondisi seperti apa ya?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-626",
+      "text": "Masa studi peserta RPL Transfer Kredit ditentukan oleh jenjang tujuan dan kebijakan pihak mana ya?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-627",
+      "text": "Tautan registrasi dan daftar ulang mahasiswa baru tersedia melalui kanal resmi apa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-628",
+      "text": "Jalur SNBT dapat digunakan untuk mendaftar pada dua jenjang pendidikan apa di Polinema?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-629",
+      "text": "Kontak telepon KUI yang tercantum bagi calon mahasiswa asing pada International Bachelor Program adalah berapa?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-630",
+      "text": "Keputusan mata kuliah RPL yang direkognisi ditentukan berdasarkan dokumen akademik apa?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-631",
+      "text": "Pengajuan cuti akademik Polinema harus disertai alasan kuat dan diketahui oleh siapa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-632",
+      "text": "Bagaimana kewajiban mahasiswa terhadap mata kuliah pada semester yang pernah diambil sebagai masa cuti?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-633",
+      "text": "Berapa kali mahasiswa mengisi KRS dalam satu semester di Polinema?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-634",
+      "text": "Hibah pembelajaran vokasi yang dijalankan P3AI memakai pendekatan berbasis apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-635",
+      "text": "Mahasiswa dengan potensi hasil akhir seperti apa yang berhak mendapat kesempatan remedial ya?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-636",
+      "text": "Kalau revisi tugas akhir telat dari batas yudisium, status mahasiswanya jadi apa sih?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-637",
+      "text": "Alamat LMS untuk komunitas Teknik Listrik Polinema adalah apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-638",
+      "text": "Pengumuman nilai pra-yudisium semester ganjil 2026/2027?",
+      "label": "akademik",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-639",
+      "text": "Pendidikan dasar kedisiplinan mahasiswa baru Polinema diselenggarakan di lingkungan lembaga pendidikan apa?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "kehidupan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-640",
+      "text": "Rekomendasi kelulusan ujian tugas akhir disampaikan melalui dokumen resmi apa?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-641",
+      "text": "Selain mengisi formulir dari unit, permohonan peminjaman aset BMN dapat diajukan dengan surat kepada siapa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-642",
+      "text": "Kantor Pengelola Usaha Polinema berada di gedung dan lantai mana?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-643",
+      "text": "Nomor narahubung Pengelola Usaha untuk layanan aset BMN Polinema adalah berapa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-644",
+      "text": "Pengadaan bahan pustaka yang diperlukan pemustaka termasuk layanan unit apa di Polinema?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-645",
+      "text": "Pendaftaran anggota UPT Perpustakaan Polinema dapat dilakukan pada waktu apa ya?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-646",
+      "text": "Kalau mau mengirim saran digital ke Polinema, bisa lewat portal apa sih?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-647",
+      "text": "Apakah UPT Percetakan dan Penerbitan Polinema mulai membuka layanan untuk masyarakat?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-648",
+      "text": "Tahun perjanjian ESDP Polinema dan ASPI?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-649",
+      "text": "Penerbitan buletin dan bahan penerbitan bagi tamu merupakan tugas unit apa di Polinema?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "informasi-institusi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-650",
+      "text": "Masyarakat yang ingin meningkatkan kemampuan interaksi internasional dapat mengikuti layanan pengembangan terutama pada bahasa apa?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-651",
+      "text": "Perangkat tampilan apa yang tersedia pada setiap ruang kelas dan laboratorium yang relevan di Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-652",
+      "text": "Selain menyediakan makanan dan minuman, kantin kampus Polinema juga menjadi tempat untuk apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-653",
+      "text": "Kegiatan pencegahan Satgas PPKPT dilakukan melalui penyusunan pedoman dan pelaksanaan apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-654",
+      "text": "Dua Keputusan Direktur Nomor 6 Tahun 2013 dan Nomor 106 Tahun 2013 menjadi dasar pembentukan unit apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-655",
+      "text": "Himpunan Mahasiswa Jurusan Akuntansi Polinema dikenal dengan singkatan apa ya?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-656",
+      "text": "UKM Bhakti Karya Mahasiswa di Polinema biasa disingkat apa sih?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-657",
+      "text": "ESDP yang menjadi asal pembentukan ETU merupakan kerja sama Polinema dengan organisasi apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-658",
+      "text": "Kuliah tamu babagan pengembangan pribadi lan pendidikan karakter neng Polinema dianakake unit apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "style": "campur-jawa",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-659",
+      "text": "Masjid An Nur Polinema dapat digunakan untuk kegiatan rohani oleh kelompok sivitas apa saja?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-660",
+      "text": "Program magang mahasiswa yang difasilitasi JPC tersedia dalam dua jenis jangka waktu apa?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-661",
+      "text": "Secara global, penelitian yang dilaksanakan Polinema terbagi menjadi dua kategori apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-662",
+      "text": "Pengembangan hasil penelitian dalam PKM DIPA diterapkan menjadi produk, prosedur, atau bentuk baru apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-663",
+      "text": "Selain Ditjen Pendidikan Tinggi dan industri, sumber sponsor PKM Hibah yang dicontohkan adalah lembaga apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-664",
+      "text": "Selain seminar, kegiatan pengembangan penelitian apa yang diselenggarakan UPT P2M?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-665",
+      "text": "Pengukuran apa yang dilakukan KJM Polinema untuk mengetahui pengalaman pengguna layanan ya?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-666",
+      "text": "Penandatanganan Pakta Integritas pada Dies Natalis ke-44 Polinema berlangsung pada tanggal apa ya?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-667",
+      "text": "Pembacaan Pakta Integritas dalam rangkaian Dies Natalis ke-44 dipimpin oleh pejabat pada jabatan apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-668",
+      "text": "Program twinning, joint degree, double degree dikembangkan unit apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "style": "telegraphic",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-669",
+      "text": "Pakta Integritas Polinema pada upacara pusat ditandatangani secara simbolis oleh Direktur dan jajaran pejabat apa saja?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "profil-institusi",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-670",
+      "text": "SPI Polinema menjalin koordinasi pengawasan dengan badan pengawas dan auditor yang berasal dari lingkup mana?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-671",
+      "text": "Mengapa daun tanaman umumnya tampak berwarna hijau?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-672",
+      "text": "Bagaimana cara mengatur kecerahan layar agar mata lebih nyaman saat membaca?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-673",
+      "text": "Apa langkah yang membantu menjaga kualitas baterai ponsel dalam penggunaan sehari-hari?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-674",
+      "text": "Bagaimana teknik melipat pakaian agar tidak mudah kusut saat disimpan?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-675",
+      "text": "Strategi apa yang bisa membantu seseorang berhenti menunda pekerjaan ya?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "semi-formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-676",
+      "text": "Kenapa rasa kopi bisa berubah setelah dibiarkan dingin sih?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "sehari-hari",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-677",
+      "text": "Bagaimana cara merawat tali sepatu agar tidak cepat kotor dan rusak?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-678",
+      "text": "gmn cra milih semangka yg manis?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "style": "typo",
+      "source": "synthetic-training-v1-batch-008",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-679",
+      "text": "Apakah kantin Polinema menerima pesanan katering untuk acara pribadi mahasiswa?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "layanan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    },
+    {
+      "id": "training-v1-candidate-680",
+      "text": "Apakah Polinema menyediakan studio podcast yang bisa dipinjam organisasi mahasiswa?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-008",
+      "confusable_with": "kehidupan-kampus",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-30",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": null,
+        "last_reviewed_at": null,
+        "change_reason": "Kandidat awal; belum direview manusia.",
+        "change_log": []
+      }
+    }
+  ]
+}

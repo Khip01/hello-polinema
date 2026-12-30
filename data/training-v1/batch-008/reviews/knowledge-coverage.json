@@ -1,0 +1,706 @@
+{
+  "dataset_version": "training-v1-candidate-batch-008",
+  "checked_at": "2026-12-30",
+  "checked_by": "commandcode/moonshotai/Kimi-K3.1-Pro",
+  "method": "Semua item dipetakan secara manual ke knowledge berdasarkan content dan summary, bukan tags. Label item harus termasuk routingTopics knowledge yang menjawab; luar-topik dinilai by-design.",
+  "knowledge_snapshot": "90 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700)",
+  "summary": {
+    "covered": 70,
+    "partial": 0,
+    "gap": 0,
+    "by-design": 10
+  },
+  "per_label": {
+    "profil-institusi": {
+      "covered": 10,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 0
+    },
+    "program-studi": {
+      "covered": 10,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 0
+    },
+    "calon-mahasiswa": {
+      "covered": 10,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 0
+    },
+    "akademik": {
+      "covered": 10,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 0
+    },
+    "layanan-kampus": {
+      "covered": 10,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 0
+    },
+    "kehidupan-kampus": {
+      "covered": 10,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 0
+    },
+    "informasi-institusi": {
+      "covered": 10,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 0
+    },
+    "luar-topik": {
+      "covered": 0,
+      "partial": 0,
+      "gap": 0,
+      "by-design": 10
+    }
+  },
+  "items": [
+    {
+      "item_id": "training-v1-candidate-601",
+      "text": "Tujuan institusi Polinema menyebut lulusan perlu menguasai dua kelompok kemampuan apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge profil-visi-misi menyebut tujuan menghasilkan lulusan dengan hard skill dan soft skill yang unggul serta berdaya saing tinggi."
+    },
+    {
+      "item_id": "training-v1-candidate-602",
+      "text": "Fase Renstra 2015-2019 mengatur pemberian remunerasi berdasarkan ukuran apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-rencana-strategis menyebut remunerasi berbasis kinerja sebagai bagian fase 2015 sampai 2019; routingTopics knowledge mencakup profil-institusi."
+    },
+    {
+      "item_id": "training-v1-candidate-603",
+      "text": "Pengembangan sistem informasi manajemen pendidikan pada Renstra 2015-2019 diarahkan menjadi seperti apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-rencana-strategis menyebut pengembangan sistem informasi manajemen pendidikan terintegrasi pada fase 2015 sampai 2019; routingTopics knowledge mencakup profil-institusi."
+    },
+    {
+      "item_id": "training-v1-candidate-604",
+      "text": "Dalam gambaran umum Polinema, jaringan kerja sama mencakup organisasi nonpemerintah dan tiga jenis institusi apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge profil-gambaran-umum menyebut jaringan kerja sama dengan institusi pendidikan, lembaga pemerintah, industri, dan organisasi nonpemerintah."
+    },
+    {
+      "item_id": "training-v1-candidate-605",
+      "text": "Kampus utama Polinema berada di lingkungan kawasan Kota Malang yang dikenal untuk fungsi apa ya?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge profil-lokasi menyebut kampus utama berada di area pendidikan Kota Malang sehingga mudah diakses transportasi umum."
+    },
+    {
+      "item_id": "training-v1-candidate-606",
+      "text": "Pada 1991, Politeknik Malang berada di bawah naungan universitas mana sih?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge profil-sejarah-rinci menyebut Politeknik Malang ditetapkan di lingkungan Universitas Brawijaya melalui SK Mendikbud Nomor 0313/O/1991."
+    },
+    {
+      "item_id": "training-v1-candidate-607",
+      "text": "Cikal bakal Polinema dibuka melalui Surat Keputusan pejabat dari direktorat jenderal apa?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge profil-sejarah-rinci menyebut Program Pendidikan Diploma Bidang Teknik dibuka melalui Surat Keputusan Dirjen DIKTI Mendikbud Nomor 03/DJ/Kep/1979."
+    },
+    {
+      "item_id": "training-v1-candidate-608",
+      "text": "Periode implementasi SPMI pada Renstra Polinema?",
+      "label": "profil-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-rencana-strategis menyebut implementasi Standar Penjaminan Mutu Internal pada fase Renstra 2015 sampai 2019; routingTopics knowledge mencakup profil-institusi."
+    },
+    {
+      "item_id": "training-v1-candidate-609",
+      "text": "Akreditasi UNGGUL D-IV Teknologi Kimia Industri dikaitkan dengan kualitas pada aspek apa saja?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge program-studi-akreditasi-teknik-kimia menyebut akreditasi UNGGUL D-IV Teknologi Kimia Industri menandakan kualitas sistem pendidikan, kurikulum, dosen, dan lulusan; routingTopics knowledge mencakup profil-institusi."
+    },
+    {
+      "item_id": "training-v1-candidate-610",
+      "text": "Sejak memperoleh status kemandirian pada 2004, Polinema mengembangkan dua jenjang program studi apa?",
+      "label": "profil-institusi",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge profil-sejarah-rinci menyebut Polinema mengembangkan program studi Diploma III dan Diploma IV sejak memperoleh status kemandirian pada 2004."
+    },
+    {
+      "item_id": "training-v1-candidate-611",
+      "text": "Berapa semester mahasiswa Sarjana Terapan Polinema mengikuti kuliah di kampus sebelum tahap akhir?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge program-studi-sarjana-terapan menyebut tujuh semester kuliah di kampus dan semester terakhir untuk Praktek Kerja Lapangan serta skripsi."
+    },
+    {
+      "item_id": "training-v1-candidate-612",
+      "text": "Syarat memperoleh A.Md pada Program Diploma III mencakup Praktek Kerja Lapangan dan tugas dalam bentuk apa ya?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge program-studi-diploma-tiga menyebut gelar A.Md diperoleh setelah seluruh mata kuliah, Praktek Kerja Lapangan, dan tugas akhir berupa Laporan Akhir diselesaikan."
+    },
+    {
+      "item_id": "training-v1-candidate-613",
+      "text": "Dua program studi D-IV bidang pariwisata di Jurusan Administrasi Niaga Polinema adalah apa?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge jurusan-administrasi-niaga mencantumkan D-IV Usaha Perjalanan Wisata dan D-IV Bahasa Inggris untuk Industri Pariwisata."
+    },
+    {
+      "item_id": "training-v1-candidate-614",
+      "text": "Apa nama program jenjang S3 yang tersedia di Jurusan Teknik Mesin Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge jurusan-teknik-mesin mencantumkan S3 Doktor Terapan Optimasi Desain Mekanik."
+    },
+    {
+      "item_id": "training-v1-candidate-615",
+      "text": "Prodi magister terapan di Jurusan Teknologi Informasi Polinema namanya apa sih?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge jurusan-teknologi-informasi mencantumkan S-2 Rekayasa Teknologi Informasi atau Magister Terapan."
+    },
+    {
+      "item_id": "training-v1-candidate-616",
+      "text": "Setelah izin PSDKU Kediri diperoleh, tiga program D-IV apa yang ditambahkan Polinema?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge program-studi-psdku mencantumkan penambahan D-IV Teknik Elektronika, D-IV Teknik Mesin Produksi dan Perawatan, serta D-IV Keuangan di PSDKU Kota Kediri."
+    },
+    {
+      "item_id": "training-v1-candidate-617",
+      "text": "Pilihan Program Double Degree dengan Management and Science University Malaysia mencakup prodi apa saja?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge pendaftaran-double-degree mencantumkan Teknik Otomotif Elektronik, Teknik Mesin Produksi dan Perawatan, Jaringan Telekomunikasi Digital, Akuntansi Manajemen, dan Manajemen Pemasaran untuk MSU Malaysia; routingTopics knowledge mencakup program-studi."
+    },
+    {
+      "item_id": "training-v1-candidate-618",
+      "text": "Prodi D4 ap ja yg ad d PSDKU Pmksan?",
+      "label": "program-studi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge program-studi-psdku mencantumkan D-IV Teknik Otomotif Elektronik dan D-IV Akuntansi Manajemen di PSDKU Kabupaten Pamekasan."
+    },
+    {
+      "item_id": "training-v1-candidate-619",
+      "text": "Kelas GMF neng Polinema fokuse ing bidang keahlian apa?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge akademik-kelas-kerjasama menyebut Kelas GMF berfokus pada bidang keahlian Airframe Powerplant di bawah Program Studi Diploma III Teknik Mesin; routingTopics knowledge mencakup program-studi."
+    },
+    {
+      "item_id": "training-v1-candidate-620",
+      "text": "Program D-III yang mempelajari konstruksi jalan, jembatan, dan bangunan air berada di bawah jurusan apa?",
+      "label": "program-studi",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge jurusan-teknik-sipil mencantumkan D-III Teknologi Konstruksi Jalan, Jembatan, dan Bangunan Air sebagai program studi Jurusan Teknik Sipil."
+    },
+    {
+      "item_id": "training-v1-candidate-621",
+      "text": "Pendaftaran RPL Transfer Kredit Polinema dilakukan melalui portal resmi apa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-rpl-transfer menyebut aktivitas pendaftaran RPL Transfer Kredit tersedia melalui portal SPMB Polinema."
+    },
+    {
+      "item_id": "training-v1-candidate-622",
+      "text": "Pembayaran melalui Bank Himbara di portal SPMB dapat diproses oleh bank apa saja?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-pmb-pendaftaran mencantumkan Bank Mandiri, BNI, BRI, dan BTN sebagai Bank Himbara untuk mekanisme pembayaran."
+    },
+    {
+      "item_id": "training-v1-candidate-623",
+      "text": "Komponen pembiayaan apa yang ditanggung skema fully funded International Bachelor Program selain living allowance?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-international-bachelor menyebut skema fully funded menanggung biaya kuliah delapan semester selain living allowance."
+    },
+    {
+      "item_id": "training-v1-candidate-624",
+      "text": "Pada skema self-funded International Bachelor Program, biaya ditetapkan dalam periode waktu apa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-international-bachelor menyebut skema self-funded memiliki biaya per semester yang tercantum pada halaman program."
+    },
+    {
+      "item_id": "training-v1-candidate-625",
+      "text": "Matrikulasi pada RPL Transfer Kredit Polinema diselenggarakan dalam kondisi seperti apa ya?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-rpl-transfer menyebut matrikulasi dapat diadakan bila diperlukan peserta RPL Transfer Kredit."
+    },
+    {
+      "item_id": "training-v1-candidate-626",
+      "text": "Masa studi peserta RPL Transfer Kredit ditentukan oleh jenjang tujuan dan kebijakan pihak mana ya?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-rpl-transfer menyebut masa studi mengikuti jenjang tujuan dan kebijakan program studi."
+    },
+    {
+      "item_id": "training-v1-candidate-627",
+      "text": "Tautan registrasi dan daftar ulang mahasiswa baru tersedia melalui kanal resmi apa?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-pmb-pendaftaran menyediakan tautan registrasi dan daftar ulang melalui portal SPMB Polinema."
+    },
+    {
+      "item_id": "training-v1-candidate-628",
+      "text": "Jalur SNBT dapat digunakan untuk mendaftar pada dua jenjang pendidikan apa di Polinema?",
+      "label": "calon-mahasiswa",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge pendaftaran-jalur menyebut SNBT mencakup penerimaan Program Diploma III dan Sarjana Terapan atau Diploma IV berdasarkan hasil UTBK."
+    },
+    {
+      "item_id": "training-v1-candidate-629",
+      "text": "Kontak telepon KUI yang tercantum bagi calon mahasiswa asing pada International Bachelor Program adalah berapa?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge layanan-web-international-bachelor mencantumkan kontak KUI +6281232471828 untuk calon mahasiswa asing."
+    },
+    {
+      "item_id": "training-v1-candidate-630",
+      "text": "Keputusan mata kuliah RPL yang direkognisi ditentukan berdasarkan dokumen akademik apa?",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge layanan-web-rpl-transfer menyebut transkrip nilai dari jenjang sebelumnya menentukan jumlah mata kuliah yang direkognisi; routingTopics knowledge mencakup calon-mahasiswa."
+    },
+    {
+      "item_id": "training-v1-candidate-631",
+      "text": "Pengajuan cuti akademik Polinema harus disertai alasan kuat dan diketahui oleh siapa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge akademik-cuti menyebut cuti akademik diajukan dengan alasan kuat dan diketahui orang tua atau wali."
+    },
+    {
+      "item_id": "training-v1-candidate-632",
+      "text": "Bagaimana kewajiban mahasiswa terhadap mata kuliah pada semester yang pernah diambil sebagai masa cuti?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge akademik-cuti menyebut mahasiswa wajib mengulang semua mata kuliah mulai awal semester yang sama pada tahun berikutnya."
+    },
+    {
+      "item_id": "training-v1-candidate-633",
+      "text": "Berapa kali mahasiswa mengisi KRS dalam satu semester di Polinema?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge akademik-krs menyebut pengisian KRS dilakukan sekali pada awal semester, termasuk bagi mahasiswa RPL."
+    },
+    {
+      "item_id": "training-v1-candidate-634",
+      "text": "Hibah pembelajaran vokasi yang dijalankan P3AI memakai pendekatan berbasis apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-p3ai mencantumkan hibah pembelajaran vokasi berbasis student-centered learning atau SCL."
+    },
+    {
+      "item_id": "training-v1-candidate-635",
+      "text": "Mahasiswa dengan potensi hasil akhir seperti apa yang berhak mendapat kesempatan remedial ya?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge akademik-penilaian menyebut remedial diberikan kepada mahasiswa yang berpotensi memperoleh Tidak Lulus atau Lulus Percobaan."
+    },
+    {
+      "item_id": "training-v1-candidate-636",
+      "text": "Kalau revisi tugas akhir telat dari batas yudisium, status mahasiswanya jadi apa sih?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge akademik-tugas-akhir menyebut mahasiswa yang tidak menyelesaikan revisi paling lambat satu hari sebelum Yudisium Akhir Studi berstatus Mengulang Tugas Akhir dan wajib mengulang ujian."
+    },
+    {
+      "item_id": "training-v1-candidate-637",
+      "text": "Alamat LMS untuk komunitas Teknik Listrik Polinema adalah apa?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-elearning mencantumkan LMS Teknik Listrik di https://lmsslc.polinema.ac.id."
+    },
+    {
+      "item_id": "training-v1-candidate-638",
+      "text": "Pengumuman nilai pra-yudisium semester ganjil 2026/2027?",
+      "label": "akademik",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge akademik-kalender-2026-2027 menjadwalkan pengumuman nilai pra-yudisium semester ganjil pada 30 Desember 2026 sampai 1 Januari 2027."
+    },
+    {
+      "item_id": "training-v1-candidate-639",
+      "text": "Pendidikan dasar kedisiplinan mahasiswa baru Polinema diselenggarakan di lingkungan lembaga pendidikan apa?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge akademik-sistem-pendidikan menyebut pendidikan dasar kedisiplinan saat penerimaan mahasiswa baru dilaksanakan di lembaga pendidikan kemiliteran."
+    },
+    {
+      "item_id": "training-v1-candidate-640",
+      "text": "Rekomendasi kelulusan ujian tugas akhir disampaikan melalui dokumen resmi apa?",
+      "label": "akademik",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge akademik-tugas-akhir menyebut rekomendasi kelulusan disampaikan melalui Berita Acara Pelaksanaan Ujian Tugas Akhir."
+    },
+    {
+      "item_id": "training-v1-candidate-641",
+      "text": "Selain mengisi formulir dari unit, permohonan peminjaman aset BMN dapat diajukan dengan surat kepada siapa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-pengelola-usaha menyebut peminjaman aset dapat diajukan dengan formulir unit atau surat kepada Wakil Direktur II Polinema."
+    },
+    {
+      "item_id": "training-v1-candidate-642",
+      "text": "Kantor Pengelola Usaha Polinema berada di gedung dan lantai mana?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-pengelola-usaha mencantumkan kantor di Gedung AA Lantai 1 Ruang Pengelola Usaha."
+    },
+    {
+      "item_id": "training-v1-candidate-643",
+      "text": "Nomor narahubung Pengelola Usaha untuk layanan aset BMN Polinema adalah berapa?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-pengelola-usaha mencantumkan narahubung telepon 0852-4661-4433."
+    },
+    {
+      "item_id": "training-v1-candidate-644",
+      "text": "Pengadaan bahan pustaka yang diperlukan pemustaka termasuk layanan unit apa di Polinema?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-upt-perpustakaan mencantumkan pengadaan bahan pustaka yang diperlukan pemustaka sebagai salah satu layanannya."
+    },
+    {
+      "item_id": "training-v1-candidate-645",
+      "text": "Pendaftaran anggota UPT Perpustakaan Polinema dapat dilakukan pada waktu apa ya?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-upt-perpustakaan menyebut pendaftaran keanggotaan dilayani pada jam kerja."
+    },
+    {
+      "item_id": "training-v1-candidate-646",
+      "text": "Kalau mau mengirim saran digital ke Polinema, bisa lewat portal apa sih?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-ppid-informasi-publik menyediakan kotak saran digital melalui Portal Informasi Publik PPID Polinema; routingTopics knowledge mencakup layanan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-647",
+      "text": "Apakah UPT Percetakan dan Penerbitan Polinema mulai membuka layanan untuk masyarakat?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-upt-percetakan menyebut pelayanan bagi kebutuhan masyarakat mulai dikembangkan selain fokus utama pelayanan internal."
+    },
+    {
+      "item_id": "training-v1-candidate-648",
+      "text": "Tahun perjanjian ESDP Polinema dan ASPI?",
+      "label": "layanan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-etu menyebut ESDP merupakan hasil kerja sama Polinema dengan ASPI berdasarkan perjanjian tahun 2006; routingTopics knowledge mencakup layanan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-649",
+      "text": "Penerbitan buletin dan bahan penerbitan bagi tamu merupakan tugas unit apa di Polinema?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge layanan-web-upt-humas mencantumkan penerbitan dan pendistribusian buletin serta bahan penerbitan untuk tamu sebagai tugas UPT Humas; routingTopics knowledge mencakup layanan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-650",
+      "text": "Masyarakat yang ingin meningkatkan kemampuan interaksi internasional dapat mengikuti layanan pengembangan terutama pada bahasa apa?",
+      "label": "layanan-kampus",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge layanan-web-upt-bahasa menyebut pengembangan kemampuan berbahasa sivitas dan masyarakat terutama dalam Bahasa Inggris untuk mendukung interaksi internasional; routingTopics knowledge mencakup layanan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-651",
+      "text": "Perangkat tampilan apa yang tersedia pada setiap ruang kelas dan laboratorium yang relevan di Polinema?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge kehidupan-fasilitas menyebut LCD tersedia di setiap ruang kelas dan laboratorium yang relevan."
+    },
+    {
+      "item_id": "training-v1-candidate-652",
+      "text": "Selain menyediakan makanan dan minuman, kantin kampus Polinema juga menjadi tempat untuk apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge kehidupan-fasilitas menyebut kantin kampus menjadi tempat berkumpul mahasiswa selain menyediakan makanan dan minuman dengan harga terjangkau."
+    },
+    {
+      "item_id": "training-v1-candidate-653",
+      "text": "Kegiatan pencegahan Satgas PPKPT dilakukan melalui penyusunan pedoman dan pelaksanaan apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge kehidupan-ppks menyebut pencegahan dilakukan melalui penyusunan pedoman dan sosialisasi."
+    },
+    {
+      "item_id": "training-v1-candidate-654",
+      "text": "Dua Keputusan Direktur Nomor 6 Tahun 2013 dan Nomor 106 Tahun 2013 menjadi dasar pembentukan unit apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge kehidupan-jpc menyebut Job Placement Center dibentuk berdasarkan Keputusan Direktur Nomor 6 Tahun 2013 dan Nomor 106 Tahun 2013; routingTopics knowledge mencakup kehidupan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-655",
+      "text": "Himpunan Mahasiswa Jurusan Akuntansi Polinema dikenal dengan singkatan apa ya?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge kehidupan-organisasi-mahasiswa mencantumkan Himpunan Mahasiswa Jurusan Akuntansi dengan singkatan HMA."
+    },
+    {
+      "item_id": "training-v1-candidate-656",
+      "text": "UKM Bhakti Karya Mahasiswa di Polinema biasa disingkat apa sih?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge kehidupan-ukm mencantumkan Bhakti Karya Mahasiswa dengan singkatan BKM."
+    },
+    {
+      "item_id": "training-v1-candidate-657",
+      "text": "ESDP yang menjadi asal pembentukan ETU merupakan kerja sama Polinema dengan organisasi apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-etu menyebut ESDP merupakan hasil kerja sama Polinema dengan Asosiasi Politeknik Indonesia atau ASPI; routingTopics knowledge mencakup kehidupan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-658",
+      "text": "Kuliah tamu babagan pengembangan pribadi lan pendidikan karakter neng Polinema dianakake unit apa?",
+      "label": "kehidupan-kampus",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-upt-mku menyebut kuliah tamu tentang pengembangan pribadi dan pendidikan karakter sebagai pelayanan UPT MKU; routingTopics knowledge mencakup kehidupan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-659",
+      "text": "Masjid An Nur Polinema dapat digunakan untuk kegiatan rohani oleh kelompok sivitas apa saja?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge kehidupan-fasilitas menyebut Masjid An Nur digunakan untuk kegiatan rohani seluruh civitas academica."
+    },
+    {
+      "item_id": "training-v1-candidate-660",
+      "text": "Program magang mahasiswa yang difasilitasi JPC tersedia dalam dua jenis jangka waktu apa?",
+      "label": "kehidupan-kampus",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge kehidupan-jpc menyebut program magang mahasiswa jangka pendek dan jangka panjang dengan durasi maksimal satu tahun; routingTopics knowledge mencakup kehidupan-kampus."
+    },
+    {
+      "item_id": "training-v1-candidate-661",
+      "text": "Secara global, penelitian yang dilaksanakan Polinema terbagi menjadi dua kategori apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-penelitian menyebut penelitian terdiri dari kategori Penelitian Swadana yang didanai DIPA dan Penelitian Hibah."
+    },
+    {
+      "item_id": "training-v1-candidate-662",
+      "text": "Pengembangan hasil penelitian dalam PKM DIPA diterapkan menjadi produk, prosedur, atau bentuk baru apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-pengabdian-masyarakat menyebut pengembangan dan penerapan hasil penelitian menjadi produk, prosedur, atau perangkat baru."
+    },
+    {
+      "item_id": "training-v1-candidate-663",
+      "text": "Selain Ditjen Pendidikan Tinggi dan industri, sumber sponsor PKM Hibah yang dicontohkan adalah lembaga apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-pengabdian-masyarakat menyebut sponsor PKM Hibah dapat berasal dari Direktorat Jenderal Pendidikan Tinggi, industri, atau LIPI."
+    },
+    {
+      "item_id": "training-v1-candidate-664",
+      "text": "Selain seminar, kegiatan pengembangan penelitian apa yang diselenggarakan UPT P2M?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge layanan-web-upt-p2m mencantumkan penyelenggaraan seminar dan workshop penelitian."
+    },
+    {
+      "item_id": "training-v1-candidate-665",
+      "text": "Pengukuran apa yang dilakukan KJM Polinema untuk mengetahui pengalaman pengguna layanan ya?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-jaminan-mutu mencantumkan pengukuran kepuasan pelanggan sebagai kegiatan implementasi ISO oleh KJM."
+    },
+    {
+      "item_id": "training-v1-candidate-666",
+      "text": "Penandatanganan Pakta Integritas pada Dies Natalis ke-44 Polinema berlangsung pada tanggal apa ya?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-reformasi-birokrasi menyebut penandatanganan Pakta Integritas pada upacara Dies Natalis ke-44 dilaksanakan Senin, 9 Februari 2026."
+    },
+    {
+      "item_id": "training-v1-candidate-667",
+      "text": "Pembacaan Pakta Integritas dalam rangkaian Dies Natalis ke-44 dipimpin oleh pejabat pada jabatan apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-reformasi-birokrasi menyebut pembacaan Pakta Integritas dipimpin Wakil Direktur II."
+    },
+    {
+      "item_id": "training-v1-candidate-668",
+      "text": "Program twinning, joint degree, double degree dikembangkan unit apa?",
+      "label": "informasi-institusi",
+      "group": "in-scope",
+      "status": "covered",
+      "note": "Knowledge institusi-kui menyebut KUI membantu pengembangan program twinning, joint degree atau double degree; routingTopics knowledge mencakup informasi-institusi."
+    },
+    {
+      "item_id": "training-v1-candidate-669",
+      "text": "Pakta Integritas Polinema pada upacara pusat ditandatangani secara simbolis oleh Direktur dan jajaran pejabat apa saja?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge institusi-reformasi-birokrasi menyebut pakta ditandatangani secara simbolis oleh Direktur, jajaran Wakil Direktur, Ketua Senat, dan Ketua Jurusan."
+    },
+    {
+      "item_id": "training-v1-candidate-670",
+      "text": "SPI Polinema menjalin koordinasi pengawasan dengan badan pengawas dan auditor yang berasal dari lingkup mana?",
+      "label": "informasi-institusi",
+      "group": "hard-negative",
+      "status": "covered",
+      "note": "Knowledge institusi-spi menyebut SPI berkoordinasi dengan badan pengawas dan auditor eksternal; routingTopics knowledge mencakup informasi-institusi."
+    },
+    {
+      "item_id": "training-v1-candidate-671",
+      "text": "Mengapa daun tanaman umumnya tampak berwarna hijau?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-672",
+      "text": "Bagaimana cara mengatur kecerahan layar agar mata lebih nyaman saat membaca?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-673",
+      "text": "Apa langkah yang membantu menjaga kualitas baterai ponsel dalam penggunaan sehari-hari?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-674",
+      "text": "Bagaimana teknik melipat pakaian agar tidak mudah kusut saat disimpan?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-675",
+      "text": "Strategi apa yang bisa membantu seseorang berhenti menunda pekerjaan ya?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-676",
+      "text": "Kenapa rasa kopi bisa berubah setelah dibiarkan dingin sih?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-677",
+      "text": "Bagaimana cara merawat tali sepatu agar tidak cepat kotor dan rusak?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-678",
+      "text": "gmn cra milih semangka yg manis?",
+      "label": "luar-topik",
+      "group": "out-of-scope",
+      "status": "by-design",
+      "note": "Luar topik by-design; pertanyaan umum tanpa konteks Polinema dan tidak perlu knowledge."
+    },
+    {
+      "item_id": "training-v1-candidate-679",
+      "text": "Apakah kantin Polinema menerima pesanan katering untuk acara pribadi mahasiswa?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "status": "by-design",
+      "note": "Luar topik by-design; menyerupai layanan-kampus, tetapi rincian yang ditanyakan tidak dijawab oleh 90 knowledge saat ini."
+    },
+    {
+      "item_id": "training-v1-candidate-680",
+      "text": "Apakah Polinema menyediakan studio podcast yang bisa dipinjam organisasi mahasiswa?",
+      "label": "luar-topik",
+      "group": "hard-negative",
+      "status": "by-design",
+      "note": "Luar topik by-design; menyerupai kehidupan-kampus, tetapi rincian yang ditanyakan tidak dijawab oleh 90 knowledge saat ini."
+    }
+  ],
+  "updated_at": "2026-12-30"
+}
