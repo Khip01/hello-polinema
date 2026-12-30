@@ -20,6 +20,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-692-spi",
+      "url": "https://www.polinema.ac.id/layanan/spi/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/spi/",
+      "file": "raw/www.polinema.ac.id/layanan/spi/index.html",
+      "sha256": "615f2ff150127e00e61001eb6cbf2d508e5686dfc76d6777932d4362bbccd223",
+      "capturedAt": "2026-12-30T15:07:31.461+07:00"
+    }
+  ]
 }

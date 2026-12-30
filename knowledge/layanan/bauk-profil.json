@@ -20,6 +20,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-674-bauk",
+      "url": "https://www.polinema.ac.id/layanan/bauk/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/bauk/",
+      "file": "raw/www.polinema.ac.id/layanan/bauk/index.html",
+      "sha256": "4d978ef994efe1ef483cf452e9526afbf6decc5dcd767bf8a60b6952372c4ead",
+      "capturedAt": "2026-12-30T15:07:21.414+07:00"
+    }
+  ]
 }

@@ -17,10 +17,21 @@
     "kelulusan"
   ],
   "content": "Program Diploma Dua dan Diploma Tiga memiliki beban studi untuk mata kuliah tugas akhir paling sedikit 4 sks dan paling banyak 8 sks. Program Sarjana Terapan memiliki beban 6 sampai 10 sks, Magister Terapan 8 sampai 10 sks, dan Doktor Terapan 20 sampai 30 sks. Penilaian tugas akhir dilakukan oleh Dewan Penguji dengan bobot Ketua Penguji lebih besar daripada anggota. Ujian tugas akhir program Diploma Dua, Diploma Tiga, dan Sarjana Terapan dapat dilaksanakan dalam Tahap 1, Tahap 2, Tahap 3, dan Tahap Khusus sesuai batas akhir Yudisium Akhir Studi mengikuti kalender akademik. Kriteria penilaian diatur jurusan atau program studi dengan batas kelulusan minimal C untuk Diploma Dua, Diploma Tiga, dan Sarjana Terapan, serta minimal B untuk Magister Terapan dan Doktor Terapan. Rekomendasi kelulusan disampaikan melalui Berita Acara Pelaksanaan Ujian Tugas Akhir. Mahasiswa yang tidak lulus dapat mengulang ujian pada semester berjalan atau berikutnya sampai batas akhir masa studi. Revisi tugas akhir diselesaikan paling lambat 1 hari sebelum Yudisium Akhir Studi setiap tahap; bila tidak dipenuhi, mahasiswa berstatus Mengulang Tugas Akhir dan wajib mengulang ujian.",
-  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-11054-peraturan-akademik",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "finalUrl": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "file": "raw/www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/index.html",
+      "sha256": "3d2f89d299f79d7700a957205427ad76e5829062cab59f0c5c596799d7c05428",
+      "capturedAt": "2026-12-30T15:06:20.102+07:00"
+    }
+  ]
 }

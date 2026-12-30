@@ -1,125 +1,94 @@
 /**
  * Deterministic Polinema snapshot capture.
  *
- * Reads an explicit source plan, performs polite read-only HTTP GET requests
- * sequentially, saves raw responses under snapshots/<date>/raw/, records
- * URL/status/time/size/SHA-256 in manifest.json, and derives
- * wordpress-pages-index.json when WordPress pages payloads are present.
+ * Reads the central source catalog, checks that every knowledge and candidate
+ * source is covered by the catalog, captures every catalog source into an
+ * immutable timestamped snapshot directory, writes nested raw files and a v2
+ * manifest with SHA-256 hashes, derives indexes, and prints a ready-to-paste
+ * agent prompt.
  *
- * This is not a crawler. It never follows links, submits forms, logs in, or
- * reads private data. Every URL must be listed in the planner file.
+ * This is not a crawler. It only fetches explicit catalog URLs, never follows
+ * discovered links, never logs in, and never writes to knowledge/.
  *
  * Usage:
- *   node scripts/capture-polinema-snapshot.ts --date 2026-12-29 \
- *     --plan exploration/polinema-site/snapshots/2026-12-29/plan.json
- *
- * Options:
- *   --date YYYY-MM-DD     Snapshot date in Asia/Jakarta (default: today)
- *   --plan PATH           Source plan JSON (default: snapshots/<date>/plan.json)
- *   --out DIR             Output directory (default: snapshots/<date>)
- *   --delay-ms N          Delay between requests (default: 1000)
- *   --timeout-ms N        Per-request timeout (default: 30000)
- *   --max-sources N       Hard limit for plan entries (default: 30)
- *   --force               Overwrite an existing manifest in the output dir
- *   --dry-run             Validate and print the plan without fetching
+ *   ./run-capture
+ *   node scripts/capture-polinema-snapshot.ts --dry-run
  */
-import { createHash } from "node:crypto";
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access } from "node:fs/promises";
 import { constants } from "node:fs";
-import { isAbsolute, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
-
-type SourcePlanEntry = {
-  id: string;
-  url: string;
-  file: string;
-  note?: string;
-};
-
-type CapturePlan = {
-  snapshotId?: string;
-  policy?: string;
-  note?: string;
-  sources: SourcePlanEntry[];
-};
-
-type ManifestSource = {
-  id: string;
-  url: string;
-  finalUrl: string;
-  httpStatus: number;
-  contentType: string;
-  fetchedAt: string;
-  bytes: number;
-  sha256: string;
-  file: string;
-  note?: string;
-};
-
-type Manifest = {
-  snapshotId: string;
-  retrievedAt: string;
-  timezone: string;
-  policy: string;
-  sources: ManifestSource[];
-  note: string;
-};
+import { dirname, isAbsolute, join, resolve } from "node:path";
+import {
+  DEFAULT_CANDIDATES_DIR,
+  DEFAULT_CATALOG_PATH,
+  DEFAULT_KNOWLEDGE_DIR,
+  DEFAULT_SNAPSHOTS_ROOT,
+  SNAPSHOT_ID_RE,
+  checkCatalogCoverage,
+  normalizeUrl,
+  parseCatalogBuffer,
+  scanCandidateItems,
+  scanKnowledgeItems,
+  sha256Hex,
+  toRepoRelative,
+  type Catalog,
+  type CatalogSource,
+  type ManifestSource,
+  type SnapshotManifest,
+} from "./lib/knowledge-provenance.ts";
 
 type Options = {
-  date: string;
-  planPath: string;
-  outDir: string;
+  catalogPath: string;
+  snapshotsRoot: string;
+  snapshotId: string;
   delayMs: number;
   timeoutMs: number;
-  maxSources: number;
-  force: boolean;
   dryRun: boolean;
 };
 
-type FetchResult = {
-  response: Response;
-  bytes: Uint8Array;
+type FetchAttempt = {
+  response: Response | null;
+  bytes: Uint8Array | null;
+  error: string | null;
 };
 
-const REPO_ROOT = fileURLToPath(new URL("../", import.meta.url));
-const DEFAULT_POLICY =
-  "Read-only targeted retrieval from an explicit source plan. Not an unrestricted crawl. No login, private data, form submission, or link following.";
-const DEFAULT_NOTE =
-  "Raw responses saved for auditability. Derived wordpress-pages-index.json is generated when WordPress pages payloads are present. Candidate knowledge is not promoted automatically.";
 const USER_AGENT =
-  "Mozilla/5.0 (compatible; HelloPolinemaResearchSnapshot/0.1; read-only targeted retrieval)";
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
-const FILE_RE = /^raw\/[a-z0-9][a-z0-9._-]*\.(html|json|txt|xml)$/;
+  "Mozilla/5.0 (compatible; HelloPolinemaResearchSnapshot/0.2; read-only targeted retrieval)";
 
 function usage(): string {
   return [
-    "Usage: node scripts/capture-polinema-snapshot.ts [options]",
+    "Usage: ./run-capture [options]",
     "",
     "Options:",
-    "  --date YYYY-MM-DD   Snapshot date in Asia/Jakarta (default: today)",
-    "  --plan PATH         Source plan JSON (default: snapshots/<date>/plan.json)",
-    "  --out DIR           Output directory (default: snapshots/<date>)",
-    "  --delay-ms N        Delay between requests (default: 1000)",
-    "  --timeout-ms N      Per-request timeout (default: 30000)",
-    "  --max-sources N     Hard limit for plan entries (default: 30)",
-    "  --force             Overwrite an existing manifest in the output dir",
-    "  --dry-run           Validate and print the plan without fetching",
-    "  --help              Show this help",
+    "  --catalog PATH          Central source catalog JSON",
+    "                          (default: exploration/polinema-site/source-catalog.json)",
+    "  --snapshots-root DIR    Snapshot parent directory",
+    "                          (default: exploration/polinema-site/snapshots)",
+    "  --snapshot-id ID        Override generated snapshot ID (testing only)",
+    "  --delay-ms N            Delay between requests (default: 1000)",
+    "  --timeout-ms N          Per-request timeout (default: 30000)",
+    "  --dry-run               Validate and print summary without network or writes",
+    "  --help                  Show this help",
   ].join("\n");
 }
 
-function todayInJakarta(): string {
-  const shifted = new Date(Date.now() + 7 * 60 * 60 * 1000);
-  return shifted.toISOString().slice(0, 10);
+function shiftToJakarta(date: Date): Date {
+  return new Date(date.getTime() + 7 * 60 * 60 * 1000);
 }
 
-function nowInJakarta(): string {
-  const shifted = new Date(Date.now() + 7 * 60 * 60 * 1000);
-  return `${shifted.toISOString().slice(0, 19)}+07:00`;
+function formatSnapshotId(date: Date): string {
+  const shifted = shiftToJakarta(date);
+  const iso = shifted.toISOString();
+  return `${iso.slice(0, 10)}T${iso.slice(11, 13)}-${iso.slice(14, 16)}-${iso.slice(17, 19)}.${iso.slice(20, 23)}+0700`;
 }
 
-function parsePositiveInt(raw: string, flag: string): number {
+function isoJakarta(date: Date): string {
+  const shifted = shiftToJakarta(date);
+  const iso = shifted.toISOString();
+  return `${iso.slice(0, 23)}+07:00`;
+}
+
+function parseNonNegativeInt(raw: string, flag: string): number {
   const value = Number(raw);
   if (!Number.isInteger(value) || value < 0) {
     throw new Error(`${flag} requires a non-negative integer`);
@@ -128,13 +97,11 @@ function parsePositiveInt(raw: string, flag: string): number {
 }
 
 function parseArgs(argv: string[]): Options {
-  let date = todayInJakarta();
-  let planPath = "";
-  let outDir = "";
+  let catalogPath = DEFAULT_CATALOG_PATH;
+  let snapshotsRoot = DEFAULT_SNAPSHOTS_ROOT;
+  let snapshotId = formatSnapshotId(new Date());
   let delayMs = 1000;
   let timeoutMs = 30000;
-  let maxSources = 30;
-  let force = false;
   let dryRun = false;
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -144,15 +111,10 @@ function parseArgs(argv: string[]): Options {
       console.log(usage());
       process.exit(0);
     }
-    if (arg === "--force") {
-      force = true;
-      continue;
-    }
     if (arg === "--dry-run") {
       dryRun = true;
       continue;
     }
-
     let flag = arg;
     let value: string | undefined;
     if (arg.includes("=")) {
@@ -160,7 +122,6 @@ function parseArgs(argv: string[]): Options {
       flag = arg.slice(0, eq);
       value = arg.slice(eq + 1);
     }
-
     const takeValue = (): string => {
       if (value !== undefined) return value;
       const next = argv[index + 1];
@@ -170,178 +131,40 @@ function parseArgs(argv: string[]): Options {
       index += 1;
       return next;
     };
-
     switch (flag) {
-      case "--date":
-        date = takeValue();
+      case "--catalog":
+        catalogPath = takeValue();
         break;
-      case "--plan":
-        planPath = takeValue();
+      case "--snapshots-root":
+        snapshotsRoot = takeValue();
         break;
-      case "--out":
-        outDir = takeValue();
+      case "--snapshot-id":
+        snapshotId = takeValue();
         break;
       case "--delay-ms":
-        delayMs = parsePositiveInt(takeValue(), flag);
+        delayMs = parseNonNegativeInt(takeValue(), flag);
         break;
       case "--timeout-ms":
-        timeoutMs = parsePositiveInt(takeValue(), flag);
-        break;
-      case "--max-sources":
-        maxSources = parsePositiveInt(takeValue(), flag);
+        timeoutMs = parseNonNegativeInt(takeValue(), flag);
         break;
       default:
         throw new Error(`Unknown option: ${arg}`);
     }
   }
 
-  if (!DATE_RE.test(date)) {
-    throw new Error(`Invalid --date "${date}"; expected YYYY-MM-DD`);
-  }
-  if (!planPath) {
-    planPath = resolve(
-      REPO_ROOT,
-      "exploration/polinema-site/snapshots",
-      date,
-      "plan.json",
+  if (!SNAPSHOT_ID_RE.test(snapshotId)) {
+    throw new Error(
+      `Invalid snapshot ID "${snapshotId}"; expected YYYY-MM-DDTHH-mm-ss.SSS+0700`,
     );
   }
-  if (!outDir) {
-    outDir = resolve(
-      REPO_ROOT,
-      "exploration/polinema-site/snapshots",
-      date,
-    );
-  }
-
   return {
-    date,
-    planPath: isAbsolute(planPath) ? planPath : resolve(process.cwd(), planPath),
-    outDir: isAbsolute(outDir) ? outDir : resolve(process.cwd(), outDir),
+    catalogPath: isAbsolute(catalogPath) ? catalogPath : resolve(process.cwd(), catalogPath),
+    snapshotsRoot: isAbsolute(snapshotsRoot) ? snapshotsRoot : resolve(process.cwd(), snapshotsRoot),
+    snapshotId,
     delayMs,
     timeoutMs,
-    maxSources,
-    force,
     dryRun,
   };
-}
-
-function assertSafeRelativeFile(file: string): void {
-  const normalized = file.replaceAll("\\", "/");
-  if (!FILE_RE.test(normalized) || normalized.split("/").includes("..")) {
-    throw new Error(
-      `Unsafe plan file "${file}"; expected raw/<kebab-or-snake-name>.html|json|txt|xml`,
-    );
-  }
-  const target = resolve("raw", normalized.slice("raw/".length));
-  const root = resolve("raw");
-  const rel = relative(root, target);
-  if (rel === "" || rel.startsWith("..") || isAbsolute(rel) || rel.includes(sep)) {
-    throw new Error(`Plan file escapes raw/: ${file}`);
-  }
-}
-
-function validateUrl(raw: string): URL {
-  let url: URL;
-  try {
-    url = new URL(raw);
-  } catch {
-    throw new Error(`Invalid URL: ${raw}`);
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new Error(`Only http/https URLs are allowed: ${raw}`);
-  }
-  if (url.username || url.password) {
-    throw new Error(`URL must not contain credentials: ${raw}`);
-  }
-  const lowerPath = url.pathname.toLowerCase();
-  const blocked = ["/login", "/signin", "/wp-admin", "/wp-login", "/logout"];
-  if (blocked.some((pattern) => lowerPath.includes(pattern))) {
-    throw new Error(`Refusing login or private endpoint in plan: ${raw}`);
-  }
-  if (url.searchParams.has("password") || url.searchParams.has("token")) {
-    throw new Error(`Refusing credential-like query parameter in plan: ${raw}`);
-  }
-  return url;
-}
-
-async function loadPlan(path: string, maxSources: number): Promise<CapturePlan> {
-  let raw: string;
-  try {
-    raw = await readFile(path, "utf-8");
-  } catch {
-    throw new Error(`Cannot read plan: ${path}`);
-  }
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    throw new Error(`Invalid JSON in plan: ${path}`);
-  }
-  if (typeof parsed !== "object" || parsed === null) {
-    throw new Error("Plan root must be a JSON object");
-  }
-  const root = parsed as Record<string, unknown>;
-  const sourcesValue = root["sources"];
-  if (!Array.isArray(sourcesValue) || sourcesValue.length === 0) {
-    throw new Error("Plan must contain a non-empty sources array");
-  }
-  if (sourcesValue.length > maxSources) {
-    throw new Error(
-      `Plan has ${sourcesValue.length} sources; limit is ${maxSources}. Split into smaller targeted plans instead of crawling.`,
-    );
-  }
-
-  const seenIds = new Set<string>();
-  const seenFiles = new Set<string>();
-  const seenUrls = new Set<string>();
-  const sources: SourcePlanEntry[] = [];
-
-  for (const [index, entry] of sourcesValue.entries()) {
-    if (typeof entry !== "object" || entry === null) {
-      throw new Error(`sources[${index}] must be an object`);
-    }
-    const obj = entry as Record<string, unknown>;
-    const id = obj["id"];
-    const url = obj["url"];
-    const file = obj["file"];
-    const note = obj["note"];
-    if (typeof id !== "string" || !ID_RE.test(id)) {
-      throw new Error(`sources[${index}].id must be kebab-case`);
-    }
-    if (typeof url !== "string") {
-      throw new Error(`sources[${index}].url must be a string`);
-    }
-    validateUrl(url);
-    if (typeof file !== "string" || file.trim() === "") {
-      throw new Error(`sources[${index}].file must be a string`);
-    }
-    assertSafeRelativeFile(file);
-    if (seenIds.has(id)) throw new Error(`Duplicate source id: ${id}`);
-    if (seenFiles.has(file)) throw new Error(`Duplicate source file: ${file}`);
-    if (seenUrls.has(url)) throw new Error(`Duplicate source URL: ${url}`);
-    seenIds.add(id);
-    seenFiles.add(file);
-    seenUrls.add(url);
-    const source: SourcePlanEntry = { id, url, file };
-    if (typeof note === "string" && note.trim() !== "") source.note = note;
-    sources.push(source);
-  }
-
-  const plan: CapturePlan = { sources };
-  const snapshotId = root["snapshotId"];
-  const policy = root["policy"];
-  const note = root["note"];
-  if (typeof snapshotId === "string" && snapshotId.trim() !== "") {
-    plan.snapshotId = snapshotId;
-  }
-  if (typeof policy === "string" && policy.trim() !== "") {
-    plan.policy = policy;
-  }
-  if (typeof note === "string" && note.trim() !== "") {
-    plan.note = note;
-  }
-  return plan;
 }
 
 async function exists(path: string): Promise<boolean> {
@@ -353,31 +176,120 @@ async function exists(path: string): Promise<boolean> {
   }
 }
 
-async function fetchSource(url: string, timeoutMs: number): Promise<FetchResult> {
-  let response: Response;
+function sanitizeSegment(input: string): string {
+  let decoded: string;
   try {
-    response = await fetch(url, {
+    decoded = decodeURIComponent(input);
+  } catch {
+    decoded = input;
+  }
+  const cleaned = decoded
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^[-.]+|[-.]+$/g, "")
+    .slice(0, 80);
+  return cleaned === "" ? "index" : cleaned;
+}
+
+function shortHash(value: string): string {
+  return sha256Hex(value).slice(0, 8);
+}
+
+function appendSuffix(filename: string, suffix: string): string {
+  const dot = filename.lastIndexOf(".");
+  if (dot <= 0) return `${filename}-${suffix}`;
+  return `${filename.slice(0, dot)}-${suffix}${filename.slice(dot)}`;
+}
+
+function planRawFile(source: CatalogSource, usedPaths: Set<string>): string {
+  const url = new URL(source.url);
+  const host = url.hostname.toLowerCase();
+  const extension = source.kind;
+  let segments = url.pathname
+    .split("/")
+    .filter((segment) => segment !== "")
+    .map(sanitizeSegment);
+  let filename = "";
+  const pathNoSlash = url.pathname.replace(/\/+$/, "");
+
+  if (
+    host === "www.polinema.ac.id" &&
+    pathNoSlash === "/wp-json/wp/v2/pages" &&
+    url.searchParams.has("page")
+  ) {
+    const pageValue = Number.parseInt(url.searchParams.get("page") ?? "", 10);
+    filename = Number.isFinite(pageValue)
+      ? `page-${String(pageValue).padStart(4, "0")}.json`
+      : `page-${shortHash(url.search)}.json`;
+    segments = ["wp-json", "wp", "v2", "pages"];
+  } else if (url.pathname.endsWith("/") || segments.length === 0) {
+    filename = `index.${extension}`;
+  } else {
+    const last = segments.pop();
+    if (last === undefined) {
+      filename = `index.${extension}`;
+    } else {
+      filename = last.includes(".") ? last : `${last}.${extension}`;
+    }
+    if (url.search !== "") {
+      filename = appendSuffix(filename, shortHash(url.search));
+    }
+  }
+
+  let candidate = ["raw", host, ...segments, filename].join("/");
+  if (usedPaths.has(candidate)) {
+    const dir = candidate.slice(0, candidate.lastIndexOf("/"));
+    const file = candidate.slice(candidate.lastIndexOf("/") + 1);
+    candidate = `${dir}/${appendSuffix(file, shortHash(source.url))}`;
+  }
+  let counter = 2;
+  while (usedPaths.has(candidate)) {
+    const dir = candidate.slice(0, candidate.lastIndexOf("/"));
+    const file = candidate.slice(candidate.lastIndexOf("/") + 1);
+    candidate = `${dir}/${appendSuffix(file, shortHash(`${source.url}#${counter}`))}`;
+    counter += 1;
+  }
+  usedPaths.add(candidate);
+  return candidate;
+}
+
+async function fetchSource(url: string, timeoutMs: number): Promise<FetchAttempt> {
+  try {
+    const response = await fetch(url, {
       method: "GET",
       redirect: "follow",
       headers: {
         "User-Agent": USER_AGENT,
-        Accept: "text/html,application/json;q=0.9,*/*;q=0.1",
+        Accept: "text/html,application/json,application/pdf;q=0.9,*/*;q=0.1",
       },
       signal: AbortSignal.timeout(timeoutMs),
     });
+    const finalHost = new URL(response.url).hostname.toLowerCase();
+    if (finalHost !== "polinema.ac.id" && !finalHost.endsWith(".polinema.ac.id")) {
+      return {
+        response,
+        bytes: null,
+        error: `redirected outside official Polinema host: ${response.url}`,
+      };
+    }
+    const arrayBuffer = await response.arrayBuffer();
+    const bytes = new Uint8Array(arrayBuffer);
+    if (response.status < 200 || response.status >= 300) {
+      return { response, bytes: null, error: `HTTP ${response.status}` };
+    }
+    if (bytes.byteLength === 0) {
+      return { response, bytes: null, error: "empty response body" };
+    }
+    return { response, bytes, error: null };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Request failed for ${url}: ${message}`);
+    return { response: null, bytes: null, error: message };
   }
-  if (!response.ok) {
-    throw new Error(`Request returned HTTP ${response.status} for ${url}`);
-  }
-  const buffer = await response.arrayBuffer();
-  return { response, bytes: new Uint8Array(buffer) };
 }
 
 function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise((resolveSleep) => setTimeout(resolveSleep, ms));
 }
 
 type WordPressPage = {
@@ -390,17 +302,16 @@ type WordPressPage = {
 };
 
 async function deriveWordPressPageIndex(
-  outDir: string,
+  snapshotDir: string,
   sources: ManifestSource[],
 ): Promise<number> {
-  const wordpressFiles = sources
+  const files = sources
     .filter((source) => /^wordpress-pages-\d+$/.test(source.id))
-    .map((source) => resolve(outDir, source.file));
-  if (wordpressFiles.length === 0) return 0;
-
+    .map((source) => resolve(snapshotDir, source.file));
+  if (files.length === 0) return 0;
   const pages: WordPressPage[] = [];
-  for (const file of wordpressFiles) {
-    const parsed: unknown = JSON.parse(await readFile(file, "utf-8"));
+  for (const file of files) {
+    const parsed: unknown = JSON.parse(await readFile(file, "utf8"));
     if (!Array.isArray(parsed)) {
       throw new Error(`Expected JSON array in ${file}`);
     }
@@ -410,7 +321,6 @@ async function deriveWordPressPageIndex(
       }
     }
   }
-
   const index = pages
     .map((page) => {
       const title = page.title?.rendered;
@@ -427,89 +337,273 @@ async function deriveWordPressPageIndex(
       };
     })
     .sort((a, b) => (a.url ?? "").localeCompare(b.url ?? ""));
-
-  const indexPath = resolve(outDir, "wordpress-pages-index.json");
-  await writeFile(indexPath, `${JSON.stringify(index, null, 2)}\n`, "utf-8");
+  await mkdir(resolve(snapshotDir, "index"), { recursive: true });
+  await writeFile(
+    resolve(snapshotDir, "index/wordpress-pages.json"),
+    `${JSON.stringify(index, null, 2)}\n`,
+    "utf8",
+  );
   return index.length;
+}
+
+function buildNextPrompt(snapshotId: string, snapshotPath: string): string {
+  const date = snapshotId.slice(0, 10);
+  return [
+    `Snapshot complete: ${snapshotPath}`,
+    `Snapshot ID: ${snapshotId}`,
+    "",
+    "Use the @knowledge-collection skill and follow",
+    "exploration/polinema-site/method/knowledge-collection.md.",
+    "Read manifest.json and catalog.used.json first.",
+    "Update or create knowledge candidates for this snapshot, add or refresh",
+    "snapshotRefs for every affected item, and verify retrievedAt and",
+    `lastReviewed against the evidence date ${date}.`,
+    "Run:",
+    "npm run verify:provenance",
+    "npm run verify:knowledge",
+    "npm run audit:knowledge:freeze",
+    "Show the diff and wait for researcher approval before writing to knowledge/.",
+    "Do not invent facts or references.",
+    "",
+  ].join("\n");
 }
 
 async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
-  const plan = await loadPlan(options.planPath, options.maxSources);
-  const manifestPath = resolve(options.outDir, "manifest.json");
+  const snapshotDir = join(options.snapshotsRoot, options.snapshotId);
+  const manifestPath = join(snapshotDir, "manifest.json");
 
-  if (!options.dryRun && !options.force && (await exists(manifestPath))) {
+  if (!options.dryRun && (await exists(snapshotDir))) {
     throw new Error(
-      `Manifest already exists: ${manifestPath}. Use a new date or pass --force to overwrite.`,
+      `Snapshot directory already exists: ${snapshotDir}. Refusing to overwrite.`,
     );
   }
 
-  console.log(`Snapshot date: ${options.date}`);
-  console.log(`Plan: ${options.planPath}`);
-  console.log(`Output: ${options.outDir}`);
-  console.log(`Sources: ${plan.sources.length} (max ${options.maxSources})`);
+  const catalogBuffer = await readFile(options.catalogPath);
+  const parsedCatalog = parseCatalogBuffer(catalogBuffer);
+  if (!parsedCatalog.catalog || parsedCatalog.errors.length > 0) {
+    const details = parsedCatalog.errors.map((error) => `- ${error}`).join("\n");
+    throw new Error(`Invalid source catalog ${options.catalogPath}:\n${details}`);
+  }
+  const catalog: Catalog = parsedCatalog.catalog;
+  const catalogSha = sha256Hex(catalogBuffer);
+
+  const knowledgeDir = process.env["KNOWLEDGE_DIR"] ?? DEFAULT_KNOWLEDGE_DIR;
+  const candidatesDir = process.env["CANDIDATES_DIR"] ?? DEFAULT_CANDIDATES_DIR;
+  const knowledgeItems = await scanKnowledgeItems(knowledgeDir);
+  const candidateItems = await scanCandidateItems(candidatesDir);
+  const coverage = checkCatalogCoverage(catalog, knowledgeItems, candidateItems);
+
+  console.log(`Snapshot ID: ${options.snapshotId}`);
+  console.log(`Snapshot dir: ${snapshotDir}`);
+  console.log(`Catalog: ${options.catalogPath} (${catalog.catalogVersion}, ${catalog.sources.length} sources)`);
+  console.log(
+    `Knowledge items: ${knowledgeItems.length}, candidate items: ${candidateItems.length}, required unique URLs: ${coverage.required.length}`,
+  );
+
+  if (coverage.missing.length > 0) {
+    console.error("Catalog coverage preflight FAILED. Missing source URLs:");
+    for (const gap of coverage.missing) {
+      const refs = gap.references
+        .map((ref) => `${ref.kind}:${ref.id} (${ref.file})`)
+        .join(", ");
+      console.error(`- ${gap.url}: ${refs}`);
+    }
+    process.exit(1);
+  }
+  console.log("Catalog coverage preflight: PASS");
 
   if (options.dryRun) {
-    for (const source of plan.sources) {
-      console.log(`DRY ${source.id} ${source.url} -> ${source.file}`);
-    }
+    console.log("Dry run: no files written and no network requests made.");
     return;
   }
 
-  const rawDir = resolve(options.outDir, "raw");
-  await mkdir(rawDir, { recursive: true });
+  const startedAt = isoJakarta(new Date());
+  await mkdir(resolve(snapshotDir, "raw"), { recursive: true });
+  await mkdir(resolve(snapshotDir, "index"), { recursive: true });
+  await writeFile(join(snapshotDir, "catalog.used.json"), catalogBuffer);
 
-  const sources: ManifestSource[] = [];
-  for (const [index, source] of plan.sources.entries()) {
-    const url = validateUrl(source.url);
-    const { response, bytes } = await fetchSource(url.toString(), options.timeoutMs);
-    const buffer = Buffer.from(bytes);
-    const hash = createHash("sha256").update(buffer).digest("hex");
-    const target = resolve(options.outDir, source.file);
-    await mkdir(resolve(target, ".."), { recursive: true });
-    await writeFile(target, buffer);
+  const usedPaths = new Set<string>();
+  const planned = catalog.sources.map((source) => ({
+    source,
+    file: planRawFile(source, usedPaths),
+  }));
 
-    const entry: ManifestSource = {
+  const manifestSources: ManifestSource[] = [];
+  for (const [index, entry] of planned.entries()) {
+    const { source, file } = entry;
+    const attempt = await fetchSource(source.url, options.timeoutMs);
+    const fetchedAt = isoJakarta(new Date());
+    let error = attempt.error;
+    let sha256: string | null = null;
+    let bytesCount = 0;
+
+    if (attempt.bytes && attempt.response && error === null) {
+      if (source.kind === "json") {
+        try {
+          JSON.parse(Buffer.from(attempt.bytes).toString("utf8"));
+        } catch {
+          error = "invalid JSON response";
+        }
+      }
+    }
+
+    if (attempt.bytes && error === null) {
+      try {
+        const target = resolve(snapshotDir, file);
+        await mkdir(dirname(target), { recursive: true });
+        await writeFile(target, attempt.bytes);
+        sha256 = sha256Hex(attempt.bytes);
+        bytesCount = attempt.bytes.byteLength;
+      } catch (writeError) {
+        error =
+          writeError instanceof Error
+            ? `write failed: ${writeError.message}`
+            : String(writeError);
+        sha256 = null;
+        bytesCount = 0;
+      }
+    }
+
+    const finalUrl = attempt.response?.url || source.url;
+    const redirected =
+      attempt.response !== null &&
+      normalizeUrl(finalUrl) !== normalizeUrl(source.url);
+    const manifestSource: ManifestSource = {
       id: source.id,
       url: source.url,
-      finalUrl: response.url || source.url,
-      httpStatus: response.status,
-      contentType: response.headers.get("content-type") ?? "",
-      fetchedAt: nowInJakarta(),
-      bytes: buffer.byteLength,
-      sha256: hash,
-      file: source.file,
+      finalUrl,
+      httpStatus: attempt.response?.status ?? null,
+      contentType: attempt.response?.headers.get("content-type") ?? "",
+      fetchedAt,
+      bytes: bytesCount,
+      sha256,
+      file,
+      redirected,
+      error,
     };
-    if (source.note !== undefined) entry.note = source.note;
-    sources.push(entry);
-    console.log(
-      `OK  ${source.id} status=${entry.httpStatus} bytes=${entry.bytes} sha256=${hash.slice(0, 12)} ${source.file}`,
-    );
+    manifestSources.push(manifestSource);
 
-    if (index < plan.sources.length - 1 && options.delayMs > 0) {
+    if (error) {
+      console.error(`FAIL ${source.id}: ${error} (${source.url})`);
+    } else {
+      console.log(
+        `OK   ${source.id} status=${attempt.response?.status ?? "?"} bytes=${bytesCount} ${file}`,
+      );
+    }
+
+    if (index < planned.length - 1 && options.delayMs > 0) {
       await sleep(options.delayMs);
     }
   }
 
-  const manifest: Manifest = {
-    snapshotId: plan.snapshotId ?? `polinema-site-${options.date}`,
-    retrievedAt: options.date,
+  const failed = manifestSources.filter((source) => source.error !== null).length;
+  const succeeded = manifestSources.length - failed;
+  const redirected = manifestSources.filter((source) => source.redirected).length;
+
+  const manifest: SnapshotManifest = {
+    schemaVersion: 2,
+    snapshotId: options.snapshotId,
+    snapshotPath: `${toRepoRelative(snapshotDir) ?? snapshotDir}/`,
     timezone: "Asia/Jakarta",
-    policy: plan.policy ?? DEFAULT_POLICY,
-    sources,
-    note: plan.note ?? DEFAULT_NOTE,
+    capturedAt: startedAt,
+    status: failed === 0 ? "complete" : "incomplete",
+    policy: catalog.policy,
+    catalog: {
+      path: "catalog.used.json",
+      sha256: catalogSha,
+      catalogVersion: catalog.catalogVersion,
+      sourceCount: catalog.sources.length,
+    },
+    summary: {
+      total: manifestSources.length,
+      succeeded,
+      failed,
+      redirected,
+    },
+    sources: manifestSources,
   };
+
+  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+
+  if (failed > 0) {
+    console.error(
+      `Snapshot incomplete: ${failed} of ${manifestSources.length} sources failed.`,
+    );
+    console.error("Incomplete snapshots cannot be applied to knowledge.");
+    process.exit(1);
+  }
+
+  const snapshotSourceByUrl = new Map(
+    manifestSources.map((source) => [normalizeUrl(source.url), source]),
+  );
+  const postCoverageErrors: string[] = [];
+  for (const usage of coverage.required) {
+    const source = snapshotSourceByUrl.get(usage.normalizedUrl);
+    if (
+      !source ||
+      source.httpStatus === null ||
+      source.httpStatus < 200 ||
+      source.httpStatus >= 300 ||
+      !source.sha256
+    ) {
+      const refs = usage.references
+        .map((ref) => `${ref.kind}:${ref.id} (${ref.file})`)
+        .join(", ");
+      postCoverageErrors.push(
+        `Required source not captured successfully in snapshot: ${usage.url}: ${refs}`,
+      );
+    }
+  }
+  if (postCoverageErrors.length > 0) {
+    for (const error of postCoverageErrors) console.error(`FAIL ${error}`);
+    process.exit(1);
+  }
+
+  const sourcesIndex = manifestSources
+    .map((source) => ({
+      id: source.id,
+      url: source.url,
+      file: source.file,
+      httpStatus: source.httpStatus,
+      bytes: source.bytes,
+      sha256: source.sha256,
+    }))
+    .sort((a, b) => a.id.localeCompare(b.id));
   await writeFile(
-    manifestPath,
-    `${JSON.stringify(manifest, null, 2)}\n`,
-    "utf-8",
+    resolve(snapshotDir, "index/sources.json"),
+    `${JSON.stringify(sourcesIndex, null, 2)}\n`,
+    "utf8",
   );
 
-  const indexed = await deriveWordPressPageIndex(options.outDir, sources);
-  if (indexed > 0) {
-    console.log(`Derived wordpress-pages-index.json: ${indexed} pages`);
+  const wordPressPages = await deriveWordPressPageIndex(snapshotDir, manifestSources);
+
+  const latestPath = join(options.snapshotsRoot, "LATEST.txt");
+  let previousLatest = "";
+  try {
+    previousLatest = (await readFile(latestPath, "utf8")).trim();
+  } catch {
+    previousLatest = "";
   }
-  console.log(`Wrote ${manifestPath}`);
+  if (previousLatest === "" || options.snapshotId >= previousLatest) {
+    await writeFile(latestPath, `${options.snapshotId}\n`, "utf8");
+  }
+
+  const snapshotPath =
+    manifest.snapshotPath ??
+    `${toRepoRelative(snapshotDir) ?? snapshotDir}/`;
+  const nextPrompt = buildNextPrompt(options.snapshotId, snapshotPath);
+  await writeFile(join(snapshotDir, "next-prompt.md"), nextPrompt, "utf8");
+
+  console.log(`Snapshot complete: ${snapshotPath}`);
+  console.log(
+    `Summary: ${succeeded} succeeded, ${redirected} redirected, ${wordPressPages} WordPress pages indexed`,
+  );
+  console.log("");
+  console.log("Copy this prompt to your agent:");
+  console.log("--------------------------------");
+  console.log(nextPrompt);
+  console.log("--------------------------------");
 }
 
 main().catch((error: unknown) => {

@@ -17,10 +17,21 @@
     "surat dokter"
   ],
   "content": "Mahasiswa dapat tidak hadir dalam perkuliahan karena dispensasi, sakit, izin, atau alpa. Dispensasi adalah izin ketidakhadiran karena tugas dari Polinema atas persetujuan pimpinan Polinema atau pimpinan jurusan; mahasiswa wajib menyerahkan surat tugas atau surat dispensasi kepada jurusan, program studi, dan dosen pengampu paling lambat 3 hari kerja setelah kegiatan berlangsung, dan dianggap hadir. Untuk sakit, mahasiswa wajib menyerahkan surat keterangan tertulis bila tidak hadir 1 hari, atau surat keterangan dokter paling lambat 2 hari kerja sejak ketidakhadiran bila tidak hadir lebih dari satu hari, serta mengisi formulir izin dan meminta izin dosen pengampu bila meninggalkan kuliah saat perkuliahan berlangsung. Untuk izin, mahasiswa wajib menyerahkan surat keterangan izin secara tertulis dan mengisi formulir izin kepada dosen pengampu. Ketidakhadiran yang tidak memenuhi ketentuan tersebut dinyatakan alpa. Alpa mencakup tidak hadir tanpa izin, meninggalkan pelajaran tanpa izin dosen pengampu, dan tidak hadir karena sakit lebih dari satu hari tanpa surat keterangan dokter.",
-  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-11054-peraturan-akademik",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "finalUrl": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "file": "raw/www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/index.html",
+      "sha256": "3d2f89d299f79d7700a957205427ad76e5829062cab59f0c5c596799d7c05428",
+      "capturedAt": "2026-12-30T15:06:20.102+07:00"
+    }
+  ]
 }

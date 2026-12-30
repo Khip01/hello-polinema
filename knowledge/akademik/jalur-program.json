@@ -19,10 +19,21 @@
     "sambil bekerja"
   ],
   "content": "Peraturan Direktur Politeknik Negeri Malang Nomor 6 Tahun 2026 tentang Peraturan Akademik mengatur bahwa penerimaan program pendidikan di Polinema terdiri dari empat jalur, yaitu Reguler, Program Kelas Internasional, Program Percepatan Pembelajaran (Fast Track), dan Rekognisi Pembelajaran Lampau (RPL). Pelaksanaan penerimaan mahasiswa baru mengikuti jalur yang diatur dalam Peraturan Direktur mengenai Penerimaan Mahasiswa Baru. Rekognisi Pembelajaran Lampau (RPL) didefinisikan sebagai pengakuan atas capaian pembelajaran yang diperoleh melalui pendidikan formal, nonformal, informal, dan/atau pengalaman kerja. Polinema dapat memberikan pengakuan capaian pembelajaran dari pengalaman kerja atau pendidikan sebelumnya atau RPL, dengan ketentuan mengikuti peraturan kementerian serta Pedoman RPL institusi maupun program studi. Besaran sks yang diakui melalui RPL tidak dimuat pada bagian ini, dan syarat administratif per jalur tidak dijelaskan dalam knowledge ini.",
-  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-11054-peraturan-akademik",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "finalUrl": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "file": "raw/www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/index.html",
+      "sha256": "3d2f89d299f79d7700a957205427ad76e5829062cab59f0c5c596799d7c05428",
+      "capturedAt": "2026-12-30T15:06:20.102+07:00"
+    }
+  ]
 }

@@ -20,9 +20,20 @@
   ],
   "content": "Aktivitas pendaftaran International Bachelor Program for Overseas Students di Polinema diarahkan melalui portal SPMB di https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas. Program Applied Bachelor ini memakai bahasa Inggris dan membuka skema fully funded (Polinema menanggung biaya kuliah delapan semester dan living allowance IDR 2.700.000 per bulan selama delapan semester), partly funded (biaya kuliah delapan semester), serta self-funded dengan biaya per semester yang tercantum di halaman. Syarat, berkas, jadwal seleksi, dan program studi tersedia di halaman tersebut. Tahap persiapan kedatangan mencantumkan Preparation of Arrival yang meliputi visa, akomodasi, dan imigrasi, dengan kontak KUI di kui@polinema.ac.id dan +6281232471828. Calon mahasiswa perlu memeriksa jadwal, biaya, dan ketentuan terbaru. Chatbot hanya mengarahkan ke portal dan tidak mengirim formulir atau mengecek hasil seleksi. Tidak memuat lokasi atau prosedur pemesanan akomodasi serta tidak menyebut asrama khusus mahasiswa internasional di area kampus.",
   "source": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
-  "retrievedAt": "2026-12-29",
-  "lastReviewed": "2026-12-29",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
   "reviewInterval": "annually",
   "freshness": "date-scoped",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "spmb-international-bachelor",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "finalUrl": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "file": "raw/spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas.html",
+      "sha256": "11d50e2502c1654a9b0ce7bfad14b56e335658a47d6d97996288dc143de84227",
+      "capturedAt": "2026-12-30T15:08:49.014+07:00"
+    }
+  ]
 }

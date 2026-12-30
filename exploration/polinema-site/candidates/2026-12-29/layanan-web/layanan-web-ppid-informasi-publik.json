@@ -20,9 +20,20 @@
   ],
   "content": "Polinema memiliki Portal Informasi Publik (PPID) di https://ppid.polinema.ac.id/ dengan halaman Informasi Setiap Saat di https://ppid.polinema.ac.id/informasi-setiap-saat/. Pengguna dapat memilih kanal permohonan informasi untuk meminta informasi publik, pernyataan keberatan atas informasi yang dikecualikan, pengaduan masyarakat, Whistle Blowing System, pelaporan dugaan gratifikasi, kotak saran digital, atau permohonan pemeliharaan sarana prasarana. Halaman PPID menautkan formulir dan prosedur untuk masing-masing layanan, termasuk prosedur pelayanan permohonan informasi, pengaduan, keberatan, dan uji konsekuensi informasi. Daftar informasi publik mencakup informasi berkala, informasi setiap saat, informasi serta-merta, daftar informasi publik, dan daftar informasi dikecualikan. Pengguna perlu membuka kanal PPID yang sesuai untuk mengisi formulir dan membaca prosedur terbaru. Chatbot hanya mengarahkan ke kanal resmi dan tidak mengirim formulir atau mengecek status pengajuan. Tidak memuat status permohonan atau data pribadi pemohon.",
   "source": "https://ppid.polinema.ac.id/informasi-setiap-saat/",
-  "retrievedAt": "2026-12-29",
-  "lastReviewed": "2026-12-29",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
   "reviewInterval": "semi-annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "ppid-informasi-setiap-saat",
+      "url": "https://ppid.polinema.ac.id/informasi-setiap-saat/",
+      "finalUrl": "https://ppid.polinema.ac.id/informasi-setiap-saat/",
+      "file": "raw/ppid.polinema.ac.id/informasi-setiap-saat/index.html",
+      "sha256": "1bec11e5c3ea9c6b27a3298a64e7b50697fdde9c712c45b45e3c501ad0bd621c",
+      "capturedAt": "2026-12-30T15:08:46.739+07:00"
+    }
+  ]
 }

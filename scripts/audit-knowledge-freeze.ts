@@ -20,12 +20,15 @@
  */
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const KNOWLEDGE_DIR = join(ROOT, "knowledge");
+const KNOWLEDGE_DIR = process.env["KNOWLEDGE_DIR"]
+  ? resolve(process.cwd(), process.env["KNOWLEDGE_DIR"])
+  : join(ROOT, "knowledge");
 const SNAPSHOT_DIR = join(ROOT, "exploration/polinema-site/snapshots/2026-11-01");
 const PAGE_FILES = ["wordpress-pages-1.json", "wordpress-selected-pages.json"];
+const KNOWLEDGE_MANIFEST = join(KNOWLEDGE_DIR, "manifest.json");
 
 const REQUIRED = [
   "id",
@@ -67,6 +70,58 @@ function snapshotUrls(): Set<string> {
   return urls;
 }
 
+type ActiveSnapshot = {
+  urls: Set<string>;
+  label: string;
+};
+
+function activeSnapshot(): ActiveSnapshot | null {
+  if (!existsSync(KNOWLEDGE_MANIFEST)) return null;
+  const manifest = JSON.parse(readFileSync(KNOWLEDGE_MANIFEST, "utf8")) as {
+    currentSnapshot?: { snapshotId?: string; manifestPath?: string };
+  };
+  const snapshotId = manifest.currentSnapshot?.snapshotId;
+  const manifestPath = manifest.currentSnapshot?.manifestPath;
+  if (
+    typeof snapshotId !== "string" ||
+    snapshotId.trim() === "" ||
+    typeof manifestPath !== "string" ||
+    manifestPath.trim() === ""
+  ) {
+    throw new Error("knowledge/manifest.json has an invalid currentSnapshot");
+  }
+  const snapshot = JSON.parse(
+    readFileSync(join(ROOT, manifestPath), "utf8"),
+  ) as {
+    status?: string;
+    sources?: Array<{
+      url?: string;
+      finalUrl?: string;
+      httpStatus?: number | null;
+      sha256?: string | null;
+    }>;
+  };
+  if (snapshot.status !== "complete" || !Array.isArray(snapshot.sources)) {
+    throw new Error(`Active snapshot is not complete: ${snapshotId}`);
+  }
+  const urls = new Set<string>();
+  for (const source of snapshot.sources) {
+    if (
+      typeof source.httpStatus === "number" &&
+      source.httpStatus >= 200 &&
+      source.httpStatus < 300 &&
+      typeof source.sha256 === "string" &&
+      source.sha256 !== ""
+    ) {
+      if (typeof source.url === "string") urls.add(source.url.replace(/\/+$/, ""));
+      if (typeof source.finalUrl === "string") {
+        urls.add(source.finalUrl.replace(/\/+$/, ""));
+      }
+    }
+  }
+  return { urls, label: `active snapshot ${snapshotId}` };
+}
+
 function loadItems(): Array<{ file: string; item: KnowledgeItem }> {
   const out: Array<{ file: string; item: KnowledgeItem }> = [];
   for (const topic of readdirSync(KNOWLEDGE_DIR, { withFileTypes: true })) {
@@ -81,7 +136,11 @@ function loadItems(): Array<{ file: string; item: KnowledgeItem }> {
   return out.sort((a, b) => a.file.localeCompare(b.file));
 }
 
-const urls = snapshotUrls();
+const active = activeSnapshot();
+const urls = active?.urls ?? snapshotUrls();
+const strictProvenance = active !== null;
+const snapshotLabel =
+  active?.label ?? "legacy snapshot 2026-11-01";
 const items = loadItems();
 
 const k1: string[] = [];
@@ -100,7 +159,28 @@ for (const { file, item } of items) {
   if (missing.length > 0) k1.push(`${file}: ${missing.join(", ")}`);
 
   const source = String(item.source ?? "").replace(/\/+$/, "");
-  if (source === "" || (!urls.has(source) && !source.endsWith(".pdf"))) {
+  let sourceOk = source !== "" && urls.has(source);
+  if (!strictProvenance && source.endsWith(".pdf")) sourceOk = true;
+  if (strictProvenance && sourceOk) {
+    const refs = (item as { snapshotRefs?: unknown }).snapshotRefs;
+    if (!Array.isArray(refs) || refs.length === 0) {
+      sourceOk = false;
+    } else {
+      const matches = refs.some((ref) => {
+        if (typeof ref !== "object" || ref === null) return false;
+        const record = ref as Record<string, unknown>;
+        const url = typeof record["url"] === "string"
+          ? record["url"].replace(/\/+$/, "")
+          : "";
+        const finalUrl = typeof record["finalUrl"] === "string"
+          ? record["finalUrl"].replace(/\/+$/, "")
+          : "";
+        return url === source || finalUrl === source;
+      });
+      if (!matches) sourceOk = false;
+    }
+  }
+  if (!sourceOk) {
     k2.push(`${file}: ${source}`);
   }
 
@@ -131,7 +211,7 @@ const groups: Array<{ code: string; label: string; items: string[]; hard: boolea
   { code: "S2", label: "Summary states a coverage boundary", items: s2, hard: false },
 ];
 
-console.log(`knowledge freeze audit: ${items.length} items, ${urls.size} snapshot pages`);
+console.log(`knowledge freeze audit: ${items.length} items, ${urls.size} snapshot pages (${snapshotLabel})`);
 console.log("");
 
 let hardFail = 0;

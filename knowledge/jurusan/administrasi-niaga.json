@@ -20,6 +20,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-376-administrasi-niaga",
+      "url": "https://www.polinema.ac.id/jurusan/administrasi-niaga/",
+      "finalUrl": "https://www.polinema.ac.id/jurusan/administrasi-niaga/",
+      "file": "raw/www.polinema.ac.id/jurusan/administrasi-niaga/index.html",
+      "sha256": "69de53ad20932cf1be17d3f921ff65b232b5bf7b8cb63614165b25607d1d7ceb",
+      "capturedAt": "2026-12-30T15:06:53.000+07:00"
+    }
+  ]
 }

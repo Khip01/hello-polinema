@@ -20,6 +20,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-373-teknik-sipil",
+      "url": "https://www.polinema.ac.id/jurusan/teknik-sipil/",
+      "finalUrl": "https://www.polinema.ac.id/jurusan/teknik-sipil/",
+      "file": "raw/www.polinema.ac.id/jurusan/teknik-sipil/index.html",
+      "sha256": "01a6b4774f3580bbdce1b0a09af83d06db423c1306acf00742ffba9dc93afce6",
+      "capturedAt": "2026-12-30T15:07:01.575+07:00"
+    }
+  ]
 }

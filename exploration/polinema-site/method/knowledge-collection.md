@@ -1,26 +1,31 @@
 # Knowledge Collection Protocol
 
-This defines how web-derived knowledge candidates are collected, reviewed, and
-promoted into runtime `knowledge/*.json`. It covers factual knowledge and
-website activity/functionality knowledge. It does not change `taxonomy-v1`
-routing labels and never promotes candidate files automatically.
+This defines how official Polinema website sources are captured, how candidate
+knowledge is extracted, and how approved knowledge is promoted into runtime
+`knowledge/`. It covers factual knowledge and website activity/functionality
+knowledge. It does not change `taxonomy-v1` routing labels and never promotes
+candidate files automatically.
 
 ## Scope and layers
 
-Keep four layers separate:
+Keep these layers separate:
 
-1. **Snapshot**: dated raw source files plus `manifest.json` under
-   `exploration/polinema-site/snapshots/<YYYY-MM-DD>/`.
-2. **Candidate**: proposed JSON items under
-   `exploration/polinema-site/candidates/<YYYY-MM-DD>/`.
-3. **Runtime knowledge**: approved `knowledge/<topic>/<id>.json` files only.
-4. **Routing taxonomy**: the eight frozen `taxonomy-v1` labels. A website
-   section or menu is not a routing label.
+1. **Source catalog**: `exploration/polinema-site/source-catalog.json`, a
+   versioned explicit list of public official Polinema URLs.
+2. **Snapshot**: immutable timestamped directory under
+   `exploration/polinema-site/snapshots/<timestamp>/` with raw responses,
+   `manifest.json`, `catalog.used.json`, indexes, and `next-prompt.md`.
+3. **Candidate**: proposed JSON items under
+   `exploration/polinema-site/candidates/<date>/`.
+4. **Runtime knowledge**: approved `knowledge/<topic>/<id>.json` files only.
+5. **Knowledge checkpoint**: generated `knowledge/manifest.json` describing
+   the active snapshot, catalog used, update timestamp, and coverage counts.
+6. **Routing taxonomy**: the frozen `taxonomy-v1` labels. A website section or
+   menu is not a routing label.
 
-Knowledge topics are organizational folders. Add a new topic folder such as
-`layanan-web` for website activities without adding a routing label. Assign
-`routingTopics` from the existing eight labels according to the area that owns
-the activity.
+Knowledge topics are organizational folders. Use `layanan-web` for website
+activity items without adding a routing label. Assign `routingTopics` from the
+existing eight labels according to the area that owns the activity.
 
 ## Knowledge kinds
 
@@ -38,14 +43,15 @@ quotas, and announcements stay link-first and carry `currentInfoWarning: true`.
 
 ## Source policy
 
-1. Official Polinema pages and official Polinema subdomains are primary.
-2. Official linked external systems may be recorded as destinations or
-   activity entry points.
-3. News, journals, theses, and third-party sites require explicit researcher
+1. Only public official `polinema.ac.id` and `*.polinema.ac.id` sources belong
+   in the source catalog.
+2. Every URL must be explicit in the catalog. The capture script never follows
+   discovered links and never adds links to the catalog automatically.
+3. Respect `robots.txt` and server politeness. Capture is a targeted, explicit,
+   read-only retrieval set with recorded URLs, timestamps, and hashes.
+4. News, journals, theses, and third-party sites require explicit researcher
    approval before being used as a knowledge source. Mark such candidates as
    requiring source-policy approval in the review packet.
-4. Respect `robots.txt`: no unrestricted crawler and no bypass. Use a small,
-   targeted, read-only retrieval set with recorded URLs and dates.
 5. Never access login-only dashboards, private data, credentials, or applicant
    data. Do not claim the chatbot can submit a form, pay, or check a private
    status.
@@ -54,56 +60,72 @@ quotas, and announcements stay link-first and carry `currentInfoWarning: true`.
 
 ## Reproducible pipeline
 
-### 1. Capture a dated snapshot
+### 1. Maintain the central catalog
 
-Capture is deterministic and does not use an LLM. Use the project script through the repository wrapper
-`./run-capture` (or `node scripts/capture-polinema-snapshot.ts` directly):
+Catalog path:
+
+```text
+exploration/polinema-site/source-catalog.json
+```
+
+It contains `schemaVersion`, `catalogVersion`, `updatedAt`, `policy`, and
+`sources`. Each source has `id`, `url`, `kind` (`html`, `json`, or `pdf`), and
+`section`.
+
+Rules:
+
+- IDs and URLs are unique.
+- Catalog entries cover every `source` URL in runtime `knowledge/` and in
+  pending candidates.
+- The capture script refuses to run if any knowledge or candidate source URL
+  is missing from the catalog.
+- Update the catalog in an explicit change. Do not hide catalog expansion
+  inside a capture run.
+
+### 2. Capture a timestamped snapshot
+
+Capture is deterministic and does not use an LLM. Use:
 
 ```sh
-./run-capture --date <YYYY-MM-DD> \
-  --plan exploration/polinema-site/snapshots/<YYYY-MM-DD>/plan.json
+./run-capture --dry-run
+./run-capture
 ```
 
-The plan is an explicit, researcher-curated source list:
+Or call `node scripts/capture-polinema-snapshot.ts` directly.
 
-```json
-{
-  "snapshotId": "polinema-site-YYYY-MM-DD",
-  "policy": "Read-only targeted retrieval from an explicit source plan.",
-  "note": "Raw responses and derived index.",
-  "sources": [
-    {
-      "id": "page-id",
-      "url": "https://www.polinema.ac.id/path/",
-      "file": "raw/page-id.html"
-    }
-  ]
-}
+Timestamp format in Asia/Jakarta:
+
+```text
+YYYY-MM-DDTHH-mm-ss.SSS+0700
 ```
 
-Script behavior and limits:
+Example: `2026-12-30T14-05-09.123+0700`.
 
-- Sequential read-only GET requests only, with a default 1 second delay and
-  30 second timeout. It does not follow discovered links or submit forms.
-- Every URL must be listed in the plan. The default maximum is 30 sources,
-  and plans must have unique IDs, URLs, and safe `raw/` filenames.
-- Login, logout, admin, and credential-like URLs or query parameters are
-  refused. No account, private data, or form submission is allowed.
-- The script requires `--force` to overwrite an existing `manifest.json`, so a
-  new capture date is the normal path.
-- It writes `raw/` responses and `manifest.json`. Each manifest entry records
-  `id`, `url`, `finalUrl`, `httpStatus`, `contentType`, `fetchedAt`, `bytes`,
-  `sha256`, `file`, and optional `note`.
-- If the plan contains `wordpress-pages-<n>` JSON payloads, the script derives
-  `wordpress-pages-index.json` from the fetched payloads.
-- `--dry-run` validates and prints the plan without network access. `--out`
-  can point to a scratch directory for verification.
+Behavior:
 
-A retrieval must be repeatable from the plan and manifest URL and must keep
-the raw response used for every claim. Do not add a new snapshot date silently;
-record the date, policy, and source plan.
+- Validates the central catalog and runs a preflight coverage check against
+  all runtime knowledge and candidate source URLs.
+- Creates a new directory under `exploration/polinema-site/snapshots/`.
+  Existing snapshot directories are never overwritten.
+- Copies the exact catalog bytes to `catalog.used.json`.
+- Fetches every catalog source sequentially with a default 1000 ms delay and
+  30000 ms timeout. It never follows discovered links, submits forms, logs in,
+  or writes to `knowledge/`.
+- Saves raw responses under `raw/<host>/<url-path>/` with deterministic safe
+  filenames. Query strings become hashed suffixes except documented API paths.
+- Writes `manifest.json` with schema version 2, status, catalog metadata,
+  summary counts, and per-source URL, final URL, HTTP status, content type,
+  fetch time, bytes, SHA-256, file path, redirect flag, and error.
+- If any source fails, writes status `incomplete`, reports every failure, does
+  not update `LATEST.txt`, and cannot be applied to knowledge.
+- If all sources succeed, writes status `complete`, `index/sources.json`,
+  `index/wordpress-pages.json` when WordPress pages payloads are present,
+  updates `snapshots/LATEST.txt`, and writes and prints `next-prompt.md`.
 
-### 2. Build the activity inventory
+Legacy snapshot directories `2026-11-01` and `2026-12-29` remain untouched as
+historical pilot evidence.
+
+### 3. Build the activity inventory
 
 Before extracting knowledge, inventory the website from the official menus and
 captured pages:
@@ -117,13 +139,14 @@ For each inventory entry record a status: `covered` by existing knowledge,
 `candidate`, `link-first`, `out-of-scope`, or `unresolved`. This prevents
 arbitrary sampling and makes absent coverage visible.
 
-### 3. Extract candidates with the project skill
+### 4. Extract candidates with the project skill
 
 Run the project skill `knowledge-collection` explicitly. It must read the
-dated snapshot and the existing knowledge index, produce candidate JSON only
-under `candidates/<date>/<topic>/`, and never write to `knowledge/`.
+snapshot manifest, `catalog.used.json`, raw files, and existing knowledge
+index. Produce candidate JSON only under `candidates/<date>/<topic>/` and never
+write to `knowledge/` without approval.
 
-Candidate items use the runtime schema plus normal review metadata:
+Each candidate uses the runtime schema plus review metadata and provenance:
 
 ```json
 {
@@ -134,7 +157,18 @@ Candidate items use the runtime schema plus normal review metadata:
   "summary": "Ringkasan singkat. Tidak memuat batasan cakupan.",
   "tags": ["contoh", "aktivitas"],
   "content": "Aktivitas: ...; untuk: ...; langkah: ...; hasil: ...; batasan: ...",
-  "source": "https://official.example/page/",
+  "source": "https://www.polinema.ac.id/path/",
+  "snapshotRefs": [
+    {
+      "snapshotId": "<snapshot-id>",
+      "sourceId": "<catalog source id>",
+      "url": "https://www.polinema.ac.id/path/",
+      "finalUrl": "https://www.polinema.ac.id/path/",
+      "file": "raw/www.polinema.ac.id/path/index.html",
+      "sha256": "<sha256>",
+      "capturedAt": "<ISO-8601 with timezone>"
+    }
+  ],
   "retrievedAt": "YYYY-MM-DD",
   "lastReviewed": "YYYY-MM-DD",
   "reviewInterval": "semesterly",
@@ -150,55 +184,84 @@ Rules:
 - `routingTopics` must contain only existing `taxonomy-v1` labels.
 - `summary` must include a scope boundary with the phrase "Tidak memuat".
 - `content` must be at least 300 characters and directly supported by the
-  saved snapshot or an approved source.
-- `source` must be a URL from the snapshot manifest (`url` or `finalUrl`) or a page URL that has rendered content in the snapshot WordPress API page payload (`wordpress-pages-index.json` plus the raw API JSON). Approved PDF URLs may also be used.
-- Include the actual entry-point URL in `content` when the activity has a
-  public destination.
-- Do not duplicate an existing knowledge item. If an existing item covers the
-  same activity, improve it through a separate approved edit instead of adding
-  a near-duplicate.
+  saved snapshot.
+- `source` must exist in the central catalog and in the active complete
+  snapshot.
+- `snapshotRefs` must point to the exact snapshot file and SHA-256.
+- `retrievedAt` is the snapshot evidence date. `lastReviewed` is the human
+  review date.
+- Do not duplicate an existing knowledge item. Improve an existing item through
+  a separate approved edit instead.
 - Use `currentInfoWarning: true` and all review fields for activity items.
 
-### 4. Validate and review
+### 5. Validate and review
 
 From the repository root:
 
 ```sh
+npm run verify:provenance
+npm run verify:knowledge
+npm run audit:knowledge:freeze
 KNOWLEDGE_DIR=exploration/polinema-site/candidates/<date> node scripts/verify-knowledge.ts
 ```
 
-Also check that every candidate `source` appears in the relevant snapshot
-manifest (matching `url` or `finalUrl`) or in the snapshot API page index with
-`hasRenderedContent: true`, and that candidate IDs do not collide with
-existing `knowledge/` IDs. Present a review packet per item with source
-link, evidence, routing label, and unresolved source-policy notes. Runtime
-promotion requires explicit researcher approval per item.
+`npm run verify:provenance` checks the active checkpoint, complete snapshot,
+catalog coverage, candidate source coverage, snapshotRefs, file hashes, and
+checkpoint counts. A candidate without its source in the catalog and snapshot
+must not be presented as ready.
 
-### 5. Promote and audit
+Present a review packet per item with source link, snapshot file, SHA-256,
+evidence, routing label, and unresolved source-policy notes. Runtime promotion
+requires explicit researcher approval per item.
 
-After approval, copy only approved candidates to the matching topic folder in
-`knowledge/`. Update the snapshot manifest or knowledge manifest, then run:
+### 6. Promote and checkpoint
 
-```sh
-node scripts/verify-knowledge.ts
-node scripts/audit-knowledge-freeze.ts
-```
+After approval:
 
-The current freeze audit hardcodes the `2026-11-01` snapshot directory. Before
-promoting items from a new snapshot date, update it to read all dated snapshot
-manifests and API page indexes (or a configured snapshot list) and check
-`url`/`finalUrl` plus rendered API page URLs. Do not change the existing 75
-items merely to make a new candidate pass.
+1. Copy only approved candidates into the matching `knowledge/<topic>/`.
+2. Update per-item `snapshotRefs`, `retrievedAt`, and `lastReviewed`.
+3. Generate the root checkpoint with explicit researcher approval:
+   ```sh
+   npm run knowledge:manifest -- --snapshot-id <snapshot-id> --approved
+   ```
+4. Run:
+   ```sh
+   npm run verify:provenance
+   npm run verify:knowledge
+   npm run audit:knowledge:freeze
+   ```
 
-## Current pilot
+The checkpoint generator is deterministic. It refuses to write
+`knowledge/manifest.json` if provenance or coverage checks fail or if
+`--approved` is missing.
 
-- Snapshot: `exploration/polinema-site/snapshots/2026-12-29/`
-- Source plan: `exploration/polinema-site/snapshots/2026-12-29/plan.json`
-- Capture script: `scripts/capture-polinema-snapshot.ts`
-- Candidates: `exploration/polinema-site/candidates/2026-12-29/`
-- Review packet: `exploration/polinema-site/candidates/2026-12-29/review.md`
-- Existing knowledge baseline: 75 items, `retrievedAt: 2026-11-01`,
-  `lastReviewed: 2026-11-18`
+## Current state
+
+- Central catalog: `exploration/polinema-site/source-catalog.json`,
+  catalog version `2026-12-30.2`, 125 sources. The WordPress page
+  `/kehidupan-kampus/events/` is excluded because its redirect is broken.
+- Required coverage: 75 runtime knowledge items (46 unique sources) plus 15
+  candidates (14 unique sources) produce 59 required unique URLs. All 59 are
+  in the catalog.
+- First complete snapshot: `snapshots/2026-12-30T15-06-00.592+0700/`
+  (125/125 sources succeeded, 1 redirect recorded, 113 WordPress pages
+  indexed).
+- One required source, `https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/`,
+  redirected to a 2015 news page. The migration remapped the 8 affected items
+  to the replacement page
+  `https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/`
+  (`wp-11054-peraturan-akademik`). The old source URL is no longer used in
+  runtime knowledge.
+- Legacy snapshots: `snapshots/2026-11-01/` and `snapshots/2026-12-29/`.
+- The failed diagnostic snapshot
+  `snapshots/2026-12-30T15-01-48.836+0700/` remains on local disk only and is
+  ignored by Git. It is not eligible for application.
+- Migration applied on 2026-12-30: all 75 runtime knowledge items and 15
+  candidates have `snapshotRefs` and updated review dates. Generated
+  `knowledge/manifest.json` passes `npm run verify:provenance` with 75/75
+  snapshot and catalog coverage. Historical proposal artifacts under
+  `exploration/polinema-site/migrations/2026-12-30/` remain local only and are
+  ignored by Git.
 
 ## Explicit non-goals
 

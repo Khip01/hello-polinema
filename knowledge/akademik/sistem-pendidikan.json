@@ -22,6 +22,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-355-sistem-pendidikan",
+      "url": "https://www.polinema.ac.id/profil/sistem-pendidikan/",
+      "finalUrl": "https://www.polinema.ac.id/profil/sistem-pendidikan/",
+      "file": "raw/www.polinema.ac.id/profil/sistem-pendidikan/index.html",
+      "sha256": "3447cfb61f87a48b768b87a2b099479aabc0901d5fa0c13e8f4acb846a21c0cb",
+      "capturedAt": "2026-12-30T15:08:16.572+07:00"
+    }
+  ]
 }

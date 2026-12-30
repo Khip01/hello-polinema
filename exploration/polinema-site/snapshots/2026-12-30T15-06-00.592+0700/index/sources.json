@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "akademik-pedoman-akademik",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/index.html",
+    "httpStatus": 200,
+    "bytes": 59869,
+    "sha256": "6caf583f1c9c7a8c6ec314dd2fe0942d56590f4a7c50e2443ceb51d4c28c88d1"
+  },
+  {
+    "id": "alumni-home",
+    "url": "https://alumni.polinema.ac.id/front/home",
+    "file": "raw/alumni.polinema.ac.id/front/home.html",
+    "httpStatus": 200,
+    "bytes": 11962,
+    "sha256": "a8f9a42b311fdfad52638d1358dcf69c195c87b262bf892d04dfd9a0b674ae44"
+  },
+  {
+    "id": "beasiswa-home",
+    "url": "https://beasiswa.polinema.ac.id/public/home",
+    "file": "raw/beasiswa.polinema.ac.id/public/home.html",
+    "httpStatus": 200,
+    "bytes": 43640,
+    "sha256": "99addb0989e683ad3b63f703f36c3bd8d79011c2bc0c7682e48682f4ff1024bc"
+  },
+  {
+    "id": "library-home",
+    "url": "https://library.polinema.ac.id/",
+    "file": "raw/library.polinema.ac.id/index.html",
+    "httpStatus": 200,
+    "bytes": 122817,
+    "sha256": "53ab4ff1fbc812ac766fae711b2e558afadf014d2a746554ca69a277bd5f832f"
+  },
+  {
+    "id": "lmsslc-home",
+    "url": "https://lmsslc.polinema.ac.id/",
+    "file": "raw/lmsslc.polinema.ac.id/index.html",
+    "httpStatus": 200,
+    "bytes": 64340,
+    "sha256": "a8c750ed23e249c5476586116bb4bd9fb7c82cde56f2c71928616866c5c2f847"
+  },
+  {
+    "id": "ppid-home",
+    "url": "https://ppid.polinema.ac.id/",
+    "file": "raw/ppid.polinema.ac.id/index.html",
+    "httpStatus": 200,
+    "bytes": 124734,
+    "sha256": "d35f0f336d8d6e46b4a443e5db19d12010fe236986af65ac565608b3a61cd55b"
+  },
+  {
+    "id": "ppid-informasi-setiap-saat",
+    "url": "https://ppid.polinema.ac.id/informasi-setiap-saat/",
+    "file": "raw/ppid.polinema.ac.id/informasi-setiap-saat/index.html",
+    "httpStatus": 200,
+    "bytes": 108027,
+    "sha256": "1bec11e5c3ea9c6b27a3298a64e7b50697fdde9c712c45b45e3c501ad0bd621c"
+  },
+  {
+    "id": "spmb-home",
+    "url": "https://spmb.polinema.ac.id/",
+    "file": "raw/spmb.polinema.ac.id/index.html",
+    "httpStatus": 200,
+    "bytes": 18924,
+    "sha256": "59278007797fa8c952860d9867fa8b8a50de26697dfb48362fec19217a225e09"
+  },
+  {
+    "id": "spmb-international-bachelor",
+    "url": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+    "file": "raw/spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas.html",
+    "httpStatus": 200,
+    "bytes": 20744,
+    "sha256": "11d50e2502c1654a9b0ce7bfad14b56e335658a47d6d97996288dc143de84227"
+  },
+  {
+    "id": "spmb-rpl-transfer",
+    "url": "https://spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2",
+    "file": "raw/spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2.html",
+    "httpStatus": 200,
+    "bytes": 21998,
+    "sha256": "3d1c0c3cdfa5b907e462a037628f8eb381f38294a2d53d56918403e4fd44f491"
+  },
+  {
+    "id": "upabahasa-home",
+    "url": "https://upabahasa.polinema.ac.id/",
+    "file": "raw/upabahasa.polinema.ac.id/index.html",
+    "httpStatus": 200,
+    "bytes": 41418,
+    "sha256": "61f819177124a54ae0edc8632fd609f585ca3e66506a735ba591872d220ab68e"
+  },
+  {
+    "id": "wordpress-pages-1",
+    "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=1&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+    "file": "raw/www.polinema.ac.id/wp-json/wp/v2/pages/page-0001.json",
+    "httpStatus": 200,
+    "bytes": 508474,
+    "sha256": "8fbe3e1fe5c905160d2c8a1ad928088cb5598ed565c2d103393e348074bba473"
+  },
+  {
+    "id": "wordpress-pages-2",
+    "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=2&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+    "file": "raw/www.polinema.ac.id/wp-json/wp/v2/pages/page-0002.json",
+    "httpStatus": 200,
+    "bytes": 67237,
+    "sha256": "187c778e1eafdea2c98aa769064cdbbda80aa82d8a7d07b6803119baa5aca05f"
+  },
+  {
+    "id": "wp-10-akademik",
+    "url": "https://www.polinema.ac.id/akademik/",
+    "file": "raw/www.polinema.ac.id/akademik/index.html",
+    "httpStatus": 200,
+    "bytes": 54479,
+    "sha256": "26b2c5b5b6f498dc30c82a40d674b0786aa7ce398ad2e47583fdba8f17f01140"
+  },
+  {
+    "id": "wp-10214-psdku",
+    "url": "https://www.polinema.ac.id/jurusan/psdku/",
+    "file": "raw/www.polinema.ac.id/jurusan/psdku/index.html",
+    "httpStatus": 200,
+    "bytes": 73485,
+    "sha256": "f1e93f035ca4f8743ec5e6480b11a4823b769620d443a6e9c33dfc5c71d26546"
+  },
+  {
+    "id": "wp-10543-program-double-degree",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/program-double-degree/",
+    "file": "raw/www.polinema.ac.id/akademik/calon-mahasiswa/program-double-degree/index.html",
+    "httpStatus": 200,
+    "bytes": 53342,
+    "sha256": "03fbd16aeea539d5e4ff616fef648e1e5836bb83e7fb08e444f879e628334205"
+  },
+  {
+    "id": "wp-10614-magister-terapan",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/magister-terapan/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/magister-terapan/index.html",
+    "httpStatus": 200,
+    "bytes": 52861,
+    "sha256": "40e0a62973068146bc18bc645f3f6d692eb9a1036b1b0b5ff05fc6d724b86312"
+  },
+  {
+    "id": "wp-11-penelitian",
+    "url": "https://www.polinema.ac.id/penelitian/",
+    "file": "raw/www.polinema.ac.id/penelitian/index.html",
+    "httpStatus": 200,
+    "bytes": 54694,
+    "sha256": "94f9778ce6c11e2bf5e637cb67335c5c906017713a1500d6f4bdc856aa4485bc"
+  },
+  {
+    "id": "wp-11054-peraturan-akademik",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/index.html",
+    "httpStatus": 200,
+    "bytes": 68110,
+    "sha256": "3d2f89d299f79d7700a957205427ad76e5829062cab59f0c5c596799d7c05428"
+  },
+  {
+    "id": "wp-12419-pedoman-mbkm",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-mbkm/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/pedoman-mbkm/index.html",
+    "httpStatus": 200,
+    "bytes": 53633,
+    "sha256": "60c40e5daf71ecba4067b75239dbbee1bcf146132d00d2322492d2c17ab68f01"
+  },
+  {
+    "id": "wp-1438-berita",
+    "url": "https://www.polinema.ac.id/berita/",
+    "file": "raw/www.polinema.ac.id/berita/index.html",
+    "httpStatus": 200,
+    "bytes": 71650,
+    "sha256": "96dd4c2d8544e2df7bfc56d05ada546c018daa8c2d5976da672f237827bbd598"
+  },
+  {
+    "id": "wp-14759-sustainaibility",
+    "url": "https://www.polinema.ac.id/akuntabilitas/sustainaibility/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/sustainaibility/index.html",
+    "httpStatus": 200,
+    "bytes": 58416,
+    "sha256": "c80ea62ccfe7e0be1d3320d94c3b700b1f340748834158b543be40092dc1ea46"
+  },
+  {
+    "id": "wp-14764-akuntabilitas",
+    "url": "https://www.polinema.ac.id/akuntabilitas/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/index.html",
+    "httpStatus": 200,
+    "bytes": 53140,
+    "sha256": "1a8de355a5ee6557cc2e25990a1c23d7a1e4c4fd1f34b94f7859866a66a9ec2c"
+  },
+  {
+    "id": "wp-148-sejarah-singkat",
+    "url": "https://www.polinema.ac.id/profil/sejarah-singkat/",
+    "file": "raw/www.polinema.ac.id/profil/sejarah-singkat/index.html",
+    "httpStatus": 200,
+    "bytes": 64482,
+    "sha256": "76206a21c6079ff704eaa122b951f5866d424603170b5b919d7c11340aaa67de"
+  },
+  {
+    "id": "wp-15152-ppks-polinema",
+    "url": "https://www.polinema.ac.id/layanan/ppks-polinema/",
+    "file": "raw/www.polinema.ac.id/layanan/ppks-polinema/index.html",
+    "httpStatus": 200,
+    "bytes": 60811,
+    "sha256": "4bccf75607b58fa1e40a9b110d66ac746f39af46bd4e31f246e6d4b69c1a0930"
+  },
+  {
+    "id": "wp-156-visi-misi",
+    "url": "https://www.polinema.ac.id/profil/visi-misi/",
+    "file": "raw/www.polinema.ac.id/profil/visi-misi/index.html",
+    "httpStatus": 200,
+    "bytes": 54782,
+    "sha256": "f06e2ce60022166fae877f5ab39fa5cddac0a6579dbf5de55378b8920d2ebc26"
+  },
+  {
+    "id": "wp-1587-beasiswa",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/beasiswa/",
+    "file": "raw/www.polinema.ac.id/akademik/calon-mahasiswa/beasiswa/index.html",
+    "httpStatus": 200,
+    "bytes": 52876,
+    "sha256": "9db0258fda46b95fb19e278900165ceb0078b530eead7754eebcbbfd4d756e0b"
+  },
+  {
+    "id": "wp-159-sambutan-direktur",
+    "url": "https://www.polinema.ac.id/profil/sambutan-direktur/",
+    "file": "raw/www.polinema.ac.id/profil/sambutan-direktur/index.html",
+    "httpStatus": 200,
+    "bytes": 55160,
+    "sha256": "274dc6a8695ff52505e55d340649226fa06d6bf2f2a2884563c192648fc4d5d9"
+  },
+  {
+    "id": "wp-1598-dokumen-resmi",
+    "url": "https://www.polinema.ac.id/profil/dokumen-resmi/",
+    "file": "raw/www.polinema.ac.id/profil/dokumen-resmi/index.html",
+    "httpStatus": 200,
+    "bytes": 60433,
+    "sha256": "c95c3a47c78cc7d6e84553a60bb68848c5dbab66786174058d0f455be1832164"
+  },
+  {
+    "id": "wp-16606-rencana-induk-pengembangan",
+    "url": "https://www.polinema.ac.id/akuntabilitas/rencana-induk-pengembangan/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/rencana-induk-pengembangan/index.html",
+    "httpStatus": 200,
+    "bytes": 54888,
+    "sha256": "b75f0dba516166ad5eac5c7e69bcfea9aba5ce9991d21d7eb16cfdaea93d678e"
+  },
+  {
+    "id": "wp-16610-pengumuman-spmb",
+    "url": "https://www.polinema.ac.id/pengumuman-spmb/",
+    "file": "raw/www.polinema.ac.id/pengumuman-spmb/index.html",
+    "httpStatus": 200,
+    "bytes": 63557,
+    "sha256": "6c3bbc93c9b21ca60b8b82e7c7780eb6f56c825e2b7e46910908c05df72772d1"
+  },
+  {
+    "id": "wp-16825-rencana-strategis-bisnis",
+    "url": "https://www.polinema.ac.id/akuntabilitas/rencana-strategis-bisnis/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/rencana-strategis-bisnis/index.html",
+    "httpStatus": 200,
+    "bytes": 54942,
+    "sha256": "850d8d9d6fffc12ad0ccfa4f9494de4858b0c156ad986fe4c34e2e9d138058ae"
+  },
+  {
+    "id": "wp-169-dokumentasi",
+    "url": "https://www.polinema.ac.id/dokumentasi/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/index.html",
+    "httpStatus": 200,
+    "bytes": 51588,
+    "sha256": "b94cc60e5357d4d94aae1f1544b0dc22a1608c059bd7096b2eeea5a58d5ea83e"
+  },
+  {
+    "id": "wp-170-tipografi",
+    "url": "https://www.polinema.ac.id/dokumentasi/tipografi/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/tipografi/index.html",
+    "httpStatus": 200,
+    "bytes": 56708,
+    "sha256": "915875d088091f77b6868a5313adb6a5fa62a061d78431ceb8903ffe56a88934"
+  },
+  {
+    "id": "wp-176-shortcodes",
+    "url": "https://www.polinema.ac.id/dokumentasi/shortcodes/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/shortcodes/index.html",
+    "httpStatus": 200,
+    "bytes": 65227,
+    "sha256": "d5984c4e3a74bcec34d8459d314970618afbd81cad11b11715ae7dfe74aa39b5"
+  },
+  {
+    "id": "wp-1792-jadwal-perkuliahan",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/jadwal-perkuliahan/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/jadwal-perkuliahan/index.html",
+    "httpStatus": 200,
+    "bytes": 54189,
+    "sha256": "d1f20a6b3be7f30437b9401e3b63f872a644127da9f3c17bcdf999265bc0d09f"
+  },
+  {
+    "id": "wp-1830-organisasi",
+    "url": "https://www.polinema.ac.id/profil/organisasi/",
+    "file": "raw/www.polinema.ac.id/profil/organisasi/index.html",
+    "httpStatus": 200,
+    "bytes": 56729,
+    "sha256": "5b36167df9bbfd9de2fbc03b7fa437c4ce5fc46f7056360b6f127bb0f3cf647f"
+  },
+  {
+    "id": "wp-1846-senat",
+    "url": "https://www.polinema.ac.id/profil/senat/",
+    "file": "raw/www.polinema.ac.id/profil/senat/index.html",
+    "httpStatus": 200,
+    "bytes": 56248,
+    "sha256": "bd4075a05fb19fe47b8b69e5210c4d6dc3e7a63212109dddbda9ca15e944a645"
+  },
+  {
+    "id": "wp-18530-pedoman-perencanaan",
+    "url": "https://www.polinema.ac.id/pedoman-perencanaan/",
+    "file": "raw/www.polinema.ac.id/pedoman-perencanaan/index.html",
+    "httpStatus": 200,
+    "bytes": 53997,
+    "sha256": "299fff0b305a852c7f771a003e43d7760d26bf3e47b7cdecdee0d9c862edbbd1"
+  },
+  {
+    "id": "wp-18715-rencana-kinerja",
+    "url": "https://www.polinema.ac.id/rencana-kinerja/",
+    "file": "raw/www.polinema.ac.id/rencana-kinerja/index.html",
+    "httpStatus": 200,
+    "bytes": 54151,
+    "sha256": "4cb791f26e772a050dca521929ebb787df3ec8b37e5706dc795834a1a221bf7f"
+  },
+  {
+    "id": "wp-18837-pengumuman-spmb-2026",
+    "url": "https://www.polinema.ac.id/pengumuman-spmb-2026/",
+    "file": "raw/www.polinema.ac.id/pengumuman-spmb-2026/index.html",
+    "httpStatus": 200,
+    "bytes": 53436,
+    "sha256": "6b3002b7386e46d65f05e872def9a92b3530b5f70af4bee2fe9cae6446384149"
+  },
+  {
+    "id": "wp-19325-perlindungan-data",
+    "url": "https://www.polinema.ac.id/perlindungan-data/",
+    "file": "raw/www.polinema.ac.id/perlindungan-data/index.html",
+    "httpStatus": 200,
+    "bytes": 79313,
+    "sha256": "c7b11900f5548f805bf3e91e414e89f8c4693660d18a14c9dd517f7e79deb533"
+  },
+  {
+    "id": "wp-199-standar",
+    "url": "https://www.polinema.ac.id/dokumentasi/standar/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/standar/index.html",
+    "httpStatus": 200,
+    "bytes": 58054,
+    "sha256": "4550fdb74ff37f64aede194851b0b0c3ade8568d73f45b77934496f2fce5a660"
+  },
+  {
+    "id": "wp-2-sample-page",
+    "url": "https://www.polinema.ac.id/",
+    "file": "raw/www.polinema.ac.id/index.html",
+    "httpStatus": 200,
+    "bytes": 63310,
+    "sha256": "8934e9085ac236b94076229782edb5816ea4e7535db42321295b9cbbd4bcc2c6"
+  },
+  {
+    "id": "wp-204-sidebar-kiri",
+    "url": "https://www.polinema.ac.id/dokumentasi/sidebar-kiri/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/sidebar-kiri/index.html",
+    "httpStatus": 200,
+    "bytes": 53860,
+    "sha256": "ffa8bb279daf09af7de9a5e48758ea37a0c8005047d284e60937776a02ea6bfc"
+  },
+  {
+    "id": "wp-209-fullwidth",
+    "url": "https://www.polinema.ac.id/dokumentasi/fullwidth/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/fullwidth/index.html",
+    "httpStatus": 200,
+    "bytes": 55546,
+    "sha256": "ab95dff8532d1ee47b13dc3630e86a0c79d6f758b5f69447c4487b33b46c5da8"
+  },
+  {
+    "id": "wp-2191-eltek",
+    "url": "https://www.polinema.ac.id/penelitian/publikasi/eltek/",
+    "file": "raw/www.polinema.ac.id/penelitian/publikasi/eltek/index.html",
+    "httpStatus": 200,
+    "bytes": 53298,
+    "sha256": "6b2935237274f5afa274ab3f1ae4b69a405b8e9b27b40e16d2ce058aa8e14d05"
+  },
+  {
+    "id": "wp-221-forms",
+    "url": "https://www.polinema.ac.id/dokumentasi/forms/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/forms/index.html",
+    "httpStatus": 200,
+    "bytes": 49975,
+    "sha256": "a174e1573e2bfb31d23dddef26e187a01ac2f785f8e7c26b0cf0db4940c35b84"
+  },
+  {
+    "id": "wp-234-gallery",
+    "url": "https://www.polinema.ac.id/dokumentasi/gallery/",
+    "file": "raw/www.polinema.ac.id/dokumentasi/gallery/index.html",
+    "httpStatus": 200,
+    "bytes": 56062,
+    "sha256": "8946750ea48f38f8438965c3e89e69e84e20856cc1bd102603ade1bf9704489c"
+  },
+  {
+    "id": "wp-2466-learning-management-system-lms",
+    "url": "https://www.polinema.ac.id/learning-management-system-lms/",
+    "file": "raw/www.polinema.ac.id/learning-management-system-lms/index.html",
+    "httpStatus": 200,
+    "bytes": 55812,
+    "sha256": "cefddd5857459462eba030bae380acf4bc5261d9173972e88e3a9e5226a010ac"
+  },
+  {
+    "id": "wp-271-kehidupan-kampus",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/",
+    "file": "raw/www.polinema.ac.id/kehidupan-kampus/index.html",
+    "httpStatus": 200,
+    "bytes": 52617,
+    "sha256": "ee91e08bafbf53100b62f16ceb46492fdcdb49f241a00d0a33a4a47bbc42792a"
+  },
+  {
+    "id": "wp-272-kerjasama",
+    "url": "https://www.polinema.ac.id/kerjasama/",
+    "file": "raw/www.polinema.ac.id/kerjasama/index.html",
+    "httpStatus": 200,
+    "bytes": 52519,
+    "sha256": "c4f59d63463c559ebb203975a1e5b324abf599d3657a30ae211e9f9c69eebb65"
+  },
+  {
+    "id": "wp-274-layanan",
+    "url": "https://www.polinema.ac.id/layanan/",
+    "file": "raw/www.polinema.ac.id/layanan/index.html",
+    "httpStatus": 200,
+    "bytes": 54380,
+    "sha256": "34c25e1704dfc806b353655988d618afef45de1430d5da7a3dab14704de3a914"
+  },
+  {
+    "id": "wp-285-jurusan-teknik-elektro",
+    "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-elektro/",
+    "file": "raw/www.polinema.ac.id/jurusan/jurusan-teknik-elektro/index.html",
+    "httpStatus": 200,
+    "bytes": 70482,
+    "sha256": "af6bcc2a29b433a3f174483568ad6da957ea4372d1beae1a293631da4c4e91bd"
+  },
+  {
+    "id": "wp-287-jurusan-teknik-mesin",
+    "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-mesin/",
+    "file": "raw/www.polinema.ac.id/jurusan/jurusan-teknik-mesin/index.html",
+    "httpStatus": 200,
+    "bytes": 75765,
+    "sha256": "8fb63bafdeef92125110bb46fe02ba5b45ec42874e0b3539bcae8ff1f8f0b80a"
+  },
+  {
+    "id": "wp-288-jurusan-teknik-kimia",
+    "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-kimia/",
+    "file": "raw/www.polinema.ac.id/jurusan/jurusan-teknik-kimia/index.html",
+    "httpStatus": 200,
+    "bytes": 77821,
+    "sha256": "7b79a7e816f389b29d6c86cb0da43d53feafaf711abc3a118538784ba1ce7dee"
+  },
+  {
+    "id": "wp-2900-e-learning",
+    "url": "https://www.polinema.ac.id/e-learning/",
+    "file": "raw/www.polinema.ac.id/e-learning/index.html",
+    "httpStatus": 200,
+    "bytes": 54145,
+    "sha256": "f73d121a520023fb3c97037a802c0ea1f84728670a54dd011b23e2b34749d142"
+  },
+  {
+    "id": "wp-355-sistem-pendidikan",
+    "url": "https://www.polinema.ac.id/profil/sistem-pendidikan/",
+    "file": "raw/www.polinema.ac.id/profil/sistem-pendidikan/index.html",
+    "httpStatus": 200,
+    "bytes": 54391,
+    "sha256": "3447cfb61f87a48b768b87a2b099479aabc0901d5fa0c13e8f4acb846a21c0cb"
+  },
+  {
+    "id": "wp-364-rencana-strategis",
+    "url": "https://www.polinema.ac.id/akuntabilitas/rencana-strategis/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/rencana-strategis/index.html",
+    "httpStatus": 200,
+    "bytes": 58529,
+    "sha256": "a734d0e82f9d959937c84b21b80f41003c3f9f12b8f145f48ff03a1bf23e6c4b"
+  },
+  {
+    "id": "wp-371-akuntansi",
+    "url": "https://www.polinema.ac.id/jurusan/akuntansi/",
+    "file": "raw/www.polinema.ac.id/jurusan/akuntansi/index.html",
+    "httpStatus": 200,
+    "bytes": 60404,
+    "sha256": "a764471ef25dcfaccb78ceec373a67cb5009946eacfdb9a7afdc1025d85bae1a"
+  },
+  {
+    "id": "wp-373-teknik-sipil",
+    "url": "https://www.polinema.ac.id/jurusan/teknik-sipil/",
+    "file": "raw/www.polinema.ac.id/jurusan/teknik-sipil/index.html",
+    "httpStatus": 200,
+    "bytes": 67186,
+    "sha256": "01a6b4774f3580bbdce1b0a09af83d06db423c1306acf00742ffba9dc93afce6"
+  },
+  {
+    "id": "wp-376-administrasi-niaga",
+    "url": "https://www.polinema.ac.id/jurusan/administrasi-niaga/",
+    "file": "raw/www.polinema.ac.id/jurusan/administrasi-niaga/index.html",
+    "httpStatus": 200,
+    "bytes": 64746,
+    "sha256": "69de53ad20932cf1be17d3f921ff65b232b5bf7b8cb63614165b25607d1d7ceb"
+  },
+  {
+    "id": "wp-3825-teknologi-informasi",
+    "url": "https://www.polinema.ac.id/jurusan/teknologi-informasi/",
+    "file": "raw/www.polinema.ac.id/jurusan/teknologi-informasi/index.html",
+    "httpStatus": 200,
+    "bytes": 63463,
+    "sha256": "020ccd81caff6192460578007eff8af9e2775a9e81ee2a31b300c6c6c03618ba"
+  },
+  {
+    "id": "wp-4183-dalam-negeri",
+    "url": "https://www.polinema.ac.id/kerjasama/dalam-negeri/",
+    "file": "raw/www.polinema.ac.id/kerjasama/dalam-negeri/index.html",
+    "httpStatus": 200,
+    "bytes": 51351,
+    "sha256": "e094e096665f885b51a37e7958296cb4071de48184fdca09641ca667395e7f9c"
+  },
+  {
+    "id": "wp-422-program-sarjana",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/program-sarjana/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/program-sarjana/index.html",
+    "httpStatus": 200,
+    "bytes": 55678,
+    "sha256": "3e8ea30afbf8a31cc1197c01496e7d9c7264bac94b8f2dee4d26942563101fd4"
+  },
+  {
+    "id": "wp-425-program-diploma",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/program-diploma/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/program-diploma/index.html",
+    "httpStatus": 200,
+    "bytes": 54130,
+    "sha256": "fb389e766e320ddbeb2402b8ee9df520d4eeb12ab35d013df566287eb5e31df8"
+  },
+  {
+    "id": "wp-428-kelas-kerjasama",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/index.html",
+    "httpStatus": 200,
+    "bytes": 54689,
+    "sha256": "ed41695acdc158627bc25e4a2fd2c937cec3c476eb662141ba05643cf76e45d7"
+  },
+  {
+    "id": "wp-435-kalender-akademik",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/kalender-akademik/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/kalender-akademik/index.html",
+    "httpStatus": 200,
+    "bytes": 53303,
+    "sha256": "93860addea84c21a207cd578698477cdc9cb344c870bd6c896709b976162080d"
+  },
+  {
+    "id": "wp-4611-perjanjian-kinerja",
+    "url": "https://www.polinema.ac.id/akuntabilitas/perjanjian-kinerja/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/perjanjian-kinerja/index.html",
+    "httpStatus": 200,
+    "bytes": 68080,
+    "sha256": "f034dbfebf6e65989c7f311feaa1ee0b2f608cfcc8e373a353a9552f0996c8ef"
+  },
+  {
+    "id": "wp-4626-laporan-kinerja",
+    "url": "https://www.polinema.ac.id/akuntabilitas/laporan-kinerja/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/laporan-kinerja/index.html",
+    "httpStatus": 200,
+    "bytes": 56108,
+    "sha256": "e4f9446f53f0d39d9a5db4a04c9278450f0df5f7c786899abbf3bf35b700b40d"
+  },
+  {
+    "id": "wp-549-mahasiswa",
+    "url": "https://www.polinema.ac.id/akademik/mahasiswa/",
+    "file": "raw/www.polinema.ac.id/akademik/mahasiswa/index.html",
+    "httpStatus": 200,
+    "bytes": 54913,
+    "sha256": "d315a143883a32f43653755dc7c5054b2aabd0039d1e40b1f186717acbb44ec4"
+  },
+  {
+    "id": "wp-5588-sistem-informasi",
+    "url": "https://www.polinema.ac.id/sistem-informasi/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/index.html",
+    "httpStatus": 200,
+    "bytes": 51967,
+    "sha256": "dacf8e3b4ebcf2fd4285349248869c375ef932333089c576a80370cbd175a4a0"
+  },
+  {
+    "id": "wp-5594-sistem-informasi-akademik",
+    "url": "https://www.polinema.ac.id/sistem-informasi/sistem-informasi-akademik/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/sistem-informasi-akademik/index.html",
+    "httpStatus": 200,
+    "bytes": 52602,
+    "sha256": "1617c5abbcef3be7d194424395e883a96273d2c3574db879c4acd24d6946f3ab"
+  },
+  {
+    "id": "wp-5596-simp2m",
+    "url": "https://www.polinema.ac.id/sistem-informasi/simp2m/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/simp2m/index.html",
+    "httpStatus": 200,
+    "bytes": 52651,
+    "sha256": "5f3d917963ef3f988a887463db7b822ce466891cd5a7ec5649c2f95d00a0237c"
+  },
+  {
+    "id": "wp-5598-simpeg",
+    "url": "https://www.polinema.ac.id/sistem-informasi/simpeg/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/simpeg/index.html",
+    "httpStatus": 200,
+    "bytes": 52519,
+    "sha256": "23b84d1069e5cc96828b48797e44aa385db8a4c656e19e966e5fd5714979cad0"
+  },
+  {
+    "id": "wp-5601-sinerja",
+    "url": "https://www.polinema.ac.id/sistem-informasi/sinerja/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/sinerja/index.html",
+    "httpStatus": 200,
+    "bytes": 52510,
+    "sha256": "577e0215f130bf5cb1376df3405b91100a0c5c794c1b7fa0ce015d440c01098b"
+  },
+  {
+    "id": "wp-5603-simkeu",
+    "url": "https://www.polinema.ac.id/sistem-informasi/simkeu/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/simkeu/index.html",
+    "httpStatus": 200,
+    "bytes": 52507,
+    "sha256": "3887407bb06a22e76c536c96cc4971906a05649c4ec7554c98de821ef677b7df"
+  },
+  {
+    "id": "wp-5605-spmb",
+    "url": "https://www.polinema.ac.id/sistem-informasi/spmb/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/spmb/index.html",
+    "httpStatus": 200,
+    "bytes": 52561,
+    "sha256": "26714b0e77178641cfe82aa75b34839e5c5e0885a787824fd200b12fe1227461"
+  },
+  {
+    "id": "wp-5607-simfoni",
+    "url": "https://www.polinema.ac.id/sistem-informasi/simfoni/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/simfoni/index.html",
+    "httpStatus": 200,
+    "bytes": 52505,
+    "sha256": "8b551dcb0916e8610929a51789110a147185ccf360a0cdb8433fe67aac625df4"
+  },
+  {
+    "id": "wp-5609-skkm",
+    "url": "https://www.polinema.ac.id/sistem-informasi/skkm/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/skkm/index.html",
+    "httpStatus": 200,
+    "bytes": 52549,
+    "sha256": "b0fd06a0b373de50529664b36f58c4500481b996cc5b36eefa8eab1c67e9f1cf"
+  },
+  {
+    "id": "wp-5611-wsfeeder",
+    "url": "https://www.polinema.ac.id/sistem-informasi/wsfeeder/",
+    "file": "raw/www.polinema.ac.id/sistem-informasi/wsfeeder/index.html",
+    "httpStatus": 200,
+    "bytes": 52545,
+    "sha256": "7f33b2d00b9f1c329b413fe473a6948b243209fb75b8b1a2ea1c0c36c0d8a0a0"
+  },
+  {
+    "id": "wp-5728-teknik-konstruksi-jalan-jembatan-dan-bangunan",
+    "url": "https://www.polinema.ac.id/teknik-konstruksi-jalan-jembatan-dan-bangunan/",
+    "file": "raw/www.polinema.ac.id/teknik-konstruksi-jalan-jembatan-dan-bangunan/index.html",
+    "httpStatus": 200,
+    "bytes": 53421,
+    "sha256": "5a945760bebdb9ded3b487cdd2263fdb24245b7dde976d55b7eafc038245e88c"
+  },
+  {
+    "id": "wp-5729-bahasa-inggris",
+    "url": "https://www.polinema.ac.id/bahasa-inggris/",
+    "file": "raw/www.polinema.ac.id/bahasa-inggris/index.html",
+    "httpStatus": 200,
+    "bytes": 53134,
+    "sha256": "846854abbabc0f2d15396ac88f4d1cb53f5a970a77087632d48eee3a60424d1d"
+  },
+  {
+    "id": "wp-5736-teknik-kimia-industri",
+    "url": "https://www.polinema.ac.id/teknik-kimia-industri/",
+    "file": "raw/www.polinema.ac.id/teknik-kimia-industri/index.html",
+    "httpStatus": 200,
+    "bytes": 53197,
+    "sha256": "b05a3b13b9d21955efbf20a3ea1334013a6f9f30b49c55cc7f22ec2361a7ddd0"
+  },
+  {
+    "id": "wp-5737-keuangan",
+    "url": "https://www.polinema.ac.id/keuangan/",
+    "file": "raw/www.polinema.ac.id/keuangan/index.html",
+    "httpStatus": 200,
+    "bytes": 53080,
+    "sha256": "7981a129e3d55af342a81e17ed67741b467d662c072f7d2a3f01b275cf50912f"
+  },
+  {
+    "id": "wp-5744-teknik-kimia-industri-2",
+    "url": "https://www.polinema.ac.id/teknik-kimia-industri-2/",
+    "file": "raw/www.polinema.ac.id/teknik-kimia-industri-2/index.html",
+    "httpStatus": 200,
+    "bytes": 53207,
+    "sha256": "1476c2afbed566edc9bc570f6d70bd9f63eb8b93b2cf70b4eb41aaae68ee0c72"
+  },
+  {
+    "id": "wp-5760-laporan-keuangan",
+    "url": "https://www.polinema.ac.id/akuntabilitas/laporan-keuangan/",
+    "file": "raw/www.polinema.ac.id/akuntabilitas/laporan-keuangan/index.html",
+    "httpStatus": 200,
+    "bytes": 58961,
+    "sha256": "78ac5338b6401ef9395cf98895beed7c260ed5138a4701d505b2cc43b1b761a1"
+  },
+  {
+    "id": "wp-604-calon-mahasiswa",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/",
+    "file": "raw/www.polinema.ac.id/akademik/calon-mahasiswa/index.html",
+    "httpStatus": 200,
+    "bytes": 54566,
+    "sha256": "6f339974ff584b86186d28101e4d280cf9a747930fa9a693ae542ce53578d157"
+  },
+  {
+    "id": "wp-606-penerimaan-mahasiswa-baru",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+    "file": "raw/www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/index.html",
+    "httpStatus": 200,
+    "bytes": 53896,
+    "sha256": "1187a96d6a11e23c841f69d1585f0aecf5742561693005d425dcc2565c814b68"
+  },
+  {
+    "id": "wp-611-penerimaan-mahasiswa-internasional",
+    "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-internasional/",
+    "file": "raw/www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-internasional/index.html",
+    "httpStatus": 200,
+    "bytes": 53823,
+    "sha256": "4a45d08fe6403ccf3362f5f27a7777cdf8155c218c80ddc461af75c3d8cbb0b3"
+  },
+  {
+    "id": "wp-614-kehidupan-mahasiswa",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/kehidupan-mahasiswa/",
+    "file": "raw/www.polinema.ac.id/kehidupan-kampus/kehidupan-mahasiswa/index.html",
+    "httpStatus": 200,
+    "bytes": 55697,
+    "sha256": "442ecca1bbc5e7d4b0f9d12c885a231c85bd96c51056e0884eadd52c378bec27"
+  },
+  {
+    "id": "wp-618-fasilitas",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
+    "file": "raw/www.polinema.ac.id/kehidupan-kampus/fasilitas/index.html",
+    "httpStatus": 200,
+    "bytes": 59495,
+    "sha256": "43df04aaebf49f1f35f48009f5c2aa21d3c256a710306106125783e336f39704"
+  },
+  {
+    "id": "wp-621-unit-kegiatan-mahasiswa",
+    "url": "https://www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/",
+    "file": "raw/www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/index.html",
+    "httpStatus": 200,
+    "bytes": 55531,
+    "sha256": "1746f0a730d58f86d58a48a8f0c80da6b60b8b79c1262c507a7f66f0a623a418"
+  },
+  {
+    "id": "wp-646-layanan-kerjasama",
+    "url": "https://www.polinema.ac.id/kerjasama/layanan-kerjasama/",
+    "file": "raw/www.polinema.ac.id/kerjasama/layanan-kerjasama/index.html",
+    "httpStatus": 200,
+    "bytes": 55844,
+    "sha256": "0a186dd43e7f6998be044ec5c3901bd1a841c6ff6e293cca5114a9b140c963a1"
+  },
+  {
+    "id": "wp-656-kantor-urusan-internasional",
+    "url": "https://www.polinema.ac.id/kerjasama/kantor-urusan-internasional/",
+    "file": "raw/www.polinema.ac.id/kerjasama/kantor-urusan-internasional/index.html",
+    "httpStatus": 200,
+    "bytes": 55753,
+    "sha256": "8fd31898cb91a4653299c93c185cf11d87ce669561236692c2d48e03cc1ca5b2"
+  },
+  {
+    "id": "wp-661-kantor-jaminan-mutu",
+    "url": "https://www.polinema.ac.id/layanan/kantor-jaminan-mutu/",
+    "file": "raw/www.polinema.ac.id/layanan/kantor-jaminan-mutu/index.html",
+    "httpStatus": 200,
+    "bytes": 55491,
+    "sha256": "e07fae8ca1d7a24c5ebbab050dfe8dc20884438236a3700c4ab3590a96f898eb"
+  },
+  {
+    "id": "wp-664-etu",
+    "url": "https://www.polinema.ac.id/layanan/etu/",
+    "file": "raw/www.polinema.ac.id/layanan/etu/index.html",
+    "httpStatus": 200,
+    "bytes": 56304,
+    "sha256": "1f6b6a9f8d2e19437e79e7dfe51307831bfc8bda49a6a0fe282138f24ddcd529"
+  },
+  {
+    "id": "wp-668-p3ai",
+    "url": "https://www.polinema.ac.id/layanan/p3ai/",
+    "file": "raw/www.polinema.ac.id/layanan/p3ai/index.html",
+    "httpStatus": 200,
+    "bytes": 55809,
+    "sha256": "74798e70e8bf69f69b6d80cf7fae7fda3b361b45bb257b0a7a0155a25199436e"
+  },
+  {
+    "id": "wp-671-puskom",
+    "url": "https://www.polinema.ac.id/layanan/puskom/",
+    "file": "raw/www.polinema.ac.id/layanan/puskom/index.html",
+    "httpStatus": 200,
+    "bytes": 58068,
+    "sha256": "85f8b0d742d1731896bc8dcab62a041b4271bf7ab14011c894a3539644dcddda"
+  },
+  {
+    "id": "wp-674-bauk",
+    "url": "https://www.polinema.ac.id/layanan/bauk/",
+    "file": "raw/www.polinema.ac.id/layanan/bauk/index.html",
+    "httpStatus": 200,
+    "bytes": 66628,
+    "sha256": "4d978ef994efe1ef483cf452e9526afbf6decc5dcd767bf8a60b6952372c4ead"
+  },
+  {
+    "id": "wp-686-bak",
+    "url": "https://www.polinema.ac.id/layanan/bak/",
+    "file": "raw/www.polinema.ac.id/layanan/bak/index.html",
+    "httpStatus": 200,
+    "bytes": 61005,
+    "sha256": "bdc6dba224021bb02a39ff2712c7b90d9d3dcf78906608fc209deda9865a6273"
+  },
+  {
+    "id": "wp-692-spi",
+    "url": "https://www.polinema.ac.id/layanan/spi/",
+    "file": "raw/www.polinema.ac.id/layanan/spi/index.html",
+    "httpStatus": 200,
+    "bytes": 55852,
+    "sha256": "615f2ff150127e00e61001eb6cbf2d508e5686dfc76d6777932d4362bbccd223"
+  },
+  {
+    "id": "wp-695-unit-pelaksana-teknis",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/index.html",
+    "httpStatus": 200,
+    "bytes": 54622,
+    "sha256": "36f24f5da32e6a4aeb5239e0a8ff68a89e876da5e48a37d3784c2dd76ae66102"
+  },
+  {
+    "id": "wp-698-upt-p2m",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-p2m/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-p2m/index.html",
+    "httpStatus": 200,
+    "bytes": 55441,
+    "sha256": "e1d667fb1a93608063bef04abb7d80e32ea8c676ece648442d29812614eeec6d"
+  },
+  {
+    "id": "wp-782-jpc",
+    "url": "https://www.polinema.ac.id/kerjasama/jpc/",
+    "file": "raw/www.polinema.ac.id/kerjasama/jpc/index.html",
+    "httpStatus": 200,
+    "bytes": 54269,
+    "sha256": "16384f63d17e00eb88681db37e0888e6442818d3a0227563804cd3c0d4a63bb9"
+  },
+  {
+    "id": "wp-785-penelitian-sub",
+    "url": "https://www.polinema.ac.id/penelitian/penelitian-sub/",
+    "file": "raw/www.polinema.ac.id/penelitian/penelitian-sub/index.html",
+    "httpStatus": 200,
+    "bytes": 52699,
+    "sha256": "eccef00815351cf7d82bfc60567e59db37cb10e49482558008a20d2e9a9c7a71"
+  },
+  {
+    "id": "wp-798-swadana-dipa",
+    "url": "https://www.polinema.ac.id/penelitian/penelitian-sub/swadana-dipa/",
+    "file": "raw/www.polinema.ac.id/penelitian/penelitian-sub/swadana-dipa/index.html",
+    "httpStatus": 200,
+    "bytes": 53842,
+    "sha256": "98ea8a8816d7ea4a4ce3feb64b413960b962f8f1e3b966f42ac4791e4568c838"
+  },
+  {
+    "id": "wp-799-hibah",
+    "url": "https://www.polinema.ac.id/penelitian/penelitian-sub/hibah/",
+    "file": "raw/www.polinema.ac.id/penelitian/penelitian-sub/hibah/index.html",
+    "httpStatus": 200,
+    "bytes": 53155,
+    "sha256": "d6b9e1be11d58983164ddde20f7a863b43b38228f446be5bab0cbeb65a3b96e0"
+  },
+  {
+    "id": "wp-8-profil",
+    "url": "https://www.polinema.ac.id/profil/",
+    "file": "raw/www.polinema.ac.id/profil/index.html",
+    "httpStatus": 200,
+    "bytes": 53199,
+    "sha256": "3c16153fcc49ad72d5c04ec72047da6293ea0d237e71e2b387b27a5a51068b6f"
+  },
+  {
+    "id": "wp-800-pengabdian-masyarakat",
+    "url": "https://www.polinema.ac.id/penelitian/pengabdian-masyarakat/",
+    "file": "raw/www.polinema.ac.id/penelitian/pengabdian-masyarakat/index.html",
+    "httpStatus": 200,
+    "bytes": 55329,
+    "sha256": "d760493947fb1cd454154af593c4221818abba3bbce78931b162c14559293124"
+  },
+  {
+    "id": "wp-8216-pengelola-usaha",
+    "url": "https://www.polinema.ac.id/layanan/pengelola-usaha/",
+    "file": "raw/www.polinema.ac.id/layanan/pengelola-usaha/index.html",
+    "httpStatus": 200,
+    "bytes": 106429,
+    "sha256": "074aa3974751c3c588117321272db984d7314927157997035adac8a0913cdc00"
+  },
+  {
+    "id": "wp-855-publikasi",
+    "url": "https://www.polinema.ac.id/penelitian/publikasi/",
+    "file": "raw/www.polinema.ac.id/penelitian/publikasi/index.html",
+    "httpStatus": 200,
+    "bytes": 52594,
+    "sha256": "107e026d90841991a865d157c1b46547730e6a5da5e51eeae868837b01f1935a"
+  },
+  {
+    "id": "wp-8576-pelayanan-publik",
+    "url": "https://www.polinema.ac.id/profil/pelayanan-publik/",
+    "file": "raw/www.polinema.ac.id/profil/pelayanan-publik/index.html",
+    "httpStatus": 200,
+    "bytes": 55364,
+    "sha256": "7e4a59ca91dbb3366d57ae7722d033417f8cdd5a4e36eb0487d27873ee3888b8"
+  },
+  {
+    "id": "wp-8579-reformasi-birokrasi",
+    "url": "https://www.polinema.ac.id/profil/reformasi-birokrasi/",
+    "file": "raw/www.polinema.ac.id/profil/reformasi-birokrasi/index.html",
+    "httpStatus": 200,
+    "bytes": 56044,
+    "sha256": "f54577eeee2104bd0ea843ee8f5731f9a6faba7abe7fba738583290b4f366372"
+  },
+  {
+    "id": "wp-859-sentia",
+    "url": "https://www.polinema.ac.id/penelitian/publikasi/sentia/",
+    "file": "raw/www.polinema.ac.id/penelitian/publikasi/sentia/index.html",
+    "httpStatus": 200,
+    "bytes": 53542,
+    "sha256": "de4afb8eb82c44470d147e257802df613bfa2efa3a975bef39c9d0295b682336"
+  },
+  {
+    "id": "wp-866-pkm",
+    "url": "https://www.polinema.ac.id/penelitian/penelitian-mahasiswa/pkm/",
+    "file": "raw/www.polinema.ac.id/penelitian/penelitian-mahasiswa/pkm/index.html",
+    "httpStatus": 200,
+    "bytes": 52372,
+    "sha256": "5ffe583e16e2d15ed8d16454bd1a0fe0adba3e26b3bf6fce0841e9e0031c7f30"
+  },
+  {
+    "id": "wp-867-jurnal",
+    "url": "https://www.polinema.ac.id/penelitian/penelitian-mahasiswa/jurnal/",
+    "file": "raw/www.polinema.ac.id/penelitian/penelitian-mahasiswa/jurnal/index.html",
+    "httpStatus": 200,
+    "bytes": 52402,
+    "sha256": "2d9c326386adb8f92d497bd71be874131cb80698e7f71bd1d7f174de419fd9da"
+  },
+  {
+    "id": "wp-880-upt-percetakan",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-percetakan/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-percetakan/index.html",
+    "httpStatus": 200,
+    "bytes": 52853,
+    "sha256": "63b5c402fa5e17ee2e2623392f415b9a36ca42f4e38a1843642381c040264d66"
+  },
+  {
+    "id": "wp-882-upt-perpustakaan",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-perpustakaan/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-perpustakaan/index.html",
+    "httpStatus": 200,
+    "bytes": 55461,
+    "sha256": "27f4c0024b3288e17f5d2f55328a9f5ffe83bbbc910c1dcf50d0783691311c75"
+  },
+  {
+    "id": "wp-883-upt-mku",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-mku/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-mku/index.html",
+    "httpStatus": 200,
+    "bytes": 54138,
+    "sha256": "0d44e7953b98655b9744d67afa5e4d984532b1f40be1d28f3f69e3f66948e8fd"
+  },
+  {
+    "id": "wp-884-upt-bahasa",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-bahasa/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-bahasa/index.html",
+    "httpStatus": 200,
+    "bytes": 53019,
+    "sha256": "d01224697625c14d6afc0692d9262e5c4ab3ce3fb3a81a8b4f3132dc6d927165"
+  },
+  {
+    "id": "wp-887-upt-pp",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-pp/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-pp/index.html",
+    "httpStatus": 200,
+    "bytes": 52817,
+    "sha256": "f3899d918c26c63a0b3ed58d420fac50cec2dd38d055866fe39171fe342093d6"
+  },
+  {
+    "id": "wp-888-upt-humas",
+    "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-humas/",
+    "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-humas/index.html",
+    "httpStatus": 200,
+    "bytes": 53694,
+    "sha256": "873be5c966ca243be45628ba928f0da911ee9ee373fb1e07ae614cb640951fcc"
+  },
+  {
+    "id": "wp-8930-teknologi-pertambangan",
+    "url": "https://www.polinema.ac.id/teknologi-pertambangan/",
+    "file": "raw/www.polinema.ac.id/teknologi-pertambangan/index.html",
+    "httpStatus": 200,
+    "bytes": 53206,
+    "sha256": "4b346c42db659c363720f8bae761013b8de7b0e91f96a9645825e09b57dd5fcb"
+  },
+  {
+    "id": "wp-9-jurusan",
+    "url": "https://www.polinema.ac.id/jurusan/",
+    "file": "raw/www.polinema.ac.id/jurusan/index.html",
+    "httpStatus": 200,
+    "bytes": 57970,
+    "sha256": "dc35ae77dd53bbcedc89775aa9d318eb48f84bbe90b95a736aadaecae64ec4be"
+  }
+]

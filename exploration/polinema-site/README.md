@@ -86,12 +86,13 @@ The site contains stale and time-sensitive material side by side. News,
 announcements, admission schedules, and current programs must not be treated
 like timeless institutional facts without a freshness policy.
 
-## Knowledge-collection pilot 2026-12-29
+## Knowledge-collection pipeline
 
 - Method: `method/knowledge-collection.md`
+- Central catalog: `source-catalog.json`
 - Capture script: `scripts/capture-polinema-snapshot.ts`
-- Snapshot: `snapshots/2026-12-29/`
-- Source plan: `snapshots/2026-12-29/plan.json`
+- Snapshot: timestamped directories under `snapshots/`
 - Candidates (pending review): `candidates/2026-12-29/`
 - Review packet: `candidates/2026-12-29/review.md`
 - Activity inventory: `analysis/activity-inventory.md`
+- Legacy snapshots: `snapshots/2026-11-01/`, `snapshots/2026-12-29/`

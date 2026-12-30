@@ -58,14 +58,15 @@ Shortcuts from the repository root:
 ./help        # show available commands
 ./run-api     # start the chatbot API (same as npm start)
 ./run-board   # start the training review board
-./run-capture --dry-run  # validate a Polinema snapshot plan
-./run-capture            # capture a Polinema snapshot
+./run-capture --dry-run  # validate catalog coverage without network access
+./run-capture            # capture all catalog sources into a new snapshot
 ```
 
-`./run-capture` defaults to today's date in Asia/Jakarta and the source plan at
-`exploration/polinema-site/snapshots/<date>/plan.json`. Pass `--date` and
-`--plan` to target a specific snapshot, and `--force` only when intentionally
-overwriting an existing manifest.
+`./run-capture` reads the central catalog at
+`exploration/polinema-site/source-catalog.json`, creates a timestamped snapshot
+directory, prints a ready-to-paste agent prompt, and never writes to
+`knowledge/`. Use `npm run verify:provenance` and `npm run knowledge:manifest`
+after approved knowledge updates.
 
 Manual setup and details:
 

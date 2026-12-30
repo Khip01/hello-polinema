@@ -20,6 +20,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-800-pengabdian-masyarakat",
+      "url": "https://www.polinema.ac.id/penelitian/pengabdian-masyarakat/",
+      "finalUrl": "https://www.polinema.ac.id/penelitian/pengabdian-masyarakat/",
+      "file": "raw/www.polinema.ac.id/penelitian/pengabdian-masyarakat/index.html",
+      "sha256": "d760493947fb1cd454154af593c4221818abba3bbce78931b162c14559293124",
+      "capturedAt": "2026-12-30T15:07:55.303+07:00"
+    }
+  ]
 }

@@ -19,9 +19,20 @@
   ],
   "content": "Unit Pelaksana Teknis Mata Kuliah Umum (UPT MKU) Polinema dibentuk pada tahun 1997 untuk membekali mahasiswa dengan pendidikan karakter. UPT MKU membawahi dosen yang mengampu mata kuliah Agama Islam, Pancasila, dan Kewarganegaraan, dengan kantor di Gedung AF lantai 1. Pelayanan bagi mahasiswa mencakup bimbingan dan konseling serta kuliah tamu tentang pengembangan pribadi dan pendidikan karakter. Layanan bimbingan konseling dikenal sebagai Students Crisis Center untuk mahasiswa yang ingin berkonsultasi tentang pengembangan pribadi atau permasalahan yang dihadapi. Bagi dosen, UPT MKU menyelenggarakan diskusi periodik bulanan, studi banding, workshop, dan seminar. Halaman unit tidak mencantumkan jam layanan, nomor kontak, alamat email, atau prosedur membuat janji konseling. Pengguna perlu menghubungi unit melalui kanal resmi Polinema untuk informasi layanan terbaru. Tidak memuat jadwal layanan, kontak konseling, atau prosedur membuat janji.",
   "source": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-mku/",
-  "retrievedAt": "2026-12-29",
-  "lastReviewed": "2026-12-29",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-883-upt-mku",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-mku/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-mku/",
+      "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-mku/index.html",
+      "sha256": "0d44e7953b98655b9744d67afa5e4d984532b1f40be1d28f3f69e3f66948e8fd",
+      "capturedAt": "2026-12-30T15:07:37.025+07:00"
+    }
+  ]
 }

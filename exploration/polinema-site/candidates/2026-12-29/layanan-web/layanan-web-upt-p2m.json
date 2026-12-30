@@ -18,9 +18,20 @@
   ],
   "content": "Unit Pelaksana Teknis Penelitian dan Pengabdian Masyarakat (UPT P2M) Polinema mengemban tugas dharma kedua dan ketiga Tri Dharma Perguruan Tinggi. Tugasnya antara lain meningkatkan keberhasilan dosen atau peneliti memperoleh dana penelitian dan pengabdian dari DIKTI serta lembaga lain, menjalin kerja sama riset dengan industri, menginventarisasi potensi paten dan membentuk sentra paten, meningkatkan kemampuan reviewer, menyelenggarakan seminar dan workshop penelitian, serta meningkatkan publikasi ilmiah. Tujuannya mencakup penelitian terapan yang bermutu, pengabdian masyarakat yang bermanfaat, inovasi dan kreativitas, serta penerapan hasil riset. Kantor UPT P2M berada di Gedung AA, Jl. Soekarno Hatta No. 9 Malang, telepon 0341-404 424 pswt. 1019 dengan situs http://p2m.polinema.ac.id. Halaman ini tidak memuat jadwal hibah, formulir usulan, atau kontak email terbaru. Pengguna perlu membuka situs P2M atau menghubungi unit untuk informasi kegiatan aktif. Tidak memuat jadwal hibah, formulir usulan, atau kontak email terbaru.",
   "source": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-p2m/",
-  "retrievedAt": "2026-12-29",
-  "lastReviewed": "2026-12-29",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
   "reviewInterval": "semesterly",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-698-upt-p2m",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-p2m/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-p2m/",
+      "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-p2m/index.html",
+      "sha256": "e1d667fb1a93608063bef04abb7d80e32ea8c676ece648442d29812614eeec6d",
+      "capturedAt": "2026-12-30T15:07:38.438+07:00"
+    }
+  ]
 }

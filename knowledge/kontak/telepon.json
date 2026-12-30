@@ -19,6 +19,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-686-bak",
+      "url": "https://www.polinema.ac.id/layanan/bak/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/bak/",
+      "file": "raw/www.polinema.ac.id/layanan/bak/index.html",
+      "sha256": "bdc6dba224021bb02a39ff2712c7b90d9d3dcf78906608fc209deda9865a6273",
+      "capturedAt": "2026-12-30T15:07:19.989+07:00"
+    }
+  ]
 }

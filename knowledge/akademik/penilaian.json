@@ -19,10 +19,21 @@
     "tidak lulus"
   ],
   "content": "Dosen pengampu wajib memberikan umpan balik nilai kepada mahasiswa atas evaluasi hasil belajar, dan harus mengunggah hasil Evaluasi Tengah Semester melalui Siakad paling lambat 1 minggu setelah pelaksanaan UTS pada minggu ke-8, serta hasil Evaluasi Akhir Semester paling lambat 2 minggu setelah pelaksanaan UAS sesuai kalender akademik. Penyelenggaraan UAS dilaksanakan secara terjadwal pada tempat dan waktu yang diatur jurusan atau program studi sesuai kalender akademik, sedangkan UTS tidak dilaksanakan secara terjadwal. Dosen wajib melaksanakan remedial untuk memberikan kesempatan mahasiswa memperbaiki nilai yang berpotensi menyebabkan Tidak Lulus atau Lulus Percobaan. Rapat yudisium dilakukan tiga kali, yaitu Rapat Yudisium Tengah Semester, Rapat Yudisium Akhir Semester, dan Rapat Yudisium Akhir Studi yang dilaksanakan setelah penentuan kelulusan ujian tugas akhir. Sebelum Yudisium Akhir Semester, setiap program studi wajib melaksanakan rapat pra-yudisium. Mahasiswa dinyatakan Lulus Percobaan dengan masa percobaan setengah semester apabila mendapat Surat Peringatan III, memiliki lebih dari 3 mata kuliah bernilai D, atau ketidakhadiran karena alpa, izin, dan sakit mencapai 76 jam atau lebih dalam satu semester.",
-  "source": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+  "source": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
   "reviewInterval": "semesterly",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-11054-peraturan-akademik",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "finalUrl": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "file": "raw/www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/index.html",
+      "sha256": "3d2f89d299f79d7700a957205427ad76e5829062cab59f0c5c596799d7c05428",
+      "capturedAt": "2026-12-30T15:06:20.102+07:00"
+    }
+  ]
 }

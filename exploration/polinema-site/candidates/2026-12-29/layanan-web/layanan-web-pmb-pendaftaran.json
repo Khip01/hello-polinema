@@ -19,9 +19,20 @@
   ],
   "content": "Aktivitas pendaftaran mahasiswa baru Politeknik Negeri Malang diarahkan melalui portal resmi SPMB di https://spmb.polinema.ac.id/. Halaman resmi Penerimaan Mahasiswa Baru di https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/ menyebut tiga jalur seleksi, yaitu SNBP, SNBT, dan Jalur Mandiri. Portal SPMB menyediakan menu pendaftaran, informasi umum jalur seleksi termasuk Kelas Internasional dan Joint Degree, pengumuman, hasil seleksi, mekanisme pembayaran melalui Bank Himbara (Mandiri, BNI, BRI, BTN) dengan teller, ATM, i-banking, OVO, atau Tokopedia, serta tautan registrasi dan daftar ulang. Calon mahasiswa perlu memeriksa jadwal, biaya, dan ketentuan terbaru di portal resmi karena informasi tersebut dapat berubah. Chatbot hanya mengarahkan ke portal dan tidak dapat mengirim formulir, melakukan pembayaran, atau mengecek hasil seleksi pribadi. Tidak memuat jadwal, biaya, atau kuota tahun berjalan.",
   "source": "https://spmb.polinema.ac.id/",
-  "retrievedAt": "2026-12-29",
-  "lastReviewed": "2026-12-29",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
   "reviewInterval": "annually",
   "freshness": "dynamic",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "spmb-home",
+      "url": "https://spmb.polinema.ac.id/",
+      "finalUrl": "https://spmb.polinema.ac.id/",
+      "file": "raw/spmb.polinema.ac.id/index.html",
+      "sha256": "59278007797fa8c952860d9867fa8b8a50de26697dfb48362fec19217a225e09",
+      "capturedAt": "2026-12-30T15:08:47.944+07:00"
+    }
+  ]
 }

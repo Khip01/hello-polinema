@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-30.2",
+  "updatedAt": "2026-12-30T15:05:41+00:00",
+  "policy": "Explicit public official Polinema sources. Read-only targeted capture. No login, private endpoints, form submission, or link following.",
+  "sources": [
+    {
+      "id": "wp-2-sample-page",
+      "url": "https://www.polinema.ac.id/",
+      "kind": "html",
+      "section": "beranda"
+    },
+    {
+      "id": "wp-10-akademik",
+      "url": "https://www.polinema.ac.id/akademik/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-604-calon-mahasiswa",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-1587-beasiswa",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/beasiswa/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-606-penerimaan-mahasiswa-baru",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-611-penerimaan-mahasiswa-internasional",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-internasional/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-10543-program-double-degree",
+      "url": "https://www.polinema.ac.id/akademik/calon-mahasiswa/program-double-degree/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-549-mahasiswa",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-1792-jadwal-perkuliahan",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/jadwal-perkuliahan/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-435-kalender-akademik",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/kalender-akademik/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-428-kelas-kerjasama",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/kelas-kerjasama/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-10614-magister-terapan",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/magister-terapan/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-12419-pedoman-mbkm",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-mbkm/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-11054-peraturan-akademik",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-425-program-diploma",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/program-diploma/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-422-program-sarjana",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/program-sarjana/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "wp-14764-akuntabilitas",
+      "url": "https://www.polinema.ac.id/akuntabilitas/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-5760-laporan-keuangan",
+      "url": "https://www.polinema.ac.id/akuntabilitas/laporan-keuangan/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-4626-laporan-kinerja",
+      "url": "https://www.polinema.ac.id/akuntabilitas/laporan-kinerja/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-4611-perjanjian-kinerja",
+      "url": "https://www.polinema.ac.id/akuntabilitas/perjanjian-kinerja/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-16606-rencana-induk-pengembangan",
+      "url": "https://www.polinema.ac.id/akuntabilitas/rencana-induk-pengembangan/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-16825-rencana-strategis-bisnis",
+      "url": "https://www.polinema.ac.id/akuntabilitas/rencana-strategis-bisnis/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-364-rencana-strategis",
+      "url": "https://www.polinema.ac.id/akuntabilitas/rencana-strategis/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-14759-sustainaibility",
+      "url": "https://www.polinema.ac.id/akuntabilitas/sustainaibility/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-5729-bahasa-inggris",
+      "url": "https://www.polinema.ac.id/bahasa-inggris/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-1438-berita",
+      "url": "https://www.polinema.ac.id/berita/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-169-dokumentasi",
+      "url": "https://www.polinema.ac.id/dokumentasi/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-221-forms",
+      "url": "https://www.polinema.ac.id/dokumentasi/forms/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-209-fullwidth",
+      "url": "https://www.polinema.ac.id/dokumentasi/fullwidth/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-234-gallery",
+      "url": "https://www.polinema.ac.id/dokumentasi/gallery/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-176-shortcodes",
+      "url": "https://www.polinema.ac.id/dokumentasi/shortcodes/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-204-sidebar-kiri",
+      "url": "https://www.polinema.ac.id/dokumentasi/sidebar-kiri/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-199-standar",
+      "url": "https://www.polinema.ac.id/dokumentasi/standar/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-170-tipografi",
+      "url": "https://www.polinema.ac.id/dokumentasi/tipografi/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-2900-e-learning",
+      "url": "https://www.polinema.ac.id/e-learning/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-9-jurusan",
+      "url": "https://www.polinema.ac.id/jurusan/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-376-administrasi-niaga",
+      "url": "https://www.polinema.ac.id/jurusan/administrasi-niaga/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-371-akuntansi",
+      "url": "https://www.polinema.ac.id/jurusan/akuntansi/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-285-jurusan-teknik-elektro",
+      "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-elektro/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-288-jurusan-teknik-kimia",
+      "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-kimia/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-287-jurusan-teknik-mesin",
+      "url": "https://www.polinema.ac.id/jurusan/jurusan-teknik-mesin/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-10214-psdku",
+      "url": "https://www.polinema.ac.id/jurusan/psdku/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-373-teknik-sipil",
+      "url": "https://www.polinema.ac.id/jurusan/teknik-sipil/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-3825-teknologi-informasi",
+      "url": "https://www.polinema.ac.id/jurusan/teknologi-informasi/",
+      "kind": "html",
+      "section": "jurusan"
+    },
+    {
+      "id": "wp-271-kehidupan-kampus",
+      "url": "https://www.polinema.ac.id/kehidupan-kampus/",
+      "kind": "html",
+      "section": "kehidupan-kampus"
+    },
+    {
+      "id": "wp-618-fasilitas",
+      "url": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
+      "kind": "html",
+      "section": "kehidupan-kampus"
+    },
+    {
+      "id": "wp-614-kehidupan-mahasiswa",
+      "url": "https://www.polinema.ac.id/kehidupan-kampus/kehidupan-mahasiswa/",
+      "kind": "html",
+      "section": "kehidupan-kampus"
+    },
+    {
+      "id": "wp-621-unit-kegiatan-mahasiswa",
+      "url": "https://www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/",
+      "kind": "html",
+      "section": "kehidupan-kampus"
+    },
+    {
+      "id": "wp-272-kerjasama",
+      "url": "https://www.polinema.ac.id/kerjasama/",
+      "kind": "html",
+      "section": "kerjasama"
+    },
+    {
+      "id": "wp-4183-dalam-negeri",
+      "url": "https://www.polinema.ac.id/kerjasama/dalam-negeri/",
+      "kind": "html",
+      "section": "kerjasama"
+    },
+    {
+      "id": "wp-782-jpc",
+      "url": "https://www.polinema.ac.id/kerjasama/jpc/",
+      "kind": "html",
+      "section": "kerjasama"
+    },
+    {
+      "id": "wp-656-kantor-urusan-internasional",
+      "url": "https://www.polinema.ac.id/kerjasama/kantor-urusan-internasional/",
+      "kind": "html",
+      "section": "kerjasama"
+    },
+    {
+      "id": "wp-646-layanan-kerjasama",
+      "url": "https://www.polinema.ac.id/kerjasama/layanan-kerjasama/",
+      "kind": "html",
+      "section": "kerjasama"
+    },
+    {
+      "id": "wp-5737-keuangan",
+      "url": "https://www.polinema.ac.id/keuangan/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-274-layanan",
+      "url": "https://www.polinema.ac.id/layanan/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-686-bak",
+      "url": "https://www.polinema.ac.id/layanan/bak/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-674-bauk",
+      "url": "https://www.polinema.ac.id/layanan/bauk/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-664-etu",
+      "url": "https://www.polinema.ac.id/layanan/etu/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-661-kantor-jaminan-mutu",
+      "url": "https://www.polinema.ac.id/layanan/kantor-jaminan-mutu/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-668-p3ai",
+      "url": "https://www.polinema.ac.id/layanan/p3ai/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-8216-pengelola-usaha",
+      "url": "https://www.polinema.ac.id/layanan/pengelola-usaha/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-15152-ppks-polinema",
+      "url": "https://www.polinema.ac.id/layanan/ppks-polinema/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-671-puskom",
+      "url": "https://www.polinema.ac.id/layanan/puskom/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-692-spi",
+      "url": "https://www.polinema.ac.id/layanan/spi/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-695-unit-pelaksana-teknis",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-884-upt-bahasa",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-bahasa/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-888-upt-humas",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-humas/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-883-upt-mku",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-mku/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-698-upt-p2m",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-p2m/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-880-upt-percetakan",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-percetakan/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-882-upt-perpustakaan",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-perpustakaan/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-887-upt-pp",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-pp/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "wp-2466-learning-management-system-lms",
+      "url": "https://www.polinema.ac.id/learning-management-system-lms/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-18530-pedoman-perencanaan",
+      "url": "https://www.polinema.ac.id/pedoman-perencanaan/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-11-penelitian",
+      "url": "https://www.polinema.ac.id/penelitian/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-867-jurnal",
+      "url": "https://www.polinema.ac.id/penelitian/penelitian-mahasiswa/jurnal/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-866-pkm",
+      "url": "https://www.polinema.ac.id/penelitian/penelitian-mahasiswa/pkm/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-785-penelitian-sub",
+      "url": "https://www.polinema.ac.id/penelitian/penelitian-sub/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-799-hibah",
+      "url": "https://www.polinema.ac.id/penelitian/penelitian-sub/hibah/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-798-swadana-dipa",
+      "url": "https://www.polinema.ac.id/penelitian/penelitian-sub/swadana-dipa/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-800-pengabdian-masyarakat",
+      "url": "https://www.polinema.ac.id/penelitian/pengabdian-masyarakat/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-855-publikasi",
+      "url": "https://www.polinema.ac.id/penelitian/publikasi/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-2191-eltek",
+      "url": "https://www.polinema.ac.id/penelitian/publikasi/eltek/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-859-sentia",
+      "url": "https://www.polinema.ac.id/penelitian/publikasi/sentia/",
+      "kind": "html",
+      "section": "penelitian"
+    },
+    {
+      "id": "wp-18837-pengumuman-spmb-2026",
+      "url": "https://www.polinema.ac.id/pengumuman-spmb-2026/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-16610-pengumuman-spmb",
+      "url": "https://www.polinema.ac.id/pengumuman-spmb/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-19325-perlindungan-data",
+      "url": "https://www.polinema.ac.id/perlindungan-data/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-8-profil",
+      "url": "https://www.polinema.ac.id/profil/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-1598-dokumen-resmi",
+      "url": "https://www.polinema.ac.id/profil/dokumen-resmi/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-1830-organisasi",
+      "url": "https://www.polinema.ac.id/profil/organisasi/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-8576-pelayanan-publik",
+      "url": "https://www.polinema.ac.id/profil/pelayanan-publik/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-8579-reformasi-birokrasi",
+      "url": "https://www.polinema.ac.id/profil/reformasi-birokrasi/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-159-sambutan-direktur",
+      "url": "https://www.polinema.ac.id/profil/sambutan-direktur/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-148-sejarah-singkat",
+      "url": "https://www.polinema.ac.id/profil/sejarah-singkat/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-1846-senat",
+      "url": "https://www.polinema.ac.id/profil/senat/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-355-sistem-pendidikan",
+      "url": "https://www.polinema.ac.id/profil/sistem-pendidikan/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-156-visi-misi",
+      "url": "https://www.polinema.ac.id/profil/visi-misi/",
+      "kind": "html",
+      "section": "profil"
+    },
+    {
+      "id": "wp-18715-rencana-kinerja",
+      "url": "https://www.polinema.ac.id/rencana-kinerja/",
+      "kind": "html",
+      "section": "akuntabilitas"
+    },
+    {
+      "id": "wp-5588-sistem-informasi",
+      "url": "https://www.polinema.ac.id/sistem-informasi/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5607-simfoni",
+      "url": "https://www.polinema.ac.id/sistem-informasi/simfoni/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5603-simkeu",
+      "url": "https://www.polinema.ac.id/sistem-informasi/simkeu/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5596-simp2m",
+      "url": "https://www.polinema.ac.id/sistem-informasi/simp2m/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5598-simpeg",
+      "url": "https://www.polinema.ac.id/sistem-informasi/simpeg/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5601-sinerja",
+      "url": "https://www.polinema.ac.id/sistem-informasi/sinerja/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5594-sistem-informasi-akademik",
+      "url": "https://www.polinema.ac.id/sistem-informasi/sistem-informasi-akademik/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5609-skkm",
+      "url": "https://www.polinema.ac.id/sistem-informasi/skkm/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5605-spmb",
+      "url": "https://www.polinema.ac.id/sistem-informasi/spmb/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5611-wsfeeder",
+      "url": "https://www.polinema.ac.id/sistem-informasi/wsfeeder/",
+      "kind": "html",
+      "section": "sistem-informasi"
+    },
+    {
+      "id": "wp-5744-teknik-kimia-industri-2",
+      "url": "https://www.polinema.ac.id/teknik-kimia-industri-2/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-5736-teknik-kimia-industri",
+      "url": "https://www.polinema.ac.id/teknik-kimia-industri/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-5728-teknik-konstruksi-jalan-jembatan-dan-bangunan",
+      "url": "https://www.polinema.ac.id/teknik-konstruksi-jalan-jembatan-dan-bangunan/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wp-8930-teknologi-pertambangan",
+      "url": "https://www.polinema.ac.id/teknologi-pertambangan/",
+      "kind": "html",
+      "section": "lainnya"
+    },
+    {
+      "id": "wordpress-pages-1",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=1&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "kind": "json",
+      "section": "index",
+      "note": "Public WordPress REST API page payload used to derive the page index."
+    },
+    {
+      "id": "wordpress-pages-2",
+      "url": "https://www.polinema.ac.id/wp-json/wp/v2/pages?per_page=100&page=2&_fields=id,date,modified,slug,link,title,content,excerpt,parent,status,template",
+      "kind": "json",
+      "section": "index",
+      "note": "Public WordPress REST API page payload used to derive the page index."
+    },
+    {
+      "id": "akademik-pedoman-akademik",
+      "url": "https://www.polinema.ac.id/akademik/mahasiswa/pedoman-akademik/",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "ppid-informasi-setiap-saat",
+      "url": "https://ppid.polinema.ac.id/informasi-setiap-saat/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "spmb-home",
+      "url": "https://spmb.polinema.ac.id/",
+      "kind": "html",
+      "section": "pendaftaran"
+    },
+    {
+      "id": "spmb-international-bachelor",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "kind": "html",
+      "section": "pendaftaran"
+    },
+    {
+      "id": "spmb-rpl-transfer",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/rpl_transfer_gel2",
+      "kind": "html",
+      "section": "pendaftaran"
+    },
+    {
+      "id": "ppid-home",
+      "url": "https://ppid.polinema.ac.id/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "library-home",
+      "url": "https://library.polinema.ac.id/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "upabahasa-home",
+      "url": "https://upabahasa.polinema.ac.id/",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "beasiswa-home",
+      "url": "https://beasiswa.polinema.ac.id/public/home",
+      "kind": "html",
+      "section": "akademik"
+    },
+    {
+      "id": "alumni-home",
+      "url": "https://alumni.polinema.ac.id/front/home",
+      "kind": "html",
+      "section": "layanan"
+    },
+    {
+      "id": "lmsslc-home",
+      "url": "https://lmsslc.polinema.ac.id/",
+      "kind": "html",
+      "section": "akademik"
+    }
+  ]
+}

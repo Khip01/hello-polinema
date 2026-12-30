@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <link rel="icon" href="https://upabahasa.polinema.ac.id/images/upa-bahasa-logo.png?v=1.2" type="image/png">
+    <link rel="shortcut icon" href="https://upabahasa.polinema.ac.id/images/upa-bahasa-logo.png?v=1.2" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://upabahasa.polinema.ac.id/images/upa-bahasa-logo.png?v=1.2">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="lKfdZpJB5fACk9OJgXAejY21AdUObDelboNqxATh">
+
+    <title>UPA Bahasa Polinema</title>
+    <meta name="description" content="Unit Penunjang Akademik (UPA) Bahasa Politeknik Negeri Malang menyediakan layanan tes TOEIC, kursus bahasa asing, penerjemahan dokumen, dan program BIPA." />
+    <meta property="og:title" content="UPA Bahasa Polinema" />
+    <meta property="og:description" content="Unit Penunjang Akademik (UPA) Bahasa Politeknik Negeri Malang menyediakan layanan tes TOEIC, kursus bahasa asing, penerjemahan dokumen, dan program BIPA." />
+    <meta property="og:locale" content="id_ID" />
+
+    <title>UPA Bahasa Polinema</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://upabahasa.polinema.ac.id/assets/website/css/main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="stylesheet" href="https://upabahasa.polinema.ac.id/assets/website/css/home.css" />
+    <link rel="stylesheet" href="https://upabahasa.polinema.ac.id/assets/website/css/home3.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons/css/flag-icons.min.css">
+
+    <style>
+        /* COMBINED TOEIC & PEPA SECTION */
+        .toeic-combined {
+            background: white;
+        }
+
+        .toeic-combined-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        /* Base Card */
+        .toeic-card {
+            border-radius: 20px;
+            padding: 40px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ICON */
+        .toeic-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        /* HISTORY STYLE (BLUE) */
+        .toeic-history-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+            border: 1px solid rgba(45, 91, 255, 0.12);
+        }
+
+        .toeic-history-card .toeic-icon {
+            background: rgba(45, 91, 255, 0.1);
+            color: #2563eb;
+        }
+
+        .toeic-history-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .toeic-history-card p {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        /* WARNING STYLE (ORANGE) */
+        .toeic-warning-card {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            border: 1px solid rgba(255, 107, 53, 0.15);
+        }
+
+        .toeic-warning-card .toeic-icon {
+            background: rgba(249, 115, 22, 0.15);
+            color: #f97316;
+        }
+
+        .toeic-warning-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #7c2d12;
+            margin-bottom: 10px;
+        }
+
+        .toeic-warning-card p {
+            font-size: 14px;
+            color: #7c2d12;
+            margin-bottom: 24px;
+        }
+
+        /* CARD PEpa / PEPA SPECIAL (GOLD/YELLOW PREMIUM - CENTERED) */
+        .pect-special-card {
+            grid-column: span 2;
+            max-width: 680px;
+            margin: 10px auto 0 auto;
+            width: 100%;
+            background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+            border: 2px solid #facc15;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pect-special-card .toeic-icon {
+            background: rgba(234, 179, 8, 0.2);
+            color: #ca8a04;
+        }
+
+        .pect-special-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #713f12;
+            margin-bottom: 10px;
+        }
+
+        .pect-special-card p {
+            font-size: 14px;
+            color: #854d0e;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .badge-pect-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ca8a04;
+            color: #ffffff;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            box-shadow: 0 0 10px rgba(202, 138, 4, 0.4);
+        }
+
+        /* BUTTONS */
+        .btn-history {
+            padding: 12px 26px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-warning {
+            padding: 12px 26px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pect {
+            padding: 13px 30px;
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+            color: #ffffff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(202, 138, 4, 0.3);
+        }
+
+        .btn-history:hover,
+        .btn-warning:hover,
+        .btn-pect:hover {
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ANNOUNCEMENT STYLES */
+        .announcement-wrapper {
+            margin-top: -40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .announcement-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px 28px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+            border-left: 6px solid #ff6b35;
+        }
+
+        .announcement-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .announcement-icon {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff4ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6b35;
+            font-size: 24px;
+        }
+
+        .announcement-content h4 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .announcement-content p {
+            margin: 8px 0 0;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .btn-announcement {
+            white-space: nowrap;
+            padding: 12px 24px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-announcement:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .announcement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff4ef;
+            color: #ff6b35;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .announcement-content small {
+            display: block;
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .toeic-combined-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .pect-special-card {
+                grid-column: span 1;
+            }
+
+            .announcement-wrapper {
+                margin-top: 20px;
+            }
+
+            .announcement-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-announcement,
+            .btn-history,
+            .btn-warning,
+            .btn-pect {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <style>
+        @media (max-width: 768px) {
+            .navbar {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            /* Menambahkan jarak khusus pada logo pertama di dalam navbar */
+            .navbar > a.logo:first-child {
+                padding-left: 10px !important; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+    <a href="https://upabahasa.polinema.ac.id" class="logo">
+        <div class="logo-icon">
+            <img src="https://upabahasa.polinema.ac.id/images/upa-bahasa.png" height="50" alt="Logo UPA">
+        </div>
+    </a>
+
+    <div class="nav-menu" id="navMenu"
+        style="margin-left: auto !important; margin-right: auto !important; justify-content: center !important; gap: 20px;">
+        
+        
+        <a href="https://upabahasa.polinema.ac.id"
+            class="nav-link active">
+            Beranda
+        </a>
+
+        
+        <div class="nav-item">
+            <a href="javascript:void(0)" class="nav-link  has-dropdown">
+                TOEIC
+            </a>
+            <div class="nav-dropdown">
+                <a href="https://upabahasa.polinema.ac.id/toeiclooker#sop-section" class="dropdown-item">SOP</a>
+                <a href="https://upabahasa.polinema.ac.id/toeiclooker#cek-skor" class="dropdown-item">Cek Skor TOEIC</a>
+                <a href="https://upabahasa.polinema.ac.id/toeiclooker#laporan-toeic" class="dropdown-item">Laporan TOEIC</a>
+            </div>
+        </div>
+
+        
+        <div class="nav-item">
+            <a href="javascript:void(0)"
+                class="nav-link  has-dropdown">
+                Informasi
+            </a>
+            <div class="nav-dropdown">
+                <a href="https://upabahasa.polinema.ac.id/berita" class="dropdown-item">Berita</a>
+                <a href="https://upabahasa.polinema.ac.id/pengumuman" class="dropdown-item">Pengumuman</a>
+                <a href="https://upabahasa.polinema.ac.id/faq" class="dropdown-item">FAQ</a>
+            </div>
+        </div>
+
+        
+        <div class="nav-item">
+            <a href="javascript:void(0)"
+                class="nav-link  has-dropdown">
+                Layanan
+            </a>
+            <div class="nav-dropdown">
+                <a href="https://upabahasa.polinema.ac.id/terjemahan" class="dropdown-item">
+                    Terjemahan
+                </a>
+
+                <a href="https://upabahasa.polinema.ac.id/courses" class="dropdown-item">
+                    Kursus Bahasa
+                </a>
+
+                <a href="https://upabahasa.polinema.ac.id/pepa-score" class="dropdown-item">
+                    Cek Skor PEPA
+                </a>
+                <a href="https://upabahasa.polinema.ac.id/pect-events-list" class="dropdown-item">
+                    Tes PEPA
+                </a>
+            </div>
+        </div>
+
+        
+        <div class="nav-item">
+            <a href="javascript:void(0)" class="nav-link  has-dropdown">
+                Latihan
+            </a>
+            <div class="nav-dropdown">
+                <a href="https://upabahasa.polinema.ac.id/simulasi-ujian" class="dropdown-item">TOEIC / TOEFL</a>
+                <a href="https://upabahasa.polinema.ac.id/bipa" class="dropdown-item">Latihan Soal BIPA</a>
+            </div>
+        </div>
+
+        
+        <a href="/bipa-landing/" class="nav-link" style="color: #EB760D; font-weight: 700; text-decoration: none;">
+            BIPA
+        </a>
+
+        
+        <a href="/compro/id/" class="nav-link" style="color: #2B1D6D; font-weight: 700; text-decoration: none;">
+            Tentang Kami
+        </a>
+
+        
+        <div class="nav-item">
+            <div class="language-selector">
+                <img src="https://upabahasa.polinema.ac.id/images/logo-id.jfif"
+                    alt="Bahasa Indonesia" class="language-flag">
+
+                <span class="language-text">
+                    ID
+                </span>
+            </div>
+
+            <div class="nav-dropdown">
+                                    <span class="dropdown-item disabled">Indonesia</span>
+                
+                                    <a href="https://upabahasa.polinema.ac.id/change-language/en" class="dropdown-item">English</a>
+                            </div>
+        </div>
+    </div>
+
+    <button class="mobile-toggle" id="mobileToggle" type="button">☰</button>
+
+    <a class="logo">
+        <div class="logo-icon">
+            <img src="https://upabahasa.polinema.ac.id/images/logo-polinema.png" height="65" alt="Logo Polinema">
+        </div>
+    </a>
+</nav>    </header>
+
+    <!-- Hero Section -->
+        
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Unit Penunjang
+                    <span class="highlight">Akademik </span>Bahasa Polinema
+                </h1>
+                <p>
+                    UPA Bahasa merupakan salah satu unit kerja penunjang akademik di Politeknik Negeri Malang yang dibentuk untuk mendukung visi, misi dan tujuan Politeknik Negeri Malang terutama dalam kaitannya dengan kompetensi Bahasa.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('announcement')">
+                        Mulai Sekarang
+                    </button>
+
+                    <button class="btn-secondary" onclick="scrollToSection('programs')">
+                        Lihat Program
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-main">
+                                            <img src="https://upabahasa.polinema.ac.id/storage/profile/bg4pMc5uScsGhZEpEntM90CIOq2R3wIvqN6Ka5Ft.webp" alt="Profile Image">
+                                    </div>
+                <div class="floating-card floating-card-1">
+                    <div class="floating-card-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h4>TOEIC & PEPA</h4>
+                    <p>Tes Resmi &amp; Terstandar</p>
+                </div>
+
+                <div class="floating-card floating-card-2">
+                    <div class="floating-card-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <h4>UPA Bahasa</h4>
+                    <p>Layanan Bahasa Terpadu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANNOUNCEMENT SECTION -->
+            <section class="announcement-wrapper" id="announcement">
+            <div class="container">
+                <div class="announcement-card">
+                    <div class="announcement-left">
+                        <div class="announcement-icon">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <div class="announcement-content">
+                            <span class="announcement-badge">
+                                <i class="fa-solid fa-circle-info"></i>
+                                Pengumuman
+                            </span>
+                            <h4>
+                                OPEN RECRUITMENT PENGAJAR KURSUS BAHASA MANDARIN
+                            </h4>
+                            <p>
+                                📢 OPEN RECRUITMENT PENGAJAR KURSUS BAHASA MANDARINUPA Bahasa Politeknik Negeri Malang membuka kesempatan bagi Anda yang memiliki kompetensi dan semangat dalam dunia pend...
+                            </p>
+                            <small>
+                                <i class="fa-regular fa-calendar"></i>
+                                22 Desember 2026
+                            </small>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="https://upabahasa.polinema.ac.id/berita/open-recruitment-pengajar-kursus-bahasa-mandarin"
+                            class="btn-announcement">
+                            Baca Selengkapnya
+                        </a>
+
+                        <a href="https://upabahasa.polinema.ac.id/pengumuman" class="btn-history">
+                            Semua Pengumuman
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+    <!-- TOEIC TEST SCHEDULE SECTION -->
+    <section class="section toeic-announcement" id="toeic">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">
+                    Pengumuman Terkini
+                </span>
+
+                <h2 class="section-title">
+                    Tes Bahasa Inggris TOEIC
+                </h2>
+
+                <p class="section-description">
+                    Berikut jadwal pelaksanaan Tes TOEIC terbaru. Silakan lakukan pendaftaran sesuai batch yang tersedia.
+                </p>
+            </div>
+
+            <div class="toeic-table-wrapper" style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;">
+                <table class="toeic-table">
+                    <thead>
+                        <tr>
+                            <th>Batch</th>
+                            <th>Tanggal Pendaftaran</th>
+                            <th>Pelaksanaan Tes</th>
+                            <th>Kuota</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                    <tr>
+                                <td colspan="6" style="text-align: center; padding: 24px; color: #64748b;">
+                                    Belum ada jadwal tes TOEIC aktif saat ini.
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMBINED TOEIC & PEPA SECTION -->
+    <section class="section toeic-combined" id="toeic-combined">
+        <div class="container">
+            <div class="toeic-combined-wrapper">
+
+                <!-- CARD 1: CEK SKOR TOEIC -->
+                <div class="toeic-card toeic-history-card">
+                    <div class="toeic-icon">
+                        <span><i class="fa-solid fa-clock-rotate-left"></i></span>
+                    </div>
+                    <h3>
+                        Ingin Cek Riwayat &amp; Skor TOEIC Anda?
+                    </h3>
+                    <p>
+                        Lihat riwayat pendaftaran TOEIC dan hasil skor Anda dengan mudah. Cukup masukkan NIM / NIK Anda pada halaman berikut untuk melihat data lengkap.
+                    </p>
+                    <a href="https://upabahasa.polinema.ac.id/toeiclooker#cek-skor" class="btn-history">
+                        Cek Riwayat TOEIC
+                    </a>
+                </div>
+
+                <!-- CARD 2: TOEIC MANDIRI -->
+                <div class="toeic-card toeic-warning-card">
+                    <div class="toeic-icon">
+                        <span><i class="fa-solid fa-triangle-exclamation"></i></span>
+                    </div>
+                    <h3>
+                        Skor TOEIC Belum Memenuhi Kriteria?
+                    </h3>
+                    <p>
+                        Mahasiswa dengan skor TOEIC di bawah <strong>450 untuk D-III</strong> dan <strong>500 untuk D-IV</strong> diwajibkan mengikuti program TOEIC mandiri untuk memenuhi persyaratan kelulusan.
+                    </p>
+                    <a href="https://smartcart.id/product/toeic-listening-reading-polinema" target="_blank" class="btn-warning">
+                        Daftar TOEIC Mandiri
+                    </a>
+                </div>
+
+                <!-- CARD 3: SPECIAL PECT / PEPA (CENTERED & PREMUM GOLD) -->
+                <div class="toeic-card pect-special-card">
+                    <span class="badge-pect-glow">
+                        <i class="fa-solid fa-star"></i> PEPA
+                    </span>
+                    <div class="toeic-icon">
+                        <span><i class="fa-solid fa-award"></i></span>
+                    </div>
+                    <h3>
+                        Ujian PEPA
+                    </h3>
+                    <p>
+                        Cek hasil skor Politeknik English Competency Test (PEPA) Anda atau akses portal pendaftaran resmi ujian PEPA secara langsung.
+                    </p>
+                    <a href="https://upabahasa.polinema.ac.id/pect-events-list" class="btn-pect">
+                        <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px;"></i>
+                        Cek Skor / Layanan PEPA
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS SECTION -->
+    <section class="section news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Berita Terkini</span>
+
+                <h2 class="section-title">
+                    Update &amp; Informasi Terbaru
+                </h2>
+
+                <p class="section-description">
+                    Dapatkan informasi terkini seputar dunia entrepreneurship, tips bisnis, dan berita program kami
+                </p>
+            </div>
+            <div class="news-grid">
+                                    <a href="https://upabahasa.polinema.ac.id/berita/open-recruitment-pengajar-kursus-bahasa-mandarin"
+                        style="text-decoration:none; color:inherit; display:block;">
+                        <div class="news-card">
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-category">
+                                        Pengumuman
+                                    </span>
+                                    <span>1 minggu yang lalu</span>
+                                </div>
+
+                                <h3 class="news-title">
+                                    OPEN RECRUITMENT PENGAJAR KURSUS BAHASA MANDARIN
+                                </h3>
+
+                                <p class="news-excerpt">
+                                    📢 OPEN RECRUITMENT PENGAJAR KURSUS BAHASA MANDARINUPA Bahasa Politeknik Negeri Malang membuka kesempatan bagi Anda yang memiliki kompetensi dan seman...
+                                </p>
+
+                                <span class="news-link">
+                                    Baca Selengkapnya →
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="https://upabahasa.polinema.ac.id/berita/kursus-persiapan-ieltstoefl-untuk-dosen"
+                        style="text-decoration:none; color:inherit; display:block;">
+                        <div class="news-card">
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-category">
+                                        Pengumuman
+                                    </span>
+                                    <span>6 bulan yang lalu</span>
+                                </div>
+
+                                <h3 class="news-title">
+                                    Kursus Persiapan IELTS/TOEFL untuk Dosen
+                                </h3>
+
+                                <p class="news-excerpt">
+                                    🇮🇩 &quot;Practice makes perfect&quot; — Kursus Persiapan IELTS/TOEFL untuk Dosen&amp;nbsp;UPA Bahasa Polinema mengadakan kursus persiapan IELTS/TOEFL khusus bagi do...
+                                </p>
+
+                                <span class="news-link">
+                                    Baca Selengkapnya →
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="https://upabahasa.polinema.ac.id/berita/kursus-persiapan-toefl-itp-untuk-mahasiswa"
+                        style="text-decoration:none; color:inherit; display:block;">
+                        <div class="news-card">
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-category">
+                                        Pengumuman
+                                    </span>
+                                    <span>6 bulan yang lalu</span>
+                                </div>
+
+                                <h3 class="news-title">
+                                    Kursus Persiapan TOEFL ITP untuk Mahasiswa
+                                </h3>
+
+                                <p class="news-excerpt">
+                                    🇮🇩 &quot;Dream big, score high&quot; — Kursus Persiapan TOEFL ITP untuk Mahasiswa&amp;nbsp;UPA Bahasa Polinema membuka kursus persiapan TOEFL ITP bagi mahasiswa Pol...
+                                </p>
+
+                                <span class="news-link">
+                                    Baca Selengkapnya →
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                            </div>
+        </div>
+    </section>
+
+    <!-- COURSE PROGRAMS SECTION -->
+    <section class="section programs" id="programs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Program Kursus</span>
+                <h2 class="section-title">
+                    Program Kursus Kami
+                </h2>
+                <p class="section-description">
+                    Pilih program yang sesuai dengan kebutuhan dan tujuan Anda
+                </p>
+            </div>
+
+            <div class="programs-grid">
+                                    
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <span class="fi fi-jp"></span>
+                        </div>
+
+                        <h3 class="program-title">
+                            Bahasa Jepang
+                        </h3>
+
+                        <p class="program-description">
+                            Program Bahasa Jepang ini dirancang untuk memperkenalkan dasar-dasar komunikasi, tata bahasa, serta budaya Jepang. Peserta akan belajar cara membaca dan...
+                        </p>
+
+                        <ul class="program-features">
+                                                                                                <li>Modul pembelajaran lengkap (buku &amp; e-book)</li>
+                                                                    <li>Sertifikat kelulusan resmi dari UPA Bahasa Polinema</li>
+                                                                    <li>Akses ke platform latihan online</li>
+                                                                    <li>Simulasi ujian JLPT N5</li>
+                                                                                    </ul>
+
+                        <div class="program-footer">
+                            <button type="button" class="btn-program"
+                                onclick="window.location.href='https://upabahasa.polinema.ac.id/courses/bahasa-jepang'">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                                    
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <span class="fi fi-fr"></span>
+                        </div>
+
+                        <h3 class="program-title">
+                            Bahasa Prancis
+                        </h3>
+
+                        <p class="program-description">
+                            Kursus Bahasa Prancis memberikan pemahaman tentang dasar percakapan, tata bahasa, dan pelafalan khas bahasa Prancis. Cocok bagi pemula yang ingin...
+                        </p>
+
+                        <ul class="program-features">
+                                                                                                <li>Modul interaktif dengan audio pelafalan</li>
+                                                                    <li>Sertifikat kelulusan resmi dari UPA Bahasa Polinema</li>
+                                                                    <li>Akses ke grup percakapan daring dengan tutor</li>
+                                                                    <li>Kelas percakapan mingguan (conversation club)</li>
+                                                                                    </ul>
+
+                        <div class="program-footer">
+                            <button type="button" class="btn-program"
+                                onclick="window.location.href='https://upabahasa.polinema.ac.id/courses/bahasa-prancis'">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                                    
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <span class="fi fi-cn"></span>
+                        </div>
+
+                        <h3 class="program-title">
+                            Bahasa Mandarin
+                        </h3>
+
+                        <p class="program-description">
+                            Program Bahasa Mandarin dirancang khusus untuk membantu peserta memahami dasar komunikasi sehari-hari, pengucapan yang tepat, dan struktur kalimat dalam Bahasa...
+                        </p>
+
+                        <ul class="program-features">
+                                                                                                <li>Modul pembelajaran lengkap (buku cetak &amp; digital)</li>
+                                                                    <li>Sertifikat kelulusan resmi dari UPA Bahasa Polinema</li>
+                                                                    <li>Simulasi ujian HSK Level 1</li>
+                                                                    <li>Kelas daring tambahan setiap akhir pekan</li>
+                                                                                    </ul>
+
+                        <div class="program-footer">
+                            <button type="button" class="btn-program"
+                                onclick="window.location.href='https://upabahasa.polinema.ac.id/courses/bahasa-mandarin'">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                                    
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <span class="fi fi-gb"></span>
+                        </div>
+
+                        <h3 class="program-title">
+                            Bahasa Inggris
+                        </h3>
+
+                        <p class="program-description">
+                            Kursus Bahasa Inggris ini difokuskan pada peningkatan kemampuan berbicara, menulis, dan memahami bahasa Inggris dalam konteks akademik maupun profesional. Materi...
+                        </p>
+
+                        <ul class="program-features">
+                                                                                                <li>Modul pembelajaran lengkap dan lembar latihan TOEFL</li>
+                                                                    <li>Sertifikat kelulusan resmi dari UPA Bahasa Polinema</li>
+                                                                    <li>Simulasi TOEFL gratis di akhir program</li>
+                                                                    <li>Akses ke laboratorium bahasa Polinema</li>
+                                                                                    </ul>
+
+                        <div class="program-footer">
+                            <button type="button" class="btn-program"
+                                onclick="window.location.href='https://upabahasa.polinema.ac.id/courses/bahasa-inggris'">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                            </div>
+        </div>
+    </section>
+
+    
+    <!-- Footer -->
+    <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>UPA Bahasa Polinema</h3>
+                <p>
+                    UPA Bahasa Politeknik Negeri Malang adalah pusat pengembangan dan layanan kebahasaan terpadu yang berfokus pada penguatan kompetensi multibahasa untuk menunjang daya saing global sivitas akademika.
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/upabahasa/" class="social-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-instagram" style="color: #fff;"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send/?phone=6285188576900&text&type=phone_number&app_absent=0" class="social-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp" style="color: #fff;"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Layanan</h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="https://upabahasa.polinema.ac.id/terjemahan">
+                            Penerjemahan
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://upabahasa.polinema.ac.id/courses">
+                            Kursus
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Informasi</h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="https://upabahasa.polinema.ac.id/faq">
+                            Tanya Jawab (FAQ)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            
+
+            <div class="footer-section">
+                <h4>Latihan</h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="https://upabahasa.polinema.ac.id/simulasi-ujian">
+                            TOEIC/TOEFL
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://upabahasa.polinema.ac.id/bipa">
+                            BIPA
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Admin</h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="https://upabahasa.polinema.ac.id/login">
+                            Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 UPA Bahasa Politeknik Negeri Malang. All rights reserved.</p>
+        </div>
+    </div>
+</footer>    <script>
+        // Mobile menu toggle
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+
+        mobileToggle.addEventListener("click", () => {
+            navMenu.classList.toggle("active");
+            mobileToggle.textContent = navMenu.classList.contains("active") ?
+                "✕" :
+                "☰";
+        });
+
+        // Mobile dropdown toggle
+        document.querySelectorAll(".nav-item").forEach((item) => {
+            item.addEventListener("click", function(e) {
+                if (window.innerWidth <= 1024) {
+                    // Cek apakah yang diklik adalah nav-link atau language-selector
+                    if (
+                        e.target.classList.contains("nav-link") ||
+                        e.target.closest(".language-selector")
+                    ) {
+                        e.preventDefault();
+                        this.classList.toggle("active");
+                    }
+                }
+            });
+        });
+        document.querySelectorAll('.lang-switch').forEach(el => {
+            el.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const lang = this.dataset.lang;
+                const currentHash = window.location.hash;
+
+                window.location.href = `/change-language/${lang}${currentHash}`;
+            });
+        });
+
+        // Close mobile menu and smooth scroll on anchor links targeting the current page
+        document.querySelectorAll('.dropdown-item, .nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.includes('#')) {
+                    const parts = href.split('#');
+                    const linkPath = parts[0];
+                    const targetId = parts[1];
+                    const currentPath = window.location.pathname;
+
+                    // Normalize path and match
+                    const isSamePage = linkPath === '' || 
+                                       linkPath === currentPath || 
+                                       window.location.href.endsWith(linkPath) || 
+                                       (linkPath.startsWith('http') && new URL(linkPath).pathname === currentPath);
+
+                    if (isSamePage) {
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            e.preventDefault();
+
+                            // Close mobile menu
+                            if (navMenu && navMenu.classList.contains("active")) {
+                                navMenu.classList.remove("active");
+                                if (mobileToggle) mobileToggle.textContent = "☰";
+                            }
+
+                            // Smooth scroll to target
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+
+                            // Update hash in URL bar
+                            history.pushState(null, null, `#${targetId}`);
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+            <script>
+            function scrollToSection(sectionId) {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    element.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        </script>
+    </body>
+
+</html>

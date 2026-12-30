@@ -20,6 +20,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-5609-skkm",
+      "url": "https://www.polinema.ac.id/sistem-informasi/skkm/",
+      "finalUrl": "https://www.polinema.ac.id/sistem-informasi/skkm/",
+      "file": "raw/www.polinema.ac.id/sistem-informasi/skkm/index.html",
+      "sha256": "b0fd06a0b373de50529664b36f58c4500481b996cc5b36eefa8eab1c67e9f1cf",
+      "capturedAt": "2026-12-30T15:08:30.809+07:00"
+    }
+  ]
 }

@@ -20,6 +20,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-621-unit-kegiatan-mahasiswa",
+      "url": "https://www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/",
+      "finalUrl": "https://www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/",
+      "file": "raw/www.polinema.ac.id/kehidupan-kampus/unit-kegiatan-mahasiswa/index.html",
+      "sha256": "1746f0a730d58f86d58a48a8f0c80da6b60b8b79c1262c507a7f66f0a623a418",
+      "capturedAt": "2026-12-30T15:07:08.595+07:00"
+    }
+  ]
 }

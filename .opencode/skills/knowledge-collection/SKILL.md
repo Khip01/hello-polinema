@@ -1,6 +1,6 @@
 ---
 name: knowledge-collection
-description: "Capture dated Polinema website snapshots and prepare validated knowledge candidates from them. Use only when explicitly asked to capture, collect, or review web activity knowledge for the Hello Polinema research repo. Capture uses the deterministic repository script; candidates stay under exploration/polinema-site/candidates and never enter knowledge/ without explicit researcher approval."
+description: "Capture timestamped Polinema snapshots from the central catalog and prepare validated knowledge candidates with snapshot provenance. Use only when explicitly asked to capture, collect, or review web activity knowledge for the Hello Polinema research repo. Capture uses the deterministic repository script; candidates stay under exploration/polinema-site/candidates and never enter knowledge/ without explicit researcher approval."
 metadata:
   opencode/autoinvoke: false
 ---
@@ -12,88 +12,102 @@ Follow
 truth. This skill covers two separate steps:
 
 1. **Snapshot capture**: deterministic HTTP retrieval with
-   `scripts/capture-polinema-snapshot.ts`, driven by an explicit source plan.
-   No LLM writes HTTP scrape code for this step.
-2. **Candidate extraction**: reading the dated snapshot and producing candidate
-   JSON for researcher review.
+   `scripts/capture-polinema-snapshot.ts` through `./run-capture`, driven by
+   `exploration/polinema-site/source-catalog.json`. No LLM writes scrape code.
+2. **Candidate extraction and provenance**: reading the timestamped snapshot,
+   producing candidate JSON with `snapshotRefs`, and preparing updates for
+   researcher review.
 
 A human researcher approves every item before promotion to `knowledge/`.
 
 ## When to use
 
-- Explicit request to capture a dated snapshot of approved official Polinema
-  URLs.
-- Explicit request to inventory Polinema website activities or forms.
-- Explicit request to turn a dated website snapshot into candidate knowledge
-  JSON for review.
-- Explicit request to audit a candidate knowledge folder.
+- Explicit request to capture a snapshot from the central official catalog.
+- Explicit request to turn a timestamped snapshot into candidate knowledge
+  JSON with provenance.
+- Explicit request to audit candidate or runtime knowledge provenance.
+- Explicit request to prepare an approved `knowledge/manifest.json` checkpoint.
 
 Do not use for ordinary chatbot development, routing dataset generation, or
-editing existing runtime knowledge without approval.
+editing runtime `knowledge/` without explicit approval.
 
 ## Workflow
 
 ### Snapshot capture
 
-1. Confirm the researcher-approved source list and date. Write or update
-   `exploration/polinema-site/snapshots/<date>/plan.json` with `id`, `url`,
-   and `file` for each source. Keep the list small and targeted.
-2. Validate the plan without network access:
+1. Read `exploration/polinema-site/source-catalog.json` and confirm the
+   researcher-approved catalog scope. Never add discovered links automatically.
+2. Validate coverage and catalog without network access:
    ```sh
-   ./run-capture --date <date> \
-     --plan exploration/polinema-site/snapshots/<date>/plan.json --dry-run
+   ./run-capture --dry-run
    ```
+   Preflight must report PASS for every runtime knowledge and candidate source.
 3. Run the deterministic capture:
    ```sh
-   ./run-capture --date <date> \
-     --plan exploration/polinema-site/snapshots/<date>/plan.json
+   ./run-capture
    ```
-   It performs sequential read-only GETs, writes raw responses, records SHA-256
-   metadata in `manifest.json`, and derives `wordpress-pages-index.json` when
-   WordPress pages payloads are present.
-4. Do not overwrite an existing manifest without an explicit reason and
-   `--force`. Never work around the plan limit by adding a crawler or
-   ad hoc scrape loop.
+   It creates a timestamped immutable snapshot, saves nested raw files,
+   `manifest.json`, `catalog.used.json`, indexes, and `next-prompt.md`, then
+   prints the prompt to the terminal.
+4. If capture reports `incomplete`, fix the catalog or retrieval issue and run
+   a new timestamped snapshot. Never apply an incomplete snapshot or edit its
+   manifest to pretend it is complete.
 
-### Candidate extraction
+### Candidate extraction and updates
 
-1. Read the protocol and current snapshot manifest:
-   - `exploration/polinema-site/method/knowledge-collection.md`
-   - `exploration/polinema-site/snapshots/<date>/manifest.json`
-   - relevant raw files in that snapshot
+1. Read the snapshot files first:
+   - `exploration/polinema-site/snapshots/<timestamp>/manifest.json`
+   - `catalog.used.json`
+   - relevant `raw/` files
    - `knowledge/` index to avoid duplicate items
-2. Identify the source page and the user activity or fact it supports. Quote or
-   ground every claim in the captured source. Do not use memory or outside
+2. Identify the source page and the user activity or fact it supports. Quote
+   or ground every claim in the captured source. Do not use memory or outside
    sources unless they are in the snapshot or explicitly approved.
 3. Produce candidate JSON only in
    `exploration/polinema-site/candidates/<date>/<topic>/<id>.json`.
    - Use `topic: "layanan-web"` for website activity items.
    - Use only existing `taxonomy-v1` labels in `routingTopics`.
-   - Include `source`, `retrievedAt`, `lastReviewed`, `reviewInterval`,
-     `freshness`, `currentInfoWarning`, and a summary ending with a scope
-     boundary containing "Tidak memuat".
-   - Put steps, entry-point URLs, requirements, outputs, and limits in
-     `content`. Keep dynamic schedules/fees link-first.
-4. Run validation from the repository root:
+   - Include `source`, `snapshotRefs`, `retrievedAt`, `lastReviewed`,
+     `reviewInterval`, `freshness`, `currentInfoWarning`, and a summary with a
+     scope boundary containing "Tidak memuat".
+   - Each `snapshotRefs` entry must match a snapshot manifest source exactly:
+     `snapshotId`, `sourceId`, `url`, `finalUrl`, `file`, `sha256`, and
+     `capturedAt`.
+   - Keep dynamic schedules and fees link-first.
+4. Run validation:
    ```sh
+   npm run verify:provenance
+   npm run verify:knowledge
+   npm run audit:knowledge:freeze
    KNOWLEDGE_DIR=exploration/polinema-site/candidates/<date> node scripts/verify-knowledge.ts
    ```
-   Check candidate `source` values against the snapshot plan, manifest, or
-   rendered WordPress page index, and check ID collisions against `knowledge/`.
-5. Write a short review packet under
+5. Write or update the review packet under
    `exploration/polinema-site/candidates/<date>/review.md` listing every
-   candidate, its source URL, evidence, proposed routing labels, and any item
-   that needs approval for news/journal/thesis sources.
+   candidate, its source URL, snapshot evidence, proposed routing labels, and
+   any source-policy approval needed.
 6. Stop. Never copy candidates into `knowledge/` until the researcher approves
    each item explicitly.
 
+### Checkpoint after approval
+
+1. Apply only approved knowledge updates.
+2. Generate `knowledge/manifest.json` only after explicit approval:
+   ```sh
+   npm run knowledge:manifest -- --snapshot-id <timestamp> --approved
+   ```
+3. Run `npm run verify:provenance`, `npm run verify:knowledge`, and
+   `npm run audit:knowledge:freeze`.
+
 ## Hard rules
 
-- Capture only through the deterministic repository script with an explicit
-  plan. Never crawl, follow discovered links, or invent a new scraper.
-- Never add a new routing label to `taxonomy-v1` through this workflow.
-- Never modify existing `knowledge/` items, training data, or review files.
-- Never invent facts, URLs, schedules, fees, or absence claims.
+- Capture only through the deterministic repository script with the explicit
+  central catalog. Never crawl, follow discovered links, or invent a scraper.
+- Never skip a knowledge or candidate source from the catalog. Missing source
+  coverage must fail validation.
+- Never add a routing label to `taxonomy-v1` through this workflow.
+- Never modify runtime `knowledge/` items, training data, or review files
+  without explicit approval.
+- Never invent facts, URLs, schedules, fees, hashes, or references.
 - Never claim the chatbot can submit a form, pay, or access a private account.
 - Never use login pages, private data, or credentials.
 - Do not use em dash characters or emoji in generated repository files.

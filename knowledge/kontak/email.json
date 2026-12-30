@@ -21,6 +21,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-671-puskom",
+      "url": "https://www.polinema.ac.id/layanan/puskom/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/puskom/",
+      "file": "raw/www.polinema.ac.id/layanan/puskom/index.html",
+      "sha256": "85f8b0d742d1731896bc8dcab62a041b4271bf7ab14011c894a3539644dcddda",
+      "capturedAt": "2026-12-30T15:07:30.039+07:00"
+    }
+  ]
 }

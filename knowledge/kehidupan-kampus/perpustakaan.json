@@ -21,6 +21,17 @@
   "reviewInterval": "annually",
   "freshness": "semi-static",
   "currentInfoWarning": true,
-  "retrievedAt": "2026-11-01",
-  "lastReviewed": "2026-11-18"
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-618-fasilitas",
+      "url": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
+      "finalUrl": "https://www.polinema.ac.id/kehidupan-kampus/fasilitas/",
+      "file": "raw/www.polinema.ac.id/kehidupan-kampus/fasilitas/index.html",
+      "sha256": "43df04aaebf49f1f35f48009f5c2aa21d3c256a710306106125783e336f39704",
+      "capturedAt": "2026-12-30T15:07:05.771+07:00"
+    }
+  ]
 }

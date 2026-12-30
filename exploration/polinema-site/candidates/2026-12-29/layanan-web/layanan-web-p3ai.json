@@ -16,9 +16,20 @@
   ],
   "content": "Pusat Pengembangan dan Peningkatan Aktivitas Instruksional (P3AI) Polinema adalah unit organisasi yang melaksanakan pengkajian dan pengembangan sistem serta mutu pembelajaran. P3AI didirikan berdasarkan Surat Keputusan Direktur Nomor 88 Tahun 2008 dan bertanggung jawab atas penyelenggaraan monitoring dan evaluasi internal (Monevin) terhadap pelaksanaan pembelajaran. Tujuannya meliputi peningkatan mutu pembelajaran, kompetensi dosen melalui pendidikan dan pelatihan, penjaminan mutu pembelajaran, koordinasi aktivitas instruksional berbasis student-centered learning, peningkatan layanan sumber belajar, dan kerja sama dengan lembaga lain. Kegiatan yang tercatat antara lain lokakarya dan hibah penyusunan e-book, hibah pembelajaran vokasi berbasis SCL, sosialisasi GBPP/SAP/KP, penyusunan instrumen evaluasi proses belajar mengajar, workshop portofolio sertifikasi dosen, pengiriman dosen pada TOT Pekerti, orientasi dan pelatihan dosen baru, serta seminar pembelajaran. Kantor P3AI berada di Gd. AF Lt. 3, Jl. Soekarno Hatta No. 9 Malang, telepon 0341-404 424. Halaman ini tidak mencantumkan email, situs web, jadwal kegiatan terbaru, atau formulir pendaftaran. Tidak memuat jadwal pelatihan terbaru, formulir pendaftaran, atau kontak email terbaru.",
   "source": "https://www.polinema.ac.id/layanan/p3ai/",
-  "retrievedAt": "2026-12-29",
-  "lastReviewed": "2026-12-29",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
   "reviewInterval": "annually",
   "freshness": "semi-static",
-  "currentInfoWarning": true
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-668-p3ai",
+      "url": "https://www.polinema.ac.id/layanan/p3ai/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/p3ai/",
+      "file": "raw/www.polinema.ac.id/layanan/p3ai/index.html",
+      "sha256": "74798e70e8bf69f69b6d80cf7fae7fda3b361b45bb257b0a7a0155a25199436e",
+      "capturedAt": "2026-12-30T15:07:25.741+07:00"
+    }
+  ]
 }

@@ -41,3 +41,7 @@ data/results/
 data/training-v1/*/reviews/backups/
 # Board lock state is a local preference, not research data
 data/training-v1/*/reviews/board-access.json
+
+# Local-only migration proposal artifacts and failed diagnostic snapshot
+exploration/polinema-site/migrations/
+exploration/polinema-site/snapshots/2026-12-30T15-01-48.836+0700/
