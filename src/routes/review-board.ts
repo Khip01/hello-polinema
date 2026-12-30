@@ -243,12 +243,11 @@ export async function reviewBoardRoutes(app: FastifyInstance): Promise<void> {
         human_note: humanNote,
       });
     } else {
-      const previous = (existing?.decisions ?? []).find((decision) => decision.item_id === itemId);
-      if (previous) {
-        decisions.push({ ...previous, human_note: humanNote });
-      } else if (humanNote) {
-        // A note without a chosen source is not a decision. The source stays
-        // empty so the item still counts as undecided.
+      // Clearing a choice must actually remove chosen_source. Copying the
+      // previous decision here kept the old source alive in disk while the
+      // client showed an empty choice. A note without a source stays as an
+      // undecided record; without a note no record is kept at all.
+      if (humanNote) {
         decisions.push({
           item_id: itemId,
           chosen_source: "",
