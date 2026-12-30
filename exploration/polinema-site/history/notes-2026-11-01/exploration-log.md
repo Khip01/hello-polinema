@@ -47,7 +47,7 @@
 
 Retrieved 53 selected WordPress pages through the public `wp/v2/pages` API and
 stored raw rendered-content extracts under
-`snapshots/2026-11-01/selected-pages/`. The selected set covers:
+`exploration/polinema-site/history/snapshots/2026-11-01/selected-pages/`. The selected set covers:
 
 - profile and governance
 - all department pages and PSDKU

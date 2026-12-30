@@ -4,14 +4,14 @@ Status: preliminary full-site inventory for knowledge planning. Date: 2026-12-29
 
 ## Evidence base
 
-- WordPress page index 2026-11-01: `snapshots/2026-11-01/wordpress-pages-index.json` (113 pages).
-- Selected page snapshot 2026-11-01: `snapshots/2026-11-01/wordpress-selected-pages-index.json` (53 pages).
-- Extracted root pages 2026-11-01: `snapshots/2026-11-01/extracted-pages/` (home, profile, departments, academics, services indexes).
-- Focused snapshot 2026-12-29: `snapshots/2026-12-29/manifest.json` (9 raw HTML sources plus 2 WordPress REST API page payloads).
-- Full page payload 2026-12-29: `snapshots/2026-12-29/raw/wordpress-pages-1.json`, `wordpress-pages-2.json`, and `wordpress-pages-index.json` (113 page records, 103 with rendered content).
+- WordPress page index 2026-11-01: `exploration/polinema-site/history/snapshots/2026-11-01/wordpress-pages-index.json` (113 pages).
+- Selected page snapshot 2026-11-01: `exploration/polinema-site/history/snapshots/2026-11-01/wordpress-selected-pages-index.json` (53 pages).
+- Extracted root pages 2026-11-01: `exploration/polinema-site/history/snapshots/2026-11-01/extracted-pages/` (home, profile, departments, academics, services indexes).
+- Focused snapshot 2026-12-29: `exploration/polinema-site/history/snapshots/2026-12-29/manifest.json` (9 raw HTML sources plus 2 WordPress REST API page payloads).
+- Full page payload 2026-12-29: `exploration/polinema-site/history/snapshots/2026-12-29/raw/wordpress-pages-1.json`, `wordpress-pages-2.json`, and `wordpress-pages-index.json` (113 page records, 103 with rendered content).
 - External-system notes: `external-systems/README.md`, `external-systems/spmb.md`, `external-systems/scholarship.md`.
 - Runtime knowledge baseline: `knowledge/` (75 items).
-- Pilot candidates: `candidates/2026-12-29/` (7 items).
+- Pilot candidates: `exploration/polinema-site/candidates/2026-12-29/` (7 items).
 - Auth/login observations 2026-12-29: read-only GET of public landing/login URLs only; no account, login, form submission, or private data access.
 
 Page section counts (all 113 records, including legacy/demo): Akademik 15, Akuntabilitas 10, Jurusan 9, Jurusan (arsip) 7, Kehidupan Kampus 5, Kerjasama 5, Layanan 19, Legacy/Demo 9, Penelitian 10, Profil 10, Sistem Informasi 10, Umum/Lainnya 4.

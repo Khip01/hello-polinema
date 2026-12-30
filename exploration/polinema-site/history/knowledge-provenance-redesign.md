@@ -5,8 +5,9 @@ Status: implemented and applied on 2026-12-30. First complete snapshot:
 (125/125 sources, 113 WordPress pages indexed). Runtime `knowledge/` migration
 is applied: all 75 items and 15 candidates include `snapshotRefs`, and
 `knowledge/manifest.json` passes `npm run verify:provenance` with 75/75
-coverage. Migration proposal artifacts and the failed diagnostic snapshot
-remain local only and are ignored by Git.
+coverage. Migration proposal artifacts remain local only and are ignored by
+Git. The failed diagnostic snapshot was removed after its redirect failure was
+recorded.
 
 Historical design baseline: this document was written before implementation and
 records the original design.
@@ -46,8 +47,9 @@ Non-goals:
 - Union of runtime and candidate source URLs: 59 unique URLs.
 - WordPress page API index 2026-12-29: 113 page records, 103 with non-empty
   rendered content.
-- Existing legacy snapshot directories `2026-11-01` and `2026-12-29` stay in
-  place as historical pilot evidence.
+- Legacy snapshot directories `2026-11-01` and `2026-12-29` are archived
+  under `exploration/polinema-site/history/snapshots/` as historical pilot
+  evidence.
 
 ## 3. Layer model
 
@@ -101,7 +103,7 @@ Rules:
   - all 46 unique runtime knowledge source URLs,
   - all 14 unique candidate source URLs,
   - all active public pages from the WordPress page index,
-  - public service and unit pages from `analysis/activity-inventory.md`,
+  - public service and unit pages from `exploration/polinema-site/history/notes-2026-12-29/activity-inventory.md`,
   - public subdomain landing pages referenced by official pages,
   - public PDFs that are referenced by knowledge or candidates.
 - WordPress posts, media files, and unrelated attachments are out of scope
@@ -269,7 +271,7 @@ same file inside the snapshot directory. Suggested content template:
 ```text
 Snapshot complete: exploration/polinema-site/snapshots/<snapshot-id>/
 Use the knowledge-collection skill and follow
-exploration/polinema-site/method/knowledge-collection.md.
+.opencode/skills/knowledge-collection/reference/protocol.md.
 Read manifest.json and catalog.used.json first.
 Update or create knowledge candidates for this snapshot, add snapshotRefs to
 each affected item, update retrievedAt and lastReviewed to the snapshot date,

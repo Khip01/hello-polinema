@@ -8,7 +8,7 @@ metadata:
 # Knowledge Collection
 
 Follow
-`exploration/polinema-site/method/knowledge-collection.md` as the source of
+`.opencode/skills/knowledge-collection/reference/protocol.md` as the source of
 truth. This skill covers two separate steps:
 
 1. **Snapshot capture**: deterministic HTTP retrieval with

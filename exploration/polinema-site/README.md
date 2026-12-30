@@ -1,98 +1,48 @@
 # Polinema Website Exploration
 
-This folder is the research notebook for exploring the official Polinema
-website before expanding the chatbot knowledge base.
+This folder holds active research artifacts for official Polinema web sources.
+Approved runtime knowledge lives outside this folder in `../../knowledge/`.
 
-## Purpose
-
-The exploration layer keeps source observations, page analysis, taxonomy
-candidates, and unresolved issues separate from the approved runtime
-knowledge in `../../knowledge/`. The broad routing design is now approved as
-`taxonomy-v1`, but the first runtime knowledge batch is not yet approved. The
-runtime also has a separate taxonomy-v1 evaluator; its output must not be
-mixed with the historical five-label result.
-
-Do not copy every page into runtime knowledge automatically. A page becomes
-runtime knowledge only after its scope, freshness, usefulness, source, and
-routing implications have been reviewed.
-
-## Source
-
-- Primary site: https://www.polinema.ac.id/
-- Exploration started: 2026-11-01
-- Retrieval method: read-only HTTP requests and the public WordPress REST API,
-  captured with the deterministic script `scripts/capture-polinema-snapshot.ts`
-  from an explicit source plan
-- Current site API: `https://www.polinema.ac.id/wp-json/`
-
-The website disallows automated crawling in `robots.txt` with `Disallow: /`.
-This exploration therefore uses a conservative, documented, read-only approach
-rather than an unrestricted crawler. Rate limits, page scope, and retrieval
-time must be recorded in `crawl-manifest.json`.
-
-## How to resume after compaction
-
-Read these files in order:
-
-1. `README.md`
-2. `STATUS.md`
-3. `INDEX.md`
-4. `taxonomy/unresolved-taxonomy.md`
-5. `analysis/candidate-knowledge.md`
-6. The page files linked from `INDEX.md`
-
-Then continue from the `Next actions` section in `STATUS.md`. Do not assume
-that a website navigation item is already approved as a Laya label.
-
-## Folder map
+## Active layout
 
 | Path | Purpose |
 |---|---|
-| `STATUS.md` | Current position, completed work, and next actions |
-| `INDEX.md` | Page inventory and analysis status |
-| `crawl-manifest.json` | Retrieval metadata and reproducibility records |
-| `exploration-log.md` | Chronological exploration decisions and observations |
-| `scope-and-policy.md` | Inclusion, freshness, and safety policy |
-| `taxonomy/` | Candidate topics and candidate routing labels |
-| `pages/` | One analysis file per important website page |
-| `external-systems/` | Linked systems outside the main website |
-| `analysis/` | Cross-page conclusions, gaps, contradictions, and candidates |
-| `snapshots/` | Dated source extracts, separate from interpretation |
+| `source-catalog.json` | Central explicit catalog of 125 public official Polinema URLs |
+| `snapshots/LATEST.txt` | Pointer to the newest complete active snapshot |
+| `snapshots/2026-12-30T15-06-00.592+0700/` | Active complete snapshot: nested raw files, v2 manifest, catalog copy, indexes, and next prompt |
+| `candidates/2026-12-29/` | 15 pending `layanan-web` candidates with `snapshotRefs`, manifest, and `review.md` |
+| `history/` | Archived exploration notes, legacy snapshots, design notes, and local ignored migration artifacts |
 
-## Important separation
+## Current pipeline
 
-- `snapshots/` records what the website exposed at a point in time.
-- `pages/` records the agent's analysis of one page.
-- `analysis/` records conclusions across multiple pages.
-- `../../knowledge/` contains only approved chatbot knowledge.
+- Capture command: `./run-capture` or `./run-capture --dry-run`.
+- Agent skill: `.opencode/skills/knowledge-collection/SKILL.md`.
+- Agent reference protocol: `.opencode/skills/knowledge-collection/reference/protocol.md`.
+- Active snapshot: `2026-12-30T15-06-00.592+0700` (125/125 sources,
+  113 WordPress pages indexed).
+- Runtime checkpoint: `../../knowledge/manifest.json`.
+- Provenance validation: `npm run verify:provenance`.
+- Knowledge validation: `npm run verify:knowledge`.
+- Freeze audit: `npm run audit:knowledge:freeze`.
 
-## Current discovery summary
+## What lives in history
 
-The official navigation currently exposes Profile, Departments, Academics,
-Information Systems, Services, Accountability, and news/opinion areas. It also
-links to external systems such as SPMB, Webmail, Library, PPID, academic
-information systems, alumni, SKKM, PDDikti, and researcher profiles.
+- `history/snapshots/2026-11-01/` and `history/snapshots/2026-12-29/`:
+  tracked legacy snapshots from earlier exploration and pilot phases.
+- `history/notes-2026-11-01/`: initial exploration pages, analysis notes,
+  external-system notes, taxonomy notes, and old notebook indexes.
+- `history/notes-2026-12-29/activity-inventory.md`: activity inventory from the
+  2026-12-29 exploration pass.
+- `history/knowledge-provenance-redesign.md`: historical design document for
+  the provenance pipeline.
+- `history/migration-2026-12-30/`: local-only applied migration proposal
+  artifacts, ignored by Git.
 
-The first pass now includes 53 selected WordPress page snapshots and landing
-notes for the SPMB and scholarship systems. These are source records, not
-approved runtime knowledge. The next pass focuses on current PDFs, admission
-and scholarship freshness, and taxonomy reconciliation.
+## Separation rules
 
-The WordPress REST API is publicly reachable and reports at least 113 pages,
-1,646 posts, 12 categories, and 8,343 media items at the first retrieval.
-These counts are observations from 2026-11-01, not permanent facts.
-
-The site contains stale and time-sensitive material side by side. News,
-announcements, admission schedules, and current programs must not be treated
-like timeless institutional facts without a freshness policy.
-
-## Knowledge-collection pipeline
-
-- Method: `method/knowledge-collection.md`
-- Central catalog: `source-catalog.json`
-- Capture script: `scripts/capture-polinema-snapshot.ts`
-- Snapshot: timestamped directories under `snapshots/`
-- Candidates (pending review): `candidates/2026-12-29/`
-- Review packet: `candidates/2026-12-29/review.md`
-- Activity inventory: `analysis/activity-inventory.md`
-- Legacy snapshots: `snapshots/2026-11-01/`, `snapshots/2026-12-29/`
+- `snapshots/` stores primary raw evidence and manifests for active provenance.
+- `candidates/` stores proposed knowledge awaiting researcher approval.
+- `../../knowledge/` stores only approved runtime knowledge.
+- `history/` is archive only and is not read by runtime or validation scripts.
+- Human-facing documentation stays in the repository root `README.md` and
+  `docs/`; agent operational instructions stay under `.opencode/`.

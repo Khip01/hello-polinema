@@ -353,7 +353,7 @@ function buildNextPrompt(snapshotId: string, snapshotPath: string): string {
     `Snapshot ID: ${snapshotId}`,
     "",
     "Use the @knowledge-collection skill and follow",
-    "exploration/polinema-site/method/knowledge-collection.md.",
+    ".opencode/skills/knowledge-collection/reference/protocol.md.",
     "Read manifest.json and catalog.used.json first.",
     "Update or create knowledge candidates for this snapshot, add or refresh",
     "snapshotRefs for every affected item, and verify retrievedAt and",

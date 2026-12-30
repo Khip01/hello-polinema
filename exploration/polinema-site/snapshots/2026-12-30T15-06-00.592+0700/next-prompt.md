@@ -2,7 +2,7 @@ Snapshot complete: exploration/polinema-site/snapshots/2026-12-30T15-06-00.592+0
 Snapshot ID: 2026-12-30T15-06-00.592+0700
 
 Use the @knowledge-collection skill and follow
-exploration/polinema-site/method/knowledge-collection.md.
+.opencode/skills/knowledge-collection/reference/protocol.md.
 Read manifest.json and catalog.used.json first.
 Update or create knowledge candidates for this snapshot, add or refresh
 snapshotRefs for every affected item, and verify retrievedAt and

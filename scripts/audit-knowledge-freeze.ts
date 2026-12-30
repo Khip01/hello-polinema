@@ -26,7 +26,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const KNOWLEDGE_DIR = process.env["KNOWLEDGE_DIR"]
   ? resolve(process.cwd(), process.env["KNOWLEDGE_DIR"])
   : join(ROOT, "knowledge");
-const SNAPSHOT_DIR = join(ROOT, "exploration/polinema-site/snapshots/2026-11-01");
+const SNAPSHOT_DIR = join(ROOT, "exploration/polinema-site/history/snapshots/2026-11-01");
 const PAGE_FILES = ["wordpress-pages-1.json", "wordpress-selected-pages.json"];
 const KNOWLEDGE_MANIFEST = join(KNOWLEDGE_DIR, "manifest.json");
 

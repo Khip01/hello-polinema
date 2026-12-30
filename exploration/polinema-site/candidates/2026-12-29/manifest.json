@@ -2,7 +2,7 @@
   "snapshotId": "polinema-site-2026-12-29",
   "createdAt": "2026-12-29",
   "reviewStatus": "pending_researcher_review",
-  "protocol": "exploration/polinema-site/method/knowledge-collection.md",
+  "protocol": ".opencode/skills/knowledge-collection/reference/protocol.md",
   "candidateCount": 15,
   "items": [
     "layanan-web-akomodasi-mahasiswa-internasional",

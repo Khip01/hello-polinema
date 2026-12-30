@@ -122,8 +122,8 @@ Behavior:
   `index/wordpress-pages.json` when WordPress pages payloads are present,
   updates `snapshots/LATEST.txt`, and writes and prints `next-prompt.md`.
 
-Legacy snapshot directories `2026-11-01` and `2026-12-29` remain untouched as
-historical pilot evidence.
+Legacy snapshot directories `2026-11-01` and `2026-12-29` are archived under
+`exploration/polinema-site/history/snapshots/` as historical pilot evidence.
 
 ### 3. Build the activity inventory
 
@@ -252,15 +252,15 @@ The checkpoint generator is deterministic. It refuses to write
   `https://www.polinema.ac.id/akademik/mahasiswa/peraturan-akademik/`
   (`wp-11054-peraturan-akademik`). The old source URL is no longer used in
   runtime knowledge.
-- Legacy snapshots: `snapshots/2026-11-01/` and `snapshots/2026-12-29/`.
-- The failed diagnostic snapshot
-  `snapshots/2026-12-30T15-01-48.836+0700/` remains on local disk only and is
-  ignored by Git. It is not eligible for application.
+- Legacy snapshots: `exploration/polinema-site/history/snapshots/2026-11-01/` and `exploration/polinema-site/history/snapshots/2026-12-29/`.
+- The failed first capture attempt was discarded after recording the broken
+  `/kehidupan-kampus/events/` redirect issue and excluding that URL from the
+  catalog.
 - Migration applied on 2026-12-30: all 75 runtime knowledge items and 15
   candidates have `snapshotRefs` and updated review dates. Generated
   `knowledge/manifest.json` passes `npm run verify:provenance` with 75/75
   snapshot and catalog coverage. Historical proposal artifacts under
-  `exploration/polinema-site/migrations/2026-12-30/` remain local only and are
+  `exploration/polinema-site/history/migration-2026-12-30/` remain local only and are
   ignored by Git.
 
 ## Explicit non-goals

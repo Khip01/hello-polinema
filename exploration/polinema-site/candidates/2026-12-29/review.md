@@ -3,8 +3,8 @@
 Status: `pending_researcher_review`. Kandidat di folder ini belum masuk ke
 `knowledge/` dan belum dihitung sebagai knowledge runtime.
 
-- Snapshot: `exploration/polinema-site/snapshots/2026-12-29/`
-- Protokol: `exploration/polinema-site/method/knowledge-collection.md`
+- Snapshot: `exploration/polinema-site/history/snapshots/2026-12-29/`
+- Protokol: `.opencode/skills/knowledge-collection/reference/protocol.md`
 - Skill: `.opencode/skills/knowledge-collection/SKILL.md`
 - Validasi kandidat: `KNOWLEDGE_DIR=exploration/polinema-site/candidates/2026-12-29 node scripts/verify-knowledge.ts` (PASS, 15 file, 0 error, 0 warning)
 
@@ -82,7 +82,7 @@ Catatan: `layanan-web-upt-p2m` beririsan dengan knowledge `institusi-penelitian`
 ## Yang dilakukan setelah approval per item
 
 1. Salin hanya item yang disetujui ke `knowledge/layanan-web/`.
-2. Perbarui audit snapshot agar mendukung `snapshots/2026-12-29/manifest.json`,
+2. Perbarui audit snapshot agar mendukung `exploration/polinema-site/history/snapshots/2026-12-29/manifest.json`,
    URL `url`/`finalUrl`, dan URL halaman yang punya `hasRenderedContent` di
    `wordpress-pages-index.json`.
 3. Jalankan `node scripts/verify-knowledge.ts` dan
