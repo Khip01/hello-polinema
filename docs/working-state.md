@@ -9,12 +9,11 @@ Last updated: 2026-12-30.
 
 - Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
 - Branch: `main`
-- Working tree: has the 2026-12-30 batch-006 review application changes
-  (`data/training-v1/batch-006/`,
-  `scripts/validate-training-v1-batch.ts`, `data/training-v1/README.md`, and
-  `docs/working-state.md`) waiting for commit approval, on top of commit
-  `932edc8`.
-- `origin/main` is synced through `932edc8`. Recent commits:
+- Working tree: has the 2026-12-30 batch-006 revision, 15 promoted
+  `layanan-web` knowledge items, and candidate review status updates waiting
+  for commit approval, on top of commit `dcb0b5a`.
+- `origin/main` is synced through `dcb0b5a`. Recent commits:
+  - `dcb0b5a feat: terapkan keputusan review batch-006`
   - `932edc8 docs: rapikan struktur exploration dan pisahkan arsip history`
   - `9536343 feat: tambah provenance snapshot dan migrasi knowledge 2026-12-30`
   - `c7c83d1 feat: tambah capture snapshot dan kandidat knowledge pilot`
@@ -29,7 +28,9 @@ Last updated: 2026-12-30.
   `data/routing-evaluation-v1.json`, reviewed batch-005, and reviewed
   batch-006.
 - Runtime knowledge provenance: `knowledge/manifest.json` points to snapshot
-  `2026-12-30T15-06-00.592+0700`; `verify:provenance` passes 75/75.
+  `2026-12-30T15-06-00.592+0700`; 90 items across 10 topic folders with 59
+  unique sources; `verify:provenance` passes 90/90. The 15 promoted items are
+  under `knowledge/layanan-web/`.
 - Exploration layout: active artifacts under `exploration/polinema-site/`,
   old notes and legacy snapshots under
   `exploration/polinema-site/history/`, and agent protocol at
@@ -56,7 +57,7 @@ data as irreplaceable. See "Hard rules" below.
 | batch-003 | 80/80 | Gen 77, R1 3 | yes | yes (default) | grounded 70, by_design 10 | 0 |
 | batch-004 | 80/80 | Gen 71, R1 9 | yes | yes (default) | grounded 70, by_design 10 | 0 |
 | batch-005 | 80/80 | Gen 75, R1 3, R2 2 | yes | yes (default) | grounded 70, by_design 10 | 0 |
-| batch-006 | 80/80 | Gen 68, R1 6, R2 6 | yes | yes (default) | grounded 70, by_design 10 | 0 |
+| batch-006 | 80/80 | Gen 68, R1 6, R2 6 | yes | yes (default) | grounded 72, by_design 8 | 0 |
 
 Notes:
 
@@ -114,13 +115,15 @@ Notes:
 - `batch-006` review completed and applied on 2026-12-30: 68 Gen, 6 R1 (452,
   459, 469, 490, 500, 509), and 6 R2 (453, 460, 470, 479, 480, 510). Item 453
   was rewritten through R2 to ask total learning hours; item 469 moved to
-  `akademik` with confusable `calon-mahasiswa`. Items 519 and 520 stayed
-  `luar-topik` hard-negative by-design with generative fallback for missing
-  knowledge. Reviewed composition pinned in validator: profil-institusi 10,
-  program-studi 10, calon-mahasiswa 9, akademik 11, layanan-kampus 10,
-  kehidupan-kampus 10, informasi-institusi 10, luar-topik 10; hard-negative
-  2, 2, 1, 3, 2, 2, 2, 2. Batch status is
-  `candidate_quality_reviewed_pending_freeze`.
+  `akademik` with confusable `calon-mahasiswa`. After 15 `layanan-web`
+  knowledge candidates were approved and promoted, items 519 and 520 were
+  revised: 519 moved to `calon-mahasiswa` with confusable `akademik`, and 520
+  moved to `kehidupan-kampus` with confusable `calon-mahasiswa`; both remain
+  hard-negative and are covered by the new knowledge. Reviewed composition
+  pinned in validator: profil-institusi 10, program-studi 10, calon-mahasiswa
+  10, akademik 11, layanan-kampus 10, kehidupan-kampus 11,
+  informasi-institusi 10, luar-topik 8; hard-negative 2, 2, 2, 3, 2, 3, 2, 0.
+  Batch status is `candidate_quality_reviewed_pending_freeze`.
 - Lock state for a validated batch lives in `reviews/board-access.json`, which
   is gitignored. No file means locked.
 
@@ -414,6 +417,9 @@ These come from the researcher and from `AGENTS.md`:
 - `~/.local/share/hello-polinema-backups/apply-batch6-20261230-172501` holds
   batch-006 `data.json`, `README.md`, and `reviews/` before applying the
   review decisions.
+- `~/.local/share/hello-polinema-backups/revisi-batch6-20261230-173541` holds
+  batch-006 `data.json`, `README.md`, `reviews/`, validator, and candidates
+  before the knowledge-driven revision.
 - `reviews/backups/` inside each batch holds rolling backups the app writes
   before each save.
 - `/tmp/opencode/safety/` may hold older snapshots but `/tmp` can be cleared.

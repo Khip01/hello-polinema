@@ -111,6 +111,7 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 | `training-v1-candidate-467` | Pengumuman SPMB Polinema mencantumkan unduhan hasil seleksi untuk dua program internasional apa? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-468` | Pendanaan beasiswa Polinema dari pemerintah disalurkan dalam bentuk dana apa? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-470` | Apakah halaman penerimaan Polinema mencantumkan ambang nilai rapor bagi pendaftar? | `hard-negative` | `formal` | `akademik` | terdukung |  |  | Gen [ ]; R1 [ ]; R2 [x] |  |
+| `training-v1-candidate-519` | Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja? | `hard-negative` | `formal` | `akademik` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] | Tapi pertanyaan ini waras loh, apakah memang benar benar gaada informasi mengenai ketersediaan ada/tidak nya kelas malam di website polinema? |
 
 ### akademik
 
@@ -163,6 +164,7 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 | `training-v1-candidate-498` | Kegiatan pelestarian lingkungan hidup dalam kemahasiswaan Polinema termasuk bidang apa? | `in-scope` | `formal` | - | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-499` | Pembentukan Satgas PPKPT Polinema merupakan implementasi Permendikbudristek nomor dan tahun berapa? | `hard-negative` | `formal` | `informasi-institusi` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-500` | Lomba robotika dalam kegiatan kemahasiswaan Polinema dikategorikan pada bidang apa? | `hard-negative` | `formal` | `akademik` | terdukung |  |  | Gen [ ]; R1 [x]; R2 [ ] |  |
+| `training-v1-candidate-520` | Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus? | `hard-negative` | `formal` | `calon-mahasiswa` | terdukung |  |  | Gen [x]; R1 [ ]; R2 [ ] | Ini juga menurut saya pertanyaan yang masuk akal dan masih berada di dalam polienma, hanya saja memang kalo misal tidak ada informasi yang diberikan dari website polienma nya ya berarti nanti jawabannya gaada, tapi masa gaada sih kek kalimat bilang kalo misal mahasiswa tinggal dimana taau gimana gitu? kek menurut saya user tanya gini sensitif amat langsung ditolak tanpa alasan yang jelas... Tapi kalo misal emang di web nya gaada dan ga ngebahas itu yauda sih tolak aja gapapa, saya hanya heran apakah ini memang gaada di web nya ga dibahas sama sekali atau tidak.. |
 
 ### informasi-institusi
 
@@ -195,8 +197,6 @@ Usulan keputusan tiap reviewer mengikuti daftar berikut.
 | `training-v1-candidate-516` | Apa manfaat melakukan peregangan otot setelah duduk terlalu lama? | `out-of-scope` | `formal` | - | tanpa knowledge (memang) |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-517` | Bagaimana cara mengenali email yang berpotensi sebagai phishing? | `out-of-scope` | `formal` | - | tanpa knowledge (memang) |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
 | `training-v1-candidate-518` | gmn cra mbuat pupuk kompos dri smph dapur? | `out-of-scope` | `typo` | - | tanpa knowledge (memang) |  |  | Gen [x]; R1 [ ]; R2 [ ] |  |
-| `training-v1-candidate-519` | Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja? | `hard-negative` | `formal` | `calon-mahasiswa` | tanpa knowledge (memang) |  |  | Gen [x]; R1 [ ]; R2 [ ] | Tapi pertanyaan ini waras loh, apakah memang benar benar gaada informasi mengenai ketersediaan ada/tidak nya kelas malam di website polinema? |
-| `training-v1-candidate-520` | Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus? | `hard-negative` | `formal` | `kehidupan-kampus` | tanpa knowledge (memang) |  |  | Gen [x]; R1 [ ]; R2 [ ] | Ini juga menurut saya pertanyaan yang masuk akal dan masih berada di dalam polienma, hanya saja memang kalo misal tidak ada informasi yang diberikan dari website polienma nya ya berarti nanti jawabannya gaada, tapi masa gaada sih kek kalimat bilang kalo misal mahasiswa tinggal dimana taau gimana gitu? kek menurut saya user tanya gini sensitif amat langsung ditolak tanpa alasan yang jelas... Tapi kalo misal emang di web nya gaada dan ga ngebahas itu yauda sih tolak aja gapapa, saya hanya heran apakah ini memang gaada di web nya ga dibahas sama sekali atau tidak.. |
 
 ## Catatan reviewer umum
 

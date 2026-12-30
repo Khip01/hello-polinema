@@ -43,16 +43,18 @@ Distribusi per label setelah keputusan review manusia:
 |---|---:|---:|
 | `profil-institusi` | 10 | 2 |
 | `program-studi` | 10 | 2 |
-| `calon-mahasiswa` | 9 | 1 |
+| `calon-mahasiswa` | 10 | 2 |
 | `akademik` | 11 | 3 |
 | `layanan-kampus` | 10 | 2 |
-| `kehidupan-kampus` | 10 | 2 |
+| `kehidupan-kampus` | 11 | 3 |
 | `informasi-institusi` | 10 | 2 |
-| `luar-topik` | 10 | 2 |
+| `luar-topik` | 8 | 0 |
 
 Komposisi global tetap 56 `in-scope`, 8 `out-of-scope`, dan 16 `hard-negative`.
-Satu item pindah label mengikuti keputusan peneliti: 469 dari `calon-mahasiswa`
-ke `akademik` dengan pengalih `calon-mahasiswa`.
+Tiga item pindah label mengikuti keputusan peneliti: 469 dari `calon-mahasiswa`
+ke `akademik` dengan pengalih `calon-mahasiswa`, 519 dari `luar-topik` ke
+`calon-mahasiswa` dengan pengalih `akademik`, dan 520 dari `luar-topik` ke
+`kehidupan-kampus` dengan pengalih `calon-mahasiswa`.
 
 ### Variasi bahasa
 
@@ -74,19 +76,20 @@ ke `akademik` dengan pengalih `calon-mahasiswa`.
 5. Review silang oleh `commandcode/deepseek/deepseek-v4.1-flash` menerima 78 item, mengusulkan 1 rewrite (453) dan 1 perubahan label (469 ke `akademik` dengan pengalih `calon-mahasiswa`), serta mencatat 6 batas tipis (451, 452, 459, 490, 500, 509).
 6. Validator batch dan pemeriksaan similarity dijalankan sebagai persiapan board.
 7. Board dibangun untuk review manusia.
-8. Peneliti review 80 dari 80 item lewat board pada 2026-12-30: 68 item memilih `Gen`, 6 item memilih `R1` (452, 459, 469, 490, 500, 509), dan 6 item memilih `R2` (453, 460, 470, 479, 480, 510). Item 453 ditulis ulang lewat `R2` menjadi pertanyaan total jam pembelajaran. Item 469 pindah label ke `akademik` dengan pengalih `calon-mahasiswa`. Item 519 dan 520 dipertahankan `luar-topik` `hard-negative` by-design.
-9. Keputusan diterapkan ke `data.json`: teks 453 diperbarui, label dan pengalih 469 diperbarui, provenance item diperbarui, dan `meta.human_review_applied` dicatat.
+8. Peneliti review 80 dari 80 item lewat board pada 2026-12-30: 68 item memilih `Gen`, 6 item memilih `R1` (452, 459, 469, 490, 500, 509), dan 6 item memilih `R2` (453, 460, 470, 479, 480, 510). Item 453 ditulis ulang lewat `R2` menjadi pertanyaan total jam pembelajaran. Item 469 pindah label ke `akademik` dengan pengalih `calon-mahasiswa`.
+9. Keputusan awal diterapkan ke `data.json`: teks 453 dan label 469 diperbarui, provenance item diperbarui, dan `meta.human_review_applied` dicatat.
+10. Setelah 15 kandidat knowledge `layanan-web` disetujui dan dipromosikan pada 2026-12-30, item 519 dan 520 direvisi: 519 pindah ke `calon-mahasiswa` dengan pengalih `akademik`, 520 pindah ke `kehidupan-kampus` dengan pengalih `calon-mahasiswa`; keduanya tetap `hard-negative` dan kini `covered` oleh knowledge baru.
 
 ## Uji silang knowledge
 
-Coverage batch ini mencatat 70 `covered`, 0 `partial`, 0 `gap`, dan 10
+Coverage batch ini mencatat 72 `covered`, 0 `partial`, 0 `gap`, dan 8
 `by-design`. Semua item `luar-topik` berstatus `by-design`. Teks final item 453
 menanyakan total jam pembelajaran yang dijawab langsung oleh knowledge
-`program-studi-sarjana-terapan`, yaitu 5.776 jam. Item 469 tetap `covered` oleh
-knowledge `akademik-jalur-program` yang `routingTopics`-nya mencakup `akademik`
-dan `calon-mahasiswa`. Item 519 dan 520 tetap `by-design`; pertanyaan keduanya
-relevan secara konteks kampus, tetapi knowledge tidak membahas kelas malam bagi
-pekerja atau asrama khusus mahasiswa internasional.
+`program-studi-sarjana-terapan`, yaitu 5.776 jam. Item 469 `covered` oleh
+knowledge `akademik-jalur-program`. Item 519 `covered` oleh
+`layanan-web-jalur-kuliah-pekerja`, dan item 520 `covered` oleh
+`layanan-web-akomodasi-mahasiswa-internasional`; keduanya tetap `hard-negative`
+untuk menguji batas label dengan pengalih yang berbeda.
 
 ## Review
 

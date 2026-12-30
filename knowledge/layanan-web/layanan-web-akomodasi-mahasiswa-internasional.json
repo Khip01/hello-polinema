@@ -1,0 +1,38 @@
+{
+  "id": "layanan-web-akomodasi-mahasiswa-internasional",
+  "title": "Akomodasi dan Kedatangan Mahasiswa Internasional",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "kehidupan-kampus",
+    "calon-mahasiswa"
+  ],
+  "summary": "Halaman International Bachelor Program di portal SPMB mencantumkan tahap Preparation of Arrival yang meliputi visa, akomodasi, dan imigrasi bagi mahasiswa asing, serta skema pendanaan living allowance. Halaman resmi ini tidak menyebut asrama khusus mahasiswa internasional di area kampus. Tidak memuat nama lokasi asrama, alamat, biaya, atau prosedur pemesanan akomodasi.",
+  "tags": [
+    "mahasiswa internasional",
+    "akomodasi",
+    "asrama",
+    "visa",
+    "imigrasi",
+    "kedatangan",
+    "kui",
+    "international bachelor"
+  ],
+  "content": "Halaman International Bachelor Program for Overseas Students di portal SPMB https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas mencantumkan tahap Preparation of Arrival pada jadwal kedatangan mahasiswa asing yang meliputi visa, akomodasi, dan imigrasi. Halaman yang sama mencantumkan skema pendanaan fully funded dengan living allowance IDR 2.700.000 per bulan selama delapan semester, partly funded, dan self-funded, serta kontak KUI di kui@polinema.ac.id dan +6281232471828. Halaman resmi tersebut tidak menyebut asrama khusus mahasiswa internasional di area kampus dan tidak memuat nama lokasi, alamat, biaya, atau prosedur pemesanan akomodasi. Pengguna yang membutuhkan kepastian akomodasi perlu menghubungi KUI melalui kontak resmi. Chatbot hanya mengarahkan ke halaman resmi dan kontak KUI, tidak memesan atau menjamin ketersediaan kamar. Tidak memuat nama lokasi asrama, alamat, biaya, atau prosedur pemesanan akomodasi.",
+  "source": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "spmb-international-bachelor",
+      "url": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "finalUrl": "https://spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas",
+      "file": "raw/spmb.polinema.ac.id/portal/informasi_2026/ki_bachelor_overseas.html",
+      "sha256": "11d50e2502c1654a9b0ce7bfad14b56e335658a47d6d97996288dc143de84227",
+      "capturedAt": "2026-12-30T15:08:49.014+07:00"
+    }
+  ]
+}

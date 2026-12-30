@@ -1,0 +1,35 @@
+{
+  "id": "layanan-web-upt-percetakan",
+  "title": "UPT Percetakan dan Penerbitan Polinema",
+  "topic": "layanan-web",
+  "routingTopics": [
+    "layanan-kampus"
+  ],
+  "summary": "UPT Percetakan dan Penerbitan Polinema melayani produksi percetakan dan penerbitan internal kampus, seperti panduan, berita, buku ajar, laporan akademik, dan media cetak pendidikan serta penelitian, dan mulai membuka layanan untuk kebutuhan masyarakat. Tidak memuat tarif, prosedur pemesanan, jam layanan, atau kontak terbaru.",
+  "tags": [
+    "upt percetakan",
+    "penerbitan",
+    "buku ajar",
+    "panduan",
+    "laporan akademik",
+    "media cetak"
+  ],
+  "content": "Unit Pelaksana Teknis Percetakan dan Penerbitan (UPT Percetakan) Polinema dibentuk untuk memenuhi kebutuhan internal kampus akan sarana produksi percetakan dan penerbitan. Kegiatannya berkaitan dengan pembuatan dan penerbitan panduan, berita, buku ajar, laporan akademis, serta penyediaan media cetak untuk pendidikan dan penelitian. Saat ini kegiatan utama diarahkan untuk meningkatkan pelayanan internal Polinema, sementara pelayanan bagi kebutuhan masyarakat mulai dikembangkan. Halaman unit tidak mencantumkan tarif, prosedur pemesanan, jam layanan, alamat kantor, atau kontak terbaru. Pengguna perlu menghubungi unit melalui kanal resmi Polinema untuk informasi layanan percetakan dan penerbitan. Tidak memuat tarif, prosedur pemesanan, jam layanan, atau kontak terbaru.",
+  "source": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-percetakan/",
+  "retrievedAt": "2026-12-30",
+  "lastReviewed": "2026-12-30",
+  "reviewInterval": "annually",
+  "freshness": "semi-static",
+  "currentInfoWarning": true,
+  "snapshotRefs": [
+    {
+      "snapshotId": "2026-12-30T15-06-00.592+0700",
+      "sourceId": "wp-880-upt-percetakan",
+      "url": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-percetakan/",
+      "finalUrl": "https://www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-percetakan/",
+      "file": "raw/www.polinema.ac.id/layanan/unit-pelaksana-teknis/upt-percetakan/index.html",
+      "sha256": "63b5c402fa5e17ee2e2623392f415b9a36ca42f4e38a1843642381c040264d66",
+      "capturedAt": "2026-12-30T15:07:39.850+07:00"
+    }
+  ]
+}

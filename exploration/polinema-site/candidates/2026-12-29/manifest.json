@@ -1,7 +1,7 @@
 {
   "snapshotId": "polinema-site-2026-12-29",
   "createdAt": "2026-12-29",
-  "reviewStatus": "pending_researcher_review",
+  "reviewStatus": "approved_promoted",
   "protocol": ".opencode/skills/knowledge-collection/reference/protocol.md",
   "candidateCount": 15,
   "items": [
@@ -20,5 +20,7 @@
     "layanan-web-upt-mku",
     "layanan-web-upt-p2m",
     "layanan-web-upt-percetakan"
-  ]
+  ],
+  "approvedAt": "2026-12-30",
+  "promotedTo": "knowledge/layanan-web/"
 }

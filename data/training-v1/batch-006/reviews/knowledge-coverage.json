@@ -3,12 +3,12 @@
   "checked_at": "2026-12-28",
   "checked_by": "commandcode/moonshotai/Kimi-K3.1-Pro",
   "method": "Semua item dipetakan secara manual ke knowledge berdasarkan content dan summary, bukan tags. Label item harus termasuk routingTopics knowledge yang menjawab; luar-topik dinilai by-design.",
-  "knowledge_snapshot": "75 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700)",
+  "knowledge_snapshot": "90 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700)",
   "summary": {
-    "covered": 70,
+    "covered": 72,
     "partial": 0,
     "gap": 0,
-    "by-design": 10
+    "by-design": 8
   },
   "per_label": {
     "profil-institusi": {
@@ -24,7 +24,7 @@
       "by-design": 0
     },
     "calon-mahasiswa": {
-      "covered": 9,
+      "covered": 10,
       "partial": 0,
       "gap": 0,
       "by-design": 0
@@ -42,7 +42,7 @@
       "by-design": 0
     },
     "kehidupan-kampus": {
-      "covered": 10,
+      "covered": 11,
       "partial": 0,
       "gap": 0,
       "by-design": 0
@@ -57,7 +57,7 @@
       "covered": 0,
       "partial": 0,
       "gap": 0,
-      "by-design": 10
+      "by-design": 8
     }
   },
   "items": [
@@ -688,18 +688,18 @@
     {
       "item_id": "training-v1-candidate-519",
       "text": "Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja?",
-      "label": "luar-topik",
+      "label": "calon-mahasiswa",
       "group": "hard-negative",
-      "status": "by-design",
-      "note": "Luar topik by-design; pertanyaan relevan secara konteks kampus tetapi tidak ada knowledge yang membahas kelas malam bagi pekerja. Jawaban generatif menyatakan informasi tidak tersedia di knowledge."
+      "status": "covered",
+      "note": "Knowledge layanan-web-jalur-kuliah-pekerja mencantumkan jalur SNBP, SNBT, Mandiri, RPL, dan Kelas Kerja Sama serta mencatat tidak ditemukannya halaman resmi yang menawarkan kelas malam umum bagi pekerja; routingTopics knowledge mencakup calon-mahasiswa dan akademik."
     },
     {
       "item_id": "training-v1-candidate-520",
       "text": "Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus?",
-      "label": "luar-topik",
+      "label": "kehidupan-kampus",
       "group": "hard-negative",
-      "status": "by-design",
-      "note": "Luar topik by-design; pertanyaan relevan secara konteks kampus tetapi tidak ada knowledge yang membahas asrama khusus mahasiswa internasional. Jawaban generatif menyatakan informasi tidak tersedia di knowledge."
+      "status": "covered",
+      "note": "Knowledge layanan-web-akomodasi-mahasiswa-internasional menjelaskan tahap kedatangan yang meliputi visa, akomodasi, dan imigrasi serta kontak KUI, tetapi tidak menyebut asrama khusus mahasiswa internasional di area kampus; routingTopics knowledge mencakup kehidupan-kampus dan calon-mahasiswa."
     }
   ],
   "updated_at": "2026-12-30"

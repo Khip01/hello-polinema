@@ -4,17 +4,17 @@
 - Checked at: `2026-12-28`
 - Checked by: `commandcode/moonshotai/Kimi-K3.1-Pro`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
-- Snapshot: 75 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700).
-- Diperbarui: `2026-12-30` setelah keputusan review manusia (teks 453, label 469, dan catatan 519/520).
+- Snapshot: 90 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700).
+- Diperbarui: `2026-12-30` setelah keputusan review manusia dan promosi 15 kandidat knowledge layanan-web (teks 453, label 469, serta revisi label 519/520).
 
 ## Summary
 
 | Status | Jumlah |
 |---|---:|
-| `covered` | 70 |
+| `covered` | 72 |
 | `partial` | 0 |
 | `gap` | 0 |
-| `by-design` | 10 |
+| `by-design` | 8 |
 
 ## Per label
 
@@ -22,12 +22,12 @@
 |---|---:|---:|---:|---:|
 | `profil-institusi` | 10 | 0 | 0 | 0 |
 | `program-studi` | 10 | 0 | 0 | 0 |
-| `calon-mahasiswa` | 9 | 0 | 0 | 0 |
+| `calon-mahasiswa` | 10 | 0 | 0 | 0 |
 | `akademik` | 11 | 0 | 0 | 0 |
 | `layanan-kampus` | 10 | 0 | 0 | 0 |
-| `kehidupan-kampus` | 10 | 0 | 0 | 0 |
+| `kehidupan-kampus` | 11 | 0 | 0 | 0 |
 | `informasi-institusi` | 10 | 0 | 0 | 0 |
-| `luar-topik` | 0 | 0 | 0 | 10 |
+| `luar-topik` | 0 | 0 | 0 | 8 |
 
 ## Per item
 
@@ -111,9 +111,9 @@
 | `training-v1-candidate-516` | `luar-topik` | `out-of-scope` | `by-design` | Apa manfaat melakukan peregangan otot setelah duduk terlalu lama? | Luar topik by-design; tidak perlu knowledge. |
 | `training-v1-candidate-517` | `luar-topik` | `out-of-scope` | `by-design` | Bagaimana cara mengenali email yang berpotensi sebagai phishing? | Luar topik by-design; tidak perlu knowledge. |
 | `training-v1-candidate-518` | `luar-topik` | `out-of-scope` | `by-design` | gmn cra mbuat pupuk kompos dri smph dapur? | Luar topik by-design; tidak perlu knowledge. |
-| `training-v1-candidate-519` | `luar-topik` | `hard-negative` | `by-design` | Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja? | Luar topik by-design; pertanyaan relevan secara konteks kampus tetapi tidak ada knowledge yang membahas kelas malam bagi pekerja. Jawaban generatif menyatakan informasi tidak tersedia di knowledge. |
-| `training-v1-candidate-520` | `luar-topik` | `hard-negative` | `by-design` | Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus? | Luar topik by-design; pertanyaan relevan secara konteks kampus tetapi tidak ada knowledge yang membahas asrama khusus mahasiswa internasional. Jawaban generatif menyatakan informasi tidak tersedia di knowledge. |
+| `training-v1-candidate-519` | `calon-mahasiswa` | `hard-negative` | `covered` | Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja? | Knowledge layanan-web-jalur-kuliah-pekerja mencantumkan jalur SNBP, SNBT, Mandiri, RPL, dan Kelas Kerja Sama serta mencatat tidak ditemukannya halaman resmi yang menawarkan kelas malam umum bagi pekerja; routingTopics knowledge mencakup calon-mahasiswa dan akademik. |
+| `training-v1-candidate-520` | `kehidupan-kampus` | `hard-negative` | `covered` | Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus? | Knowledge layanan-web-akomodasi-mahasiswa-internasional menjelaskan tahap kedatangan yang meliputi visa, akomodasi, dan imigrasi serta kontak KUI, tetapi tidak menyebut asrama khusus mahasiswa internasional di area kampus; routingTopics knowledge mencakup kehidupan-kampus dan calon-mahasiswa. |
 
 ## Interpretation
 
-Semua 70 item non-`luar-topik` memiliki jawaban langsung dalam knowledge yang disebut pada note dan labelnya tercakup dalam `routingTopics`. Setelah keputusan manusia 2026-12-30, teks item 453 memakai pertanyaan total jam pembelajaran yang didukung program-studi-sarjana-terapan, dan label item 469 menjadi `akademik` dengan pengalih `calon-mahasiswa`. Sepuluh item `luar-topik` berstatus `by-design`, termasuk 519 dan 520 yang dipertahankan sebagai hard-negative. Tidak ada item `partial` atau `gap`.
+Semua 72 item non-`luar-topik` memiliki jawaban langsung dalam knowledge yang disebut pada note dan labelnya tercakup dalam `routingTopics`. Setelah keputusan manusia dan promosi 15 kandidat knowledge layanan-web pada 2026-12-30, teks item 453 memakai pertanyaan total jam pembelajaran yang didukung program-studi-sarjana-terapan, label item 469 menjadi `akademik` dengan pengalih `calon-mahasiswa`, item 519 menjadi `calon-mahasiswa` dengan pengalih `akademik`, dan item 520 menjadi `kehidupan-kampus` dengan pengalih `calon-mahasiswa`. Delapan item `luar-topik` berstatus `by-design`. Tidak ada item `partial` atau `gap`.

@@ -1,7 +1,6 @@
 # Review Kandidat Knowledge 2026-12-29
 
-Status: `pending_researcher_review`. Kandidat di folder ini belum masuk ke
-`knowledge/` dan belum dihitung sebagai knowledge runtime.
+Status: `approved_promoted`. Seluruh 15 kandidat disetujui peneliti dan dipromosikan ke `knowledge/layanan-web/` pada 2026-12-30. Status ini adalah arsip keputusan, bukan knowledge runtime.
 
 - Snapshot: `exploration/polinema-site/history/snapshots/2026-12-29/`
 - Protokol: `.opencode/skills/knowledge-collection/reference/protocol.md`
@@ -12,13 +11,13 @@ Status: `pending_researcher_review`. Kandidat di folder ini belum masuk ke
 
 | ID | Topic | Usulan routingTopics | Sumber utama | Status |
 |---|---|---|---|---|
-| `layanan-web-pmb-pendaftaran` | `layanan-web` | `calon-mahasiswa` | `spmb.polinema.ac.id` | pending |
-| `layanan-web-rpl-transfer` | `layanan-web` | `akademik`, `calon-mahasiswa` | portal SPMB RPL transfer | pending |
-| `layanan-web-international-bachelor` | `layanan-web` | `calon-mahasiswa` | portal SPMB International Bachelor | pending |
-| `layanan-web-ppid-informasi-publik` | `layanan-web` | `informasi-institusi`, `layanan-kampus` | `ppid.polinema.ac.id` | pending |
-| `layanan-web-elearning` | `layanan-web` | `akademik` | `polinema.ac.id/e-learning/` | pending |
-| `layanan-web-jalur-kuliah-pekerja` | `layanan-web` | `calon-mahasiswa`, `akademik` | `polinema.ac.id` PMB dan Kelas Kerja Sama | pending, jawaban untuk pertanyaan 519 |
-| `layanan-web-akomodasi-mahasiswa-internasional` | `layanan-web` | `kehidupan-kampus`, `calon-mahasiswa` | portal SPMB International Bachelor | pending, jawaban untuk pertanyaan 520 |
+| `layanan-web-pmb-pendaftaran` | `layanan-web` | `calon-mahasiswa` | `spmb.polinema.ac.id` | approved 2026-12-30 |
+| `layanan-web-rpl-transfer` | `layanan-web` | `akademik`, `calon-mahasiswa` | portal SPMB RPL transfer | approved 2026-12-30 |
+| `layanan-web-international-bachelor` | `layanan-web` | `calon-mahasiswa` | portal SPMB International Bachelor | approved 2026-12-30 |
+| `layanan-web-ppid-informasi-publik` | `layanan-web` | `informasi-institusi`, `layanan-kampus` | `ppid.polinema.ac.id` | approved 2026-12-30 |
+| `layanan-web-elearning` | `layanan-web` | `akademik` | `polinema.ac.id/e-learning/` | approved 2026-12-30 |
+| `layanan-web-jalur-kuliah-pekerja` | `layanan-web` | `calon-mahasiswa`, `akademik` | `polinema.ac.id` PMB dan Kelas Kerja Sama | approved 2026-12-30, dipakai untuk revisi 519 |
+| `layanan-web-akomodasi-mahasiswa-internasional` | `layanan-web` | `kehidupan-kampus`, `calon-mahasiswa` | portal SPMB International Bachelor | approved 2026-12-30, dipakai untuk revisi 520 |
 
 ## Bukti utama per item
 
@@ -47,24 +46,20 @@ Status: `pending_researcher_review`. Kandidat di folder ini belum masuk ke
 
 ## Keputusan sumber yang diperlukan peneliti
 
-- **519 `kelas malam`**: pencarian web juga menemukan sebutan lama `D4 Alih
-  Jenjang Kelas Karyawan` pada skripsi 2018 di repositori Polinema, berita,
-  dan situs pihak ketiga yang mengklaim kelas karyawan. Sumber-sumber itu tidak
-  dimasukkan ke kandidat karena bukan halaman resmi terkini atau berada di luar
-  snapshot 2026-12-29. Jika ingin dipakai, perlu keputusan kebijakan sumber.
-- **520 `asrama internasional`**: berita November 2026 menyebut mahasiswa KNB
-  Polinema mendapat fasilitas akomodasi di Wisma Polinema. Berita dan sumber
-  eksternal tersebut belum dimasukkan ke kandidat karena belum ada halaman
-  resmi Polinema di snapshot 2026-12-29 yang menyebut asrama khusus mahasiswa
-  internasional. Perlu keputusan apakah berita boleh menjadi sumber knowledge.
-- Kedua item ini juga bersinggungan dengan batch-006 item `519` dan `520` yang
-  saat ini berlabel `luar-topik`; setelah knowledge disetujui, grounding dan
-  label kedua item data tersebut perlu ditinjau ulang.
+- **519 `kelas malam`**: kandidat `layanan-web-jalur-kuliah-pekerja` disetujui
+  dan dipromosikan. Sumber berita dan situs pihak ketiga tidak dipakai.
+  Batch-006 item 519 direvisi ke `calon-mahasiswa` dengan pengalih `akademik`.
+- **520 `asrama internasional`**: kandidat
+  `layanan-web-akomodasi-mahasiswa-internasional` disetujui dan dipromosikan.
+  Sumber berita eksternal tidak dipakai. Batch-006 item 520 direvisi ke
+  `kehidupan-kampus` dengan pengalih `calon-mahasiswa`.
+- Kedua item kini `covered` oleh knowledge baru dan tercatat sebagai
+  `hard-negative` pada batch-006.
 
 
 ## Kandidat gap prioritas (tambahan 2026-12-29)
 
-Delapan kandidat tambahan disusun dari halaman unit layanan dan UPT yang sudah tersedia di payload API 2026-12-29 tetapi belum tercakup knowledge runtime. Semua masih berstatus pending.
+Delapan kandidat tambahan disusun dari halaman unit layanan dan UPT yang sudah tersedia di payload API 2026-12-29 tetapi belum tercakup knowledge runtime. Semua kandidat telah disetujui dan dipromosikan pada 2026-12-30.
 
 | ID | routingTopics | Sumber utama | Catatan |
 |---|---|---|---|
@@ -81,10 +76,9 @@ Catatan: `layanan-web-upt-p2m` beririsan dengan knowledge `institusi-penelitian`
 
 ## Yang dilakukan setelah approval per item
 
-1. Salin hanya item yang disetujui ke `knowledge/layanan-web/`.
-2. Perbarui audit snapshot agar mendukung `exploration/polinema-site/history/snapshots/2026-12-29/manifest.json`,
-   URL `url`/`finalUrl`, dan URL halaman yang punya `hasRenderedContent` di
-   `wordpress-pages-index.json`.
-3. Jalankan `node scripts/verify-knowledge.ts` dan
-   `node scripts/audit-knowledge-freeze.ts`.
-4. Catat tanggal approval, jumlah knowledge, dan manifest snapshot.
+1. Seluruh 15 item disalin ke `knowledge/layanan-web/` pada 2026-12-30.
+2. `knowledge/manifest.json` diperbarui untuk 90 item dan snapshot
+   `2026-12-30T15-06-00.592+0700`.
+3. `npm run verify:provenance`, `npm run verify:knowledge`, dan
+   `npm run audit:knowledge:freeze` dijalankan setelah promosi.
+4. Batch-006 item 519 dan 520 direvisi mengikuti knowledge baru.

@@ -26,14 +26,14 @@
       "batch-006/reviews/llm-commandcode-deepseek-v4.1-flash.md",
       "batch-006/reviews/llm-commandcode-deepseek-v4.1-flash.json"
     ],
-    "review_note": "Review manusia selesai 2026-12-30: 68 item Gen, 6 item memilih R1 (452, 459, 469, 490, 500, 509), dan 6 item memilih R2 (453, 460, 470, 479, 480, 510). Item 453 ditulis ulang lewat R2 menjadi pertanyaan total jam pembelajaran. Item 469 pindah label ke akademik dengan pengalih calon-mahasiswa. Item 519 dan 520 dipertahankan luar-topik hard-negative by-design; jawaban generatif menyatakan informasi tidak tersedia di knowledge.",
+    "review_note": "Review manusia selesai 2026-12-30: 68 item Gen, 6 item memilih R1 (452, 459, 469, 490, 500, 509), dan 6 item memilih R2 (453, 460, 470, 479, 480, 510). Item 453 ditulis ulang lewat R2 menjadi pertanyaan total jam pembelajaran. Item 469 pindah label ke akademik dengan pengalih calon-mahasiswa. Setelah 15 kandidat knowledge layanan-web disetujui, item 519 direvisi ke calon-mahasiswa dengan pengalih akademik dan item 520 ke kehidupan-kampus dengan pengalih calon-mahasiswa.",
     "human_review_date": "2026-12-30",
-    "human_review_selection": "Seluruh 80 item ditinjau lewat board; 68 item memilih Gen, 6 item memilih R1 (452, 459, 469, 490, 500, 509), dan 6 item memilih R2 (453, 460, 470, 479, 480, 510). Item 453 ditulis ulang lewat R2 menjadi pertanyaan total jam pembelajaran. Item 469 pindah label ke akademik dengan pengalih calon-mahasiswa. Item 519 dan 520 dipertahankan luar-topik hard-negative by-design; jawaban generatif menyatakan informasi tidak tersedia di knowledge.",
+    "human_review_selection": "Seluruh 80 item ditinjau lewat board; 68 item memilih Gen, 6 item memilih R1 (452, 459, 469, 490, 500, 509), dan 6 item memilih R2 (453, 460, 470, 479, 480, 510). Item 453 ditulis ulang lewat R2 menjadi pertanyaan total jam pembelajaran. Item 469 pindah label ke akademik dengan pengalih calon-mahasiswa. Setelah 15 kandidat knowledge layanan-web disetujui pada 2026-12-30, item 519 direvisi ke calon-mahasiswa dengan pengalih akademik dan item 520 ke kehidupan-kampus dengan pengalih calon-mahasiswa; keduanya tetap hard-negative dan kini covered oleh knowledge baru.",
     "human_review_applied": {
       "date": "2026-12-30",
       "approved_by": "researcher",
       "applied_by": "commandcode/deepseek/deepseek-v4.1-flash",
-      "note": "Keputusan review manusia batch-006 diterapkan ke data.json. Rincian per item mengikuti reviews/board-decisions.json. Item 519 dan 520 tetap tanpa perubahan data dan dipertahankan by-design.",
+      "note": "Keputusan review manusia batch-006 diterapkan ke data.json. Rincian per item mengikuti reviews/board-decisions.json. Setelah promosi 15 kandidat knowledge layanan-web, label dan pengalih item 519 dan 520 direvisi sesuai knowledge baru.",
       "changes": [
         {
           "item_id": "training-v1-candidate-453",
@@ -51,6 +51,30 @@
           "item_id": "training-v1-candidate-469",
           "field": "confusable_with",
           "old": "akademik",
+          "new": "calon-mahasiswa"
+        },
+        {
+          "item_id": "training-v1-candidate-519",
+          "field": "label",
+          "old": "luar-topik",
+          "new": "calon-mahasiswa"
+        },
+        {
+          "item_id": "training-v1-candidate-519",
+          "field": "confusable_with",
+          "old": "calon-mahasiswa",
+          "new": "akademik"
+        },
+        {
+          "item_id": "training-v1-candidate-520",
+          "field": "label",
+          "old": "luar-topik",
+          "new": "kehidupan-kampus"
+        },
+        {
+          "item_id": "training-v1-candidate-520",
+          "field": "confusable_with",
+          "old": "kehidupan-kampus",
           "new": "calon-mahasiswa"
         }
       ]
@@ -2215,7 +2239,58 @@
     {
       "id": "training-v1-candidate-519",
       "text": "Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja?",
-      "label": "luar-topik",
+      "label": "calon-mahasiswa",
+      "group": "hard-negative",
+      "style": "formal",
+      "source": "synthetic-training-v1-batch-006",
+      "confusable_with": "akademik",
+      "provenance": {
+        "creator": {
+          "actor_type": "model",
+          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+        },
+        "created_at": "2026-12-28",
+        "last_editor": {
+          "actor_type": "model",
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
+        },
+        "last_edited_at": "2026-12-30",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Setelah 15 kandidat knowledge layanan-web disetujui, pertanyaan kelas malam pekerja dapat dijawab oleh knowledge layanan-web-jalur-kuliah-pekerja. Halaman resmi mencantumkan SNBP, SNBT, Mandiri, RPL, dan Kelas Kerja Sama serta tidak menemukan kelas malam umum bagi pekerja. Label dipindah ke calon-mahasiswa dengan pengalih akademik; group hard-negative dipertahankan.",
+        "change_log": [
+          {
+            "at": "2026-12-30",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "luar-topik",
+            "new": "calon-mahasiswa",
+            "reason": "Setelah 15 kandidat knowledge layanan-web disetujui, pertanyaan kelas malam pekerja dapat dijawab oleh knowledge layanan-web-jalur-kuliah-pekerja. Halaman resmi mencantumkan SNBP, SNBT, Mandiri, RPL, dan Kelas Kerja Sama serta tidak menemukan kelas malam umum bagi pekerja. Label dipindah ke calon-mahasiswa dengan pengalih akademik; group hard-negative dipertahankan.",
+            "human_approval": "data/training-v1/batch-006/reviews/board-decisions.json#training-v1-candidate-519"
+          },
+          {
+            "at": "2026-12-30",
+            "action": "change_confusable_with",
+            "fields": [
+              "confusable_with"
+            ],
+            "old": "calon-mahasiswa",
+            "new": "akademik",
+            "reason": "Setelah 15 kandidat knowledge layanan-web disetujui, pertanyaan kelas malam pekerja dapat dijawab oleh knowledge layanan-web-jalur-kuliah-pekerja. Halaman resmi mencantumkan SNBP, SNBT, Mandiri, RPL, dan Kelas Kerja Sama serta tidak menemukan kelas malam umum bagi pekerja. Label dipindah ke calon-mahasiswa dengan pengalih akademik; group hard-negative dipertahankan.",
+            "human_approval": "data/training-v1/batch-006/reviews/board-decisions.json#training-v1-candidate-519"
+          }
+        ]
+      }
+    },
+    {
+      "id": "training-v1-candidate-520",
+      "text": "Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus?",
+      "label": "kehidupan-kampus",
       "group": "hard-negative",
       "style": "formal",
       "source": "synthetic-training-v1-batch-006",
@@ -2228,44 +2303,39 @@
         "created_at": "2026-12-28",
         "last_editor": {
           "actor_type": "model",
-          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
+          "actor_id": "commandcode/deepseek/deepseek-v4.1-flash"
         },
-        "last_edited_at": "2026-12-28",
+        "last_edited_at": "2026-12-30",
         "last_reviewer": {
           "actor_type": "human",
           "actor_id": "researcher"
         },
         "last_reviewed_at": "2026-12-30",
-        "change_reason": "Diterima peneliti tanpa perubahan.",
-        "change_log": []
-      }
-    },
-    {
-      "id": "training-v1-candidate-520",
-      "text": "Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus?",
-      "label": "luar-topik",
-      "group": "hard-negative",
-      "style": "formal",
-      "source": "synthetic-training-v1-batch-006",
-      "confusable_with": "kehidupan-kampus",
-      "provenance": {
-        "creator": {
-          "actor_type": "model",
-          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
-        },
-        "created_at": "2026-12-28",
-        "last_editor": {
-          "actor_type": "model",
-          "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
-        },
-        "last_edited_at": "2026-12-28",
-        "last_reviewer": {
-          "actor_type": "human",
-          "actor_id": "researcher"
-        },
-        "last_reviewed_at": "2026-12-30",
-        "change_reason": "Diterima peneliti tanpa perubahan.",
-        "change_log": []
+        "change_reason": "Setelah 15 kandidat knowledge layanan-web disetujui, pertanyaan asrama mahasiswa internasional dapat dijawab oleh knowledge layanan-web-akomodasi-mahasiswa-internasional. Halaman resmi SPMB mencantumkan tahap kedatangan yang meliputi visa, akomodasi, dan imigrasi serta kontak KUI, tetapi tidak menyebut asrama khusus mahasiswa internasional. Label dipindah ke kehidupan-kampus dengan pengalih calon-mahasiswa; group hard-negative dipertahankan.",
+        "change_log": [
+          {
+            "at": "2026-12-30",
+            "action": "change_label",
+            "fields": [
+              "label"
+            ],
+            "old": "luar-topik",
+            "new": "kehidupan-kampus",
+            "reason": "Setelah 15 kandidat knowledge layanan-web disetujui, pertanyaan asrama mahasiswa internasional dapat dijawab oleh knowledge layanan-web-akomodasi-mahasiswa-internasional. Halaman resmi SPMB mencantumkan tahap kedatangan yang meliputi visa, akomodasi, dan imigrasi serta kontak KUI, tetapi tidak menyebut asrama khusus mahasiswa internasional. Label dipindah ke kehidupan-kampus dengan pengalih calon-mahasiswa; group hard-negative dipertahankan.",
+            "human_approval": "data/training-v1/batch-006/reviews/board-decisions.json#training-v1-candidate-520"
+          },
+          {
+            "at": "2026-12-30",
+            "action": "change_confusable_with",
+            "fields": [
+              "confusable_with"
+            ],
+            "old": "kehidupan-kampus",
+            "new": "calon-mahasiswa",
+            "reason": "Setelah 15 kandidat knowledge layanan-web disetujui, pertanyaan asrama mahasiswa internasional dapat dijawab oleh knowledge layanan-web-akomodasi-mahasiswa-internasional. Halaman resmi SPMB mencantumkan tahap kedatangan yang meliputi visa, akomodasi, dan imigrasi serta kontak KUI, tetapi tidak menyebut asrama khusus mahasiswa internasional. Label dipindah ke kehidupan-kampus dengan pengalih calon-mahasiswa; group hard-negative dipertahankan.",
+            "human_approval": "data/training-v1/batch-006/reviews/board-decisions.json#training-v1-candidate-520"
+          }
+        ]
       }
     }
   ]
