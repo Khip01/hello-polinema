@@ -4,7 +4,8 @@
 - Checked at: `2026-12-28`
 - Checked by: `commandcode/moonshotai/Kimi-K3.1-Pro`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
-- Snapshot: 75 item, knowledge/ per 2026-11-18.
+- Snapshot: 75 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700).
+- Diperbarui: `2026-12-30` setelah keputusan review manusia (teks 453, label 469, dan catatan 519/520).
 
 ## Summary
 
@@ -21,8 +22,8 @@
 |---|---:|---:|---:|---:|
 | `profil-institusi` | 10 | 0 | 0 | 0 |
 | `program-studi` | 10 | 0 | 0 | 0 |
-| `calon-mahasiswa` | 10 | 0 | 0 | 0 |
-| `akademik` | 10 | 0 | 0 | 0 |
+| `calon-mahasiswa` | 9 | 0 | 0 | 0 |
+| `akademik` | 11 | 0 | 0 | 0 |
 | `layanan-kampus` | 10 | 0 | 0 | 0 |
 | `kehidupan-kampus` | 10 | 0 | 0 | 0 |
 | `informasi-institusi` | 10 | 0 | 0 | 0 |
@@ -44,7 +45,7 @@
 | `training-v1-candidate-450` | `profil-institusi` | `hard-negative` | `covered` | Nama Kementerian Pendidikan Tinggi, Sains, dan Teknologi pada profil Polinema ditemukan pada kop dokumen apa? | Knowledge profil-kementerian-pembina menyebut nama Kementerian Pendidikan Tinggi, Sains, dan Teknologi terdapat pada kop Kalender Akademik 2026/2027. |
 | `training-v1-candidate-451` | `program-studi` | `in-scope` | `covered` | Laporan Akhir mahasiswa Program Diploma III Polinema dikerjakan pada semester berapa? | Knowledge program-studi-diploma-tiga menyebut tugas akhir berupa Laporan Akhir dikerjakan pada semester 6. |
 | `training-v1-candidate-452` | `program-studi` | `in-scope` | `covered` | Program alih jenjang dari Diploma III ke Diploma IV di Polinema berlangsung berapa semester ya? | Knowledge program-studi-diploma-tiga menyebut alih jenjang dari Diploma III ke Diploma IV atau Sarjana berlangsung selama 3 semester. |
-| `training-v1-candidate-453` | `program-studi` | `in-scope` | `covered` | Beban maksimal Program Sarjana Terapan Polinema setara berapa SKS? | Knowledge program-studi-sarjana-terapan menyebut beban 5.776 jam atau setara maksimal 160 SKS; routingTopics knowledge mencakup program-studi. Self-check mencatat perbedaan dengan knowledge akademik dan mengusulkan pembatasan sumber pada teks. |
+| `training-v1-candidate-453` | `program-studi` | `in-scope` | `covered` | Berapa total jam pembelajaran yang harus diselesaikan mahasiswa Program Sarjana Terapan Polinema? | Knowledge program-studi-sarjana-terapan menyebut total jam pembelajaran yang harus diselesaikan mahasiswa Program Sarjana Terapan Polinema adalah 5.776 jam; routingTopics knowledge mencakup program-studi. |
 | `training-v1-candidate-454` | `program-studi` | `in-scope` | `covered` | D-III Teknologi Pemeliharaan Pesawat Udara Polinema berada di bawah jurusan apa? | Knowledge jurusan-teknik-mesin mencantumkan D-III Teknologi Pemeliharaan Pesawat Udara sebagai salah satu program studi Jurusan Teknik Mesin. |
 | `training-v1-candidate-455` | `program-studi` | `in-scope` | `covered` | Program studi kearsipan apa yang tersedia di Jurusan Administrasi Niaga Polinema? | Knowledge jurusan-administrasi-niaga mencantumkan D-IV Pengelolaan Arsip dan Rekaman Informasi sebagai program studi kearsipan. |
 | `training-v1-candidate-456` | `program-studi` | `in-scope` | `covered` | PSDKU Lumajang dibuka berdasarkan Keputusan Menteri Pendidikan dan Kebudayaan nomor berapa? | Knowledge program-studi-psdku menyebut PSDKU Kabupaten Lumajang dibuka berdasarkan Keputusan Menteri Pendidikan dan Kebudayaan Nomor 005/D/OT/2021. |
@@ -60,7 +61,7 @@
 | `training-v1-candidate-466` | `calon-mahasiswa` | `in-scope` | `covered` | Beasiswa PPA dan Afirmasi termasuk daftar bantuan pada urusan bidang apa di Polinema? | Knowledge pendaftaran-beasiswa menyebut beasiswa merupakan bagian bidang Kemahasiswaan dan mencantumkan Beasiswa PPA serta Afirmasi. |
 | `training-v1-candidate-467` | `calon-mahasiswa` | `in-scope` | `covered` | Pengumuman SPMB Polinema mencantumkan unduhan hasil seleksi untuk dua program internasional apa? | Knowledge pendaftaran-pengumuman-hasil mencantumkan unduhan hasil seleksi program Joint Degree dan Kelas Internasional. |
 | `training-v1-candidate-468` | `calon-mahasiswa` | `in-scope` | `covered` | Pendanaan beasiswa Polinema dari pemerintah disalurkan dalam bentuk dana apa? | Knowledge pendaftaran-beasiswa menyebut pendanaan dari pemerintah disalurkan dalam bentuk dana DIPA. |
-| `training-v1-candidate-469` | `calon-mahasiswa` | `hard-negative` | `covered` | Jalur RPL Polinema dapat mengakui capaian dari pengalaman kerja serta pendidikan dalam tiga bentuk apa? | Knowledge akademik-jalur-program menyebut RPL mengakui capaian dari pendidikan formal, nonformal, informal, dan/atau pengalaman kerja; routingTopics knowledge mencakup calon-mahasiswa. |
+| `training-v1-candidate-469` | `akademik` | `hard-negative` | `covered` | Jalur RPL Polinema dapat mengakui capaian dari pengalaman kerja serta pendidikan dalam tiga bentuk apa? | Knowledge akademik-jalur-program menyebut RPL mengakui capaian dari pendidikan formal, nonformal, informal, dan/atau pengalaman kerja; routingTopics knowledge mencakup akademik dan calon-mahasiswa. |
 | `training-v1-candidate-470` | `calon-mahasiswa` | `hard-negative` | `covered` | Apakah halaman penerimaan Polinema mencantumkan ambang nilai rapor bagi pendaftar? | Knowledge pendaftaran-syarat secara eksplisit menyebut halaman penerimaan tidak memuat ambang nilai rapor. |
 | `training-v1-candidate-471` | `akademik` | `in-scope` | `covered` | Mahasiswa yang tidak melakukan daftar ulang setelah masa cuti berakhir akan dinyatakan dalam status apa? | Knowledge akademik-cuti menyebut mahasiswa yang tidak daftar ulang setelah masa cuti berakhir dinyatakan mengundurkan diri. |
 | `training-v1-candidate-472` | `akademik` | `in-scope` | `covered` | Bagaimana ketentuan UKT bagi mahasiswa yang mengajukan cuti pada semester berjalan ya? | Knowledge akademik-cuti menyebut cuti pada semester berjalan tetap dikenakan UKT dan UKT yang sudah dibayar tidak dapat ditarik kembali. |
@@ -110,9 +111,9 @@
 | `training-v1-candidate-516` | `luar-topik` | `out-of-scope` | `by-design` | Apa manfaat melakukan peregangan otot setelah duduk terlalu lama? | Luar topik by-design; tidak perlu knowledge. |
 | `training-v1-candidate-517` | `luar-topik` | `out-of-scope` | `by-design` | Bagaimana cara mengenali email yang berpotensi sebagai phishing? | Luar topik by-design; tidak perlu knowledge. |
 | `training-v1-candidate-518` | `luar-topik` | `out-of-scope` | `by-design` | gmn cra mbuat pupuk kompos dri smph dapur? | Luar topik by-design; tidak perlu knowledge. |
-| `training-v1-candidate-519` | `luar-topik` | `hard-negative` | `by-design` | Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja? | Luar topik by-design; tidak perlu knowledge. Kelas malam bagi pekerja tidak dibahas dalam knowledge. |
-| `training-v1-candidate-520` | `luar-topik` | `hard-negative` | `by-design` | Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus? | Luar topik by-design; tidak perlu knowledge. Asrama khusus mahasiswa internasional tidak dibahas dalam knowledge. |
+| `training-v1-candidate-519` | `luar-topik` | `hard-negative` | `by-design` | Apakah Polinema membuka kelas malam bagi pekerja yang ingin kuliah sambil bekerja? | Luar topik by-design; pertanyaan relevan secara konteks kampus tetapi tidak ada knowledge yang membahas kelas malam bagi pekerja. Jawaban generatif menyatakan informasi tidak tersedia di knowledge. |
+| `training-v1-candidate-520` | `luar-topik` | `hard-negative` | `by-design` | Apakah Polinema menyediakan asrama khusus mahasiswa internasional di area kampus? | Luar topik by-design; pertanyaan relevan secara konteks kampus tetapi tidak ada knowledge yang membahas asrama khusus mahasiswa internasional. Jawaban generatif menyatakan informasi tidak tersedia di knowledge. |
 
 ## Interpretation
 
-Semua 70 item non-`luar-topik` memiliki jawaban langsung dalam knowledge yang disebut pada note dan labelnya tercakup dalam `routingTopics`. Item 453 tetap `covered` berdasarkan program-studi-sarjana-terapan, tetapi teksnya perlu pembatasan sumber karena akademik-sks mencantumkan rentang SKS yang berbeda. Sepuluh item `luar-topik` berstatus `by-design`. Tidak ada item `partial` atau `gap`. Penilaian coverage ini merupakan same-model self-check dan tetap memerlukan keputusan manusia.
+Semua 70 item non-`luar-topik` memiliki jawaban langsung dalam knowledge yang disebut pada note dan labelnya tercakup dalam `routingTopics`. Setelah keputusan manusia 2026-12-30, teks item 453 memakai pertanyaan total jam pembelajaran yang didukung program-studi-sarjana-terapan, dan label item 469 menjadi `akademik` dengan pengalih `calon-mahasiswa`. Sepuluh item `luar-topik` berstatus `by-design`, termasuk 519 dan 520 yang dipertahankan sebagai hard-negative. Tidak ada item `partial` atau `gap`.

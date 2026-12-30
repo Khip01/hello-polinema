@@ -277,10 +277,14 @@ lewat OCR dan menjadi sumber knowledge akademik.
 
 | Batch | Item | Status | Data |
 |---|---:|---|---|
-| `batch-001` | 80 | review historis selesai 2026-11-18; 9 baris teks direview ulang lewat board 2026-12-15, 80 dari 80 sudah diputuskan | `batch-001/data.json` |
-| `batch-002` | 80 | review manusia selesai 2026-12-15, 80 dari 80 sudah diterapkan ke `data.json` | `batch-002/data.json` |
+| `batch-001` | 80 | review historis selesai 2026-11-18; 9 baris teks direview ulang lewat board 2026-12-15 | `batch-001/data.json` |
+| `batch-002` | 80 | review manusia selesai 2026-12-15 | `batch-002/data.json` |
+| `batch-003` | 80 | review manusia selesai 2026-12-20 | `batch-003/data.json` |
+| `batch-004` | 80 | review manusia selesai 2026-12-27 | `batch-004/data.json` |
+| `batch-005` | 80 | review manusia selesai 2026-12-28 | `batch-005/data.json` |
+| `batch-006` | 80 | review manusia selesai 2026-12-30 | `batch-006/data.json` |
 
-Kedua batch sudah berstatus `candidate_quality_reviewed_pending_freeze` dengan
+Semua batch sudah berstatus `candidate_quality_reviewed_pending_freeze` dengan
 `validated_by_human: true`. Belum ada dataset yang dibekukan.
 
 ## Jejak model

@@ -2,7 +2,7 @@
 
 > Reviewer: `commandcode/deepseek/deepseek-v4.1-flash`
 >
-> Tanggal review: 2026-12-28
+> Tanggal review: 2026-12-28 · Diperbarui: 2026-12-29 setelah catatan peneliti
 >
 > Jenis: `cross-family LLM review`, bukan self-check
 >
@@ -37,9 +37,9 @@ Reviewer bukan generator dan berbeda keluarga model, meskipun keduanya diakses m
 
 Teks: "Beban maksimal Program Sarjana Terapan Polinema setara berapa SKS?"
 
-Teks menanyakan beban maksimal Program Sarjana Terapan dalam SKS. Knowledge program-studi-sarjana-terapan menyebut 5.776 jam atau maksimal 160 SKS, sedangkan knowledge akademik-sks menyebut Sarjana Terapan 144 sampai 150 SKS. Sumber jawaban menjadi ambigu tanpa pembatasan halaman. Usul rewrite: "Menurut halaman Program Sarjana Terapan Polinema, beban maksimal program tersebut setara berapa SKS?"; label dan group dipertahankan.
+Teks awal menanyakan beban maksimal Program Sarjana Terapan dalam SKS. Knowledge program-studi-sarjana-terapan menyebut 5.776 jam atau maksimal 160 SKS, sedangkan knowledge akademik-sks menyebut Sarjana Terapan 144 sampai 150 SKS; sumber jawaban menjadi ambigu. Usul rewrite diperbarui 2026-12-29 setelah catatan peneliti: hindari frasa "menurut halaman" karena konteks pengguna adalah chat dengan chatbot, lalu gunakan pertanyaan lain yang didukung knowledge program-studi-sarjana-terapan. Usul: "Program Sarjana Terapan Polinema setara dengan program apa di universitas atau institut teknologi?"; label dan group dipertahankan.
 
-Usul teks: "Menurut halaman Program Sarjana Terapan Polinema, beban maksimal program tersebut setara berapa SKS?"
+Usul teks: "Program Sarjana Terapan Polinema setara dengan program apa di universitas atau institut teknologi?"
 
 ### training-v1-candidate-469 (calon-mahasiswa -> akademik)
 
@@ -84,7 +84,7 @@ Tidak diperiksa: prediksi Laya, kelayakan split, dan kualitas jawaban generatif.
 | `training-v1-candidate-450` | `profil-institusi` | `hard-negative` | `formal` | `accept` | - | Label utama didukung knowledge; group hard-negative dan confusable_with yang berbeda konsisten dengan batas area routing. |
 | `training-v1-candidate-451` | `program-studi` | `in-scope` | `formal` | `accept` | - | Pertanyaan menanyakan semester Laporan Akhir pada Program Diploma III. Batas program-studi dan akademik tipis; knowledge program-studi-diploma-tiga ber-routing program-studi, akademik, dan calon-mahasiswa. Label program-studi dipertahankan karena fokusnya struktur kurikulum jenjang. Self-check Kimi juga mencatat batas tipis ini; perlu keputusan manusia. |
 | `training-v1-candidate-452` | `program-studi` | `in-scope` | `semi-formal` | `accept` | - | Pertanyaan menanyakan lama alih jenjang D3 ke D4 dalam semester. Batas program-studi dan calon-mahasiswa tipis; knowledge program-studi-diploma-tiga ber-routing ketiganya. Label program-studi konsisten dengan batch-005 item 388 yang menanyakan total jam alih jenjang. Topiknya beririsan dengan item 388, tetapi faktanya berbeda (semester versus jam); perlu keputusan manusia. |
-| `training-v1-candidate-453` | `program-studi` | `in-scope` | `formal` | `rewrite` | tulis ulang teks; lihat temuan | Teks menanyakan beban maksimal Program Sarjana Terapan dalam SKS. Knowledge program-studi-sarjana-terapan menyebut 5.776 jam atau maksimal 160 SKS, sedangkan knowledge akademik-sks menyebut Sarjana Terapan 144 sampai 150 SKS. Sumber jawaban menjadi ambigu tanpa pembatasan halaman. Usul rewrite: "Menurut halaman Program Sarjana Terapan Polinema, beban maksimal program tersebut setara berapa SKS?"; label dan group dipertahankan. |
+| `training-v1-candidate-453` | `program-studi` | `in-scope` | `formal` | `rewrite` | tulis ulang teks; lihat temuan | Teks awal menanyakan beban maksimal Program Sarjana Terapan dalam SKS. Knowledge program-studi-sarjana-terapan menyebut 5.776 jam atau maksimal 160 SKS, sedangkan knowledge akademik-sks menyebut Sarjana Terapan 144 sampai 150 SKS; sumber jawaban menjadi ambigu. Usul rewrite diperbarui 2026-12-29 setelah catatan peneliti: hindari frasa "menurut halaman" karena konteks pengguna adalah chat dengan chatbot, lalu gunakan pertanyaan lain yang didukung knowledge program-studi-sarjana-terapan. Usul: "Program Sarjana Terapan Polinema setara dengan program apa di universitas atau institut teknologi?"; label dan group dipertahankan. |
 | `training-v1-candidate-454` | `program-studi` | `in-scope` | `formal` | `accept` | - | Label, group, gaya, dan teks sesuai definisi area; knowledge yang dirujuk mendukung item ini. |
 | `training-v1-candidate-455` | `program-studi` | `in-scope` | `formal` | `accept` | - | Label, group, gaya, dan teks sesuai definisi area; knowledge yang dirujuk mendukung item ini. |
 | `training-v1-candidate-456` | `program-studi` | `in-scope` | `formal` | `accept` | - | Label, group, gaya, dan teks sesuai definisi area; knowledge yang dirujuk mendukung item ini. |

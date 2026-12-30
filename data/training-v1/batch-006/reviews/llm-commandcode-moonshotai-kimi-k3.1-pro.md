@@ -36,11 +36,11 @@ Self-check mengusulkan satu penulisan ulang untuk memperjelas sumber jawaban. Du
 
 ## Temuan utama
 
-### training-v1-candidate-453: pembatasan sumber beban SKS
+### training-v1-candidate-453: penggantian pertanyaan beban SKS
 
 Teks saat ini: "Beban maksimal Program Sarjana Terapan Polinema setara berapa SKS?"
 
-Knowledge program-studi-sarjana-terapan menyebut 5.776 jam atau setara maksimal 160 SKS, sedangkan akademik-sks menyebut beban total Sarjana Terapan 144 sampai 150 SKS. Karena teks tidak menunjuk sumber, jawabannya dapat berbeda. Usul teks: "Menurut halaman Program Sarjana Terapan Polinema, beban maksimal program tersebut setara berapa SKS?" Usul: `rewrite`, dengan label `program-studi` dan group `in-scope` tetap.
+Knowledge program-studi-sarjana-terapan menyebut maksimal 160 SKS, sedangkan akademik-sks menyebut 144 sampai 150 SKS. Usulan sebelumnya yang menyebut halaman kurang natural untuk konteks chat. Sebagai pengganti, pertanyaan dialihkan ke total jam pembelajaran yang dijawab langsung oleh program-studi-sarjana-terapan, yaitu 5.776 jam, sehingga tidak lagi bergantung pada perbedaan angka SKS. Usul teks baru: "Berapa total jam pembelajaran yang harus diselesaikan mahasiswa Program Sarjana Terapan Polinema?" Usul tetap `rewrite`, dengan label `program-studi`, group `in-scope`, dan style `formal` tetap.
 
 ## Catatan batas tipis
 

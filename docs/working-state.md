@@ -3,45 +3,50 @@
 Read this first after a context compaction. It records what was built, what the
 review data looks like now, and which rules must not be broken.
 
-Last updated: 2026-12-28.
+Last updated: 2026-12-30.
 
 ## Where the work lives
 
 - Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
 - Branch: `main`
-- Working tree: has the 2026-12-28 batch-005 review application changes
-  (`data/training-v1/batch-005/`,
-  `scripts/validate-training-v1-batch.ts`, and documentation) waiting for
-  commit approval, on top of the unpushed batch-005 candidate commit `597c053`.
-- `origin/main` is synced through `2d60b30`. Recent commits:
-  - `597c053 feat: tambah kandidat batch-005 dengan review Kimi dan DeepSeek` (local, not pushed)
-  - `2d60b30 feat: terapkan keputusan review batch-004`
-  - `17fb4fb fix: selalu tampilkan hasil parsial pencarian knowledge`
-  - `99a6d70 feat: tampilkan path file knowledge di board review`
-  - `9c06aaf feat: tambah kandidat batch-004 dengan review Kimi dan DeepSeek`
-- `private_thesis_needs` is synced through `1049449` on `origin/main`
-  (`docs: catat snapshot SN-TRAIN4 dan sinkronkan status batch-004`) before
-  the batch-005 notes update. Local 2026-12-27 handoff notes are still
-  uncommitted there.
-- Latest records: `docs/routing-criteria-and-head-budget.md`, the snapshots
-  `private_thesis_needs/skripsi-notes/updates/SN-CRITERIA1-2026-12-17/`,
-  `SN-EVAL1-2026-12-19/`, `SN-TRAIN3-2026-12-20/`,
-  `SN-TRAIN4-2026-12-27/`, and `SN-TRAIN5-2026-12-28/`, the frozen 64-item
-  evaluation set in `data/routing-evaluation-v1.json`, and reviewed batch-005
-  with self-check from `commandcode/moonshotai/Kimi-K3.1-Pro` and
-  cross-family review from `commandcode/deepseek/deepseek-v4.1-flash`.
-- Run shortcuts at the repository root: `./help`, `./run-api`, `./run-board`.
-- Knowledge freeze waits until all batches are done (batch-006 through
+- Working tree: has the 2026-12-30 batch-006 review application changes
+  (`data/training-v1/batch-006/`,
+  `scripts/validate-training-v1-batch.ts`, `data/training-v1/README.md`, and
+  `docs/working-state.md`) waiting for commit approval, on top of commit
+  `932edc8`.
+- `origin/main` is synced through `932edc8`. Recent commits:
+  - `932edc8 docs: rapikan struktur exploration dan pisahkan arsip history`
+  - `9536343 feat: tambah provenance snapshot dan migrasi knowledge 2026-12-30`
+  - `c7c83d1 feat: tambah capture snapshot dan kandidat knowledge pilot`
+  - `b026402 fix: tampilkan catatan board yang tersimpan tanpa pilihan sumber`
+  - `3d1a05e fix: rapikan filter dan pintasan Cek knowledge di board review`
+  - `8994a51 feat: tambah kandidat batch-006 dengan review Kimi dan DeepSeek`
+- `private_thesis_needs` is synced through `bcb428e` on `origin/main`
+  (`docs: catat snapshot SN-TRAIN5 dan sinkronkan status batch-005`);
+  `SN-TRAIN6` is not created yet.
+- Latest records: `docs/routing-criteria-and-head-budget.md`, snapshots
+  through `SN-TRAIN5-2026-12-28/`, the frozen 64-item evaluation set in
+  `data/routing-evaluation-v1.json`, reviewed batch-005, and reviewed
+  batch-006.
+- Runtime knowledge provenance: `knowledge/manifest.json` points to snapshot
+  `2026-12-30T15-06-00.592+0700`; `verify:provenance` passes 75/75.
+- Exploration layout: active artifacts under `exploration/polinema-site/`,
+  old notes and legacy snapshots under
+  `exploration/polinema-site/history/`, and agent protocol at
+  `.opencode/skills/knowledge-collection/reference/protocol.md`.
+- Run shortcuts at the repository root: `./help`, `./run-api`, `./run-board`,
+  `./run-capture`.
+- Knowledge freeze waits until all batches are done (batch-007 through
   batch-009 remain). Pool freeze, split, and fine-tuning wait until every batch
   is reviewed and fixed. The evaluation set was expanded to 64 items (8 per
-  label) and frozen on 2026-12-19. Batch-005 human review is complete and
-  applied on 2026-12-28; batch-006 is the next data batch. Cross-family review
-  is optional strengthening, not a freeze requirement; batch-003, batch-004,
-  and batch-005 have one and batches 001/002 do not.
+  label) and frozen on 2026-12-19. Batch-006 human review is complete and
+  applied on 2026-12-30; batch-007 is the next data batch. Cross-family review
+  is optional strengthening, not a freeze requirement; batch-003 through
+  batch-006 have one and batches 001/002 do not.
 
 ## Review data state
 
-All five candidate batches are fully decided by the researcher. Treat this
+All six candidate batches are fully decided by the researcher. Treat this
 data as irreplaceable. See "Hard rules" below.
 
 | Batch | Decided | By source | Validated | Locked | Grounding | Needs attention |
@@ -51,6 +56,7 @@ data as irreplaceable. See "Hard rules" below.
 | batch-003 | 80/80 | Gen 77, R1 3 | yes | yes (default) | grounded 70, by_design 10 | 0 |
 | batch-004 | 80/80 | Gen 71, R1 9 | yes | yes (default) | grounded 70, by_design 10 | 0 |
 | batch-005 | 80/80 | Gen 75, R1 3, R2 2 | yes | yes (default) | grounded 70, by_design 10 | 0 |
+| batch-006 | 80/80 | Gen 68, R1 6, R2 6 | yes | yes (default) | grounded 70, by_design 10 | 0 |
 
 Notes:
 
@@ -104,6 +110,16 @@ Notes:
   profil-institusi 10, program-studi 11, calon-mahasiswa 8, akademik 10,
   layanan-kampus 12, kehidupan-kampus 9, informasi-institusi 10, luar-topik 10;
   hard-negative 2, 2, 1, 2, 3, 2, 2, 2. Batch status is
+  `candidate_quality_reviewed_pending_freeze`.
+- `batch-006` review completed and applied on 2026-12-30: 68 Gen, 6 R1 (452,
+  459, 469, 490, 500, 509), and 6 R2 (453, 460, 470, 479, 480, 510). Item 453
+  was rewritten through R2 to ask total learning hours; item 469 moved to
+  `akademik` with confusable `calon-mahasiswa`. Items 519 and 520 stayed
+  `luar-topik` hard-negative by-design with generative fallback for missing
+  knowledge. Reviewed composition pinned in validator: profil-institusi 10,
+  program-studi 10, calon-mahasiswa 9, akademik 11, layanan-kampus 10,
+  kehidupan-kampus 10, informasi-institusi 10, luar-topik 10; hard-negative
+  2, 2, 1, 3, 2, 2, 2, 2. Batch status is
   `candidate_quality_reviewed_pending_freeze`.
 - Lock state for a validated batch lives in `reviews/board-access.json`, which
   is gitignored. No file means locked.
@@ -348,6 +364,7 @@ node scripts/validate-training-v1-batch.ts batch-002   # PASS, 80 items
 node scripts/validate-training-v1-batch.ts batch-003   # PASS, 80 items
 node scripts/validate-training-v1-batch.ts batch-004   # PASS, 80 items
 node scripts/validate-training-v1-batch.ts batch-005   # PASS, 80 items
+node scripts/validate-training-v1-batch.ts batch-006   # PASS, 80 items
 ```
 
 Read-only UI checks that are safe at any time: switching batches, opening the
@@ -394,21 +411,24 @@ These come from the researcher and from `AGENTS.md`:
 - `~/.local/share/hello-polinema-backups/apply-batch5-20261228-212247` holds
   batch-005 `data.json`, `README.md`, and `reviews/` before applying the
   review decisions.
+- `~/.local/share/hello-polinema-backups/apply-batch6-20261230-172501` holds
+  batch-006 `data.json`, `README.md`, and `reviews/` before applying the
+  review decisions.
 - `reviews/backups/` inside each batch holds rolling backups the app writes
   before each save.
 - `/tmp/opencode/safety/` may hold older snapshots but `/tmp` can be cleared.
 
 ## Open items
 
-- Per-item provenance is filled for all 400 candidate items: 160 items on
+- Per-item provenance is filled for all 480 candidate items: 160 items on
   2026-12-17, batch-003 80 items on 2026-12-20, batch-004 80 items on
-  2026-12-27, and batch-005 80 items on 2026-12-28. Each item has creator,
-  created_at, last_editor, last_edited_at,
+  2026-12-27, batch-005 80 items on 2026-12-28, and batch-006 80 items on
+  2026-12-30. Each item has creator, created_at, last_editor, last_edited_at,
   last_reviewer, last_reviewed_at, change_reason, and change_log. Where the old
   text was not recorded before the first commit, `old` is null. Where the record
   does not name an applier, the editor is the recorded human actor (researcher).
 - No official ULT Polinema knowledge source yet.
-- Batch-004 and batch-005 have a cross-family review by
+- Batch-004, batch-005, and batch-006 have a cross-family review by
   `commandcode/deepseek/deepseek-v4.1-flash` beside the generator self-check
   from `commandcode/moonshotai/Kimi-K3.1-Pro`. Both are accessed through the
   same CommandCode gateway, but the model families differ (DeepSeek and Kimi).
@@ -428,9 +448,10 @@ These come from the researcher and from `AGENTS.md`:
   used the previous 32-item draft and remain historical. A final independent
   test set is still created after the pool is frozen. Fine-tuning not run.
 - Knowledge freeze, pool freeze, split, and fine-tuning are deferred until
-  batch-006 through batch-009 are made, reviewed, and fixed.
-- Batch-006 through batch-009 are planned; batch-006 is the next data batch.
-  Batch-003, batch-004, and batch-005 Laya basis probes have not been run yet.
+  batch-007 through batch-009 are made, reviewed, and fixed.
+- Batch-007 through batch-009 are planned; batch-007 is the next data batch.
+  Batch-003, batch-004, batch-005, and batch-006 Laya basis probes have not
+  been run yet.
 - The routing criteria are the largest single lever on routing accuracy.
   Measured on 2026-12-16: the eight long criteria render at 262 tokens against
   a 256 head budget, so 15 of the 35 instruction tokens are cut and every

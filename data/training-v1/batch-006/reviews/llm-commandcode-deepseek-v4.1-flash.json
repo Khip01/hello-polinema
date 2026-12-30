@@ -202,9 +202,9 @@
       "decision": "rewrite",
       "final_label_recommendation": "program-studi",
       "final_group_recommendation": "in-scope",
-      "suggested_text": "Menurut halaman Program Sarjana Terapan Polinema, beban maksimal program tersebut setara berapa SKS?",
+      "suggested_text": "Program Sarjana Terapan Polinema setara dengan program apa di universitas atau institut teknologi?",
       "final_confusable_with": null,
-      "reason": "Teks menanyakan beban maksimal Program Sarjana Terapan dalam SKS. Knowledge program-studi-sarjana-terapan menyebut 5.776 jam atau maksimal 160 SKS, sedangkan knowledge akademik-sks menyebut Sarjana Terapan 144 sampai 150 SKS. Sumber jawaban menjadi ambigu tanpa pembatasan halaman. Usul rewrite: \"Menurut halaman Program Sarjana Terapan Polinema, beban maksimal program tersebut setara berapa SKS?\"; label dan group dipertahankan.",
+      "reason": "Teks awal menanyakan beban maksimal Program Sarjana Terapan dalam SKS. Knowledge program-studi-sarjana-terapan menyebut 5.776 jam atau maksimal 160 SKS, sedangkan knowledge akademik-sks menyebut Sarjana Terapan 144 sampai 150 SKS; sumber jawaban menjadi ambigu. Usul rewrite diperbarui 2026-12-29 setelah catatan peneliti: hindari frasa \"menurut halaman\" karena konteks pengguna adalah chat dengan chatbot, lalu gunakan pertanyaan lain yang didukung knowledge program-studi-sarjana-terapan. Usul: \"Program Sarjana Terapan Polinema setara dengan program apa di universitas atau institut teknologi?\"; label dan group dipertahankan.",
       "severity": "medium"
     },
     {
@@ -1153,5 +1153,6 @@
     "Self-check Kimi mengusulkan rewrite untuk 453, menerima 469, dan mencatat batas tipis 451 serta 509. Review silang setuju pada rewrite 453, mengusulkan 469 pindah ke akademik dengan pengalih calon-mahasiswa, dan mencatat batas tipis tambahan 452, 459, 490, serta 500.",
     "Satu usul ubah label (469) dan satu usul rewrite (453) mengubah komposisi atau teks bila diterapkan; peneliti perlu memutuskan per item dan menyesuaikan target komposisi batch-006 bila perlu.",
     "Generator dan reviewer diakses lewat gateway CommandCode yang sama, meskipun keluarga modelnya berbeda (Kimi/Moonshot AI dan DeepSeek)."
-  ]
+  ],
+  "updated_at": "2026-12-29"
 }
