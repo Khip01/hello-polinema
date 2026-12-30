@@ -86,8 +86,9 @@ function uniformTarget(): CompositionTarget {
 /**
  * Expected composition is fixed per batch. batch-002, batch-003, batch-004,
  * batch-005, and batch-006 changed after human review because the knowledge
- * that answers some items belongs to another area. The reviewed composition is
- * pinned here so an accidental edit still fails validation.
+ * that answers some items belongs to another area. batch-007 kept the uniform
+ * composition after review. The reviewed composition is pinned here so an
+ * accidental edit still fails validation.
  */
 const TARGETS: Record<string, CompositionTarget> = {
   "batch-001": uniformTarget(),
@@ -221,6 +222,7 @@ const TARGETS: Record<string, CompositionTarget> = {
       "luar-topik": 0,
     },
   },
+  "batch-007": uniformTarget(),
 };
 
 const TARGET = TARGETS[BATCH] ?? uniformTarget();

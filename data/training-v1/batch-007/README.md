@@ -5,42 +5,39 @@ Batch kandidat ketujuh untuk pool training `taxonomy-v1`.
 ## Status
 
 ```text
-candidate_pending_quality_review
+candidate_quality_reviewed_pending_freeze
 ```
 
-Batch ini telah disiapkan sebagai kandidat dan belum memperoleh keputusan manusia.
-Self-check LLM berasal dari generator yang sama, sehingga bukan review independen.
-Review silang lintas keluarga model sudah tersedia sebagai usulan. Batch belum
-boleh dipakai untuk training.
+Review manusia 80 dari 80 sudah selesai dan diterapkan ke `data.json` pada
+2026-12-30. Batch belum dibekukan dan belum boleh dipakai untuk training sampai
+pool dan split dibekukan.
 
 ## Isi
 
 | Berkas | Peran |
 |---|---|
 | `data.json` | 80 item data kandidat, satu-satunya data training di folder ini |
+| `reviews/board.md` | Board review multi-reviewer, tempat keputusan manusia |
+| `reviews/board-decisions.json` | Keputusan manusia per item, sumber kebenaran pilihan board |
 | `reviews/knowledge-coverage.json` | Pemetaan 80 item ke knowledge dalam bentuk mesin |
 | `reviews/knowledge-coverage.md` | Pemetaan coverage yang dapat dibaca |
 | `reviews/llm-commandcode-moonshotai-kimi-k3.1-pro.json` | Self-check generator dalam bentuk mesin |
 | `reviews/llm-commandcode-moonshotai-kimi-k3.1-pro.md` | Self-check generator yang dapat dibaca |
 | `reviews/llm-commandcode-deepseek-v4.1-flash.json` | Review silang lintas keluarga model dalam bentuk mesin |
 | `reviews/llm-commandcode-deepseek-v4.1-flash.md` | Review silang lintas keluarga model yang dapat dibaca |
-| `reviews/board.md` | Board yang dibuat dari data dan review, tempat keputusan manusia |
-
-Belum ada `board-decisions.json` karena review manusia belum dimulai.
 
 ## Komposisi data
 
 | Pemeriksaan | Jumlah |
 |---|---:|
 | Total item | 80 |
-| Item per label | 10 |
 | `in-scope` | 56 |
 | `out-of-scope` | 8 |
 | `hard-negative` | 16 |
 | Duplikat teks dalam batch | 0 |
 | Bentrok dengan batch, pilot, atau evaluation set | 0 |
 
-### Distribusi per label
+Distribusi per label setelah keputusan review manusia:
 
 | Label | Item | hard-negative |
 |---|---:|---:|
@@ -52,6 +49,10 @@ Belum ada `board-decisions.json` karena review manusia belum dimulai.
 | `kehidupan-kampus` | 10 | 2 |
 | `informasi-institusi` | 10 | 2 |
 | `luar-topik` | 10 | 2 |
+
+Tidak ada item yang berubah teks, label, group, maupun `confusable_with`.
+Enam belas item memilih `R2`, tetapi `R2` menerima item tersebut tanpa
+perubahan; sisanya memilih `Gen`.
 
 ### Variasi bahasa
 
@@ -72,7 +73,9 @@ Belum ada `board-decisions.json` karena review manusia belum dimulai.
 4. Self-check oleh `commandcode/moonshotai/Kimi-K3.1-Pro` menerima 80 item dan mencatat 3 batas tipis (540, 550, 590). Karena generator dan reviewer sama, hasilnya hanya pemeriksaan konsistensi internal.
 5. Review silang oleh `commandcode/deepseek/deepseek-v4.1-flash` menerima 80 item, mencatat 3 batas tipis yang sama, dan menambahkan batas tipis 599 serta 600. Tidak ada usul rewrite, perubahan label, perubahan group, penghapusan, atau outlier.
 6. Validator batch dan pemeriksaan similarity dijalankan: PASS 80 item, 0 duplikat dalam batch, 0 duplikat lintas 576 item eksternal pada ambang Jaccard 0,7.
-7. Board dibangun untuk review manusia. Keputusan manusia belum ada.
+7. Board dibangun untuk review manusia.
+8. Peneliti review 80 dari 80 item lewat board pada 2026-12-30: 64 item memilih `Gen` dan 16 item memilih `R2` (529, 530, 539, 540, 549, 550, 559, 560, 569, 570, 579, 580, 589, 590, 599, 600). Semua keputusan berupa `accept` tanpa perubahan teks, label, group, atau `confusable_with`. Item 599 dan 600 tetap tercatat sebagai `by-design`.
+9. Keputusan diterapkan ke `data.json`: status, meta, provenance 80 item, dan `meta.human_review_applied` diperbarui.
 
 ## Uji silang knowledge
 
@@ -81,13 +84,18 @@ Coverage batch ini mencatat 70 `covered`, 0 `partial`, 0 `gap`, dan 10
 non-`luar-topik` memakai knowledge yang labelnya tercakup dalam `routingTopics`.
 Sepuluh item `luar-topik` berstatus `by-design`, terdiri dari 8 item umum
 `out-of-scope` dan 2 item `hard-negative` yang menyerupai area Polinema tetapi
-tidak dijawab knowledge.
+tidak dijawab knowledge. Keputusan review manusia tidak mengubah label atau
+teks, sehingga status coverage tetap sama.
 
-## Review pending
+## Review
 
-- Self-check ini bukan validasi independen dan bukan persetujuan manusia.
-- Review silang lintas keluarga model adalah usulan, bukan persetujuan manusia.
-- `validated_by_human` tetap `false`.
-- `human_review_status` tetap `not_started`.
-- Peneliti perlu meninjau label, group, hard-negative, teks, coverage, dan semantic near-duplicate sebelum batch dapat dinaikkan statusnya.
-- Batch belum dibekukan dan belum boleh masuk split training.
+- Self-check generator `commandcode/moonshotai/Kimi-K3.1-Pro` bukan review independen.
+- Review silang `commandcode/deepseek/deepseek-v4.1-flash` berbeda keluarga model dari generator, meskipun keduanya diakses lewat gateway CommandCode yang sama; sifatnya rekomendasi, bukan persetujuan manusia.
+- Keputusan akhir ada pada peneliti dan tercatat per item di `reviews/board-decisions.json`.
+- Status batch sudah `candidate_quality_reviewed_pending_freeze`; belum dibekukan.
+
+## Yang belum dilakukan
+
+- Pembekuan pool dan split train/validation/test.
+- Pembekuan knowledge (ditunda sampai seluruh batch selesai).
+- Pengukuran Laya basis untuk batch-007.

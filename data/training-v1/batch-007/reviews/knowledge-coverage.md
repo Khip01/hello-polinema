@@ -5,6 +5,7 @@
 - Checked by: `commandcode/moonshotai/Kimi-K3.1-Pro`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
 - Snapshot: 90 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700).
+- Diperbarui: `2026-12-30` setelah keputusan review manusia; tidak ada perubahan label atau teks.
 
 ## Summary
 

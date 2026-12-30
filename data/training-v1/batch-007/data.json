@@ -1,17 +1,18 @@
 {
   "meta": {
     "dataset_version": "training-v1-candidate-batch-007",
-    "status": "candidate_pending_quality_review",
+    "status": "candidate_quality_reviewed_pending_freeze",
     "taxonomy_version": "taxonomy-v1",
     "generated_by": "commandcode/moonshotai/Kimi-K3.1-Pro",
     "reviewed_by": [
       "commandcode/moonshotai/Kimi-K3.1-Pro",
-      "commandcode/deepseek/deepseek-v4.1-flash"
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "researcher"
     ],
-    "review_independence": "same-model self-check plus cross-family LLM review; human decision still required",
-    "validated_by_human": false,
-    "human_review_status": "not_started",
-    "human_review_sample_count": 0,
+    "review_independence": "same-model self-check plus cross-family LLM review plus researcher approval per item; human decision final",
+    "validated_by_human": true,
+    "human_review_status": "completed",
+    "human_review_sample_count": 80,
     "date": "2026-12-30",
     "prompt_version": "training-v1-candidate-batch-007",
     "source_version": "taxonomy-v1-baseline-2026-11-01",
@@ -25,7 +26,16 @@
       "batch-007/reviews/llm-commandcode-deepseek-v4.1-flash.md",
       "batch-007/reviews/llm-commandcode-deepseek-v4.1-flash.json"
     ],
-    "review_note": "Self-check dilakukan oleh model yang sama dengan generator, sehingga bukan review independen. Review silang lintas keluarga model oleh DeepSeek tersedia sebagai usulan. Keputusan akhir setiap item wajib ditetapkan manusia melalui board sebelum status batch dinaikkan."
+    "review_note": "Review manusia selesai 2026-12-30: 64 item memilih Gen dan 16 item memilih R2 (529, 530, 539, 540, 549, 550, 559, 560, 569, 570, 579, 580, 589, 590, 599, 600). Semua item diterima tanpa perubahan teks, label, group, maupun confusable_with.",
+    "human_review_date": "2026-12-30",
+    "human_review_selection": "Seluruh 80 item ditinjau lewat board; 64 item memilih Gen dan 16 item memilih R2 (529, 530, 539, 540, 549, 550, 559, 560, 569, 570, 579, 580, 589, 590, 599, 600). Semua item diterima tanpa perubahan teks, label, group, maupun confusable_with.",
+    "human_review_applied": {
+      "date": "2026-12-30",
+      "approved_by": "researcher",
+      "applied_by": "commandcode/deepseek/deepseek-v4.1-flash",
+      "note": "Keputusan review manusia batch-007 diterapkan ke data.json. Rincian per item mengikuti reviews/board-decisions.json. Semua keputusan berupa accept tanpa perubahan field.",
+      "changes": []
+    }
   },
   "items": [
     {
@@ -46,9 +56,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -70,9 +83,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -94,9 +110,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -118,9 +137,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -142,9 +164,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -166,9 +191,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -190,9 +218,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -214,9 +245,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -239,9 +273,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -264,9 +301,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -288,9 +328,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -312,9 +355,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -336,9 +382,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -360,9 +409,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -384,9 +436,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -408,9 +463,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -432,9 +490,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -456,9 +517,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -481,9 +545,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -506,9 +573,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -530,9 +600,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -554,9 +627,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -578,9 +654,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -602,9 +681,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -626,9 +708,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -650,9 +735,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -674,9 +762,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -698,9 +789,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -723,9 +817,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -748,9 +845,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -772,9 +872,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -796,9 +899,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -820,9 +926,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -844,9 +953,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -868,9 +980,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -892,9 +1007,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -916,9 +1034,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -940,9 +1061,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -965,9 +1089,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -990,9 +1117,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1014,9 +1144,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1038,9 +1171,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1062,9 +1198,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1086,9 +1225,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1110,9 +1252,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1134,9 +1279,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1158,9 +1306,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1182,9 +1333,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1207,9 +1361,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1232,9 +1389,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1256,9 +1416,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1280,9 +1443,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1304,9 +1470,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1328,9 +1497,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1352,9 +1524,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1376,9 +1551,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1400,9 +1578,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1424,9 +1605,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1449,9 +1633,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1474,9 +1661,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1498,9 +1688,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1522,9 +1715,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1546,9 +1742,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1570,9 +1769,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1594,9 +1796,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1618,9 +1823,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1642,9 +1850,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1666,9 +1877,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1691,9 +1905,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1716,9 +1933,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1740,9 +1960,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1764,9 +1987,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1788,9 +2014,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1812,9 +2041,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1836,9 +2068,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1860,9 +2095,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1884,9 +2122,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1908,9 +2149,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1933,9 +2177,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     },
@@ -1958,9 +2205,12 @@
           "actor_id": "commandcode/moonshotai/Kimi-K3.1-Pro"
         },
         "last_edited_at": "2026-12-30",
-        "last_reviewer": null,
-        "last_reviewed_at": null,
-        "change_reason": "Kandidat awal; belum direview manusia.",
+        "last_reviewer": {
+          "actor_type": "human",
+          "actor_id": "researcher"
+        },
+        "last_reviewed_at": "2026-12-30",
+        "change_reason": "Diterima peneliti tanpa perubahan.",
         "change_log": []
       }
     }
