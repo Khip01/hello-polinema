@@ -623,7 +623,7 @@ function renderTop(item) {
   const codes = sourceCodes();
   el("hotkey-hint").innerHTML =
     codes.map((code, index) => `<kbd>${index + 1}</kbd> ${escapeHtml(code)}`).join(" ") +
-    ` pilih dan lanjut &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> yang belum &middot; <kbd>C</kbd> cek knowledge`;
+    ` pilih &middot; <kbd>0</kbd> kosongkan &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> belum &middot; <kbd>C</kbd> knowledge`;
   // Kembali ke mode review, bar progres harus muncul lagi.
   const miniProgress = el("progress-fill")?.closest(".mini-progress");
   if (miniProgress) miniProgress.hidden = false;
@@ -2741,6 +2741,11 @@ function wireEvents() {
       if (item && code && (code === "Gen" || item.reviews[code])) {
         event.preventDefault();
         chooseSource(item.id, code);
+      }
+    } else if (key === "0") {
+      if (item && chosenOf(item.id)) {
+        event.preventDefault();
+        chooseSource(item.id, null);
       }
     } else if (event.key === "ArrowRight" || event.key === "ArrowDown" || key === "j") {
       event.preventDefault();

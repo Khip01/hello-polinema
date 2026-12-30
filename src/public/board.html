@@ -233,7 +233,7 @@
         <div class="note-row">
           <input type="text" id="note-input" placeholder="Catatan opsional, tersimpan otomatis" aria-label="Catatan peneliti" autocomplete="off">
           <span class="note-status" id="note-status"></span>
-          <button type="button" class="text-button" id="clear-choice" hidden>Kosongkan pilihan</button>
+          <button type="button" class="text-button" id="clear-choice" hidden title="Kosongkan pilihan (0)" aria-keyshortcuts="0">Kosongkan pilihan</button>
         </div>
       </article>
 
@@ -267,7 +267,7 @@
       <div class="segments" id="segments" role="navigation" aria-label="Posisi dalam antrean"></div>
       <div class="action-row">
         <button type="button" class="nav-button" id="prev-btn">&larr; Sebelumnya</button>
-        <span class="hint" id="hotkey-hint"><kbd>1</kbd> Gen <kbd>2</kbd> R1 <kbd>3</kbd> R2 pilih dan lanjut &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> yang belum</span>
+        <span class="hint" id="hotkey-hint"><kbd>1</kbd> Gen <kbd>2</kbd> R1 <kbd>3</kbd> R2 pilih &middot; <kbd>0</kbd> kosongkan &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> pindah &middot; <kbd>N</kbd> belum &middot; <kbd>C</kbd> knowledge</span>
         <button type="button" class="nav-button" id="next-btn">Berikutnya &rarr;</button>
         <button type="button" class="primary-button" id="next-undecided-btn">Lanjut yang belum &rarr;</button>
       </div>
@@ -293,6 +293,7 @@
   <ul class="shortcut-list">
     <li><kbd>M</kbd> pindah antara mode review dan mode data</li>
     <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pilih Gen, R1, R2 lalu lanjut, hanya di mode review</li>
+    <li><kbd>0</kbd> kosongkan pilihan item ini, hanya di mode review</li>
     <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> atau <kbd>J</kbd> <kbd>K</kbd> pindah item</li>
     <li><kbd>N</kbd> item belum diputuskan berikutnya, <kbd>P</kbd> sebelumnya, hanya di mode review</li>
     <li><kbd>/</kbd> buka filter dan pencarian, <kbd>?</kbd> bantuan ini, <kbd>Esc</kbd> tutup</li>

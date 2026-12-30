@@ -39,8 +39,9 @@ Yang membuatnya bekerja bukan hanya satu item per layar, tapi kombinasi:
 ### Keyboard sebagai jalur utama, bukan tambahan
 
 Pola dari hotkeys Label Studio: angka memilih opsi. Di sini `1` `2` `3`
-memilih Gen, R1, R2 lalu lanjut. Panah kiri kanan pindah item. `N` melompat
-ke item yang belum diputuskan.
+memilih Gen, R1, R2 lalu lanjut. `0` mengosongkan pilihan item saat ini tanpa
+pindah item. Panah kiri kanan pindah item. `N` melompat ke item yang belum
+diputuskan.
 
 Alasannya bukan sekadar kecepatan. Review 80 item dengan mouse berarti 80
 kali menggeser tangan ke target yang berbeda. Dengan angka, tangan tetap di
