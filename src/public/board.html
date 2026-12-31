@@ -36,6 +36,7 @@
     </div>
     <span class="save-status" id="save-status" role="status" aria-live="polite">Memuat...</span>
     <button type="button" class="top-button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filter <span class="count-badge" id="filter-count" hidden>0</span></button>
+    <button type="button" class="top-button" id="legend-button" title="Kamus istilah, label, group, dan freshness knowledge">Kamus</button>
     <button type="button" class="top-button" id="reviewers-button">Reviewer</button>
     <button type="button" class="top-button" id="theme-toggle" aria-pressed="false">Gelap</button>
     <button type="button" class="top-button top-help" id="help-button" aria-label="Bantuan dan pintasan papan tik">?</button>
@@ -305,7 +306,98 @@
     <li>Periksa baris perubahan efektif dan alasan reviewer sebelum memilih. Alasan yang hanya mengulang keputusan tidak ditampilkan.</li>
     <li>Pilihan dan catatan tersimpan otomatis ke folder <code>reviews/</code>. <code>data.json</code> tidak diubah.</li>
   </ul>
+  <p><button type="button" class="text-button" id="help-legend-button">Buka kamus istilah dan legenda</button></p>
   <button type="button" class="primary-button" id="help-dialog-close">Tutup</button>
+</dialog>
+
+<dialog id="legend-dialog" class="dialog legend-dialog" aria-labelledby="legend-title">
+  <h2 id="legend-title">Kamus dan legenda board</h2>
+  <p>Arti istilah yang muncul di daftar review, sumber pilihan, dan panel Cek knowledge.</p>
+
+  <section class="legend-section" id="legend-labels">
+    <h3>Label routing</h3>
+    <ul class="legend-list">
+      <li><code>profil-institusi</code><span>Identitas, sejarah, visi misi, akreditasi, dan lokasi Polinema.</span></li>
+      <li><code>program-studi</code><span>Jurusan, program studi, jenjang, dan PSDKU.</span></li>
+      <li><code>calon-mahasiswa</code><span>Pendaftaran, jalur masuk, beasiswa, dan cara mendaftar.</span></li>
+      <li><code>akademik</code><span>Kalender akademik, MBKM, jadwal kuliah, dan urusan mahasiswa.</span></li>
+      <li><code>layanan-kampus</code><span>BAK, BAUK, PUSKOM, kontak unit, dan layanan administrasi.</span></li>
+      <li><code>kehidupan-kampus</code><span>Fasilitas, UKM, olahraga, kesehatan, dan kehidupan kampus.</span></li>
+      <li><code>informasi-institusi</code><span>Penelitian, pengabdian, publikasi, kerja sama, dan dokumen resmi.</span></li>
+      <li><code>luar-topik</code><span>Bukan tentang Polinema.</span></li>
+    </ul>
+  </section>
+
+  <section class="legend-section" id="legend-groups">
+    <h3>Group dan pengalih</h3>
+    <ul class="legend-list">
+      <li><code>in-scope</code><span>Pertanyaan sesuai area label dan jawabannya didukung knowledge.</span></li>
+      <li><code>hard-negative</code><span>Pertanyaan tetap didukung label utama, tetapi dekat dengan label lain.</span></li>
+      <li><code>out-of-scope</code><span>Pertanyaan di luar pengetahuan Polinema; umumnya <code>luar-topik</code>.</span></li>
+      <li><code>confusable_with</code><span>Label alternatif yang mudah tertukar; hanya dipakai pada hard-negative.</span></li>
+    </ul>
+  </section>
+
+  <section class="legend-section" id="legend-styles">
+    <h3>Gaya bahasa</h3>
+    <ul class="legend-list">
+      <li><code>formal</code><span>Bahasa baku dan lengkap.</span></li>
+      <li><code>semi-formal</code><span>Bahasa baku dengan pilihan kata lebih luwes.</span></li>
+      <li><code>sehari-hari</code><span>Bahasa percakapan sehari-hari.</span></li>
+      <li><code>telegraphic</code><span>Pertanyaan sangat singkat tanpa kata sambung.</span></li>
+      <li><code>typo</code><span>Kesalahan ketik yang sengaja dipakai sebagai variasi input.</span></li>
+      <li><code>campur-jawa</code><span>Campuran Bahasa Indonesia dan Bahasa Jawa.</span></li>
+    </ul>
+  </section>
+
+  <section class="legend-section" id="legend-sources">
+    <h3>Sumber dan keputusan reviewer</h3>
+    <ul class="legend-list">
+      <li><code>Gen</code><span>Pakai data.json saat ini tanpa perubahan reviewer.</span></li>
+      <li><code>R1</code><span>Usulan reviewer pertama yang tercantum di kolom Reviewer.</span></li>
+      <li><code>R2</code><span>Usulan reviewer kedua; bisa merupakan self-check generator.</span></li>
+      <li><code>accept</code><span>Reviewer atau peneliti menerima item tanpa perubahan.</span></li>
+      <li><code>rewrite</code><span>Usul menulis ulang teks pertanyaan.</span></li>
+      <li><code>change_label</code><span>Usul memindahkan label utama.</span></li>
+      <li><code>change_group</code><span>Usul memindahkan group.</span></li>
+      <li><code>delete</code><span>Usul menghapus item dari batch.</span></li>
+      <li><code>flag_outlier</code><span>Item ditandai sebagai kasus khusus untuk ditinjau.</span></li>
+    </ul>
+  </section>
+
+  <section class="legend-section" id="legend-grounding">
+    <h3>Dukungan knowledge</h3>
+    <ul class="legend-list">
+      <li><code>terdukung</code><span>Label item ada di <code>routingTopics</code> knowledge yang menjawab.</span></li>
+      <li><code>tanpa knowledge (memang)</code><span>Status by-design: item sengaja tidak memerlukan knowledge.</span></li>
+      <li><code>bukti dari label lain</code><span>Knowledge menjawab, tetapi label item tidak ada di <code>routingTopics</code>-nya.</span></li>
+      <li><code>knowledge tidak terpetakan</code><span>Catatan coverage belum terpetakan ke knowledge yang cocok.</span></li>
+      <li><code>covered</code><span>Status coverage: knowledge menjawab langsung pertanyaan.</span></li>
+      <li><code>partial</code><span>Status coverage: topik dibahas, tetapi detail jawabannya belum lengkap.</span></li>
+      <li><code>gap</code><span>Status coverage: subjek belum dibahas; item tidak dilatih.</span></li>
+      <li><code>by-design</code><span>Status coverage: sengaja tanpa knowledge, misalnya luar-topik.</span></li>
+    </ul>
+  </section>
+
+  <section class="legend-section" id="legend-freshness">
+    <h3>Freshness dan peringatan knowledge</h3>
+    <p class="legend-callout">Peringatan kuning di Cek knowledge muncul saat <code>currentInfoWarning: true</code>. Artinya jenis informasinya berpotensi berubah dan perlu dicek ulang sebelum dijadikan bukti terbaru. Bukan berarti knowledge kedaluwarsa atau baru diposting.</p>
+    <ul class="legend-list">
+      <li><code>static</code><span>Dianggap stabil untuk jangka panjang dan jarang berubah.</span></li>
+      <li><code>semi-static</code><span>Bisa berubah dalam skala tahun atau semester, misalnya struktur prodi atau layanan unit.</span></li>
+      <li><code>date-scoped</code><span>Terikat periode atau dokumen tertentu, misalnya kalender akademik atau laporan tahunan.</span></li>
+      <li><code>dynamic</code><span>Informasi yang cepat berubah atau bergantung waktu berjalan.</span></li>
+      <li><code>external</code><span>Mengarah ke sistem atau sumber pihak lain yang datanya hidup.</span></li>
+      <li><code>currentInfoWarning</code><span>Jika <code>true</code>, item ditandai perlu diperiksa ulang; bukan status kedaluwarsa otomatis.</span></li>
+      <li><code>retrievedAt</code><span>Tanggal snapshot halaman resmi diambil.</span></li>
+      <li><code>lastReviewed</code><span>Tanggal terakhir knowledge ditinjau manusia.</span></li>
+      <li><code>reviewInterval</code><span>Saran frekuensi tinjau ulang, misalnya <code>annually</code> atau <code>semesterly</code>.</span></li>
+      <li><code>snapshotRefs</code><span>Rujukan snapshot, file, dan SHA-256 yang menjadi bukti asal knowledge.</span></li>
+      <li><code>source</code><span>URL halaman resmi asal informasi.</span></li>
+    </ul>
+  </section>
+
+  <button type="button" class="primary-button" id="legend-dialog-close">Tutup</button>
 </dialog>
 
 <script type="module" src="/board.js"></script>

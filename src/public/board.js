@@ -291,8 +291,36 @@ function openReviewer(code) {
   showDialog(el("reviewer-dialog"));
 }
 
+function legendLink(target, label = "Apa artinya?") {
+  return `<button type="button" class="legend-link" data-legend-target="${escapeHtml(target)}">${escapeHtml(label)}</button>`;
+}
+
+function knWarnHtml(doc) {
+  if (!doc.current_info_warning) return "";
+  const term = doc.freshness ? ` Jenis: <code>${escapeHtml(doc.freshness)}</code>.` : "";
+  return `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.${term} ${legendLink("legend-freshness")}</p>`;
+}
+
 function showDialog(dialog) {
   if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+}
+
+function openLegend(targetId = "") {
+  const dialog = el("legend-dialog");
+  if (!dialog) return;
+  for (const section of dialog.querySelectorAll(".legend-section")) {
+    section.classList.remove("is-target");
+  }
+  showDialog(dialog);
+  if (targetId) {
+    const target = dialog.querySelector(`#${targetId}`);
+    if (target instanceof HTMLElement) {
+      target.classList.add("is-target");
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "auto" }));
+      return;
+    }
+  }
+  dialog.scrollTop = 0;
 }
 
 /* Penyaringan dan urutan antrean */
@@ -2187,7 +2215,7 @@ function renderKnPreviewSide() {
             <article class="kn-compare-doc">
               <h3>${escapeHtml(doc.title)}</h3>
               ${knDocMetaHtml(doc, item)}
-              ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
+              ${knWarnHtml(doc)}
               ${knDocSummaryHtml(doc, knPhrases(knActiveKeywords(), knColorMap(kn.keywords)))}
               <div class="kn-doc-text">${knDocBodyHtml(doc)}</div>
               <div class="kn-doc-foot"><span>Id ${escapeHtml(doc.id)}${index === 0 ? " (bandingan A)" : " (bandingan B)"}</span>${doc.source ? `<span>Sumber: <a href="${escapeHtml(doc.source)}" target="_blank" rel="noreferrer">${escapeHtml(doc.source)}</a></span>` : ""}</div>
@@ -2242,7 +2270,7 @@ function renderKnPreviewSide() {
     </div>
     <h2>${escapeHtml(doc.title)}</h2>
     ${knDocMetaHtml(doc, item)}
-    ${doc.current_info_warning ? `<p class="kn-warn-line">Knowledge ini ditandai perlu diperiksa ulang sebelum dipakai sebagai bukti terbaru.</p>` : ""}
+    ${knWarnHtml(doc)}
     ${doc.summary
       ? knDocSummaryHtml(doc, knPhrases(knActiveKeywords(), knColorMap(kn.keywords)))
       : (hit?.snippet ? `<p class="kn-doc-summary">${knHighlight(hit.snippet, knPhrases(hit.matched_tokens?.length ? hit.matched_tokens : knActiveKeywords(), knColorMap(kn.keywords)))}</p>` : "")}
@@ -2598,9 +2626,24 @@ function wireEvents() {
   });
 
   el("reviewers-button").addEventListener("click", openReviewers);
+  el("legend-button").addEventListener("click", () => openLegend());
+  el("legend-dialog-close").addEventListener("click", () => el("legend-dialog").close());
+  el("help-legend-button")?.addEventListener("click", () => {
+    el("help-dialog").close();
+    openLegend();
+  });
   el("help-button").addEventListener("click", () => showDialog(el("help-dialog")));
   el("help-dialog-close").addEventListener("click", () => el("help-dialog").close());
   el("reviewer-dialog-close").addEventListener("click", () => el("reviewer-dialog").close());
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element
+      ? event.target.closest("[data-legend-target]")
+      : null;
+    if (!target) return;
+    event.preventDefault();
+    openLegend(target.getAttribute("data-legend-target") ?? "");
+  });
 
   el("batch-select").addEventListener("change", (event) => {
     switchBatch(event.target.value);
@@ -2640,6 +2683,7 @@ function wireEvents() {
   });
 
   document.addEventListener("keydown", (event) => {
+    if (document.querySelector("dialog[open]")) return;
     const target = event.target;
     const typing =
       target instanceof HTMLElement &&
@@ -3436,7 +3480,7 @@ function renderFinalPreview() {
     ${legend}
     <div class="data-preview-body" id="data-preview-body"></div>
     <p class="data-preview-source">Sumber: ${escapeHtml(doc.source ?? "-")}${
-      currentInfoWarning ? " <strong>(berubah-ubah, periksa lagi di sumber)</strong>" : ""
+      currentInfoWarning ? ` <strong>(berubah-ubah, periksa lagi di sumber)</strong> ${legendLink("legend-freshness")}` : ""
     }</p>`;
 
   const searchInput = el("data-kn-search");
