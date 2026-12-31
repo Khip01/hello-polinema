@@ -9,16 +9,16 @@ Last updated: 2026-12-30.
 
 - Repository: `/mnt/external/Khip/campus/Sem 7/Skripsi/0000_Workspace/projects/hello-polinema`
 - Branch: `main`
-- Working tree: has the 2026-12-30 batch-007 review application changes
-  (`data/training-v1/batch-007/`, validator, and docs) waiting for commit
-  approval, on top of unpushed board fix commits `494601c` and `d4e7042`.
-- `origin/main` is synced through `05ae0c6`. Recent commits:
+- Working tree: has the 2026-12-31 batch-008 review application changes
+  (`data/training-v1/batch-008/`, validator, and docs) waiting for commit
+  approval, on top of commit `e0fa0a0`.
+- `origin/main` is synced through `e0fa0a0`. Recent commits:
+  - `e0fa0a0 feat: tambah kamus istilah dan legenda knowledge di board`
+  - `88e9bf0 feat: tambah kandidat batch-008 dengan review Kimi dan DeepSeek`
+  - `71c4027 feat: terapkan keputusan review batch-007`
   - `d4e7042 fix: simpan pengosongan pilihan review ke board-decisions`
   - `494601c feat: tambah pintasan 0 untuk mengosongkan pilihan review`
   - `05ae0c6 fix: kunci tinggi panel knowledge agar header tidak ikut scroll`
-  - `e7997a0 feat: tambah kandidat batch-007 dengan review Kimi dan DeepSeek`
-  - `2ed4b7d feat: promosikan knowledge layanan-web dan revisi batch-006`
-  - `dcb0b5a feat: terapkan keputusan review batch-006`
   - `b026402 fix: tampilkan catatan board yang tersimpan tanpa pilihan sumber`
   - `3d1a05e fix: rapikan filter dan pintasan Cek knowledge di board review`
   - `8994a51 feat: tambah kandidat batch-006 dengan review Kimi dan DeepSeek`
@@ -43,14 +43,14 @@ Last updated: 2026-12-30.
   batch-009 remain). Pool freeze, split, and fine-tuning wait until every batch
   is reviewed and fixed. The evaluation set was expanded to 64 items (8 per
   label) and frozen on 2026-12-19. Batch-006 human review is complete and
-  applied on 2026-12-30; batch-007 review is complete 80/80 and waiting for
-  the application commit. Cross-family review is optional strengthening, not a
-  freeze requirement; batch-003 through batch-007 have one and batches 001/002
-  do not.
+  applied on 2026-12-30; batch-007 applied on 2026-12-30; batch-008 review is
+  complete 80/80 and waiting for the application commit. Cross-family review is
+  optional strengthening, not a freeze requirement; batch-003 through batch-008
+  have one and batches 001/002 do not.
 
 ## Review data state
 
-All seven candidate batches are fully decided by the researcher. Treat this
+All eight candidate batches are fully decided by the researcher. Treat this
 data as irreplaceable. See "Hard rules" below.
 
 | Batch | Decided | By source | Validated | Locked | Grounding | Needs attention |
@@ -62,6 +62,7 @@ data as irreplaceable. See "Hard rules" below.
 | batch-005 | 80/80 | Gen 75, R1 3, R2 2 | yes | yes (default) | grounded 70, by_design 10 | 0 |
 | batch-006 | 80/80 | Gen 68, R1 6, R2 6 | yes | yes (default) | grounded 72, by_design 8 | 0 |
 | batch-007 | 80/80 | Gen 64, R2 16 | yes | yes (default) | grounded 70, by_design 10 | 2 |
+| batch-008 | 80/80 | Gen 65, R1 3, R2 12 | yes | yes (default) | grounded 70, by_design 10 | 2 |
 
 Notes:
 
@@ -133,6 +134,14 @@ Notes:
   80 decisions are accept with no text, label, group, or confusable_with
   changes; the reviewed composition stays uniform (10 items per label, 56
   in-scope, 8 out-of-scope, 16 hard-negative). Batch status is
+  `candidate_quality_reviewed_pending_freeze`.
+- `batch-008` review completed on 2026-12-31: 65 Gen, 3 R1 (649, 679, 680), and
+  12 R2 (610, 619, 620, 629, 630, 640, 650, 659, 660, 669, 670, 639). Item 609
+  moved to `program-studi` with confusable `profil-institusi`; all other
+  decisions are accept with no field changes. Reviewed composition pinned in
+  validator: profil-institusi 9, program-studi 11, calon-mahasiswa 10, akademik
+  10, layanan-kampus 10, kehidupan-kampus 10, informasi-institusi 10,
+  luar-topik 10; hard-negative 1, 3, 2, 2, 2, 2, 2, 2. Batch status is
   `candidate_quality_reviewed_pending_freeze`.
 - Lock state for a validated batch lives in `reviews/board-access.json`, which
   is gitignored. No file means locked.
@@ -379,6 +388,7 @@ node scripts/validate-training-v1-batch.ts batch-004   # PASS, 80 items
 node scripts/validate-training-v1-batch.ts batch-005   # PASS, 80 items
 node scripts/validate-training-v1-batch.ts batch-006   # PASS, 80 items
 node scripts/validate-training-v1-batch.ts batch-007   # PASS, 80 items
+node scripts/validate-training-v1-batch.ts batch-008   # PASS, 80 items
 ```
 
 Read-only UI checks that are safe at any time: switching batches, opening the
@@ -431,6 +441,9 @@ These come from the researcher and from `AGENTS.md`:
 - `~/.local/share/hello-polinema-backups/apply-batch7-20261230-222142` holds
   batch-007 `data.json`, `README.md`, `reviews/`, validator, and candidate
   review files before applying the review decisions.
+- `~/.local/share/hello-polinema-backups/apply-batch8-20261231-191810` holds
+  batch-008 `data.json`, `README.md`, `reviews/`, validator, and candidate
+  review files before applying the review decisions.
 - `~/.local/share/hello-polinema-backups/revisi-batch6-20261230-173541` holds
   batch-006 `data.json`, `README.md`, `reviews/`, validator, and candidates
   before the knowledge-driven revision.
@@ -440,14 +453,14 @@ These come from the researcher and from `AGENTS.md`:
 
 ## Open items
 
-- Per-item provenance is filled for all 560 candidate items: 160 items on
+- Per-item provenance is filled for all 640 candidate items: 160 items on
   2026-12-17, batch-003 80 items on 2026-12-20, batch-004 80 items on
   2026-12-27, batch-005 80 items on 2026-12-28, batch-006 80 items on
-  2026-12-30, and batch-007 80 items on 2026-12-30. Each item has creator,
-  created_at, last_editor, last_edited_at, last_reviewer, last_reviewed_at,
-  change_reason, and change_log. Where the old text was not recorded before the
-  first commit, `old` is null. Where the record does not name an applier, the
-  editor is the recorded human actor (researcher).
+  2026-12-30, batch-007 80 items on 2026-12-30, and batch-008 80 items on
+  2026-12-31. Each item has creator, created_at, last_editor, last_edited_at,
+  last_reviewer, last_reviewed_at, change_reason, and change_log. Where the old
+  text was not recorded before the first commit, `old` is null. Where the record
+  does not name an applier, the editor is the recorded human actor (researcher).
 - No official ULT Polinema knowledge source yet.
 - Batch-004, batch-005, and batch-006 have a cross-family review by
   `commandcode/deepseek/deepseek-v4.1-flash` beside the generator self-check
@@ -469,10 +482,9 @@ These come from the researcher and from `AGENTS.md`:
   used the previous 32-item draft and remain historical. A final independent
   test set is still created after the pool is frozen. Fine-tuning not run.
 - Knowledge freeze, pool freeze, split, and fine-tuning are deferred until
-  batch-008 through batch-009 are made, reviewed, and fixed.
-- Batch-008 through batch-009 are planned; batch-008 is the next data batch.
-  Batch-003, batch-004, batch-005, batch-006, and batch-007 Laya basis probes
-  have not been run yet.
+  batch-009 is made, reviewed, and fixed.
+- Batch-009 is planned as the next data batch. Batch-003, batch-004, batch-005,
+  batch-006, batch-007, and batch-008 Laya basis probes have not been run yet.
 - The routing criteria are the largest single lever on routing accuracy.
   Measured on 2026-12-16: the eight long criteria render at 262 tokens against
   a 256 head budget, so 15 of the 35 instruction tokens are cut and every

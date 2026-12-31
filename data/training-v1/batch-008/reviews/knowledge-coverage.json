@@ -12,13 +12,13 @@
   },
   "per_label": {
     "profil-institusi": {
-      "covered": 10,
+      "covered": 9,
       "partial": 0,
       "gap": 0,
       "by-design": 0
     },
     "program-studi": {
-      "covered": 10,
+      "covered": 11,
       "partial": 0,
       "gap": 0,
       "by-design": 0
@@ -128,10 +128,10 @@
     {
       "item_id": "training-v1-candidate-609",
       "text": "Akreditasi UNGGUL D-IV Teknologi Kimia Industri dikaitkan dengan kualitas pada aspek apa saja?",
-      "label": "profil-institusi",
+      "label": "program-studi",
       "group": "hard-negative",
       "status": "covered",
-      "note": "Knowledge program-studi-akreditasi-teknik-kimia menyebut akreditasi UNGGUL D-IV Teknologi Kimia Industri menandakan kualitas sistem pendidikan, kurikulum, dosen, dan lulusan; routingTopics knowledge mencakup profil-institusi."
+      "note": "Knowledge program-studi-akreditasi-teknik-kimia menyebut akreditasi UNGGUL D-IV Teknologi Kimia Industri menandakan kualitas sistem pendidikan, kurikulum, dosen, dan lulusan; routingTopics knowledge mencakup program-studi dan profil-institusi."
     },
     {
       "item_id": "training-v1-candidate-610",
@@ -702,5 +702,5 @@
       "note": "Luar topik by-design; menyerupai kehidupan-kampus, tetapi rincian yang ditanyakan tidak dijawab oleh 90 knowledge saat ini."
     }
   ],
-  "updated_at": "2026-12-30"
+  "updated_at": "2026-12-31"
 }

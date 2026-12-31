@@ -5,6 +5,7 @@
 - Checked by: `commandcode/moonshotai/Kimi-K3.1-Pro`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
 - Snapshot: 90 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700).
+- Diperbarui: `2026-12-31` setelah keputusan review manusia (label 609 menjadi program-studi).
 
 ## Summary
 
@@ -19,8 +20,8 @@
 
 | Label | Covered | Partial | Gap | By-design |
 |---|---:|---:|---:|---:|
-| `profil-institusi` | 10 | 0 | 0 | 0 |
-| `program-studi` | 10 | 0 | 0 | 0 |
+| `profil-institusi` | 9 | 0 | 0 | 0 |
+| `program-studi` | 11 | 0 | 0 | 0 |
 | `calon-mahasiswa` | 10 | 0 | 0 | 0 |
 | `akademik` | 10 | 0 | 0 | 0 |
 | `layanan-kampus` | 10 | 0 | 0 | 0 |
@@ -40,7 +41,7 @@
 | `training-v1-candidate-606` | `profil-institusi` | `in-scope` | `covered` | Pada 1991, Politeknik Malang berada di bawah naungan universitas mana sih? | Knowledge profil-sejarah-rinci menyebut Politeknik Malang ditetapkan di lingkungan Universitas Brawijaya melalui SK Mendikbud Nomor 0313/O/1991. |
 | `training-v1-candidate-607` | `profil-institusi` | `in-scope` | `covered` | Cikal bakal Polinema dibuka melalui Surat Keputusan pejabat dari direktorat jenderal apa? | Knowledge profil-sejarah-rinci menyebut Program Pendidikan Diploma Bidang Teknik dibuka melalui Surat Keputusan Dirjen DIKTI Mendikbud Nomor 03/DJ/Kep/1979. |
 | `training-v1-candidate-608` | `profil-institusi` | `in-scope` | `covered` | Periode implementasi SPMI pada Renstra Polinema? | Knowledge institusi-rencana-strategis menyebut implementasi Standar Penjaminan Mutu Internal pada fase Renstra 2015 sampai 2019; routingTopics knowledge mencakup profil-institusi. |
-| `training-v1-candidate-609` | `profil-institusi` | `hard-negative` | `covered` | Akreditasi UNGGUL D-IV Teknologi Kimia Industri dikaitkan dengan kualitas pada aspek apa saja? | Knowledge program-studi-akreditasi-teknik-kimia menyebut akreditasi UNGGUL D-IV Teknologi Kimia Industri menandakan kualitas sistem pendidikan, kurikulum, dosen, dan lulusan; routingTopics knowledge mencakup profil-institusi. |
+| `training-v1-candidate-609` | `program-studi` | `hard-negative` | `covered` | Akreditasi UNGGUL D-IV Teknologi Kimia Industri dikaitkan dengan kualitas pada aspek apa saja? | Knowledge program-studi-akreditasi-teknik-kimia menyebut akreditasi UNGGUL D-IV Teknologi Kimia Industri menandakan kualitas sistem pendidikan, kurikulum, dosen, dan lulusan; routingTopics knowledge mencakup program-studi dan profil-institusi. |
 | `training-v1-candidate-610` | `profil-institusi` | `hard-negative` | `covered` | Sejak memperoleh status kemandirian pada 2004, Polinema mengembangkan dua jenjang program studi apa? | Knowledge profil-sejarah-rinci menyebut Polinema mengembangkan program studi Diploma III dan Diploma IV sejak memperoleh status kemandirian pada 2004. |
 | `training-v1-candidate-611` | `program-studi` | `in-scope` | `covered` | Berapa semester mahasiswa Sarjana Terapan Polinema mengikuti kuliah di kampus sebelum tahap akhir? | Knowledge program-studi-sarjana-terapan menyebut tujuh semester kuliah di kampus dan semester terakhir untuk Praktek Kerja Lapangan serta skripsi. |
 | `training-v1-candidate-612` | `program-studi` | `in-scope` | `covered` | Syarat memperoleh A.Md pada Program Diploma III mencakup Praktek Kerja Lapangan dan tugas dalam bentuk apa ya? | Knowledge program-studi-diploma-tiga menyebut gelar A.Md diperoleh setelah seluruh mata kuliah, Praktek Kerja Lapangan, dan tugas akhir berupa Laporan Akhir diselesaikan. |
