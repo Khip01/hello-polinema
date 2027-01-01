@@ -85,10 +85,10 @@ function uniformTarget(): CompositionTarget {
 
 /**
  * Expected composition is fixed per batch. batch-002, batch-003, batch-004,
- * batch-005, batch-006, and batch-008 changed after human review because the
- * knowledge that answers some items belongs to another area. batch-007 kept
- * the uniform composition after review. The reviewed composition is pinned
- * here so an accidental edit still fails validation.
+ * batch-005, batch-006, batch-008, and batch-009 changed after human review
+ * because the knowledge that answers some items belongs to another area.
+ * batch-007 kept the uniform composition after review. The reviewed
+ * composition is pinned here so an accidental edit still fails validation.
  */
 const TARGETS: Record<string, CompositionTarget> = {
   "batch-001": uniformTarget(),
@@ -245,6 +245,32 @@ const TARGETS: Record<string, CompositionTarget> = {
       "akademik": 2,
       "layanan-kampus": 2,
       "kehidupan-kampus": 2,
+      "informasi-institusi": 2,
+      "luar-topik": 2,
+    },
+  },
+  "batch-009": {
+    totalItems: 80,
+    itemsPerLabel: {
+      "profil-institusi": 10,
+      "program-studi": 10,
+      "calon-mahasiswa": 10,
+      "akademik": 10,
+      "layanan-kampus": 11,
+      "kehidupan-kampus": 9,
+      "informasi-institusi": 10,
+      "luar-topik": 10,
+    },
+    inScope: 56,
+    outOfScope: 8,
+    hardNegative: 16,
+    hardNegativePerLabel: {
+      "profil-institusi": 2,
+      "program-studi": 2,
+      "calon-mahasiswa": 2,
+      "akademik": 2,
+      "layanan-kampus": 3,
+      "kehidupan-kampus": 1,
       "informasi-institusi": 2,
       "luar-topik": 2,
     },

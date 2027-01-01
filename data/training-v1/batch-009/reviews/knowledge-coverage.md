@@ -5,6 +5,7 @@
 - Checked by: `commandcode/moonshotai/Kimi-K3.1-Pro`
 - Method: membaca `content` dan `summary`, lalu mencocokkan subject dengan `routingTopics`; `tags` tidak dipakai sebagai bukti.
 - Snapshot: 90 item, knowledge/ per 2026-12-30 (snapshot 2026-12-30T15-06-00.592+0700).
+- Diperbarui: `2027-01-01` setelah keputusan review manusia (label 739 menjadi layanan-kampus).
 
 ## Summary
 
@@ -23,8 +24,8 @@
 | `program-studi` | 10 | 0 | 0 | 0 |
 | `calon-mahasiswa` | 10 | 0 | 0 | 0 |
 | `akademik` | 10 | 0 | 0 | 0 |
-| `layanan-kampus` | 10 | 0 | 0 | 0 |
-| `kehidupan-kampus` | 10 | 0 | 0 | 0 |
+| `layanan-kampus` | 11 | 0 | 0 | 0 |
+| `kehidupan-kampus` | 9 | 0 | 0 | 0 |
 | `informasi-institusi` | 10 | 0 | 0 | 0 |
 | `luar-topik` | 0 | 0 | 0 | 10 |
 
@@ -90,7 +91,7 @@
 | `training-v1-candidate-736` | `kehidupan-kampus` | `in-scope` | `covered` | Satgas PPKPT Polinema menangani jenis kasus apa sih di lingkungan kampus? | Knowledge kehidupan-ppks menyebut tugas Satgas mencakup penanganan kasus kekerasan di lingkungan kampus. |
 | `training-v1-candidate-737` | `kehidupan-kampus` | `in-scope` | `covered` | UKM Kerohanian Katolik di Polinema disingkat menjadi apa? | Knowledge kehidupan-ukm mencantumkan Kerohanian Katolik dengan singkatan KMK. |
 | `training-v1-candidate-738` | `kehidupan-kampus` | `in-scope` | `covered` | Himpunan Mahasiswa Jurusan Teknik Elektro neng Polinema singkatane apa? | Knowledge kehidupan-organisasi-mahasiswa mencantumkan Himpunan Mahasiswa Jurusan Teknik Elektro dengan singkatan HME. |
-| `training-v1-candidate-739` | `kehidupan-kampus` | `hard-negative` | `covered` | Pelatihan mahasiswa untuk persiapan memasuki dunia kerja disediakan oleh unit apa di Polinema? | Knowledge kehidupan-jpc menyebut pelatihan mahasiswa untuk persiapan memasuki dunia kerja sebagai aktivitas utama Job Placement Center. |
+| `training-v1-candidate-739` | `layanan-kampus` | `hard-negative` | `covered` | Pelatihan mahasiswa untuk persiapan memasuki dunia kerja disediakan oleh unit apa di Polinema? | Knowledge kehidupan-jpc menyebut pelatihan mahasiswa untuk persiapan memasuki dunia kerja sebagai aktivitas utama Job Placement Center; routingTopics knowledge mencakup layanan-kampus dan kehidupan-kampus. |
 | `training-v1-candidate-740` | `kehidupan-kampus` | `hard-negative` | `covered` | Lomba Karya Alternatif Mahasiswa dalam kegiatan kemahasiswaan Polinema termasuk bidang apa? | Knowledge kehidupan-ukm memasukkan lomba karya alternatif mahasiswa dalam bidang pendidikan dan penalaran. |
 | `training-v1-candidate-741` | `informasi-institusi` | `in-scope` | `covered` | Unduhan Laporan Kinerja Polinema pada halaman Akuntabilitas tersedia untuk rentang tahun berapa? | Knowledge institusi-laporan-kinerja mencantumkan Laporan Kinerja tahunan untuk 2015 sampai 2025 sebagai unduhan di halaman Akuntabilitas. |
 | `training-v1-candidate-742` | `informasi-institusi` | `in-scope` | `covered` | Kantor UPT P2M Polinema berada di gedung apa dan nomor ekstensi teleponnya berapa? | Knowledge layanan-web-upt-p2m mencantumkan kantor UPT P2M di Gedung AA dengan telepon 0341-404 424 pesawat 1019. |

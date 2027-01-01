@@ -285,6 +285,7 @@ lewat OCR dan menjadi sumber knowledge akademik.
 | `batch-006` | 80 | review manusia selesai 2026-12-30 | `batch-006/data.json` |
 | `batch-007` | 80 | review manusia selesai 2026-12-30 | `batch-007/data.json` |
 | `batch-008` | 80 | review manusia selesai 2026-12-31 | `batch-008/data.json` |
+| `batch-009` | 80 | review manusia selesai 2027-01-01 | `batch-009/data.json` |
 
 Semua batch sudah berstatus `candidate_quality_reviewed_pending_freeze` dengan
 `validated_by_human: true`. Belum ada dataset yang dibekukan.

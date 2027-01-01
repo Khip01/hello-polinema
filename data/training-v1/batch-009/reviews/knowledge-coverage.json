@@ -36,13 +36,13 @@
       "by-design": 0
     },
     "layanan-kampus": {
-      "covered": 10,
+      "covered": 11,
       "partial": 0,
       "gap": 0,
       "by-design": 0
     },
     "kehidupan-kampus": {
-      "covered": 10,
+      "covered": 9,
       "partial": 0,
       "gap": 0,
       "by-design": 0
@@ -528,10 +528,10 @@
     {
       "item_id": "training-v1-candidate-739",
       "text": "Pelatihan mahasiswa untuk persiapan memasuki dunia kerja disediakan oleh unit apa di Polinema?",
-      "label": "kehidupan-kampus",
+      "label": "layanan-kampus",
       "group": "hard-negative",
       "status": "covered",
-      "note": "Knowledge kehidupan-jpc menyebut pelatihan mahasiswa untuk persiapan memasuki dunia kerja sebagai aktivitas utama Job Placement Center."
+      "note": "Knowledge kehidupan-jpc menyebut pelatihan mahasiswa untuk persiapan memasuki dunia kerja sebagai aktivitas utama Job Placement Center; routingTopics knowledge mencakup layanan-kampus dan kehidupan-kampus."
     },
     {
       "item_id": "training-v1-candidate-740",
@@ -701,5 +701,6 @@
       "status": "by-design",
       "note": "Luar topik by-design; menyerupai calon-mahasiswa, tetapi layanan penjemputan bandara tidak dijawab oleh 90 knowledge saat ini."
     }
-  ]
+  ],
+  "updated_at": "2027-01-01"
 }
